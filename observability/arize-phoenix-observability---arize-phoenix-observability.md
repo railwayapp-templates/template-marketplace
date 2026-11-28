@@ -41,26 +41,26 @@ Typical cost: **~$10–20/month** on Railway for Phoenix and PostgreSQL, scaling
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | phoenix | 6006 | Port Railway health-checks |
-| `PHOENIX_HOST` | phoenix | 0.0.0.0 | Listen address inside the container |
-| `PHOENIX_PORT` | phoenix | 6006 | HTTP server and OTLP HTTP collector |
-| `PHOENIX_SECRET` | phoenix | (secret) | JWT signing key, digit plus lowercase |
-| `PHOENIX_ROOT_URL` | phoenix | - | Public base URL |
-| `PHOENIX_GRPC_PORT` | phoenix | 4317 | OTLP gRPC collector port |
-| `PHOENIX_ENABLE_AUTH` | phoenix | true | Require login on every surface |
-| `PHOENIX_POSTGRES_DB` | phoenix | - | Database name |
-| `PHOENIX_ADMIN_SECRET` | phoenix | (secret) | System-user bearer token |
-| `PHOENIX_POSTGRES_HOST` | phoenix | - | Private Postgres hostname |
-| `PHOENIX_POSTGRES_PORT` | phoenix | - | Postgres port |
-| `PHOENIX_POSTGRES_USER` | phoenix | (secret) | Postgres username |
-| `PHOENIX_POSTGRES_PASSWORD` | phoenix | (secret) | Postgres password |
-| `PHOENIX_USE_SECURE_COOKIES` | phoenix | true | Secure flag on auth cookies |
-| `PHOENIX_CSRF_TRUSTED_ORIGINS` | phoenix | - | CSRF origin allow-list |
-| `PHOENIX_DEFAULT_RETENTION_POLICY_DAYS` | phoenix | 30 | Trace retention, first boot only |
-| `PHOENIX_ENABLE_STRONG_PASSWORD_POLICY` | phoenix | (secret) | Enforce 12-char mixed passwords |
-| `PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD` | phoenix | (secret) | First-login admin password, override at deploy |
-| `PHOENIX_DATABASE_ALLOCATED_STORAGE_CAPACITY_GIBIBYTES` | phoenix | 5 | Matches Postgres volume size |
-| `PHOENIX_DATABASE_USAGE_INSERTION_BLOCKING_THRESHOLD_PERCENTAGE` | phoenix | 90 | Stop writes before disk fills |
+| `PORT` | phoenix | 6006 | Port Phoenix listens on inside the container; the Railway domain points here. Leave it at 6006. |
+| `PHOENIX_HOST` | phoenix | 0.0.0.0 | Network address Phoenix binds to; 0.0.0.0 accepts traffic from Railway's proxy. |
+| `PHOENIX_PORT` | phoenix | 6006 | Port for the Phoenix web UI and the OTLP HTTP trace endpoint. Leave it at 6006. |
+| `PHOENIX_SECRET` | phoenix | (secret) | Generated key that signs Phoenix login tokens. Don't change it, or everyone is signed out. |
+| `PHOENIX_ROOT_URL` | phoenix | - | Public HTTPS address of Phoenix, built from the Railway domain. Update it if you add a custom domain. |
+| `PHOENIX_GRPC_PORT` | phoenix | 4317 | Port for sending traces over OTLP gRPC. Leave it at 4317. |
+| `PHOENIX_ENABLE_AUTH` | phoenix | true | Keeps the UI and APIs behind a login. Leave it on for a public domain. |
+| `PHOENIX_POSTGRES_DB` | phoenix | - | Postgres database name from the Postgres service, filled in automatically. |
+| `PHOENIX_ADMIN_SECRET` | phoenix | (secret) | Generated admin API key for automation; send it as a bearer token. Keep it private. |
+| `PHOENIX_POSTGRES_HOST` | phoenix | - | Private address of the Postgres service, filled in automatically. |
+| `PHOENIX_POSTGRES_PORT` | phoenix | - | Postgres port from the Postgres service, filled in automatically. |
+| `PHOENIX_POSTGRES_USER` | phoenix | (secret) | Postgres user from the Postgres service, filled in automatically. |
+| `PHOENIX_POSTGRES_PASSWORD` | phoenix | (secret) | Postgres password from the Postgres service, filled in automatically. |
+| `PHOENIX_USE_SECURE_COOKIES` | phoenix | true | Sends login cookies over HTTPS only. Keep true on Railway. |
+| `PHOENIX_CSRF_TRUSTED_ORIGINS` | phoenix | - | Origin allowed to submit forms to Phoenix; set to the public domain so logins work. |
+| `PHOENIX_DEFAULT_RETENTION_POLICY_DAYS` | phoenix | 30 | Days of traces to keep by default. Read only on the first start. |
+| `PHOENIX_ENABLE_STRONG_PASSWORD_POLICY` | phoenix | (secret) | Requires long passwords mixing letters, numbers and symbols for every user. |
+| `PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD` | phoenix | (secret) | Generated password for the built-in admin account on first sign-in. Change it in the app afterwards. |
+| `PHOENIX_DATABASE_ALLOCATED_STORAGE_CAPACITY_GIBIBYTES` | phoenix | 5 | Size of the Postgres volume in GiB, so Phoenix can track how full it is. Update it if you resize the volume. |
+| `PHOENIX_DATABASE_USAGE_INSERTION_BLOCKING_THRESHOLD_PERCENTAGE` | phoenix | 90 | Phoenix stops accepting new traces when the database volume reaches this percentage full. |
 
 ## Configuration
 

@@ -16,7 +16,7 @@ The common way to self-host n8n is a single container writing to SQLite on ephem
 
 | Service | Source | Type |
 |---------|--------|------|
-| n8n | `n8nio/n8n:2.32.5` | Web service |
+| n8n | `ghcr.io/bon5co/n8n-postgres-railway:2.48.7` | Database |
 | postgres | `postgres:17.10-trixie` | Database |
 
 ## Environment variables
@@ -32,7 +32,7 @@ The common way to self-host n8n is a single container writing to SQLite on ephem
 
 - **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
-- **Volume:** `/var/lib/postgresql/data`
+- **Volume:** `/var/lib/postgresql`
 
 **Category:** Automation
 

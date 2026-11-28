@@ -6,9 +6,9 @@ Livewire starter kit powered by FrankenPHP, MySQL and Redis
 
 ## About
 
-Laravel Starter Kit Livewire (MySQL, Redis) offers a production-ready foundation based on the official Livewire Starter Kit. It deploys a Laravel application running on the Server Side Up FrankenPHP image, a MySQL database, Redis for cache, queue, and sessions, and S3-compatible file storage via Railway Buckets, providing a modern, scalable starting point with minimal setup.
+Laravel Starter Kit Livewire (MySQL, Redis) deploys Laravel's official Livewire starter kit with single-file components, built with Livewire, Flux UI and Tailwind CSS. It runs an APP service on the Server Side Up FrankenPHP image, dedicated Queue and Scheduler workers, a managed MySQL database, Redis for cache, sessions and queues, and S3-compatible file storage on a Railway Bucket.
 
-Hosting Laravel Starter Kit Livewire (MySQL, Redis) on Railway provides a complete application architecture out of the box. The application service runs on the Server Side Up FrankenPHP image, while dedicated queue worker and scheduler services use the Server Side Up CLI image. A managed MySQL database is provisioned automatically, and Redis is provisioned automatically and configured as the cache, queue, and session store. File storage is handled via S3-compatible Railway Buckets. Environment variables are preconfigured for a smooth first deployment, and database migrations run automatically on startup through Server Side Up Laravel automations. Railway runs the infrastructure for you, letting you focus on shipping features.
+This template builds the application from the public repository https://github.com/hosmelq/railway-template-laravel-starter-kit-livewire with its own Dockerfiles. Railway builds three services from the same source: APP serves the site on port 8080 and runs database migrations when it starts, Queue runs `php artisan queue:work`, and Scheduler runs `php artisan schedule:work`. Redis stores cache, sessions and queued jobs. Uploaded files go to the bucket through Laravel's `s3` disk. Variables such as `APP_KEY`, `APP_URL`, the database URL and the bucket credentials are preconfigured, and the health check uses `/up`.
 
 ## What gets deployed
 
@@ -35,7 +35,7 @@ Hosting Laravel Starter Kit Livewire (MySQL, Redis) on Railway provides a comple
 | `MYSQL_ROOT_PASSWORD` | MySQL | (secret) | Root password for MySQL DB. |
 | `DB_URL` | Scheduler | - | Database connection URL. |
 | `APP_ENV` | Scheduler | production | Application environment. |
-| `APP_KEY` | Scheduler | base64:pxnKE3YZJmNor+qWER8fJ6wPmdEtHx/rCjOdUU9iMkM= | Application encryption key. |
+| `APP_KEY` | Scheduler | - | Application encryption key. |
 | `APP_URL` | Scheduler | - | Public application URL. |
 | `REDIS_URL` | Scheduler | - | Redis server URL. |
 | `AWS_BUCKET` | Scheduler | - | S3 compatible storage bucket name. |
@@ -53,7 +53,7 @@ Hosting Laravel Starter Kit Livewire (MySQL, Redis) on Railway provides a comple
 | `AWS_SECRET_ACCESS_KEY` | Scheduler | (secret) | S3 compatible storage secret key. |
 | `DB_URL` | Queue | - | Database connection URL. |
 | `APP_ENV` | Queue | production | Application environment. |
-| `APP_KEY` | Queue | base64:pxnKE3YZJmNor+qWER8fJ6wPmdEtHx/rCjOdUU9iMkM= | Application encryption key. |
+| `APP_KEY` | Queue | - | Application encryption key. |
 | `APP_URL` | Queue | - | Public application URL. |
 | `REDIS_URL` | Queue | - | Redis server URL. |
 | `AWS_BUCKET` | Queue | - | S3 compatible storage bucket name. |
@@ -77,7 +77,7 @@ Hosting Laravel Starter Kit Livewire (MySQL, Redis) on Railway provides a comple
 | `REDIS_PUBLIC_URL` | Redis | - | Connection string for connecting to redis externally |
 | `DB_URL` | APP | - | Database connection URL. |
 | `APP_ENV` | APP | production | Application environment. |
-| `APP_KEY` | APP | base64:pxnKE3YZJmNor+qWER8fJ6wPmdEtHx/rCjOdUU9iMkM= | Application encryption key. |
+| `APP_KEY` | APP | - | Application encryption key. |
 | `APP_URL` | APP | - | Public application URL. |
 | `REDIS_URL` | APP | - | Redis server URL. |
 | `AWS_BUCKET` | APP | - | S3 compatible storage bucket name. |

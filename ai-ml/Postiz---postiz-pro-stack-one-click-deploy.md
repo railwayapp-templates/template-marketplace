@@ -6,7 +6,7 @@ Post iz (Postiz): social media scheduler Pro Stack, Temporal, Redis and S3.
 
 ## About
 
-Postiz Pro Stack One-click Deploy is a complete self-hosted social media management and automation stack. It combines Postiz with PostgreSQL, Redis, Temporal, Elasticsearch, Temporal UI, private S3-compatible media storage, and a dedicated media proxy, all preconfigured for deployment on Railway.
+For a self-hosted social media scheduler on Railway with its background infrastructure included, use [Postiz Pro Stack](https://railway.com/deploy/postiz-pro-stack-one-click-deploy). This eight-service deployment connects Postiz, PostgreSQL, Redis, Temporal, Elasticsearch, Temporal UI, private S3-compatible media storage and a media proxy. It suits teams scheduling posts and managing media; connect your social platform accounts and any required OAuth apps after deployment.
 
 Hosting modern Postiz releases requires more than deploying the application alone. Postiz uses PostgreSQL for application data, Redis for caching, and Temporal for scheduled posts and background workflows. Temporal also requires its own PostgreSQL database and Elasticsearch visibility store. This template provisions and connects the complete architecture automatically through Railway's private network.
 

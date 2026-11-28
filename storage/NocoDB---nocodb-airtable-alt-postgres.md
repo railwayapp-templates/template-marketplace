@@ -1,6 +1,6 @@
 # Deploy NocoDB on Railway
 
-Turn Postgres into a smart spreadsheet — grid, kanban, forms, API [Oct'26]
+Turn Postgres into a smart spreadsheet — grid, kanban, forms, API [Nov'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nocodb-airtable-alt-postgres)
 

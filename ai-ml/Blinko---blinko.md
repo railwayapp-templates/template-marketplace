@@ -25,8 +25,8 @@ Railway provides the compute, TLS at the edge, and a public URL. The Blinko serv
 
 | Service | Source | Type |
 |---------|--------|------|
-| postgres | `postgres:16-alpine` | Database |
-| blinko | `blinkospace/blinko:1.8.8` | Web service |
+| postgres | `postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab` | Database |
+| blinko | `blinkospace/blinko:1.8.8@sha256:31c3bc9f4fc00c82328c098c0c1120fe7fe43152a9f3cbc04b0303c32a2e60d3` | Web service |
 
 ## Environment variables
 

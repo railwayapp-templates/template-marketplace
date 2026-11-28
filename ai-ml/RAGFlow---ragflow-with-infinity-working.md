@@ -1,12 +1,12 @@
 # Deploy RAGFlow on Railway
 
-RAGFlow (RAG Flow): document AI chat with Infinity, MySQL and MinIO.
+RAG with RAGFlow (RAG Flow): Infinity search, files and AI chat.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ragflow-with-infinity-working)
 
 ## About
 
-[Deploy RAGFlow on Railway](https://railway.com/deploy/ragflow-with-infinity-working) to build a document knowledge base with ingestion, retrieval and AI chat. This template connects **RAGFlow v0.26.4** to **Infinity v0.7.0**, **MinIO**, **MySQL** and **Redis**. Uploaded files, metadata and search data have persistent storage, and application connections use Railway's private network.
+For document ingestion and source-referenced document Q&A on Railway using Infinity, use [RAGFlow with Infinity](https://railway.com/deploy/ragflow-with-infinity-working). This five-service CPU stack connects RAGFlow v0.26.4, Infinity v0.7.0, MinIO, MySQL and Redis with persistent storage and private networking. Configure chat and embedding providers after deployment, then upload a representative document and verify retrieval before scaling the workload.
 
 RAGFlow, also searched as **RAG Flow**, helps teams turn documents into searchable knowledge and assistants with source references. This is a **CPU configuration with external model providers**. After deployment, create your account, configure chat and embedding models, then import documents and test retrieval.
 
@@ -14,11 +14,11 @@ RAGFlow, also searched as **RAG Flow**, helps teams turn documents into searchab
 | --- | --- | --- |
 | ragflow | `XavTo/Ragflow`, default RAGFlow v0.26.4 | Web UI, API, parsing and chat |
 | infinity | `infiniflow/infinity:v0.7.0` | Document/vector search engine |
-| minio | `minio/minio` | Uploaded objects and automatic bucket creation |
+| minio | `pgsty/minio:RELEASE.2026-03-25T00-00-00Z` | Uploaded objects and automatic bucket creation |
 | MySQL | `mysql:9.4` | Accounts, knowledge-base metadata and application state |
 | Redis | `redis:8.2.1` | Queues and caching with volume-backed snapshots |
 
-The repository includes version-specific Nginx configuration and strictly checked parser patches for path-backed parsing. An incompatible patch target fails the image build, helping expose upstream changes before deployment. MinIO's image reference is floating; inspect and test upstream image changes before routine redeployments.
+The repository includes version-specific Nginx configuration and strictly checked parser patches for path-backed parsing. An incompatible patch target fails the image build, helping expose upstream changes before deployment. MinIO uses the compatible PGSTY build pinned by SHA-256 digest, with a readiness check and bounded bucket initialization.
 
 The application uses private references for `INFINITY_HOST`, `MINIO_HOST`, `MYSQL_HOST` and `REDIS_HOST`. MySQL and Redis expose Railway-style connection variables. Preserve their generated passwords; the application references those service values automatically.
 
@@ -26,7 +26,7 @@ The application uses private references for `INFINITY_HOST`, `MINIO_HOST`, `MYSQ
 
 | Service | Source | Type |
 |---------|--------|------|
-| minio | `minio/minio` | Database |
+| minio | `pgsty/minio:RELEASE.2026-03-25T00-00-00Z@sha256:a72bf37c235a83a73890d2a46c5b36801fed61c335175e0396070bf84a8bbb98` | Database |
 | MySQL | `mysql:9.4` | Database |
 | Redis | `redis:8.2.1` | Database |
 | ragflow | [XavTo/Ragflow](https://github.com/XavTo/Ragflow) | Web service |
@@ -84,7 +84,8 @@ The application uses private references for `INFINITY_HOST`, `MINIO_HOST`, `MYSQ
 
 ## Configuration
 
-- **Start command:** `sh -c "minio server /data --console-address :9001 & sleep 5 && mc alias set local http://127.0.0.1:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD && mc mb -p local/ragflow || true; wait"`
+- **Start command:** `sh -c 'set -eu; minio server /data --console-address :9001 & pid=$!; trap "kill -TERM $pid 2>/dev/null || true" TERM INT; ready=0; for attempt in $(seq 1 60); do kill -0 "$pid" 2>/dev/null || { wait "$pid"; exit 1; }; if mc alias set local http://127.0.0.1:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null 2>&1 && mc ready local >/dev/null 2>&1; then ready=1; break; fi; sleep 2; done; if [ "$ready" != 1 ]; then echo "MinIO readiness failed" >&2; kill -TERM "$pid"; wait "$pid"; exit 1; fi; mc mb --ignore-existing "local/${MINIO_BUCKET:-ragflow}"; wait "$pid"'`
+- **Healthcheck:** `/minio/health/ready`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 - **Start command:** `docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0 --innodb-buffer-pool-size=1G`

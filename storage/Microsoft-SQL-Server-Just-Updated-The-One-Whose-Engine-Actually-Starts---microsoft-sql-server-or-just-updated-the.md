@@ -65,7 +65,7 @@ cgroup quota rather than the host's core count, and refuses to boot on an empty 
 
 | Service | Source | Type |
 |---------|--------|------|
-| mssql | `ghcr.io/bon5co/mssql-railway@sha256:ac88c6f742983825495515ae098cead6977d5fd4cff05f98ea55bc24e264e3fe` | Database |
+| mssql | `ghcr.io/bon5co/mssql-railway@sha256:52c885b6e4d6daaf6de9f82280e99e9378df37a40b5bcb4e8813188bb2179bdb` | Database |
 
 ## Environment variables
 
@@ -74,6 +74,7 @@ cgroup quota rather than the host's core count, and refuses to boot on an empty 
 | `SQLSERVER_USER` | (secret) |
 | `MSSQL_SA_PASSWORD` | (secret) |
 | `SQLSERVER_PASSWORD` | (secret) |
+| `MSSQL_BACKUP_INTERVAL_MINUTES` | 15 |
 
 ## Configuration
 

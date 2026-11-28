@@ -1,6 +1,6 @@
 # Deploy WAHA on Railway
 
-WhatsApp HTTP API. No per-message fees. Replaces Twilio. [Oct'26]
+WhatsApp HTTP API. No per-message fees. Replaces Twilio. [Nov'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/waha-api)
 

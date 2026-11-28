@@ -6,7 +6,7 @@ Odysseus AI workspace by PewDiePie: chat, agents, RAG. Odyseus.
 
 ## About
 
-Odysseus is a self-hosted AI workspace for chat, agents, tools, documents, memory, research, email, and model integrations. This Railway template deploys Odysseus with supporting services so you can run the web UI online while connecting it to external LLM APIs or a remote OpenAI-compatible endpoint.
+For an AI workspace on Railway with document search, web search and notifications, use [Odysseus](https://railway.com/deploy/odysseus). This four-service stack connects the Odysseus web app, ChromaDB, SearXNG and ntfy over private networking, with persistent application and retrieval data. Bring external model API access or a reachable compatible model endpoint. It is intended for a hosted workspace, not heavy local model inference inside the Railway container.
 
 This template deploys a multi-service Odysseus stack on Railway: the main Odysseus app, ChromaDB for vector storage, SearXNG for web search, and ntfy for notifications. The services communicate over Railway private networking, while only the Odysseus web app is exposed publicly by default. Persistent volumes are used so application data, uploads, vectors, and service state survive redeploys. This template is intended for cloud-hosted Odysseus usage with external model providers such as OpenAI, OpenRouter, Anthropic-compatible gateways, or a remote Ollama/OpenAI-compatible server. It is not meant to run heavy local LLM inference inside Railway.
 

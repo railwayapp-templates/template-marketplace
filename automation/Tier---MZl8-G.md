@@ -1,6 +1,6 @@
 # Deploy Tier on Railway
 
-A single tool to configure,orchestrate and manage your entire pricing stack
+[2026-11-04] NOTE: upstream archived in 2024; template frozen.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/MZl8-G)
 

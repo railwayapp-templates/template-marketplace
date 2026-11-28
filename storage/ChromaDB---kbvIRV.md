@@ -16,7 +16,7 @@ ChromaDB deployments on Railway benefit from scalable CPU, RAM and storage while
 
 | Service | Source | Type |
 |---------|--------|------|
-| Chroma | `chromadb/chroma:1.4.0` | Database |
+| Chroma | `chromadb/chroma:1.5.9` | Database |
 | Auth Proxy | [FraglyG/CaddyAuthProxy](https://github.com/FraglyG/CaddyAuthProxy) | Web service |
 
 ## Environment variables

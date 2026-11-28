@@ -1,6 +1,6 @@
 # Deploy Draw.io on Railway
 
-A client-side editor for general diagramming and whiteboarding
+[2026-11-04] draw.io 32.6.9. Diagramming & whiteboard editor.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ict_K7)
 
@@ -14,7 +14,7 @@ This template instantiates draw.io docker image and sets up the correct env vari
 
 | Service | Source | Type |
 |---------|--------|------|
-| jittery-pet | `jgraph/drawio` | Web service |
+| jittery-pet | `jgraph/drawio:32.6.9` | Web service |
 
 ## Environment variables
 

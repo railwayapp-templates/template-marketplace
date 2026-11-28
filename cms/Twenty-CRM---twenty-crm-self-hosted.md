@@ -1,6 +1,6 @@
 # Deploy Twenty CRM on Railway
 
-Self-host Twenty CRM [Oct'26]— Salesforce alternative, no per-seat fees
+Self-host Twenty CRM [Nov'26]— Salesforce alternative, no per-seat fees
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/twenty-crm-self-hosted)
 
@@ -37,9 +37,9 @@ Typical cost: **~$10–20/month** on Railway for the four services — server an
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | Twenty | - | PORT |
+| `PORT` | Twenty | - | Port Twenty listens on, taken from NODE_PORT on this service. |
 | `NODE_PORT` | Twenty | 3000 | NODE_PORT |
-| `REDIS_URL` | Twenty | - | REDIS_URL |
+| `REDIS_URL` | Twenty | - | Redis connection string from the Redis service, filled in automatically over the private network. |
 | `APP_SECRET` | Twenty | (secret) | APP_SECRET |
 | `SERVER_URL` | Twenty | - | SERVER_URL |
 | `STORAGE_TYPE` | Twenty | s3 | STORAGE_TYPE |
@@ -58,7 +58,7 @@ Typical cost: **~$10–20/month** on Railway for the four services — server an
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
-| `REDIS_URL` | Twenty Worker | - | REDIS_URL |
+| `REDIS_URL` | Twenty Worker | - | Redis connection string from the Redis service, filled in automatically over the private network. |
 | `APP_SECRET` | Twenty Worker | (secret) | APP_SECRET |
 | `SERVER_URL` | Twenty Worker | - | SERVER_URL |
 | `STORAGE_TYPE` | Twenty Worker | - | STORAGE_TYPE |

@@ -42,23 +42,23 @@ Typical cost: **~$5/month** on Railway for Shlink and PostgreSQL — it's lightw
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | Shlink Web Client | 8080 | Do not change. Default HTTP port for the web client. |
-| `PASSWORD` | Shlink Web Client | (secret) | Password for the web client via HTTP basic auth |
-| `USERNAME` | Shlink Web Client | (secret) | Username for the web client via HTTP basic auth |
-| `SHLINK_SERVER_URL` | Shlink Web Client | - | Do not change. Default URL used to communicate with the Shlink service |
-| `SHLINK_SERVER_NAME` | Shlink Web Client | Railway Shlink | Label for the default shlink server in the web client. |
-| `SHLINK_SERVER_API_KEY` | Shlink Web Client | (secret) | Do not change. API key used to authenticate with the Shlink service |
-| `PORT` | Shlink | 8080 | Do not change. Default port for Shlink API |
-| `DB_HOST` | Shlink | - | Do not change. PostgreSQL hostname |
-| `DB_NAME` | Shlink | - | Do not change. PostgreSQL database name |
-| `DB_PORT` | Shlink | 5432 | Do not change. PostgreSQL listener port. |
-| `DB_USER` | Shlink | (secret) | Do not change. PostgreSQL default username. |
-| `DB_DRIVER` | Shlink | postgres | Do not change. Sets the DB driver to PostgreSQL |
-| `DB_PASSWORD` | Shlink | (secret) | Do not change. PostgreSQL password for the default user. |
-| `DEFAULT_DOMAIN` | Shlink | - | Do not change. The domain for Shlink. |
-| `INITIAL_API_KEY` | Shlink | (secret) | Default API key used for authentication. |
-| `IS_HTTPS_ENABLED` | Shlink | true | Do not change. Ensures requests use HTTPS by default |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | Shlink | true | Do not change. Makes private networking work with the database. |
+| `PORT` | Shlink Web Client | 8080 | Port the Shlink web client listens on inside the container; the Railway domain points here. Leave it at 8080. |
+| `PASSWORD` | Shlink Web Client | (secret) | Generated password for the login in front of the Shlink web client. |
+| `USERNAME` | Shlink Web Client | (secret) | Username for the login in front of the Shlink web client. |
+| `SHLINK_SERVER_URL` | Shlink Web Client | - | Address of the Shlink API that the web client manages, built from the Shlink service's domain. |
+| `SHLINK_SERVER_NAME` | Shlink Web Client | Railway Shlink | Name shown for your Shlink server inside the web client. |
+| `SHLINK_SERVER_API_KEY` | Shlink Web Client | (secret) | API key from the Shlink service, so the web client can manage links. |
+| `PORT` | Shlink | 8080 | Port Shlink listens on inside the container; the Railway domain points here. Leave it at 8080. |
+| `DB_HOST` | Shlink | - | Private address of the Postgres service, filled in automatically. |
+| `DB_NAME` | Shlink | - | Postgres database name from the Postgres service, filled in automatically. |
+| `DB_PORT` | Shlink | 5432 | Postgres port. Leave it at 5432. |
+| `DB_USER` | Shlink | (secret) | Postgres user from the Postgres service, filled in automatically. |
+| `DB_DRIVER` | Shlink | postgres | Tells Shlink to use PostgreSQL. Leave it as postgres. |
+| `DB_PASSWORD` | Shlink | (secret) | Postgres password from the Postgres service, filled in automatically. |
+| `DEFAULT_DOMAIN` | Shlink | - | Domain used in your short links, from the Railway domain. Change it if you add a custom domain. |
+| `INITIAL_API_KEY` | Shlink | (secret) | Generated API key created on first start, for the web client and API calls. |
+| `IS_HTTPS_ENABLED` | Shlink | true | Generates short links with https://. Keep true on Railway. |
+| `ENABLE_ALPINE_PRIVATE_NETWORKING` | Shlink | true | Railway setting so this Alpine-based image can reach the database by its private name. |
 
 ## Configuration
 

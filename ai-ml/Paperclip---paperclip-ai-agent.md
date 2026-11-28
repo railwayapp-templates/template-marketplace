@@ -47,24 +47,25 @@ is free and open-source — you pay only for Railway compute and your LLM provid
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
-| `HOST` | paperclip-ai | 0.0.0.0 | Bind host for container runtime. |
-| `PORT` | paperclip-ai | 3100 | Internal app port exposed by container. |
-| `SERVE_UI` | paperclip-ai | true | Enables serving Paperclip UI from the app service. |
-| `DATABASE_URL` | paperclip-ai | - | Primary Postgres connection string from Railway managed postgres service. |
-| `OPENAI_API_KEY` | paperclip-ai | (secret) | OpenAI API key |
-| `PAPERCLIP_HOME` | paperclip-ai | /paperclip | Persistent filesystem root for Paperclip app state/config. |
-| `ANTHROPIC_API_KEY` | paperclip-ai | (secret) | Anthropic API key |
-| `BETTER_AUTH_SECRET` | paperclip-ai | (secret) | Authentication/session signing secret for Better Auth |
-| `BETTER_AUTH_BASE_URL` | paperclip-ai | - | Canonical public URL used by Better Auth for callback and redirect URLs |
-| `PAPERCLIP_PUBLIC_URL` | paperclip-ai | - | Public base URL used by Paperclip for callbacks/links. |
-| `PAPERCLIP_DEPLOYMENT_MODE` | paperclip-ai | authenticated | Deployment mode; authenticated requires login/auth flow. |
-| `PAPERCLIP_DEPLOYMENT_EXPOSURE` | paperclip-ai | private | Exposure model for deployment; private is recommended default. |
+| `HOST` | paperclip-ai | 0.0.0.0 | Network address the Paperclip server binds to inside the container. Keep 0.0.0.0 so Railway can reach it. |
+| `PORT` | paperclip-ai | 3100 | Port the Paperclip server listens on; the public domain routes to 3100. Leave it as is. |
+| `SERVE_UI` | paperclip-ai | true | Serves the Paperclip web dashboard from this same service. Keep true unless you host the UI elsewhere. |
+| `DATABASE_URL` | paperclip-ai | - | Private connection string to the bundled Postgres service, referenced automatically, where companies, agents and tasks are stored. |
+| `OPENAI_API_KEY` | paperclip-ai | (secret) | Optional. Your OpenAI key, for agents that run on OpenAI models such as Codex. |
+| `PAPERCLIP_HOME` | paperclip-ai | /paperclip | Folder for Paperclip's config, instance files and agent workspaces. It sits on the attached volume so it survives redeploys. |
+| `ANTHROPIC_API_KEY` | paperclip-ai | (secret) | Optional. Your Anthropic key, for agents that run on Claude models such as Claude Code. |
+| `BETTER_AUTH_SECRET` | paperclip-ai | (secret) | Generated secret that signs login sessions. Keep it unchanged, or everyone is signed out. |
+| `BETTER_AUTH_BASE_URL` | paperclip-ai | - | Public HTTPS address used for sign-in redirects. Update it if you add a custom domain. |
+| `PAPERCLIP_PUBLIC_URL` | paperclip-ai | - | Public HTTPS address Paperclip uses in links and invites. Keep it the same as BETTER_AUTH_BASE_URL. |
+| `PAPERCLIP_DEPLOYMENT_MODE` | paperclip-ai | authenticated | authenticated makes every visitor sign in before using Paperclip. Recommended on a public Railway domain. |
+| `PAPERCLIP_DEPLOYMENT_EXPOSURE` | paperclip-ai | private | Controls how widely the instance is exposed; private is the recommended setting for a single team. |
 
 ## Configuration
 
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
 - **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/paperclip`
 
 **Category:** AI/ML · **Languages:** JavaScript, Dockerfile, Shell
 

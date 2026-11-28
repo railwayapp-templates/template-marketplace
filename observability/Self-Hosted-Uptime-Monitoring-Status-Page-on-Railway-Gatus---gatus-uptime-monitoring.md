@@ -48,7 +48,7 @@ configure — no per-endpoint pricing, no tier limits.
 | --------- | ------- | ----------- |
 | `PORT` | 8080 | - |
 | `GATUS_CONFIG_PATH` | /data/config.yaml | - |
-| `GATUS_CONFIG_YAML` | - | Optional full YAML, overrides default at boot |
+| `GATUS_CONFIG_YAML` | - | Optional: your complete Gatus config as YAML. Replaces the built-in example when set. |
 | `GATUS_ADMIN_PASSWORD` | (secret) | - |
 | `GATUS_ADMIN_USERNAME` | (secret) | - |
 

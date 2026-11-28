@@ -14,7 +14,7 @@ Hosting MongoDB gives you access to a flexible document database capable of hand
 
 | Service | Source | Type |
 |---------|--------|------|
-| MongoDB | `mongo:8.0` | Database |
+| MongoDB | `ghcr.io/railwayapp-templates/mongo-ha/mongo:8.0` | Database |
 
 ## Environment variables
 

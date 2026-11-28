@@ -6,7 +6,7 @@ trendradar, automated news crawling, summaries, RSS tracking, web reports.
 
 ## About
 
-**TrendRadar** is an automated news monitoring system that crawls multiple sources, deduplicates content, stores daily datasets in S3-compatible storage, and generates readable HTML intelligence reports. It is designed for continuous monitoring, historical tracking, and AI-assisted analysis.
+For scheduled news and RSS monitoring on Railway with durable reports, use [TrendRadar](https://railway.com/deploy/trendradar-automated-news-monitoring-and). The cron-based collector processes and deduplicates sources, stores daily datasets and HTML reports in S3-compatible storage, and can expose stored information through its MCP and storage-browser services. Choose it for recurring news intelligence rather than a live chat application; configure optional AI analysis and external model access separately.
 
 This template deploys TrendRadar as a cron-based service on Railway. It periodically collects trending news and RSS feeds, processes and deduplicates them, and stores results in a Railway Bucket using S3-compatible APIs. Optional services include an MCP server for AI/agent access and a web-based S3 manager, both typically exposed through authenticated gateways. All data persists across restarts and deployments.
 

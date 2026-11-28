@@ -6,9 +6,9 @@ Self-hosted Hermes Agent with Telegram messaging
 
 ## About
 
-This template is Hermes Agent aimed at Telegram: same nousresearch/hermes-agent:v0.22.0 digest pin, /opt/data volume, and OpenAI-compatible API, plus TELEGRAM_BOT_TOKEN and TELEGRAM_ALLOWED_USERS so only your numeric IDs can drive the bot. One `hermes gateway run` process serves chat and /v1.
+This template is Hermes Agent aimed at Telegram: same nousresearch/hermes-agent:v0.22.0 digest pin, /opt/data volume, and OpenAI-compatible API. Telegram is not connected out of the box: after deploy you add your BotFather token as TELEGRAM_BOT_TOKEN and your numeric ID as TELEGRAM_ALLOWED_USERS, then redeploy. One gateway process serves chat and /v1.
 
-One service starts `hermes gateway run` on port 8642 with health /health and volume /opt/data (config, memory, skills, sessions). API_SERVER_ENABLED=true, API_SERVER_HOST=0.0.0.0, API_SERVER_PORT=8642, API_SERVER_KEY generated per deploy, API_SERVER_CORS_ORIGINS=*, HERMES_API_URL=https://YOUR-DOMAIN/v1. Fixed also: PORT=8642, HERMES_ALLOW_ROOT_GATEWAY, RAILWAY_RUN_UID, HERMES_UID, HERMES_GID. Optional empty: OPENROUTER_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS. Model name for frontends is hermes-agent.
+One service runs the Hermes gateway (`hermes gateway run`, after its start command makes /opt/data writable) on port 8642 with health /health and volume /opt/data (config, memory, skills, sessions). API_SERVER_ENABLED=true, API_SERVER_HOST=0.0.0.0, API_SERVER_PORT=8642, API_SERVER_KEY generated per deploy, API_SERVER_CORS_ORIGINS=*, HERMES_API_URL=https://YOUR-DOMAIN/v1. Fixed also: PORT=8642, HERMES_ALLOW_ROOT_GATEWAY, RAILWAY_RUN_UID, HERMES_UID, HERMES_GID. Optional empty: OPENROUTER_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY. The template ships no Telegram variables; you create them yourself. Model name for frontends is hermes-agent.
 
 ## What gets deployed
 
@@ -38,7 +38,7 @@ One service starts `hermes gateway run` on port 8642 with health /health and vol
 
 ## Configuration
 
-- **Start command:** `hermes gateway run`
+- **Start command:** `sh -c "mkdir -p /opt/data && chown -R 10000:10000 /opt/data && exec /opt/hermes/docker/entrypoint-dispatch.sh hermes gateway run"`
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/data`

@@ -25,6 +25,7 @@ Sign in with `FRIENDICA_ADMIN_NICK` and the generated `FRIENDICA_ADMIN_PASSWORD`
 | `MARIADB_USER` | mariadb | (secret) | Database application user. |
 | `MARIADB_DATABASE` | mariadb | friendica | Database initialized for Friendica. |
 | `MARIADB_PASSWORD` | mariadb | (secret) | Generated Friendica database password. |
+| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade system tables when the image changes. |
 | `MARIADB_ROOT_PASSWORD` | mariadb | (secret) | Generated MariaDB root password. |
 | `PORT` | friendica | 80 | Apache port used by the Railway domain. |
 | `MYSQL_HOST` | friendica | - | Private MariaDB hostname. |

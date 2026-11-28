@@ -6,13 +6,13 @@ Headless agent-native CRM — REST, MCP, A2A, ACP.
 
 ## About
 
-Nakatomi is a **headless, agent-native CRM** (v1.0.7). REST + MCP + A2A + ACP on Postgres — built for Claude, ChatGPT, Cursor, and custom agent swarms.
+Nakatomi is a headless CRM for agents. It exposes REST, MCP, A2A, and ACP on PostgreSQL.
 
 This template provisions:
 
 - **nakatomi** — FastAPI app (Dockerfile), Alembic migrations on boot, healthcheck at `/health`
 - **Postgres** — managed database with `DATABASE_URL` linked automatically
-- **Volume** at `/app/data` for local file storage
+- **Nakatomi Files** Railway Bucket. Check the app's storage settings before storing attachments.
 - Auto-generated `SECRET_KEY` and production defaults
 
 Public URL: `https://railway.com/deploy/nakatomicrm`

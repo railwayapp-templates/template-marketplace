@@ -26,7 +26,7 @@ Updates: the Hermes Agent and Hermes WebUI versions are pinned. A GitHub Action 
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hermes | [aimranov27/hermes-webui-railway](https://github.com/aimranov27/hermes-webui-railway) | Web service |
+| Hermes | [railhost/hermes-webui-railway](https://github.com/railhost/hermes-webui-railway) | Web service |
 
 ## Environment variables
 

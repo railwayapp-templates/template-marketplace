@@ -1,6 +1,6 @@
 # Deploy Octop on Railway
 
-Deploy this application on Railway.
+Multi-user self-hosted AI assistant: agents, IM channels, cron, browser
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/octop-1)
 
@@ -24,7 +24,7 @@ credential file, so redeploys keep every conversation and setting.
 
 | Service | Source | Type |
 |---------|--------|------|
-| octop | `ghcr.io/hmseeb/octop-railway:1.0.0-r2` | Web service |
+| octop | `ghcr.io/hmseeb/octop-railway:1.0.2-r1` | Web service |
 
 ## Environment variables
 

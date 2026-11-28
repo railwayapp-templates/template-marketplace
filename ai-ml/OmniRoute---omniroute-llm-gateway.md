@@ -41,21 +41,21 @@ Typical cost: **~$10–20/month** for the gateway and Redis at $10/GB/month RAM,
 | `REDIS_URL` | Redis | - | Connection string for connecting to Redis using the private network |
 | `REDISPASSWORD` | Redis | (secret) | Alias of REDIS_PASSWORD for clients that expect the unseparated name |
 | `REDIS_PASSWORD` | Redis | (secret) | Randomly generated password for authenticating with Redis |
-| `PORT` | OmniRoute | 20128 | Must be pinned explicitly — Railway's own auto-injected PORT would otherwise mismatch the image's internal default. |
-| `BASE_URL` | OmniRoute | - | Public URL of this service. |
-| `DATA_DIR` | OmniRoute | /app/data | Directory where OmniRoute stores its persistent data — matches the volume mount path. |
-| `HOSTNAME` | OmniRoute | 0.0.0.0 | Must bind to all interfaces, not just loopback, for Railway to route traffic to it. |
-| `NODE_ENV` | OmniRoute | production | Standard Node.js production mode flag. |
-| `CLOUD_URL` | OmniRoute | https://9router.com | Upstream cloud sync endpoint used by the app's built-in cloud-sync feature. |
-| `REDIS_URL` | OmniRoute | - | Live reference to the Redis service's private connection string. |
-| `JWT_SECRET` | OmniRoute | (secret) | Signs session/auth JWTs. |
-| `MODELS_DEV` | OmniRoute | false | Disables the models.dev catalog sync by default (enable later from Settings → AI). |
-| `API_KEY_SECRET` | OmniRoute | (secret) | Secret used to sign/verify API keys generated inside OmniRoute. |
-| `MACHINE_ID_SALT` | OmniRoute | - | Salts the internal machine-identity hash used for instance-level tracking. |
-| `INITIAL_PASSWORD` | OmniRoute | (secret) | Dashboard login password on first boot. You must set this before deploying. |
-| `NEXT_PUBLIC_BASE_URL` | OmniRoute | - | Client-side copy of BASE_URL, exposed to the browser bundle. |
-| `PRICING_SYNC_ENABLED` | OmniRoute | true | Keeps the model pricing catalog synced from upstream. |
-| `NEXT_PUBLIC_CLOUD_URL` | OmniRoute | https://omniroute.online/ | Client-side cloud-sync/marketing URL. |
+| `PORT` | OmniRoute | 20128 | Port OmniRoute listens on inside the container; the Railway domain points here. Leave it at 20128. |
+| `BASE_URL` | OmniRoute | - | Public address of OmniRoute used by the server. Change it for a custom domain. |
+| `DATA_DIR` | OmniRoute | /app/data | Folder on the volume where OmniRoute keeps its settings and data. |
+| `HOSTNAME` | OmniRoute | 0.0.0.0 | Address OmniRoute binds to; 0.0.0.0 lets Railway's proxy reach it. |
+| `NODE_ENV` | OmniRoute | production | Runtime environment for OmniRoute; keep it as production. |
+| `CLOUD_URL` | OmniRoute | https://9router.com | Endpoint for the optional cloud sync feature. |
+| `REDIS_URL` | OmniRoute | - | Redis connection string from the Redis service, filled in automatically over the private network. |
+| `JWT_SECRET` | OmniRoute | (secret) | Generated key that signs dashboard sessions. Keep it unchanged. |
+| `MODELS_DEV` | OmniRoute | false | Syncs the models.dev catalog. Off at first; you can enable it under Settings. |
+| `API_KEY_SECRET` | OmniRoute | (secret) | Generated key used to create and check the API keys you issue. |
+| `MACHINE_ID_SALT` | OmniRoute | - | Generated value that makes this instance's ID unique. Leave it unchanged. |
+| `INITIAL_PASSWORD` | OmniRoute | (secret) | Password for the dashboard on first start. Required. |
+| `NEXT_PUBLIC_BASE_URL` | OmniRoute | - | Public address the dashboard uses in the browser; keep it equal to BASE_URL. |
+| `PRICING_SYNC_ENABLED` | OmniRoute | true | Keeps model prices up to date for cost tracking. |
+| `NEXT_PUBLIC_CLOUD_URL` | OmniRoute | https://omniroute.online/ | Cloud sync address used by the dashboard in the browser. |
 
 ## Configuration
 

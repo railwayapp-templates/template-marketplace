@@ -6,9 +6,9 @@ Run VS Code in your browser with persistent files and generated login.
 
 ## About
 
-A personal VS Code workspace in the browser, using code-server 4.135.0 with Node.js, npm, Python, and a persistent home directory. This is one editor service, not the Coder control plane.
+A personal VS Code workspace in the browser, using code-server 4.146.0 (VS Code 1.146.0) with Node.js 24 LTS, npm, Python 3.13, and a persistent home directory. This is one editor service, not the Coder control plane.
 
-The Dockerfile pins the code-server image by digest and adds development tools. Startup initializes ownership of the mounted home, then runs the editor and integrated terminal as `coder` (UID 1000). Password authentication is explicitly enabled.
+The Dockerfile pins the code-server image by digest, installs Node.js 24 LTS from nodejs.org with pinned release checksums and runs the editor server on it, and adds Python and build tools from Debian. Startup initializes ownership of the mounted home, then runs the editor and integrated terminal as `coder` (UID 1000). Password authentication is explicitly enabled.
 
 ### Deploy and sign in
 
@@ -24,6 +24,7 @@ The Dockerfile pins the code-server image by digest and adds development tools. 
 - Optional `HASHED_PASSWORD` accepts an upstream-supported Argon2 hash and takes precedence over `PASSWORD`; remove the plaintext variable when switching to a hash. Startup rejects empty credentials even if an old config file contains a password.
 - `PORT` defaults to `8080` and is passed explicitly to the editor. Keep an explicitly configured domain target port aligned with it.
 - Railway terminates HTTPS and forwards HTTP/WebSocket traffic to the container. There is no bundled SSH daemon.
+- Anonymous requests to the editor (`/`, `/vscode`), the port proxies (`/proxy/<port>/`, `/absproxy/<port>/`) and the editor and proxy websockets are redirected to the login page or refused with 401. The session cookie is `HttpOnly`, and code-server strips it from requests it forwards to proxied ports. Proxied pages share the editor's origin, so open only services you trust through the proxy.
 - `/healthz` is an unauthenticated process-heartbeat endpoint, with a 60-second startup healthcheck allowance. It does not prove a successful editor save, authenticated session, or terminal connection.
 
 ### Persistence and access boundaries
@@ -32,11 +33,13 @@ The `/home/coder` volume stores projects, editor settings, Open VSX extensions, 
 
 The upstream image includes passwordless sudo: an authenticated terminal user can become root. Running the editor as coder is not a privilege boundary. Use one workspace service for trusted users only. Integrated-terminal access includes workspace files and the application's environment; this is not isolation between untrusted developers. Back up the home volume separately and test recovery before upgrades.
 
+code-server 4.146.0 bundles VS Code 1.146.0, which includes the Workspace Trust, MCP and extension-dialog fixes from VS Code 1.145.3. Open folders you do not trust in Restricted Mode, and install extensions and MCP servers only from publishers you trust: an extension or MCP server runs with the workspace user's full access.
+
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| code-server | [leoisadev1/railway-template-code-server](https://github.com/leoisadev1/railway-template-code-server) | Web service |
+| code-server | [leoisadev1/railway-template-code-server](https://github.com/leoisadev1/railway-template-code-server) (branch: release-v1) | Web service |
 
 ## Environment variables
 
@@ -51,6 +54,6 @@ The upstream image includes passwordless sudo: an authenticated terminal user ca
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/home/coder`
 
-**Category:** Other · **Languages:** Shell, Dockerfile
+**Category:** Other · **Languages:** Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/code-server-3)

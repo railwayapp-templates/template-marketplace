@@ -27,7 +27,7 @@ Typical cost: **~$5/month** on Railway's Hobby plan for both services — flat, 
 | Service | Source | Type |
 |---------|--------|------|
 | Redis | `redis:8.2.1` | Database |
-| SearXNG | [praveen-ks-2001/searxng-railway-template](https://github.com/praveen-ks-2001/searxng-railway-template) | Worker |
+| SearXNG | [sahilrupani/railway-searxng](https://github.com/sahilrupani/railway-searxng) | Worker |
 
 ## Environment variables
 
@@ -44,6 +44,8 @@ Typical cost: **~$5/month** on Railway's Hobby plan for both services — flat, 
 | `UWSGI_THREADS` | SearXNG | 4 | - |
 | `UWSGI_WORKERS` | SearXNG | 4 | - |
 | `SEARXNG_SECRET` | SearXNG | (secret) | - |
+| `SEARXNG_REDIS_URL` | SearXNG | - | Older name for the cache URL, kept for compatibility; same value as SEARXNG_VALKEY_URL. |
+| `SEARXNG_VALKEY_URL` | SearXNG | - | Private Valkey/Redis URL for the result cache, with the Redis password, referenced automatically. |
 
 ## Configuration
 
@@ -51,6 +53,6 @@ Typical cost: **~$5/month** on Railway's Hobby plan for both services — flat, 
 - **TCP Proxies:** 6379
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** Dockerfile
+**Category:** AI/ML · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/searxng-valkey-ai-search)

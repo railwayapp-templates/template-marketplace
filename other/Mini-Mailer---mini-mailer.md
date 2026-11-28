@@ -1,12 +1,12 @@
 # Deploy Mini Mailer on Railway
 
-Local SMTP to HTTP Proxy for Mailgun, Postmark, and MailerSend
+Local SMTP to HTTP Proxy for Mailgun, Postmark, MailerSend, and SendGrid
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mini-mailer)
 
 ## About
 
-Mini Mailer is a simple SMTP server that forwards mail over HTTP to Mailgun, Postmark, or MailerSend. For use as an SMTP gateway to allow applications that use SMTP to send emails via an HTTP endpoint when outbound SMTP is restricted.
+Mini Mailer is a simple SMTP server that forwards mail over HTTP to Mailgun, Postmark, MailerSend, or SendGrid. For use as an SMTP gateway to allow applications that use SMTP to send emails via an HTTP endpoint when outbound SMTP is restricted.
 
 Mini Mailer does not currently support attachments and is designed to run on an internal network only (e.g. `mini-mailer.railway.internal`), as it does not use TLS.
 
@@ -17,12 +17,12 @@ Mini Mailer requires no configuration or dependencies and will automatically det
 To send emails, configure your application to send email with:
 - Host: your Mini Mailer host (e.g. `mini-mailer.railway.internal`).
 - Port: `25`, `2525`, or `587`.
-- Username: For Mailgun, this is the domain name (e.g. `mg.yourdomain.com`). For Postmark and MailerSend, this can be any username.
+- Username: For Mailgun, this is the domain name (e.g. `mg.yourdomain.com`). For Postmark, MailerSend, and SendGrid, this can be any username.
 - Password: Your email service provider's API key or token.
 
 ### Username Format
 
-You can specify any username and Mini Mailer will attempt to identify the provider based on the API key. To manually set the provider, specify either `mailgun`, `mailgun-eu`, `postmark`, or `mailersend` as the username (or local part of the username).
+You can specify any username and Mini Mailer will attempt to identify the provider based on the API key. To manually set the provider, specify either `mailgun`, `mailgun-eu`, `postmark`, `mailersend`, `sendgrid`, or `sendgrid-eu` as the username (or local part of the username).
 
 For example, to send to Postmark, you could use the username `postmark`, or `postmark@yourdomain.com`.
 

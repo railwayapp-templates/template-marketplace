@@ -6,17 +6,15 @@ Deploy and Host Metabase - Open source AI Analytics with Railway
 
 ## About
 
-Metabase is a leading open-source analytics and business intelligence platform that transforms raw data into clear, actionable insights. With its AI-assisted querying, intuitive visualizations, and powerful dashboarding capabilities, Metabase empowers teams to explore data effortlessly—no SQL expertise required—while still offering full query control for advanced users.
+Self-host Metabase Open Source for SQL questions, charts and dashboards, with a PostgreSQL application database included.
 
-Deploying Metabase on Railway gives your organization a fully operational, enterprise-grade analytics environment in minutes. Metabase connects seamlessly to virtually any data source and provides rich, interactive dashboards, automated report scheduling, fine-grained access controls, and embedded analytics for customer-facing applications. Its AI-powered exploration tools help teams discover insights faster, reduce dependency on data engineering, and improve decision-making across the business.
-
-Railway handles the infrastructure complexity behind the scenes—automatic scaling, environment variable management, secure database connections, and persistent storage—while providing exceptional reliability and monitoring. This means your Metabase deployment remains fast, stable, and secure without any DevOps burden, so your team can stay focused on insight generation rather than infrastructure maintenance.
+The template contains `Metabase` using `metabase/metabase:v0.65.7.3` and `Postgres` using the PostgreSQL `17` image channel. Metabase’s `MB_DB_*` variables already reference the included Postgres database. This database stores Metabase accounts, questions and dashboard settings; it does not automatically contain your business data.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Metabase | `metabase/metabase:latest` | Web service |
+| Metabase | `metabase/metabase:v0.65.7.3@sha256:560f9eaa0438fa5b85060905b38afacf7460f890ee5d8821c286696c5cef7f27` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables
@@ -36,6 +34,7 @@ Railway handles the infrastructure complexity behind the scenes—automatic scal
 
 ## Configuration
 
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`

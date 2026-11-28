@@ -14,8 +14,8 @@ Gauzy is a NestJS API plus an Angular web app backed by PostgreSQL. On first boo
 
 | Service | Source | Type |
 |---------|--------|------|
-| webapp | `ghcr.io/ever-co/gauzy-webapp@sha256:dfe1ae5e057c12ebaff562310c9b670d9fde71fae481f1891194454da1bd57b4` | Web service |
-| api | `ghcr.io/ever-co/gauzy-api@sha256:b99003e2c3f575b615a693af6d94887ae6a9de31c5a488f5dcc64800ec14a33e` | Web service |
+| webapp | `ghcr.io/ever-co/gauzy-webapp:latest` | Web service |
+| api | `ghcr.io/ever-co/gauzy-api:latest` | Web service |
 | db | `postgres:17-alpine` | Database |
 
 ## Environment variables
@@ -49,8 +49,12 @@ Gauzy is a NestJS API plus an Angular web app backed by PostgreSQL. On first boo
 | `FILE_PROVIDER` | api | LOCAL | - |
 | `REDIS_ENABLED` | api | false | - |
 | `DB_SYNCHRONIZE` | api | false | - |
+| `ENCRYPTION_KEY` | api | - | Encrypts stored AI provider and SMTP credentials. Generated per deploy; keep it, or those credentials become unreadable. |
 | `GAUZY_USER_PATH` | api | /data | - |
+| `EVER_STATS_ENABLED` | api | false | Anonymous usage statistics to Ever's platform. Off in this template; set true to opt in. |
+| `DEMO_ADMIN_PASSWORD` | api | (secret) | Password of the seeded admin local.admin@ever.co. Generated per deploy; Gauzy refuses to seed with an empty or published value. |
 | `ALLOW_SUPER_ADMIN_ROLE` | api | true | - |
+| `DEMO_EMPLOYEE_PASSWORD` | api | (secret) | Password of the seeded employee employee@ever.co. Generated per deploy; Gauzy refuses to seed with an empty or published value. |
 | `DEMO_SUPER_ADMIN_EMAIL` | api | admin@ever.co | Login email of the super admin created on first boot. Pair it with the generated DEMO_SUPER_ADMIN_PASSWORD below. |
 | `EXPRESS_SESSION_SECRET` | api | (secret) | - |
 | `JWT_REFRESH_TOKEN_SECRET` | api | (secret) | - |
@@ -62,7 +66,7 @@ Gauzy is a NestJS API plus an Angular web app backed by PostgreSQL. On first boo
 
 ## Configuration
 
-- **Start command:** `/bin/sh -c "cd /srv/gauzy && envsubst < replacements.sed > replacements_values.sed && sed -i -f replacements_values.sed *.js && sed 's/listen 4200;/listen 4200; listen [::]:4200;/' /etc/nginx/conf.d/prod.conf.template > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"`
+- **Start command:** `/bin/sh -c "cd /srv/gauzy && (grep -qF '[::]:4200' /etc/nginx/conf.d/prod.conf.template || sed -i 's/listen 4200;/listen 4200; listen [::]:4200;/' /etc/nginx/conf.d/prod.conf.template) && exec ./entrypoint.prod.sh nginx -g 'daemon off;'"`
 - **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 - **Healthcheck:** `/api/health`

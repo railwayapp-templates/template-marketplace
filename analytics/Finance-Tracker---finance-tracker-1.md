@@ -1,6 +1,6 @@
 # Deploy Finance Tracker on Railway
 
-Private multi-user household finance ledger with budgets and CSV import.
+Private household finance ledger: budgets, CSV import, users
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/finance-tracker-1)
 
@@ -19,10 +19,14 @@ Hosting Finance Tracker deploys the Node application and a managed PostgreSQL da
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `POSTGRES_USER` | (secret) |
-| `POSTGRES_PASSWORD` | (secret) |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `POSTGRES_USER` | Postgres | (secret) | - |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | - |
+| `PORT` | finance-tracker | 3000 | Internal HTTP port the service listens on; Railway injects it automatically. |
+| `NODE_ENV` | finance-tracker | production | Node runtime mode; production enables secure session cookies. |
+| `DATABASE_URL` | finance-tracker | - | PostgreSQL connection URL from the managed Postgres service in this template. |
+| `SESSION_SECRET` | finance-tracker | (secret) | Cookie-signing secret. Auto-generated; set a stable random value if you need sessions to survive redeploys. |
 
 ## Configuration
 

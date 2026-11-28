@@ -23,9 +23,11 @@ The self-hosted Promptfoo image is an Express server that serves the web UI and 
 | `HOME` | /tmp | Home directory |
 | `PORT` | 3000 | Port number |
 | `OPENAI_API_KEY` | (secret) | OpenAI API key |
+| `PROMPTFOO_CONFIG_DIR` | /home/promptfoo/.promptfoo | Where promptfoo keeps promptfoo.db; points at the persistent volume. |
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/home/promptfoo/.promptfoo`
 

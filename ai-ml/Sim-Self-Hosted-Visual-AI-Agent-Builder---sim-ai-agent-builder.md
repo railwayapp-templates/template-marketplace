@@ -54,7 +54,7 @@ keeps your data in your own database.
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
 | `BETTER_AUTH_SECRET` | realtime | (secret) | - |
-| `RESEND_API_KEY` | Simstudio AI | (secret) | Used to configure the Resend email delivery service |
+| `RESEND_API_KEY` | Simstudio AI | (secret) | Optional: Resend API key, so Sim can send sign-in and notification emails. |
 | `BETTER_AUTH_SECRET` | Simstudio AI | (secret) | - |
 | `DISABLE_REGISTRATION` | Simstudio AI | false | - |
 | `POSTGRES_DB` | PG Vector | railway | - |

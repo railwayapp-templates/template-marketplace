@@ -101,7 +101,7 @@ A single instance handles small teams comfortably on default resources. If you e
 ## Configuration
 
 - **Volume:** `/var/lib/postgresql/data`
-- **Start command:** `sh -c 'sed -i "s/listen 5173;/listen 5173; listen [::]:5173;/" /etc/nginx/conf.d/default.conf && exec /usr/local/bin/kaneo-entrypoint.sh'`
+- **Start command:** `sh -c 'grep -q "listen \[::\]:5173;" /etc/nginx/conf.d/default.conf || sed -i "s/listen 5173;/listen 5173; listen [::]:5173;/" /etc/nginx/conf.d/default.conf && exec /usr/local/bin/kaneo-entrypoint.sh'`
 - **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 

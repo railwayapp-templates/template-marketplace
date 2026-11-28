@@ -11,7 +11,7 @@ RUM and session replay. It ships as a single Rust binary and stores data as
 compressed Parquet, which is why its authors measure roughly 140x lower storage
 cost than an Elasticsearch based stack for the same data.
 
-This template runs OpenObserve v0.92.2 as one service backed by a Railway volume
+This template runs the current stable OpenObserve release (v1.1.2 as of November 2026) as one service backed by a Railway volume
 mounted at `/data`. It runs in local mode, so metadata lives in an embedded
 store and data lives on the volume. No Postgres, no etcd and no object storage
 bucket are involved, and there is nothing to wire together after deploy.
@@ -30,7 +30,7 @@ URL and a basic auth header changed.
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenObserve | `openobserve/openobserve:v0.92.2` | Web service |
+| OpenObserve | `openobserve/openobserve:latest` | Web service |
 
 ## Environment variables
 

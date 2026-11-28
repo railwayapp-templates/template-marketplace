@@ -19,7 +19,7 @@ Self-hosted session replay, product analytics and DevTools for your web app
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.10.2-alpine` | Database |
+| Redis | `redis:8.12.0-alpine` | Database |
 | OpenReplay | [two-workspaces/openreplay](https://github.com/two-workspaces/openreplay) (root: /gateway) | Web service |
 | API | [two-workspaces/openreplay](https://github.com/two-workspaces/openreplay) (root: /chalice) | Worker |
 | ClickHouse | [two-workspaces/openreplay](https://github.com/two-workspaces/openreplay) (root: /clickhouse) | Database |
@@ -94,6 +94,6 @@ Self-hosted session replay, product analytics and DevTools for your web app
 - **Volume:** `/var/lib/postgresql/data`
 - **Volume:** `/mnt/efs`
 
-**Category:** Observability · **Languages:** PLpgSQL, Dockerfile, Shell
+**Category:** Observability · **Languages:** PLpgSQL, Dockerfile, Shell, Python
 
 [View on Railway →](https://railway.com/deploy/openreplay)

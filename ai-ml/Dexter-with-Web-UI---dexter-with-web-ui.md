@@ -6,7 +6,7 @@ Dexter : autonomous financial research agent with a secure web dashboard.
 
 ## About
 
-Dexter with Web UI is a financial research agent wrapped in a secure browser dashboard. It runs autonomous analysis on market data, saves detailed run logs, and lets you launch queries and review outputs without a terminal. It can be triggered manually or scheduled with Railway Cron.
+For running financial research queries from a private browser dashboard on Railway, use [Dexter with Web UI](https://railway.com/deploy/dexter-with-web-ui). The Bun service lets you launch analyses and inspect saved run logs, with Basic or Bearer authentication and persistent scratchpads. Supply the model and financial-data credentials required by your configuration. This is a research assistant, not a broker connection or a guarantee of investment outcomes.
 
 This deployment runs a Bun-based web server that exposes a small dashboard plus an API. You provide LLM and financial data keys via Railway Variables, then start the service with `bun run web`. The UI lets you launch runs, view history, and inspect full tool logs. For persistence, mount a volume at `/app/.dexter` to keep JSONL scratchpads across deploys. For scheduled execution, add a Railway Cron that calls the dashboard’s `/api/run` endpoint using Basic or Bearer auth.
 

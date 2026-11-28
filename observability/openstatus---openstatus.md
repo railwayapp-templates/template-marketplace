@@ -15,17 +15,17 @@ This template deploys the complete openstatus stack inside one Railway project, 
 | Service | Source | Type |
 |---------|--------|------|
 | libsql | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: libsql) | Database |
-| probe-eu-west | `ghcr.io/openstatushq/private-location:latest` | Worker |
-| probe | `ghcr.io/openstatushq/private-location:latest` | Worker |
+| probe-eu-west | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: probe) | Worker |
+| probe | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: probe) | Worker |
 | cron | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: cron) | Worker |
 | private-location | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: private-location) | Web service |
-| db-migrate | `ghcr.io/openstatushq/openstatus-db-migrate:latest` | Worker |
+| db-migrate | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: db-migrate) | Worker |
 | tinybird-local | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: tinybird-local) | Database |
 | status-page | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: status-page) | Web service |
-| probe-asia | `ghcr.io/openstatushq/private-location:latest` | Worker |
+| probe-asia | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: probe) | Worker |
 | dashboard | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: dashboard) | Web service |
 | tinybird-deploy | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: tinybird-deploy) | Worker |
-| probe-us-west | `ghcr.io/openstatushq/private-location:latest` | Worker |
+| probe-us-west | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: probe) | Worker |
 | server | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: server) | Web service |
 | workflows | [ephraimduncan/openstatus-railway](https://github.com/ephraimduncan/openstatus-railway) (root: workflows) | Database |
 
@@ -66,6 +66,6 @@ This template deploys the complete openstatus stack inside one Railway project, 
 - **Healthcheck:** `/ping`
 - **Volume:** `/app/data`
 
-**Category:** Observability · **Languages:** Shell, TypeScript, Dockerfile
+**Category:** Observability · **Languages:** Shell, TypeScript, Dockerfile, Python
 
 [View on Railway →](https://railway.com/deploy/openstatus)

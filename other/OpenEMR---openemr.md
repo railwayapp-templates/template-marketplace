@@ -6,7 +6,7 @@ Electronic medical records and practice management — self-hosted EHR
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openemr?utm_medium=integration&utm_source=button&utm_campaign=openemr)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openemr?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=openemr)
 
 [OpenEMR](https://www.open-emr.org/) is the most widely used open-source electronic medical records and practice management system: patient charts, scheduling, e-prescribing, billing, lab integrations, telehealth, and a patient portal — ONC-certified and translated into 30+ languages. A self-hosted alternative to per-provider-per-month EHR subscriptions.
 
@@ -16,8 +16,8 @@ This template runs OpenEMR (7.0.4) next to a MySQL 8 service. First boot is full
 
 | Service | Source | Type |
 |---------|--------|------|
-| openemr | [nomideusz/openemr-railway](https://github.com/nomideusz/openemr-railway) (root: /) | Web service |
-| mysql | [nomideusz/openemr-railway](https://github.com/nomideusz/openemr-railway) (root: /mysql) | Database |
+| openemr | [two-workspaces/openemr](https://github.com/two-workspaces/openemr) (root: /) | Web service |
+| mysql | [two-workspaces/openemr](https://github.com/two-workspaces/openemr) (root: /mysql) | Database |
 
 ## Environment variables
 

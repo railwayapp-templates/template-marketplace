@@ -1,6 +1,6 @@
 # Deploy Whatsapp API on Railway
 
-WhatsApp REST API self-hosted with Evolution — QR login, webhooks [Oct'26]
+WhatsApp REST API self-hosted with Evolution — QR login, webhooks [Nov'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/whatsapp-api-evolution)
 
@@ -30,13 +30,13 @@ Typical cost: **~$5–10/month** on Railway's Hobby plan for all three services,
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | Whatsapp API | 8080 | Port |
-| `SERVER_URL` | Whatsapp API | - | Server URL |
-| `CACHE_REDIS_URI` | Whatsapp API | - | Redis connection URI |
-| `DATABASE_PROVIDER` | Whatsapp API | postgresql | Database provider |
-| `CACHE_REDIS_ENABLED` | Whatsapp API | true | Redis cache enabled |
-| `AUTHENTICATION_API_KEY` | Whatsapp API | (secret) | Required: API key for authentication (use in header: apikey) |
-| `DATABASE_CONNECTION_URI` | Whatsapp API | - | Database connection URI |
+| `PORT` | Whatsapp API | 8080 | Port Whatsapp API listens on inside the container; the Railway domain points here. Leave it at 8080. |
+| `SERVER_URL` | Whatsapp API | - | Public HTTPS address of Whatsapp API, built from the Railway domain. Change it if you add a custom domain. |
+| `CACHE_REDIS_URI` | Whatsapp API | - | Redis connection string from the Redis service, filled in automatically over the private network. |
+| `DATABASE_PROVIDER` | Whatsapp API | postgresql | Database engine for instances and messages; postgresql uses the bundled Postgres. |
+| `CACHE_REDIS_ENABLED` | Whatsapp API | true | Turns on the Redis cache for faster, steadier WhatsApp sessions. |
+| `AUTHENTICATION_API_KEY` | Whatsapp API | (secret) | Generated global API key. Send it in the apikey header to create instances; keep it secret. |
+| `DATABASE_CONNECTION_URI` | Whatsapp API | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |

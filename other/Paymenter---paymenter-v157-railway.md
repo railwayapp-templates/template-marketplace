@@ -13,7 +13,7 @@ Paymenter is open-source billing, invoicing, client-management, and service-auto
 | Service | Source | Type |
 |---------|--------|------|
 | paymenter | [monotykamary/railway-template-paymenter](https://github.com/monotykamary/railway-template-paymenter) | Web service |
-| mariadb | `mariadb:11.8.9@sha256:2d2f4095530294735a857cfe22bb101e19b0849b416911c796ec4aa81b164a62` | Database |
+| mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 | redis | `redis:7.4.11-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf` | Database |
 
 ## Environment variables
@@ -50,7 +50,7 @@ Paymenter is open-source billing, invoicing, client-management, and service-auto
 | `MARIADB_USER` | mariadb | (secret) | Paymenter database user. |
 | `MARIADB_DATABASE` | mariadb | paymenter | Paymenter database name. |
 | `MARIADB_PASSWORD` | mariadb | (secret) | Generated Paymenter database password. |
-| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade MariaDB system tables safely on image updates. |
+| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade system tables when the image changes. |
 | `MARIADB_ROOT_PASSWORD` | mariadb | (secret) | Generated MariaDB root password for recovery. |
 
 ## Configuration

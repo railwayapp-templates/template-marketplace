@@ -1,6 +1,6 @@
 # Deploy Instatic on Railway
 
-Host Instatic [Oct'26] — visual website builder, clean HTML, no lock-in
+Host Instatic [Nov'26] — visual website builder, clean HTML, no lock-in
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/instatic-website-builder)
 

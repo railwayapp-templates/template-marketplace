@@ -1,6 +1,6 @@
 # Deploy Mautic on Railway
 
-[2026-08-11] - Updated(backup pls) - Largest OSS marketing automation proj.
+[2026-11-04] Mautic 7 on MySQL 9.7.4. Auto-migrates v4/v5 DBs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9yIPIs)
 
@@ -15,43 +15,22 @@ You can leave it as is and just follow the installation steps at the mautic ui w
 
 Please don't hesitate to make contributions if you feel the template is lacking!
 
---------- Update
+### Mautic 7 highlights
+
 Deploys [Mautic 7](https://mautic.org) (the latest major version) with a pinned MySQL 9 database.
 
-  `MAUTIC_ADMIN_EMAIL` you provide at deploy time (password is generated. Change it
+- **Admin user created automatically**: from the `MAUTIC_ADMIN_EMAIL` you provide at deploy time (password is generated. Change it
   after first login, or check the service variables)
 - **Automatic database migrations**: redeploying after a template update migrates your
   database to the new Mautic version on boot.
 - **Zero-downtime deploys**: a healthcheck keeps the old version serving until the new
   one is ready
 
-## Setup
-
-1. Click Deploy and enter your admin email.
-2. Once live, log in at `https:///s/login` with that email and the
-   generated `MAUTIC_ADMIN_PASSWORD` (in the Mautic service's Variables tab).
-3. Configure your sending email under Configuration → Email Settings.
-
-## Upgrading from an older version of this template (Mautic 4/5)
-
-Your existing variables keep working — the new image understands the old
-`MAUTIC_DB_HOST` (`host:port`) and `MAUTIC_DB_NAME` formats. Before applying the update:
-
-1. **Back up your database** (Railway volume backup or `mysqldump`). The jump to
-   Mautic 7 migrates your data automatically and worked flawlessly in testing
-   (including 4 → 7 directly), but major upgrades deserve a backup.
-2. Add a `MAUTIC_URL` variable set to your public URL (e.g. `https://your-domain.com`)
-   — older deploys don't have it, and without it Mautic shows the installer.
-3. Apply the update and redeploy. Migrations run automatically on boot.
-4. **Do not change your existing MySQL service's image version.** Moving an existing
-   database to MySQL 9 requires a dump/restore — an in-place image bump can corrupt it.
-   Your current MySQL keeps working with Mautic 7 (8.0+ required, 8.4+ recommended).
-
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| MySQL | `mysql:9` | Database |
+| MySQL | `mysql:9.7.4` | Database |
 | Mautic | [leonardochappuis/mautic-railway](https://github.com/leonardochappuis/mautic-railway) | Web service |
 
 ## Environment variables

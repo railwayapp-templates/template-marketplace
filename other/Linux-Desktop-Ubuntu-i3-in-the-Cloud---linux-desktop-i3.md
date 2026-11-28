@@ -16,7 +16,7 @@ The service streams a GPU-less i3 tiling window manager desktop over WebSockets 
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-i3 | [two-workspaces/webtop-i3](https://github.com/two-workspaces/webtop-i3) | Web service |
+| linux-desktop-i3 | `ghcr.io/two-workspaces/webtop-i3:d68c71a` | Web service |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ The service streams a GPU-less i3 tiling window manager desktop over WebSockets 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/linux-desktop-i3)

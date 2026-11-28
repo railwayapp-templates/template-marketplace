@@ -21,18 +21,18 @@ and opens pull requests — all inside a sandboxed environment — using whateve
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenHands | [praveen-ks-2001/openhands-railway](https://github.com/praveen-ks-2001/openhands-railway) | Web service |
+| OpenHands | [sahilrupani/railway-openhands](https://github.com/sahilrupani/railway-openhands) | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `PORT` | 3000 | - |
-| `RUNTIME` | local | Runtime mode |
-| `LLM_MODEL` | - | Optional: pre-fill default model name (e.g. claude-sonnet-4-6) |
+| `RUNTIME` | local | Where OpenHands runs code; local runs it inside this container, since Railway has no Docker-in-Docker. |
+| `LLM_MODEL` | - | Optional: default model, such as anthropic/claude-sonnet-4-5. You can also pick one in the app. |
 | `FILE_STORE` | local | - |
-| `LLM_API_KEY` | (secret) | Optional: pre-fill LLM provider API key |
-| `LLM_BASE_URL` | - | Optional: pre-fill custom LLM endpoint URL |
+| `LLM_API_KEY` | (secret) | Optional: API key for your model provider. You can also add it in the app's settings. |
+| `LLM_BASE_URL` | - | Optional: custom API address for a self-hosted or OpenAI-compatible model. |
 | `INTERNAL_PORT` | 3001 | - |
 | `ENABLE_BROWSER` | false | - |
 | `SERVE_FRONTEND` | true | - |

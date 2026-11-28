@@ -77,7 +77,7 @@ Response: `{ "botId": "1234567890", "status": "registered" }`
 
 This:
 - Validates the bot token via Telegram's `getMe`
-- Registers the bot webhook with Telegram (URL = `/webhook/bot/`)
+- Registers the bot webhook with Telegram (URL = `BASE_URL/webhook/bot/{botId}`)
 - Makes the bot available for WebSocket subscriptions
 
 #### List Registered Bots
@@ -197,8 +197,12 @@ MIT — by [INAPP](https://github.com/INAPP-Mobile)
 
 | Service | Source | Type |
 |---------|--------|------|
-| railway-telegram-gateway | [INAPP-Mobile/railway-telegram-gateway](https://github.com/INAPP-Mobile/railway-telegram-gateway) | Worker |
+| railway-telegram-gateway | [INAPP-Mobile/railway-telegram-gateway](https://github.com/INAPP-Mobile/railway-telegram-gateway) | Database |
 
-**Category:** Bots · **Languages:** TypeScript, Dockerfile
+## Configuration
+
+- **Volume:** `/app/data`
+
+**Category:** Bots · **Languages:** TypeScript, JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/railway-telegram-gateway)

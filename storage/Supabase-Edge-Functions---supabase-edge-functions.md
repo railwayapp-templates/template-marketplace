@@ -66,9 +66,9 @@ Studio is available through the gateway and protected with generated HTTP Basic 
 | `PGRST_DB_MAX_ROWS` | studio | 1000 | - |
 | `POSTGRES_PASSWORD` | studio | (secret) | - |
 | `SUPABASE_SECRET_KEY` | studio | (secret) | - |
-| `DEFAULT_PROJECT_NAME` | studio | Default Project | - |
+| `DEFAULT_PROJECT_NAME` | studio | Default Project | Project name shown in Studio. Display only, safe to change anytime. |
 | `POSTGRES_USER_READ_WRITE` | studio | postgres | - |
-| `DEFAULT_ORGANIZATION_NAME` | studio | Default Organization | - |
+| `DEFAULT_ORGANIZATION_NAME` | studio | Default Organization | Organization name shown in Studio. Display only, safe to change anytime. |
 | `ENABLED_FEATURES_LOGS_ALL` | studio | false | - |
 | `PGRST_DB_EXTRA_SEARCH_PATH` | studio | public | - |
 | `SNIPPETS_MANAGEMENT_FOLDER` | studio | /app/snippets | - |

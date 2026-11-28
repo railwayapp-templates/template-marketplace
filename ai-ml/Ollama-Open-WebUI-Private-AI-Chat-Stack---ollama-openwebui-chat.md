@@ -37,11 +37,11 @@ Typical cost: **~$5–15/month** on Railway for the two services and model stora
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `OLLAMA_HOST` | ollama | :: | Allows Ollama to listen on all interfaces |
-| `OLLAMA_ORIGINS` | ollama | - | Comma-separated list of allowed origins for CORS. Needed if you’re connecting a web app (like OpenWebUI) from a different host/domain |
-| `OLLAMA_BASE_URL` | Open-WebUI | - | Points OpenWebUI to the internal Ollama API endpoint for model access. |
-| `WEBUI_SECRET_KEY` | Open-WebUI | (secret) | Secret key used by OpenWebUI to secure sessions and authentication. |
-| `CORS_ALLOW_ORIGIN` | Open-WebUI | * | Allows the web UI to connect from any origin. |
+| `OLLAMA_HOST` | ollama | :: | Network address Ollama binds to; :: listens on Railway's private IPv6 network. |
+| `OLLAMA_ORIGINS` | ollama | - | Origins allowed to call Ollama. Set to the private address so Open WebUI can reach it. |
+| `OLLAMA_BASE_URL` | Open-WebUI | - | Private address of the ollama service that Open WebUI sends prompts to. |
+| `WEBUI_SECRET_KEY` | Open-WebUI | (secret) | Signs Open WebUI login sessions. Replace the default with your own long random value. |
+| `CORS_ALLOW_ORIGIN` | Open-WebUI | * | Websites allowed to call Open WebUI from a browser; * allows any. |
 
 ## Configuration
 

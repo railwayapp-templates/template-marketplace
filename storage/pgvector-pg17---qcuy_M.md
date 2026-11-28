@@ -86,11 +86,13 @@ For more details on PGVector, visit the official GitHub repository: https://gith
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `POSTGRES_DB` | railway |
-| `POSTGRES_USER` | (secret) |
-| `POSTGRES_PASSWORD` | (secret) |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `POSTGRES_DB` | railway | Name of the database created on first boot. |
+| `DATABASE_URL` | - | [Do not change] Connection string for other services in this project, over the private network. |
+| `POSTGRES_USER` | (secret) | Superuser name, created on first boot. |
+| `POSTGRES_PASSWORD` | (secret) | Superuser password, set on first boot. |
+| `DATABASE_PUBLIC_URL` | - | [Do not change] Connection string from outside Railway (psql, BI tools etc). Credentials are included. |
 
 ## Configuration
 

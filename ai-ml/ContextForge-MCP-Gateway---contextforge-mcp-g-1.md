@@ -28,7 +28,7 @@ email address for your administrator account, and deploy.
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| ContextForge | `ghcr.io/ibm/mcp-context-forge:v1.0.11` | Web service |
+| ContextForge | `ghcr.io/ibm/mcp-context-forge:v1.1.0` | Web service |
 
 ## Environment variables
 

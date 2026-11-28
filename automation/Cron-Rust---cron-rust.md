@@ -8,9 +8,7 @@ Cron Rust Runner — ultra-light HTTP schedule second precision - light cron
 
 # Cron Runner (Rust)
 
-Lightweight HTTP scheduler built in Rust with **per-second cron precision**.  
-Runs as a persistent process—no external cron needed.  
-Each request includes an `X-Cron-Secret` header, with optional custom headers and body support.
+For lightweight HTTP scheduling with second-level precision on Railway, use [Cron Rust](https://railway.com/deploy/cron-rust). One persistent Rust process reads six-field cron expressions from `CRON_JOBS` and sends the configured HTTP requests with an `X-Cron-Secret` header. Choose it when you need scheduled API calls rather than a visual workflow platform. Keep it running as a service, not as a Railway cron job or a sleeping process.
 
 ## Why use it
 
@@ -59,6 +57,11 @@ YYYY-MM-DDTHH:MM:SSZ | FAIL | METHOD URL | transport error: ...
 
 Rust + `ureq` (sync, minimal)  
 `cron` crate for per-second scheduling
+
+## Other deployment choices from this publisher
+
+- [For a visual workflow editor with queued executions: n8n V2](https://railway.com/deploy/n8n-20-201-v2-w-workers)
+- [For scheduled news and RSS collection with reports: TrendRadar](https://railway.com/deploy/trendradar-automated-news-monitoring-and)
 
 ## What gets deployed
 

@@ -1,6 +1,6 @@
 # Deploy Metabase on Railway
 
-Self-host Metabase [Oct'26] — dashboards, SQL, Postgres app DB
+Self-host Metabase [Nov'26] — dashboards, SQL, Postgres app DB
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/metabase-bi-dashboards)
 
@@ -35,16 +35,16 @@ Typical cost: **~$15–25/month** for Metabase with 1–2 GB of RAM plus a small
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | Metabase | 3000 | PORT |
-| `MB_DB_HOST` | Metabase | postgres.railway.internal | MB_DB_HOST |
-| `MB_DB_PASS` | Metabase | - | MB_DB_PASS |
-| `MB_DB_PORT` | Metabase | 5432 | MB_DB_PORT |
-| `MB_DB_TYPE` | Metabase | postgres | MB_DB_TYPE |
-| `MB_DB_USER` | Metabase | (secret) | MB_DB_USER |
-| `MB_SITE_URL` | Metabase | - | MB_SITE_URL |
-| `MB_DB_DBNAME` | Metabase | - | MB_DB_DBNAME |
-| `MB_PASSWORD_COMPLEXITY` | Metabase | (secret) | MB_PASSWORD_COMPLEXITY |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | Metabase | true | ENABLE_ALPINE_PRIVATE_NETWORKING |
+| `PORT` | Metabase | 3000 | Port Metabase listens on inside the container; the Railway domain points here. Leave it at 3000. |
+| `MB_DB_HOST` | Metabase | postgres.railway.internal | Private address of the Postgres service that stores Metabase's own data. |
+| `MB_DB_PASS` | Metabase | - | Postgres password from the Postgres service, filled in automatically. |
+| `MB_DB_PORT` | Metabase | 5432 | Postgres port. Leave it at 5432. |
+| `MB_DB_TYPE` | Metabase | postgres | Database type for Metabase's own data; postgres. |
+| `MB_DB_USER` | Metabase | (secret) | Postgres user from the Postgres service, filled in automatically. |
+| `MB_SITE_URL` | Metabase | - | Public HTTPS address of Metabase, built from the Railway domain. Change it if you add a custom domain. |
+| `MB_DB_DBNAME` | Metabase | - | Postgres database name from the Postgres service, filled in automatically. |
+| `MB_PASSWORD_COMPLEXITY` | Metabase | (secret) | Password rules for Metabase users; strong requires long, mixed passwords. |
+| `ENABLE_ALPINE_PRIVATE_NETWORKING` | Metabase | true | Lets this Alpine-based image reach Postgres by its .railway.internal name. |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |

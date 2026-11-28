@@ -1,55 +1,50 @@
 # Deploy OpenWA on Railway
 
-OpenWA: self-hosted WhatsApp API gateway with dashboard, webhooks & MCP
+Self-hosted WhatsApp API gateway with dashboard, webhooks and API keys.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openwa)
 
 ## About
 
-Open source WhatsApp API gateway — self-host the messaging layer: session
-management, Webhooks, automations, and a React dashboard, in one container.
-MIT-licensed, actively developed (rmyndharis/OpenWA, 15k+ stars, 2026-10).
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openwa?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=openwa)
 
-[![Deploy to Railway](https://railway.app/button.svg)](https://railway.com/deploy/pretty-beauty)
+OpenWA is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.32.1 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
 
-OpenWA ships as one hardened container (Node 22 + Puppeteer/Chromium for the
-whatsapp-web.js engine, ffmpeg, and the React dashboard bundled and served by
-the same NestJS process on a single port). The upstream `docker-entrypoint.sh`
-handles privilege handoff to the non-root `openwa` user and pre-creates the
-data directories — the template's `Dockerfile` only layers on the
-`HEALTHCHECK` (pointed at `/api/health/ready`, the same route the upstream's
-own compose file uses) and the `EXPOSE`.
+This is a community template, not made or supported by the OpenWA project. OpenWA is not affiliated with WhatsApp or Meta.
 
-Deployment surface:
+The API and the dashboard run in the same container, on the same domain. Nothing else is needed: the database is SQLite on the volume.
 
-- **Service `openwa`** — listens on `2785`; REST API at `/api/*`; dashboard at
-  `/`; Swagger at `/api/docs` (when `ENABLE_SWAGGER=true`); metrics at
-  `/api/metrics`; health at `/api/health` (`live` / `ready`).
-- **Volume `openwa-data`** — mounted at `/app/data`; SQLite DB, WhatsApp
-  session profiles, plugin state, media cache.
+**Sign in:** open your Railway domain and sign in with `API_MASTER_KEY`, which the template generates. Find it in the service's **Variables** tab. The same key works as the `X-API-Key` header for the API. It is set on the first boot only; to rotate it, create a new admin key in the dashboard and revoke the old one.
+
+**Link a number:** in the dashboard create a session, start it, and scan the QR code with WhatsApp on your phone (**Linked devices**). The session is stored on the volume and reconnects by itself after a redeploy.
+
+**Pick the engine for your plan:** `ENGINE_TYPE` decides how sessions connect.
+
+- `baileys` (default) speaks the WhatsApp protocol directly with no browser. The whole service stayed near 200 MB with one session, so it fits a 0.5 GB plan, but WhatsApp detects it more easily.
+- `whatsapp-web.js` drives a real headless Chromium, which looks like normal WhatsApp Web traffic. One session brought the service to about 600 MB in our test, so it needs a plan with 1 GB or more, and roughly 400 MB for each extra session. **In OpenWA 0.32 it never reaches a QR code**: WhatsApp Web changed its login page and the engine times out ([upstream #2161](https://github.com/rmyndharis/OpenWA/issues/2161)). Use it only once a release fixes that.
+
+**Know the risk:** OpenWA uses reverse-engineered WhatsApp clients, not Meta's official Cloud API. WhatsApp can restrict or ban numbers that use them, more readily from datacenter addresses like Railway's and when messaging people who never wrote to you. Use a number you can afford to lose, message people who expect it, and read the [risk guide](https://github.com/rmyndharis/OpenWA/blob/main/docs/16-risk-management.md) first.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| openwa | [mc9max/openwa](https://github.com/mc9max/openwa) | Web service |
+| OpenWA | [two-workspaces/openwa](https://github.com/two-workspaces/openwa) | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `TZ` | UTC | Timezone for log stamps and 'today' stats. Stored message timestamps are always UTC. |
-| `PORT` | 2785 | HTTP listen port. The bundled React dashboard, the REST API (under /api), and Swagger (when enabled) all serve from this one port. |
-| `BASE_URL` | - | Public URL of this instance (e.g. https://openwa-xyz.up.railway.app). Used in outbound payloads and callback examples. Blank = app default. |
-| `NODE_ENV` | production | Runtime mode. Keep production (the image ships the production build). |
-| `DATABASE_TYPE` | sqlite | Data store: SQLite (zero-config, lives on the openwa-data volume at /app/data) or Postgres (then also set DATABASE_HOST/PORT/USERNAME/PASSWORD, typically a sibling Postgres service). |
-| `API_KEY_PEPPER` | (secret) | Optional HMAC pepper for API-key hashing. Leave blank to use plain SHA-256. If you set it, set it BEFORE first boot — enabling it later locks out existing keys until the old pepper is restored. |
-| `API_MASTER_KEY` | - | Your admin API key. Prefilled with a fresh owa_k1_<64-hex> key per deployment via Railway's secret() function. OpenWA seeds this exact value as the default ADMIN key on first boot (needs 32+ chars in production); overwrite it with your own value to use that instead. No effect after the first boot (empty key table) — thereafter rotate keys in the dashboard. |
-| `ENABLE_SWAGGER` | - | Set to 'true' to publish interactive API docs at /api/docs (off by default; recommended to leave off on a public domain). |
-| `AUTO_START_SESSIONS` | - | Set to 'true' to reconnect previously paired WhatsApp sessions automatically on boot instead of showing a fresh QR code. |
+| `PORT` | 2785 | Port the API and dashboard listen on. |
+| `BASE_URL` | - | Public URL of this service. Wired automatically. |
+| `ENGINE_TYPE` | baileys | baileys speaks the WhatsApp protocol directly (about 30 MB per session, fits 0.5 GB). whatsapp-web.js runs a headless Chromium per session (about 400 MB each, 1 GB or more), but in OpenWA 0.32 it never shows a QR code because of a WhatsApp Web change (upstream #2161). |
+| `API_KEY_PEPPER` | (secret) | Server-side secret mixed into stored API-key hashes. Never change or remove it: every key, the admin key included, stops working. |
+| `API_MASTER_KEY` | - | Admin API key, set on first boot. Sign in to the dashboard with it and send it as the X-API-Key header. Changing it later has no effect: create a new admin key in the dashboard instead. |
+| `TRUSTED_PROXIES` | 100.64.0.0/10 | Railway's edge network, so per-key IP allowlists and rate limits see the real client IP. |
 
 ## Configuration
 
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 

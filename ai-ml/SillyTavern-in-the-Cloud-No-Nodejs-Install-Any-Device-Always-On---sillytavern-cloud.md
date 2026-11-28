@@ -44,7 +44,7 @@ zero platform restrictions and full ownership of your character cards and chat h
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `SILLYTAVERN_LOG_LEVEL` | 3 | Minimum log level to display (DEBUG = 0, INFO = 1, WARN = 2, ERROR = 3) |
+| `SILLYTAVERN_LOG_LEVEL` | 3 | Lowest level of log messages shown: 0 debug, 1 info, 2 warnings, 3 errors only. |
 | `SILLYTAVERN_ENABLE_IPV6` | false | - |
 | `SILLYTAVERN_PREFER_IPV6` | false | - |
 | `SILLYTAVERN_DISCREET_LOGIN` | (secret) | - |

@@ -17,12 +17,12 @@ Railway simplifies the multi-service deployment by handling container orchestrat
 | Service | Source | Type |
 |---------|--------|------|
 | Supavisor | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /pooler) | TCP service |
-| Postgres Meta | `supabase/postgres-meta:v0.96.6` | Database |
+| Postgres Meta | `supabase/postgres-meta:v0.100.0` | Database |
 | Gotrue Auth | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /auth) | Worker |
 | Supabase Storage | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /storage) | Worker |
 | Supabase Studio | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /studio) | Database |
 | Supabase Realtime | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /realtime) | Worker |
-| Imgproxy | `darthsim/imgproxy:v3.30.1` | Worker |
+| Imgproxy | `darthsim/imgproxy:v4.0.21` | Worker |
 | Postgrest | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /rest) | Worker |
 | Envoy | [6ixfalls/supabase](https://github.com/6ixfalls/supabase) (root: /envoy) | Web service |
 | Postgres | `ghcr.io/6ixfalls/supabase-postgres:17.6.1.136` | Database |
@@ -96,6 +96,8 @@ Railway simplifies the multi-service deployment by handling container orchestrat
 | `RLIMIT_NOFILE` | Supabase Realtime | 10000 | - |
 | `SEED_SELF_HOST` | Supabase Realtime | true | - |
 | `SECRET_KEY_BASE` | Supabase Realtime | (secret) | - |
+| `GEN_RPC_SOCKET_IP` | Supabase Realtime | 127.0.0.1 | - |
+| `CLUSTER_STRATEGIES` | Supabase Realtime |   | - |
 | `SELF_HOST_TENANT_NAME` | Supabase Realtime | realtime-dev | - |
 | `DB_AFTER_CONNECT_QUERY` | Supabase Realtime | SET search_path TO _realtime | - |
 | `DISABLE_HEALTHCHECK_LOGGING` | Supabase Realtime | true | - |

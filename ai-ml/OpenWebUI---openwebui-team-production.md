@@ -1,6 +1,6 @@
 # Deploy OpenWebUI on Railway
 
-Self-host Open WebUI [Oct'26]— durable Postgres, scalable sessions
+Self-host Open WebUI [Nov'26]— durable Postgres, scalable sessions
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openwebui-team-production)
 
@@ -40,24 +40,24 @@ Typical cost: **~$10–15/month** on Railway for Open WebUI, PostgreSQL, and Red
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | Open WebUI | 8080 | HTTP server listening port |
-| `REDIS_URL` | Open WebUI | - | REDIS_URL |
-| `WEBUI_URL` | Open WebUI | - | Public URL for OpenWebUI |
-| `WEBUI_AUTH` | Open WebUI | true | Enable authentication for web interface |
-| `DATABASE_URL` | Open WebUI | - | Postgres connection string for OpenWebUI |
-| `DO_NOT_TRACK` | Open WebUI | true | Disable tracking signals |
-| `OPENAI_API_KEY` | Open WebUI | (secret) | Optional OpenAI API key |
-| `WEBUI_SECRET_KEY` | Open WebUI | (secret) | Secret key for session security |
-| `WEBSOCKET_MANAGER` | Open WebUI | redis | Use Redis for websocket scaling |
-| `DATABASE_POOL_SIZE` | Open WebUI | 10 | Base database connection pool size |
-| `SCARF_NO_ANALYTICS` | Open WebUI | true | Disable Scarf package analytics |
-| `OPENAI_API_BASE_URL` | Open WebUI | https://api.openai.com/v1 | Base endpoint for OpenAI API. Modify if using Gemini. Note: OpenWebUI doesnt support Anthropic's format. Need to proxy that if you want to use it |
-| `WEBSOCKET_REDIS_URL` | Open WebUI | - | Redis backend for websocket manager |
-| `ANONYMIZED_TELEMETRY` | Open WebUI | false | Disable anonymous usage telemetry |
-| `DATABASE_POOL_RECYCLE` | Open WebUI | 1800 | Seconds before recycling connections |
-| `DATABASE_POOL_TIMEOUT` | Open WebUI | 30 | Seconds to wait for connection |
-| `ENABLE_WEBSOCKET_SUPPORT` | Open WebUI | true | Enable real-time websocket communication |
-| `DATABASE_POOL_MAX_OVERFLOW` | Open WebUI | 5 | Extra connections beyond pool size |
+| `PORT` | Open WebUI | 8080 | Port Open WebUI listens on inside the container; the Railway domain points here. Leave it at 8080. |
+| `REDIS_URL` | Open WebUI | - | Redis address for the team's shared app state, from the Redis service. |
+| `WEBUI_URL` | Open WebUI | - | Public HTTPS address of Open WebUI, built from the Railway domain. Change it if you add a custom domain. |
+| `WEBUI_AUTH` | Open WebUI | true | Every team member must sign in. Keep it on. |
+| `DATABASE_URL` | Open WebUI | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `DO_NOT_TRACK` | Open WebUI | true | Tells bundled libraries not to send tracking data. |
+| `OPENAI_API_KEY` | Open WebUI | (secret) | Optional: one OpenAI-compatible key for the whole team. |
+| `WEBUI_SECRET_KEY` | Open WebUI | (secret) | Generated key that signs everyone's login sessions. Keep it unchanged. |
+| `WEBSOCKET_MANAGER` | Open WebUI | redis | Uses Redis to keep live updates in sync. |
+| `DATABASE_POOL_SIZE` | Open WebUI | 10 | Number of Postgres connections held open. |
+| `SCARF_NO_ANALYTICS` | Open WebUI | true | Stops Scarf install statistics. |
+| `OPENAI_API_BASE_URL` | Open WebUI | https://api.openai.com/v1 | Endpoint for that key; switch it for Gemini or another OpenAI-style API. Anthropic needs a proxy. |
+| `WEBSOCKET_REDIS_URL` | Open WebUI | - | Redis address that relays live chat updates between workers. |
+| `ANONYMIZED_TELEMETRY` | Open WebUI | false | Stops anonymous usage reports. |
+| `DATABASE_POOL_RECYCLE` | Open WebUI | 1800 | How long a database connection lives before it's renewed, in seconds. |
+| `DATABASE_POOL_TIMEOUT` | Open WebUI | 30 | How long to wait for a free database connection, in seconds. |
+| `ENABLE_WEBSOCKET_SUPPORT` | Open WebUI | true | Live streaming of replies over websockets. |
+| `DATABASE_POOL_MAX_OVERFLOW` | Open WebUI | 5 | Extra database connections allowed at peak times. |
 | `REDISHOST` | Redis | - | Private network hostname of the Redis service, only resolvable from services in the same environment |
 | `REDISPORT` | Redis | 6379 | Port that Redis listens on |
 | `REDISUSER` | Redis | default | Username for authenticating with Redis |

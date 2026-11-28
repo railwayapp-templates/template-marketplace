@@ -14,7 +14,7 @@ This template runs the ready-made image from GitHub, so there is nothing to buil
 
 | Service | Source | Type |
 |---------|--------|------|
-| mail-mcp | `ghcr.io/s17sh70x2jfl031ag/selfhost-remote-mail-mcp:latest` | Web service |
+| mail-mcp | `ghcr.io/self-hosted-mcp/selfhost-remote-mail-mcp:latest` | Web service |
 
 ## Environment variables
 

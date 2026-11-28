@@ -230,43 +230,27 @@ Opensource Toast alternative using Next.js and Keystone.js
 
 | Service | Source | Type |
 |---------|--------|------|
-| Bucket | `minio/minio:latest` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
 | Openfront | [openshiporg/openfront-restaurant](https://github.com/openshiporg/openfront-restaurant) | Web service |
-| Console | [railwayapp-templates/minio-console](https://github.com/railwayapp-templates/minio-console) | Web service |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `MINIO_ROOT_USER` | Bucket | (secret) | - |
-| `MINIO_PUBLIC_PORT` | Bucket | 443 | - |
-| `MINIO_PRIVATE_PORT` | Bucket | 9000 | - |
-| `MINIO_ROOT_PASSWORD` | Bucket | (secret) | - |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
-| `S3_REGION` | Openfront | us-east-1 | - |
-| `S3_BUCKET_NAME` | Openfront | openfront | - |
 | `SESSION_SECRET` | Openfront | (secret) | - |
 | `S3_SECRET_ACCESS_KEY` | Openfront | (secret) | - |
-| `PORT` | Console | 9090 | - |
-| `PASSWORD` | Console | (secret) | - |
-| `USERNAME` | Console | (secret) | - |
 
 ## Configuration
 
-- **Start command:** `  /bin/sh -c "minio server --address [::]:\$MINIO_PRIVATE_PORT \$RAILWAY_VOLUME_MOUNT_PATH & while ! curl -s    http://localhost:\$MINIO_PRIVATE_PORT/minio/health/live; do echo 'Waiting for MinIO to be ready...'; sleep 2; done; mc    alias set myminio http://localhost:\$MINIO_PRIVATE_PORT \$MINIO_ROOT_USER \$MINIO_ROOT_PASSWORD; mc ls myminio/openfront >    /dev/null 2>&1 || (mc mb myminio/openfront && mc anonymous set public myminio/openfront); wait"`
-- **Healthcheck:** `/minio/health/ready`
-- **Networking:** Public domain with automatic HTTPS
-- **Volume:** `/data`
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
-- **Start command:** `/bin/sh -c "exec console server --host 0.0.0.0 --port $PORT"`
-- **Healthcheck:** `/login`
+- **Networking:** Public domain with automatic HTTPS
 
-**Category:** Starters · **Languages:** TypeScript, JavaScript, CSS, Dockerfile
+**Category:** Starters · **Languages:** TypeScript, JavaScript, PLpgSQL, CSS
 
 [View on Railway →](https://railway.com/deploy/openfront-restaurant)

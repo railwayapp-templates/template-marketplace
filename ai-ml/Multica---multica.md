@@ -6,7 +6,7 @@ Platform for building and orchestrating AI agents.
 
 ## About
 
-Multica is an open-source platform for running AI agents as persistent teammates. Agents get issues assigned the way people do, execute on machines you control through the Multica CLI daemon, and report back in a Linear-style web app with boards, projects, and agent activity. This template deploys the upstream Multica v0.4.41 images together with PostgreSQL + pgvector on Railway.
+Multica is an open-source platform for running AI agents as persistent teammates. Agents get issues assigned the way people do, execute on machines you control through the Multica CLI daemon, and report back in a Linear-style web app with boards, projects, and agent activity. This template deploys the upstream Multica v0.6.2 images together with PostgreSQL + pgvector on Railway.
 
 Hosting Multica on Railway means three services. `frontend` runs the Next.js web app and proxies API calls over Railway's private network to `backend`, the Go API, realtime, and daemon hub, which keeps uploaded files on a volume. `pgvector` is PostgreSQL 17 with the pgvector extension on its own volume. Both application services run the upstream prebuilt images, so a first deploy takes about a minute and an upgrade is a one-line tag bump. Database migrations run automatically every time the backend starts. No API keys are needed to get going: with no email provider configured, login codes are printed to the backend logs.
 

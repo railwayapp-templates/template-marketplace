@@ -21,7 +21,7 @@ The station is already wired to Navidrome when it boots: the Navidrome admin use
 
 | Service | Source | Type |
 |---------|--------|------|
-| Navidrome | [nomideusz/navidrome-railway](https://github.com/nomideusz/navidrome-railway) (root: /) | Web service |
+| Navidrome | [two-workspaces/navidrome](https://github.com/two-workspaces/navidrome) (root: /) | Web service |
 | SUBWAVE | [two-workspaces/subwave](https://github.com/two-workspaces/subwave) (root: /) | Web service |
 
 ## Environment variables

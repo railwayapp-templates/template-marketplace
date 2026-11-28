@@ -6,20 +6,13 @@ Self-hosted image sharing service.
 
 ## About
 
-&gt; **First login note**
-&gt; After deployment, Railway will generate an `ADMIN_PASSWORD` environment variable. Copy this value and use it to log in with the admin email you configured during setup. You can rotate this password later from the admin settings panel.
-
-![screenshot](https://i.postimg.cc/vmBWVYrk/Screenshot-2026-01-07-at-00-37-24.png)
-
-Slink is a self-hosted image sharing platform that provides private, secure, and fully controlled image hosting without relying on third-party services. Built with Symfony on the backend and SvelteKit on the frontend, it supports modern image formats, tagging, sharing, and API-driven workflows for individuals and teams.
-
-Hosting Slink involves running a PHP/Symfony application alongside its frontend and storage layer. Railway handles container orchestration, environment configuration, and networking, allowing you to deploy Slink without managing servers manually. You configure storage (local or S3-compatible), database access, and admin credentials via environment variables. Railway’s scaling and observability features make it straightforward to operate Slink in both personal and small-team contexts, while keeping the deployment reproducible and easy to update as new releases are published.
+Self-hosted image sharing with a small Railway volume-initialization adapter, pinned to Slink v1.14.6. The image and adapter source are pinned; the existing single-service topology and persistent data paths are retained.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Slink | `anirdev/slink:v1.14.2@sha256:2cc66542a4be2b08a13e1215fd58064179331eaa5fdeef36edc66b2f43313de8` | Web service |
+| Slink | [monotykamary/railway-template-slink](https://github.com/monotykamary/railway-template-slink) (branch: main) | Web service |
 
 ## Environment variables
 
@@ -41,6 +34,6 @@ Hosting Slink involves running a PHP/Symfony application alongside its frontend 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app`
 
-**Category:** Other
+**Category:** Other · **Languages:** Python, Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/slink)

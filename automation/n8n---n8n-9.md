@@ -8,7 +8,7 @@ n8n on Postgres, your owner account created at deploy
 
 [n8n](https://github.com/n8n-io/n8n) is a workflow automation tool: visual flows with hundreds of integrations, webhooks, schedules, code steps and AI agent nodes.
 
-This template runs the official image (2.40.7) on Postgres, with n8n's folder on a volume for community nodes and binary data.
+This template runs the official image (2.48.7) on Postgres, with n8n's folder on a volume for community nodes and binary data.
 
 A fresh n8n asks whoever opens it first to create the owner account. On a public URL that can be anyone, and most templates leave it open until you get there. This one sets the owner up for you: the deploy form asks for your email, a password is generated into `N8N_OWNER_PASSWORD`, and a start step creates the owner once n8n is ready, then signs in to confirm it. Open `N8N_URL` and sign in with that email and password.
 

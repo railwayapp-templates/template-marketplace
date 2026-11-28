@@ -35,7 +35,7 @@ Typical cost: **~$5â€“10/month** on Railway's Hobby plan for n8n and Postgres â€
 | --------- | ------- | ------- | ----------- |
 | `PORT` | N8n Self Deploy | 5678 | n8n runs internally on port 5678 |
 | `DB_TYPE` | N8n Self Deploy | postgresdb | - |
-| `WEBHOOK_URL` | N8n Self Deploy | - | Used to manually provide the Webhook URL when running n8n behind a reverse proxy |
+| `WEBHOOK_URL` | N8n Self Deploy | - | Public HTTPS address n8n uses for webhook URLs, built from the Railway domain. Change it if you add a custom domain. |
 | `N8N_PROXY_HOPS` | N8n Self Deploy | 1 | n8n runs internally on port 5678 but the reverse proxy exposes it to the web on port 443 |
 | `DB_POSTGRESDB_PORT` | N8n Self Deploy | 5432 | - |
 | `DB_POSTGRESDB_USER` | N8n Self Deploy | (secret) | - |

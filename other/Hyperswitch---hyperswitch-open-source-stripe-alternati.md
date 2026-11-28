@@ -6,7 +6,7 @@ Hyperswitch Pro Stack. Hyper Switch sandbox payments with a dashboard.
 
 ## About
 
-Hyperswitch is an open-source payments orchestrator built in Rust by Juspay. Connect multiple payment processors through a unified API and manage them from a self-hosted dashboard.
+For evaluating a self-hosted payment orchestrator on Railway, use [Hyperswitch Sandbox Pro Stack](https://railway.com/deploy/hyperswitch-open-source-stripe-alternati). It connects the payments router, Control Center, Web Checkout SDK, PostgreSQL and Redis with generated deployment-specific secrets. Use processor sandbox credentials to develop routing and checkout integrations. The bundled mock card locker makes this a development/sandbox deployment, not a complete production card-processing or PCI compliance solution.
 
 This template provisions five services: the payments router, Control Center dashboard, Web Checkout SDK, PostgreSQL and Redis. Database connections and public frontend URLs are wired automatically. Authentication and encryption secrets are generated independently for every deployment; you do not need to supply a shared template API key.
 

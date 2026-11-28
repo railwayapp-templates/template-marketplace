@@ -27,7 +27,7 @@ It's one service and a TCP proxy. There's no database and no volume.
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `PORT` | 8080 | Port of the neko web client behind the Railway domain - leave as is. |
-| `NEKO_IMAGE` | ghcr.io/m1k1o/neko/firefox:3.1.6 | The app to stream. Swap firefox for chromium, brave, google-chrome, microsoft-edge, vivaldi, tor-browser, xfce, kde or vlc and redeploy. |
+| `NEKO_IMAGE` | ghcr.io/m1k1o/neko/firefox:3.2.0 | The app to stream. Swap firefox for chromium, brave, google-chrome, microsoft-edge, vivaldi, tor-browser, xfce, kde or vlc and redeploy. |
 | `NEKO_DESKTOP_SCREEN` | 1280x720@30 | Stream resolution and frame rate. 1920x1080@30 looks sharper but costs more CPU and bandwidth. |
 | `NEKO_MEMBER_PROVIDER` | multiuser | Login mode: one shared viewer password plus one admin password. Leave as is. |
 | `NEKO_MEMBER_MULTIUSER_USER_PASSWORD` | (secret) | Password for viewers. Share it with the people you watch with - they join with any display name. |

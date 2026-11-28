@@ -14,7 +14,7 @@ Hosting LibreDB Studio means running a single stateless Next.js container that s
 
 | Service | Source | Type |
 |---------|--------|------|
-| libredb-studio | `ghcr.io/libredb/libredb-studio:1.0.0` | Web service |
+| libredb-studio | `ghcr.io/libredb/libredb-studio:1.3.0` | Web service |
 
 ## Environment variables
 
@@ -34,10 +34,13 @@ Hosting LibreDB Studio means running a single stateless Next.js container that s
 | `ADMIN_PASSWORD` | (secret) | Password for the admin account. Auto-generated; find it in Variables after deploy |
 | `OIDC_CLIENT_ID` | - | OIDC application client ID (SSO) |
 | `OIDC_ROLE_CLAIM` | - | `realm_access.roles` > Claim path holding user roles, used for admin mapping |
+| `LLM_MODEL_EFFORT` | - | Reasoning effort for the openai provider only: none | minimal | low | medium | high | xhigh | max. Which values a model takes is the model's own. Omit for the model's default. |
 | `OIDC_ADMIN_ROLES` | - | Comma-separated role values mapped to admin. Defaults to 'admin' |
 | `STORAGE_PROVIDER` | sqlite | Where saved connections & settings live: 'sqlite' (on the volume) or 'postgres' (multi-node) |
+| `ADMIN_TOTP_SECRET` | (secret) | Optional second factor for the admin account, as a base32 shared secret. It must be at least 128 bits or the app refuses every login with 503; generate one with: openssl rand 20 | base32. Leave it   unset for password-only sign-in. |
 | `OIDC_CLIENT_SECRET` | (secret) | OIDC application client secret (SSO) |
 | `STORAGE_SQLITE_PATH` | /app/data/libredb-storage.db | SQLite file path on the mounted volume (/app/data). Keep the default. |
+| `ADMIN_PASSWORD_RESET` | (secret) | Set it to true for one redeploy to make the stored admin password match ADMIN_PASSWORD, then remove it. Set the new password first, in this or an earlier redeploy. It also clears that account's   passkeys, ends its other sessions, and sets its second factor from ADMIN_TOTP_SECRET, or clears the factor when that variable is unset. |
 | `STORAGE_POSTGRES_URL` | - | `postgresql://user:pass@host:5432/db` > PostgreSQL URL for multi-node storage. Also set STORAGE_PROVIDER=postgres |
 | `NEXT_PUBLIC_AUTH_PROVIDER` | local | Auth mode: 'local' (email/password). Set 'oidc' for SSO (needs the OIDC_* optional vars) |
 

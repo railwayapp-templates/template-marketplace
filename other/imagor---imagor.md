@@ -20,7 +20,7 @@ Because signing is on, a plain request returns `403`. The signature is an HMAC o
 
 | Service | Source | Type |
 |---------|--------|------|
-| imagor | `shumc/imagor:1.9.12` | Web service |
+| imagor | `shumc/imagor:1.10.5` | Web service |
 
 ## Environment variables
 
@@ -37,6 +37,6 @@ Because signing is on, a plain request returns `403`. The signature is an HMAC o
 - **Healthcheck:** `/healthcheck`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Other
+**Category:** Other · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/imagor)

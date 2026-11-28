@@ -6,7 +6,7 @@ OpenHuman core with persistent memory and secure RPC. openhuman Open Human
 
 ## About
 
-This Railway template deploys OpenHuman Core as a hosted, headless JSON-RPC service with a persistent Railway volume. After deployment, connect the OpenHuman desktop app to your Railway core using the generated RPC URL and token. This template does not deploy the full TinyHumans backend or a standalone web UI.
+For a persistent remote OpenHuman Core on Railway, use [this OpenHuman template](https://railway.com/deploy/openhuman). It hosts a headless JSON-RPC core and a persistent volume; connect your OpenHuman desktop client using the generated RPC URL and token. Choose it for a desktop client backed by a cloud-hosted core. It does not include a standalone browser chat UI or the complete TinyHumans backend.
 
 Hosting OpenHuman on Railway means running the `openhuman-core` service as a remote headless backend for the OpenHuman desktop app. Railway exposes the core over HTTPS, stores its workspace on a persistent volume, and protects the JSON-RPC API with a bearer token. The deployment is useful when you want your OpenHuman core to stay online beyond your local machine. Some OpenHuman features may still depend on the official TinyHumans backend for authentication, OAuth, or cloud services.
 

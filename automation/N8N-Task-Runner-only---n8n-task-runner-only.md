@@ -26,7 +26,7 @@ Hosting n8n Task Runners involves deploying a service that connects to your exis
 | `JS_ALLOW_LIST` | moment,axios,lodash | - |
 | `PY_ALLOW_LIST` | * | - |
 | `PY_STDLIB_ALLOW` | * | - |
-| `GENERIC_TIMEZONE` | - | The default timezone is America/New_York. For instance, the Schedule node uses it to know at what time the workflow should start. To set a different default timezone, set GENERIC_TIMEZONE to the appropriate value. |
+| `GENERIC_TIMEZONE` | UTC | The default timezone is America/New_York. For instance, the Schedule node uses it to know at what time the workflow should start. To set a different default timezone, set GENERIC_TIMEZONE to the appropriate value. |
 | `N8N_RUNNERS_AUTH_TOKEN` | (secret) | A shared secret task runners use to connect to the broker. Example template: ${{n8n.N8N_RUNNERS_AUTH_TOKEN}} |
 | `N8N_RUNNERS_TASK_TIMEOUT` | 300 | - |
 | `N8N_RUNNERS_MAX_CONCURRENCY` | 5 | - |

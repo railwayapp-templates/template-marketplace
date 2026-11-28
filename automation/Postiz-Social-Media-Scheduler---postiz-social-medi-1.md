@@ -18,9 +18,9 @@ The template pins the Postiz and Temporal versions. A GitHub Action picks up new
 
 | Service | Source | Type |
 |---------|--------|------|
-| Temporal | [aimranov27/postiz-railway](https://github.com/aimranov27/postiz-railway) (root: /temporal) | Worker |
+| Temporal | [railhost/postiz-railway](https://github.com/railhost/postiz-railway) (branch: main) (root: /temporal) | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Postiz | [aimranov27/postiz-railway](https://github.com/aimranov27/postiz-railway) (root: /postiz) | Web service |
+| Postiz | [railhost/postiz-railway](https://github.com/railhost/postiz-railway) (branch: main) (root: /postiz) | Web service |
 | Redis | `redis:8.2` | Database |
 
 ## Environment variables

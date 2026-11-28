@@ -15,8 +15,8 @@ This template deploys Plausible CE on Railway as a 3-sibling-service architectur
 | Service | Source | Type |
 |---------|--------|------|
 | plausible-ce | [INAPP-Mobile/railway-plausible](https://github.com/INAPP-Mobile/railway-plausible) | Web service |
-| postgres | `postgres:16-alpine` | Database |
-| ClickHouse | `clickhouse/clickhouse-server:24.12-alpine` | Database |
+| postgres | `postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab` | Database |
+| ClickHouse | `clickhouse/clickhouse-server:24.12-alpine@sha256:cd450891db46cc6ffe313ca2b0fb7dbfb897a6873ca74a724cbe050a2cf62621` | Database |
 
 ## Environment variables
 

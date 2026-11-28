@@ -20,7 +20,7 @@ Arcane runs as a single container with SQLite for persistence. Railway provides 
 
 | Service | Source | Type |
 |---------|--------|------|
-| arcane | `ghcr.io/getarcaneapp/manager:v2.2.0` | Web service |
+| arcane | `ghcr.io/getarcaneapp/manager:v2.2.0@sha256:8335d0a29dc88689c0c0c4ab9da4e89812e6545bf5a0def48df5cf3ecab091aa` | Web service |
 
 ## Environment variables
 

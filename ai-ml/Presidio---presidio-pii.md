@@ -6,7 +6,7 @@ Authenticated PII detection and anonymization API
 
 ## About
 
-Presidio detects personally identifiable information in text and applies configurable anonymization operators. This template deploys stable version 2.2.364 with analyzer and anonymizer services kept private behind an authenticated proxy.
+Presidio detects personally identifiable information in text and applies configurable anonymization operators. This template deploys stable version 2.2.366 with analyzer and anonymizer services kept private behind an authenticated proxy.
 
 Retrieve `BASIC_AUTH_USER` and the generated `BASIC_AUTH_PASSWORD` from the proxy service before calling `/analyze` and `/anonymize`.
 
@@ -14,9 +14,9 @@ Retrieve `BASIC_AUTH_USER` and the generated `BASIC_AUTH_PASSWORD` from the prox
 
 | Service | Source | Type |
 |---------|--------|------|
-| anonymizer | [monotykamary/railway-template-presidio](https://github.com/monotykamary/railway-template-presidio) (root: /anonymizer) | Worker |
-| proxy | [monotykamary/railway-template-presidio](https://github.com/monotykamary/railway-template-presidio) (root: /proxy) | Web service |
-| analyzer | [monotykamary/railway-template-presidio](https://github.com/monotykamary/railway-template-presidio) (root: /analyzer) | Worker |
+| anonymizer | [monotykamary/railway-template-presidio](https://github.com/monotykamary/railway-template-presidio) (branch: chore/reviewed-update-20261115-cohort-b) (root: /anonymizer) | Worker |
+| proxy | [monotykamary/railway-template-presidio](https://github.com/monotykamary/railway-template-presidio) (branch: chore/reviewed-update-20261115-cohort-b) (root: /proxy) | Web service |
+| analyzer | [monotykamary/railway-template-presidio](https://github.com/monotykamary/railway-template-presidio) (branch: chore/reviewed-update-20261115-cohort-b) (root: /analyzer) | Worker |
 
 ## Environment variables
 

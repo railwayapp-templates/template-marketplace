@@ -6,9 +6,9 @@ OpenAI-compatible LLM gateway: virtual keys, budgets, usage tracking
 
 ## About
 
-[Otari](https://github.com/mozilla-ai/otari) is an open-source, OpenAI-compatible LLM gateway you run yourself. Put one endpoint in front of providers like OpenAI, Anthropic, Mistral, and Gemini, then issue virtual API keys, enforce budgets, and track usage and cost in one place. It speaks the OpenAI Chat Completions and Responses APIs plus the Anthropic Messages API.
+[Otari](https://github.com/mozilla-ai/otari) is an open-source, OpenAI-compatible AI gateway you run yourself. Put one endpoint in front of providers like OpenAI, Anthropic, Mistral, and Gemini, then issue virtual API keys, enforce budgets, and track usage and cost in one place. It speaks the OpenAI Chat Completions and Responses APIs plus the Anthropic Messages API.
 
-This template runs two services and a storage bucket: the Otari gateway from its published Docker image (`mzdotai/otari:0.27.0`, pinned to a release), a managed PostgreSQL database, and a Railway bucket for uploaded files. Otari keeps no state on its own disk. Postgres holds your keys, users, budgets, and usage; the bucket holds the files you upload through the Files API, so they survive a redeploy and every replica reads the same files.
+This template runs two services and a storage bucket: the Otari gateway from its published Docker image (`mzdotai/otari:0.27.0`, pinned to a release), a managed PostgreSQL database, and a Railway bucket for uploaded files. Otari keeps no state on its own disk. Postgres holds your keys, users, budgets, and usage; the bucket holds the files you upload through the Files API, so they survive a redeploy, for the week `OTARI_FILES_RETENTION_HOURS` keeps them, and every replica reads the same files.
 
 On first boot Otari runs its database migrations and prints a first-use API key in the deploy logs, so the gateway is usable right away. The template generates the master key, the key that encrypts stored provider credentials, and the provider account pepper for you. The gateway listens on port `8000`, with a healthcheck at `/api/v1/health/readiness`, so a deploy that cannot reach its database does not go live.
 
@@ -43,6 +43,7 @@ curl "https://YOUR_DOMAIN/api/v1/chat/completions" \
 | `OTARI_FILES_S3_BUCKET` | `${{otari-files.BUCKET}}` | Pre-wired to the bucket's S3 name. |
 | `OTARI_FILES_S3_ENDPOINT_URL` | `${{otari-files.ENDPOINT}}` | Pre-wired to the bucket's S3 endpoint. |
 | `OTARI_FILES_S3_REGION` | `${{otari-files.REGION}}` | Pre-wired to the bucket's region. |
+| `OTARI_FILES_RETENTION_HOURS` | `168` | A stored file, an upload or a sandbox output alike, expires after a week, and the sweep then removes its bytes from the bucket. Delete the variable, or leave it blank, to keep files until you delete them. |
 | `AWS_ACCESS_KEY_ID` | `${{otari-files.ACCESS_KEY_ID}}` | Pre-wired to the bucket's access key. |
 | `AWS_SECRET_ACCESS_KEY` | `${{otari-files.SECRET_ACCESS_KEY}}` | Pre-wired to the bucket's secret key. |
 | `PORT` | `8000` | The port Railway's healthcheck probes. Keep it equal to the target port. |
@@ -82,6 +83,7 @@ The image is pinned to a release, so a redeploy never migrates your schema by su
 | `OTARI_PUBLIC_BASE_URL` | otari | - | This deployment's public URL, with no trailing slash. Builds OAuth redirect URIs, the passkey relying-party ID and the links in outgoing email. Pre-wired to the service's Railway domain; change it if you attach a custom domain. |
 | `OTARI_REQUIRE_PRICING` | otari | false | Set to false so a fresh deploy serves models that have no configured pricing. The image default is true (fail-closed), which would reject every model until pricing is configured. |
 | `OTARI_FORWARDED_ALLOW_IPS` | otari | * | Trust X-Forwarded-For from any peer, so the per-IP sign-in and public-catalog limits see the real client instead of Railway's ingress. Safe here because the ingress is the only path to the container. Without it every visitor shares a few ingress addresses, and ten wrong passwords from anyone lock the dashboard for everyone for a minute. |
+| `OTARI_FILES_RETENTION_HOURS` | otari | 168 | Hours a stored file, an upload or a sandbox output alike, is served before it expires, after which the sweep (hourly by default) removes its bytes from the bucket. One week by default, so the bucket, which Railway bills per stored GB, does not grow without bound. Delete the variable, or leave it blank, to keep files until you delete them. Where a provider's own code execution reads attached files, keep it well above 1 hour: a copy never outlives the file, and the provider needs at least an hour. |
 | `OTARI_FILES_S3_ENDPOINT_URL` | otari | - | S3 endpoint of the otari-files bucket. Wired to the bucket; leave as-is. |
 | `OTARI_PROVIDER_ACCOUNT_PEPPER` | otari | - | Key that names the provider account a copy of an attached file is in. Otari refuses to start without it while provider copies are on. Auto-generated on deploy, independent of OTARI_SECRET_KEY; losing it only makes the next request copy each file again. |
 

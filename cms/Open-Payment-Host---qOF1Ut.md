@@ -74,7 +74,7 @@ Configuration variables can be filled in after deployment, more details are avai
 | `paypal_domain` | - | Sandbox or Production domain of paypal |
 | `s3_secret_key` | (secret) | - |
 | `stripe_secret` | (secret) | - |
-| `assets_compiled` | no | - |
+| `assets_compiled` | yes | - |
 | `mailchimp_token` | (secret) | - |
 | `razorpay_key_id` | - | Razorpay key id |
 | `paypal_client_id` | - | Client ID of paypal |

@@ -19,15 +19,17 @@ This Railway template deploys two services: a Node.js/Express webhook server and
 
 ## Environment variables
 
-| Variable | Service | Default |
-| --------- | ------- | ------- |
-| `PORT` | webhook-server | 3000 |
-| `PORT` | webhook-client | 8501 |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `PORT` | webhook-server | 3000 | Port the webhook server listens on. |
+| `PORT` | webhook-client | 8501 | Port Streamlit listens on; Railway routes public traffic to it. |
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `streamlit run app.py`
+- **Healthcheck:** `/_stcore/health`
 
 **Category:** Starters · **Languages:** Python, JavaScript
 

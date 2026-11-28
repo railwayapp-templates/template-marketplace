@@ -32,9 +32,9 @@ Typical cost: **~$5/month or less** on Railway for the single lean container —
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `LITHIC_USER` | (secret) | Choose a username for WebDAV access. |
+| `LITHIC_USER` | (secret) | Username you'll use to open the wiki and connect over WebDAV. |
 | `LITHIC_PASSWORD` | (secret) | - |
 
-**Category:** Other · **Languages:** HTML, Shell, JavaScript, Dockerfile, Rust, PowerShell
+**Category:** Other · **Languages:** HTML, JavaScript, TypeScript, Rust, Svelte, CSS, Shell, Python, C++, Kotlin, Dockerfile, PowerShell
 
 [View on Railway →](https://railway.com/deploy/lithic-uk-remote-webdav-tiddlywiki)

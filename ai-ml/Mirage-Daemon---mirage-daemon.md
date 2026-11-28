@@ -1,6 +1,6 @@
 # Deploy Mirage Daemon on Railway
 
-Mirage daemon — a versioned virtual filesystem and shell for AI agents
+Mirage daemon — a virtual filesystem and shell for AI agents
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mirage-daemon)
 
@@ -8,8 +8,8 @@ Mirage daemon — a versioned virtual filesystem and shell for AI agents
 
 [Mirage](https://github.com/strukto-ai/mirage) is a virtual terminal for AI agents: a bash-like
 shell over a virtual filesystem that mounts object storage, databases, message platforms and
-documents as directories, with git-style versioning of every workspace. This template runs the
-Mirage daemon (0.0.6) as a token-protected service, so agents anywhere — your laptop, a CI job,
+documents as directories, with workspace snapshots and persistent session state. This template runs the
+Mirage daemon (0.0.8) as a token-protected service, so agents anywhere — your laptop, a CI job,
 another Railway service — share one always-on workspace host.
 
 The daemon is a Python HTTP service, and upstream documents running it as a shared daemon with
@@ -18,8 +18,8 @@ platform container needs on top: a dual-stack listener (the daemon's own server 
 one address family, and Railway's private network is IPv6-only), a Host allowlist built from your
 Railway domains (the daemon rejects unknown hosts before it even checks the token), and a very
 long idle grace (the daemon shuts itself down after its last workspace is removed, and that cannot
-be turned off — only postponed). Workspace state, version history and snapshots live on a
-volume.
+be turned off — only postponed). The default disk session state store lives on a volume;
+RAM files need a downloaded snapshot to survive a restart.
 
 ## What gets deployed
 

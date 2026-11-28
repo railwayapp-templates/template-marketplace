@@ -6,7 +6,7 @@ Connect 1,600+ apps to your AI agents over MCP, SDK or HTTP. Self-hosted.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openconnector?referralCode=sLjDXb&amp;utm_medium=integration&amp;utm_source=button&amp;utm_campaign=openconnector)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openconnector?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=openconnector)
 
 [OpenConnector](https://github.com/oomol-lab/open-connector) by OOMOL is a self-hosted connector gateway for AI agents, an open-source alternative to Composio and Pipedream Connect. You connect your app accounts (GitHub, Slack, Notion, Google, Linear, HubSpot and 1,600+ more) once. Your agents then get 19,000+ ready-made actions through one MCP endpoint, a TypeScript SDK, or plain HTTP. Credentials stay on your own server, encrypted. Every call goes through your tokens, scopes and allow/block rules, and shows up in a run log.
 

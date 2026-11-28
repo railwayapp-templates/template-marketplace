@@ -8,28 +8,35 @@ Deploy Trigger.dev v4 complete stack: Webapp + Supervisor
 
 Trigger.dev is an open-source platform that lets developers reliably run long-duration background jobs—like AI workflows and data processing—directly in their codebase, without timeouts, manual scaling, or complex setup.
 
+This template deploys Trigger.dev across two platforms: **Railway hosts the webapp** (orchestration, API, dashboard) while **DigitalOcean runs the supervisor** (task execution in Docker containers). This architecture is required because Railway doesn't provide Docker socket access needed for task execution, while DigitalOcean droplets have full Docker capabilities.
+
+The included **ops-controller automates the entire deployment process**—requiring only a DigitalOcean API token and a Railway API token. After one-click deployment, the system automatically provisions a DigitalOcean droplet, configures task execution, and maintains the supervisor without manual intervention.
+
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
+| Redis | `redis:8.12` | Database |
 | ClickHouse | `clickhouse/clickhouse-server:latest` | Database |
-| registry | `registry:2` | Web service |
-| minio | `bitnami/minio:latest` | Database |
-| nick0lay/trigger-ops-controller:latest | `ghcr.io/nick0lay/trigger-ops-controller:latest` | Worker |
-| Redis | `bitnami/redis:7.2.5` | Database |
+| registry | [nick0lay/railway-templates](https://github.com/nick0lay/railway-templates) (root: /solutions/trigger-dev/registry) | Web service |
+| nick0lay/trigger-ops-controller:latest | `ghcr.io/nick0lay/trigger-ops-controller:sha-559b3fc` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
-| trigger.dev | [nick0lay/trigger.dev](https://github.com/nick0lay/trigger.dev) | Web service |
+| trigger.dev | [nick0lay/railway-templates](https://github.com/nick0lay/railway-templates) (root: /solutions/trigger-dev/webapp) | Web service |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
+| `REDISHOST` | Redis | - | Private network hostname of the Redis service, only resolvable from services in the same environment |
+| `REDISPORT` | Redis | 6379 | Port that Redis listens on |
+| `REDISUSER` | Redis | default | Username for authenticating with Redis |
+| `REDISPASSWORD` | Redis | (secret) | Alias of REDIS_PASSWORD for clients that expect the unseparated name |
+| `REDIS_PASSWORD` | Redis | (secret) | Randomly generated password for authenticating with Redis |
 | `CLICKHOUSE_USER` | ClickHouse | (secret) | Username for the ClickHouse database superuser or client |
 | `CLICKHOUSE_PASSWORD` | ClickHouse | (secret) | Password for the ClickHouse database user |
-| `MINIO_BROWSER` | minio | on | Enables or disables the MinIO web browser UI ("on"/"off"). |
-| `MINIO_ROOT_USER` | minio | (secret) | Username for MinIO root/admin user |
-| `MINIO_ROOT_PASSWORD` | minio | (secret) | Password for the MinIO root/admin user (min 8 chars) |
-| `MINIO_DEFAULT_BUCKETS` | minio | packets | Comma-separated list of buckets to create on startup |
+| `PORT` | registry | 5000 | - |
+| `REGISTRY_PASSWORD` | registry | (secret) | - |
+| `REGISTRY_USERNAME` | registry | (secret) | - |
 | `IS_ACTIVE` | nick0lay/trigger-ops-controller:latest | true | Enable/disable continuous monitoring. Set to "false" to pause monitoring without stopping container |
 | `AUTO_DISABLE` | nick0lay/trigger-ops-controller:latest | true | Automatically disable monitoring after successful deployment to save resources |
 | `DATABASE_URL` | nick0lay/trigger-ops-controller:latest | - | PostgreSQL connection string from Railway Postgres service. Used for logical replication configuration |
@@ -37,17 +44,11 @@ Trigger.dev is an open-source platform that lets developers reliably run long-du
 | `DB_SERVICE_NAME` | nick0lay/trigger-ops-controller:latest | Postgres | Name of PostgreSQL service in Railway project. Change if your service has different name |
 | `SUPERVISOR_SIZE` | nick0lay/trigger-ops-controller:latest | s-1vcpu-1gb | DigitalOcean droplet size for supervisor. Options: s-1vcpu-1gb, s-2vcpu-2gb, s-2vcpu-4gb, s-4vcpu-8gb |
 | `TRIGGER_VERSION` | nick0lay/trigger-ops-controller:latest | v4.0.0 | Version of Trigger.dev to deploy on supervisor. Should match your webapp version |
-| `SUPERVISOR_REGION` | nick0lay/trigger-ops-controller:latest | nyc1 | DigitalOcean region where supervisor droplet will be created. Available: nyc1, nyc3, sfo3, ams3, sgp1, lon1, fra1, tor1, blr1 |
+| `SUPERVISOR_REGION` | nick0lay/trigger-ops-controller:latest | nyc3 | DigitalOcean region where supervisor droplet will be created. Available: nyc1, nyc3, sfo3, ams3, sgp1, lon1, fra1, tor1, blr1 |
 | `DIGITALOCEAN_TOKEN` | nick0lay/trigger-ops-controller:latest | (secret) | DigitalOcean API token for creating and managing droplets. Get from https://cloud.digitalocean.com/account/api/tokens. For example: dop_v1_8ca... |
 | `DOCKER_REGISTRY_URL` | nick0lay/trigger-ops-controller:latest | - | Docker registry domain for supervisor images. Optional if using default Docker Hub |
 | `WEBAPP_SERVICE_NAME` | nick0lay/trigger-ops-controller:latest | trigger.dev | Name of webapp service in Railway project. Used for token extraction and API configuration |
 | `HEALTHY_CYCLES_BEFORE_DISABLE` | nick0lay/trigger-ops-controller:latest | 5 | Number of consecutive healthy cycles before auto-disable triggers |
-| `REDISPORT` | Redis | 6379 | - |
-| `REDISUSER` | Redis | default | - |
-| `REDISPASSWORD` | Redis | (secret) | - |
-| `REDIS_PASSWORD` | Redis | (secret) | - |
-| `REDIS_RDB_POLICY` | Redis | 3600#1 300#100 60#10000 | - |
-| `REDIS_AOF_ENABLED` | Redis | no | - |
 | `POSTGRES_DB` | Postgres | railway | - |
 | `POSTGRES_USER` | Postgres | (secret) | - |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | - |
@@ -75,16 +76,20 @@ Trigger.dev is an open-source platform that lets developers reliably run long-du
 | `DEPLOY_REGISTRY_HOST` | trigger.dev | - | Docker registry host address for images. |
 | `DEPLOY_IMAGE_PLATFORM` | trigger.dev | linux/amd64 | Image platform for deployments, e.g. "linux/amd64". |
 | `MANAGED_WORKER_SECRET` | trigger.dev | (secret) | Secret used to authenticate managed workers. |
-| `OBJECT_STORE_BASE_URL` | trigger.dev | - | Base URL for MinIO/S3-compatible object store. |
+| `OBJECT_STORE_BASE_URL` | trigger.dev | - | Base URL for S3-compatible object store. |
 | `NODE_MAX_OLD_SPACE_SIZE` | trigger.dev | 4096 | Memory limit for Node.js process heap in MB. |
 | `RUN_REPLICATION_ENABLED` | trigger.dev | 1 | Enable or disable run replication. Set to "1" to enable, "0" to disable. |
 | `V4_DEPLOY_REGISTRY_HOST` | trigger.dev | - | Host for deployment registry v4. |
+| `DEPLOY_REGISTRY_PASSWORD` | trigger.dev | (secret) | - |
+| `DEPLOY_REGISTRY_USERNAME` | trigger.dev | (secret) | - |
 | `DEPLOY_REGISTRY_NAMESPACE` | trigger.dev | trigger | Namespace for Docker registry. |
 | `GRACEFUL_SHUTDOWN_TIMEOUT` | trigger.dev | 1000 | Graceful shutdown timeout (ms). |
 | `RUN_REPLICATION_LOG_LEVEL` | trigger.dev | info | Logging level for run replication, e.g. "info", "debug", "warn", "error". |
 | `TRIGGER_BOOTSTRAP_ENABLED` | trigger.dev | 1 | Bootstrap system resources if enabled. |
 | `OBJECT_STORE_ACCESS_KEY_ID` | trigger.dev | - | Secret key for MinIO/S3-compatible object store. |
 | `TRIGGER_TELEMETRY_DISABLED` | trigger.dev | 1 | Disable telemetry if set. |
+| `V4_DEPLOY_REGISTRY_PASSWORD` | trigger.dev | (secret) | - |
+| `V4_DEPLOY_REGISTRY_USERNAME` | trigger.dev | (secret) | - |
 | `OBJECT_STORE_SECRET_ACCESS_KEY` | trigger.dev | (secret) | Secret key for MinIO/S3-compatible object store. |
 | `RUN_REPLICATION_CLICKHOUSE_URL` | trigger.dev | - | Connection URL for the ClickHouse instance used specifically for run replication. |
 | `DEV_OTEL_EXPORTER_OTLP_ENDPOINT` | trigger.dev | - | Endpoint for OpenTelemetry trace export (dev mode). |
@@ -92,10 +97,13 @@ Trigger.dev is an open-source platform that lets developers reliably run long-du
 
 ## Configuration
 
+- **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
+- **Volume:** `/data`
+- **Volume:** `/var/lib/clickhouse`
 - **Networking:** Public domain with automatic HTTPS
-- **Volume:** `/bitnami`
+- **Volume:** `/var/lib/registry`
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Automation · **Languages:** TypeScript, Python, JavaScript, Shell, Smarty, Dockerfile, CSS, PLpgSQL
+**Category:** Automation · **Languages:** TypeScript, Shell, Dockerfile, Python, JavaScript
 
 [View on Railway →](https://railway.com/deploy/triggerdev)

@@ -31,7 +31,7 @@ Typical cost: **~$5–10/month** on Railway for the service and storage, plus yo
 | Service | Source | Type |
 |---------|--------|------|
 | agentmemory | [XavTo/agentmemory](https://github.com/XavTo/agentmemory) | Web service |
-| agentmemory viewer caddy | [XavTo/caddy-zero-trust](https://github.com/XavTo/caddy-zero-trust) | Worker |
+| agentmemory viewer caddy | [sahilrupani/caddy-zero-trust](https://github.com/sahilrupani/caddy-zero-trust) | Worker |
 
 ## Environment variables
 

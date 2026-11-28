@@ -21,8 +21,8 @@ Evo CRM is a set of microservices behind an nginx gateway. This template runs fi
 - **Core**: AI agents, folders, API keys and MCP servers (Go).
 - **Processor**: runs the AI agents (Python, Google ADK + LiteLLM).
 - **Bot-Runtime**: the bot pipeline between the inbox and the agents (Go).
-- **EvoFlow**: segments, journeys and campaigns (NestJS), with **ClickHouse** for contact events and **RabbitMQ** as its broker.
-- **Evolution-API**: the official `evoapicloud/evolution-api:v2.3.7` image, pre-wired so a new WhatsApp channel connects to it without any URL or key to copy.
+- **EvoFlow**: segments, journeys and campaigns (NestJS), with **ClickHouse** for contact events and **RabbitMQ 4.4** as its broker.
+- **Evolution-API**: the official `evoapicloud/evolution-api:v2.3.8` image, pre-wired so a new WhatsApp channel connects to it without any URL or key to copy.
 - **Postgres 16 with pgvector** and **Redis 7**, each with its own volume.
 - **A Railway bucket** for attachments, avatars and chat media.
 
@@ -38,15 +38,15 @@ Migrations run on boot: Auth first, then the CRM waits for Auth's health check b
 | Bot-Runtime | `evoapicloud/evo-bot-runtime:1.1.0` | Worker |
 | Auth-Worker | `evoapicloud/evo-auth-service-community:1.1.0` | Worker |
 | Core | `evoapicloud/evo-ai-core-service-community:1.1.0` | Worker |
-| RabbitMQ | `rabbitmq:4.1.8-alpine` | Database |
+| RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |
 | Postgres | `pgvector/pgvector:0.8.7-pg16` | Database |
 | CRM-Worker | `evoapicloud/evo-ai-crm-community:1.1.0` | Worker |
 | EvoFlow | [two-workspaces/evo-crm](https://github.com/two-workspaces/evo-crm) (root: /evoflow) | Worker |
-| Redis | `redis:7.4.11-alpine` | Database |
+| Redis | `redis:7.4.12-alpine` | Database |
 | Auth | `evoapicloud/evo-auth-service-community:1.1.0` | Worker |
 | Processor | `evoapicloud/evo-ai-processor-community:1.1.0` | Worker |
 | CRM | `evoapicloud/evo-ai-crm-community:1.1.0` | Worker |
-| Evolution-API | `evoapicloud/evolution-api:v2.3.7` | Database |
+| Evolution-API | `evoapicloud/evolution-api:v2.3.8` | Database |
 
 ## Environment variables
 

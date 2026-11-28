@@ -14,7 +14,7 @@ This template builds Encryptor MCP from its GitHub repository and runs it as a w
 
 | Service | Source | Type |
 |---------|--------|------|
-| Encryptor-MCP | [s17sh70x2jfl031ag/Encryptor-MCP](https://github.com/s17sh70x2jfl031ag/Encryptor-MCP) | Web service |
+| Encryptor-MCP | [Self-hosted-MCP/Encryptor-MCP](https://github.com/Self-hosted-MCP/Encryptor-MCP) | Web service |
 
 ## Environment variables
 

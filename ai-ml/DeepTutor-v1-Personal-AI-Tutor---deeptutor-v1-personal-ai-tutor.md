@@ -6,8 +6,6 @@ Personalized AI tutoring over your own documents, with quizzes and notes.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/deeptutor-v1-personal-ai-tutor?referralCode=20H68q)
-
 DeepTutor is an open-source (Apache-2.0) AI tutor from HKU's Data Intelligence Lab. Upload your own textbooks and notes, then learn from them: ask questions with citations, generate quizzes, follow guided learning paths and keep notebooks. This community template runs DeepTutor v1.6.15 on Railway behind one HTTPS URL with a protected login.
 
 DeepTutor ships as one container that runs a FastAPI backend and a Next.js web app under supervisord, with all settings, accounts, knowledge bases and notes in one data folder. Hosting it well means pinning the image, putting that folder on a volume, keeping login on because the app holds your provider keys, and configuring it through its JSON settings files, which the image reads instead of environment variables. This template writes those settings from Railway variables on every start: it creates the admin account from a generated password, connects Redis for turn coordination with two API workers, keeps the API on loopback behind the web app, and can pre-select your LLM and embedding provider.
@@ -40,7 +38,7 @@ DeepTutor ships as one container that runs a FastAPI backend and a Next.js web a
 | `EMBEDDING_DIMENSION` | DeepTutor | - | Optional. Vector size. Empty: 1536/3072 for OpenAI text-embedding-3-small/-large, otherwise the provider's default. |
 | `DEEPTUTOR_APT_PACKAGES` | DeepTutor | - | Optional Debian packages installed on every start, comma-separated (e.g. ffmpeg). |
 | `DEEPTUTOR_CORS_ORIGINS` | DeepTutor | - | Allowed browser origins for the API, comma-separated. Add your custom domain here if you attach one. |
-| `DEEPTUTOR_ADMIN_PASSWORD` | DeepTutor | (secret) | Admin password, generated at deploy (min. 12 characters). Login is always required; the public sign-up page stays closed. To rotate, change it here and redeploy. |
+| `DEEPTUTOR_ADMIN_PASSWORD` | DeepTutor | (secret) | Admin password, generated at deploy (min. 8 characters, 12+ recommended; otherwise the login stays locked). Login is always required; the public sign-up page stays closed. To rotate, change it here and redeploy. |
 | `DEEPTUTOR_ADMIN_USERNAME` | DeepTutor | (secret) | Username of the admin account (3-64 letters, digits, '.', '_' or '-', or an email). |
 | `DEEPTUTOR_ALLOW_CODE_EXEC` | DeepTutor | false | Keep false unless you need it. true lets admins' chats run model-written code (office-file skills, code answers) as a restricted subprocess inside this container, which can read the app's data and keys. Railway has no Docker sandbox. |
 | `DEEPTUTOR_REDIS_WAIT_SECONDS` | DeepTutor | 300 | How long the start script waits for Redis before starting with 1 in-memory worker instead. |

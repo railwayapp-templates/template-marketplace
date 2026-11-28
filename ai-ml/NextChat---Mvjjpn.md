@@ -25,6 +25,7 @@ NextChat is a stateless Next.js application — it proxies API requests to your 
 
 ## Configuration
 
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** AI/ML · **Languages:** TypeScript, SCSS, JavaScript, Rust, Shell, Dockerfile

@@ -38,6 +38,6 @@ This template deploys a two-service stack:
 
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Analytics · **Languages:** Python, Dockerfile, Shell
+**Category:** Analytics · **Languages:** TypeScript, Shell, Dockerfile, Python, JavaScript
 
 [View on Railway →](https://railway.com/deploy/clickhouse-ch-ui-1)

@@ -6,7 +6,7 @@ OpenTelemetry APM on ClickHouse: traces, logs, metrics, alerts.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/uptrace?utm_medium=integration&amp;utm_source=button&amp;utm_campaign=uptrace)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/uptrace?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=uptrace)
 
 [Uptrace](https://uptrace.dev/) is an open-source APM built on OpenTelemetry and ClickHouse. It ingests traces, logs, and metrics through the standard OTLP protocol, stores them in a column store built for the job, and gives you distributed tracing, a service graph, dashboards, and alerting behind one UI — no per-seat pricing and no data leaving your Railway project.
 
@@ -20,10 +20,10 @@ The whole configuration is one `config.yml` baked into a thin wrapper image, and
 
 | Service | Source | Type |
 |---------|--------|------|
-| clickhouse | [nomideusz/uptrace-railway](https://github.com/nomideusz/uptrace-railway) (root: /clickhouse) | Database |
-| uptrace | [nomideusz/uptrace-railway](https://github.com/nomideusz/uptrace-railway) (root: /uptrace) | Web service |
-| redis | [nomideusz/uptrace-railway](https://github.com/nomideusz/uptrace-railway) (root: /redis) | Worker |
-| postgres | [nomideusz/uptrace-railway](https://github.com/nomideusz/uptrace-railway) (root: /postgres) | Database |
+| clickhouse | [two-workspaces/uptrace](https://github.com/two-workspaces/uptrace) (root: /clickhouse) | Database |
+| uptrace | [two-workspaces/uptrace](https://github.com/two-workspaces/uptrace) (root: /uptrace) | Web service |
+| redis | [two-workspaces/uptrace](https://github.com/two-workspaces/uptrace) (root: /redis) | Worker |
+| postgres | [two-workspaces/uptrace](https://github.com/two-workspaces/uptrace) (root: /postgres) | Database |
 
 ## Environment variables
 

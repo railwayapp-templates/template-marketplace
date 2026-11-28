@@ -34,7 +34,7 @@ Hosting paperless-ngx involves running several cooperating services: the Django 
 | `PAPERLESS_DBHOST` | paperless-ngx | - | Hostname of the PostgreSQL database. |
 | `PAPERLESS_DBNAME` | paperless-ngx | - | Name of the PostgreSQL database Paperless uses. |
 | `PAPERLESS_DBPASS` | paperless-ngx | - | Password for the PostgreSQL database user. |
-| `PAPERLESS_DBPORT` | paperless-ngx | - | Port of the PostgreSQL database. |
+| `PAPERLESS_DBPORT` | paperless-ngx | 5432 | Port of the PostgreSQL database. |
 | `PAPERLESS_DBUSER` | paperless-ngx | - | Username for connecting to PostgreSQL. |
 | `PAPERLESS_DATA_DIR` | paperless-ngx | /data/data | Directory for internal data such as the search index and classifier model. Should be on a persistent volume. |
 | `PAPERLESS_DBENGINE` | paperless-ngx | postgresql | Database engine to use. |
@@ -42,7 +42,6 @@ Hosting paperless-ngx involves running several cooperating services: the Django 
 | `PAPERLESS_MEDIA_ROOT` | paperless-ngx | /data/media | Directory where original documents, archived PDFs and thumbnails are stored. Should be on a persistent volume. |
 | `PAPERLESS_SECRET_KEY` | paperless-ngx | (secret) | Secret key used to sign sessions and tokens. Generated automatically. |
 | `PAPERLESS_TIKA_ENABLED` | paperless-ngx | true | Enables Tika and Gotenberg so Office documents and emails can be parsed and converted. |
-| `PAPERLESS_ALLOWED_HOSTS` | paperless-ngx | - | Comma-separated list of hostnames Paperless will accept requests for. |
 | `PAPERLESS_TIKA_ENDPOINT` | paperless-ngx | - | URL of the Apache Tika server used to extract text from Office files and emails. |
 | `PAPERLESS_ADMIN_PASSWORD` | paperless-ngx | (secret) | Super admin password |
 | `PAPERLESS_CONSUMPTION_DIR` | paperless-ngx | /data/consume | Folder Paperless watches for new documents to import automatically. |

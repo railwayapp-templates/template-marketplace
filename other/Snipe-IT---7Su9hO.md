@@ -16,6 +16,13 @@ A free open source IT asset/license management system
 
 This is a FOSS project for asset management in IT Operations. Knowing who has which laptop, when it was purchased in order to depreciate it correctly, handling software licenses, etc.
 
+### Common Use Cases
+- Hardware asset tracking
+- Software licensing/seat management
+- Consumables inventory
+- Accessories inventory
+- Compliance, auditing, and lifecycle history
+
 ### General Features
 
 - Mobile-friendly for asset updates on the go

@@ -1,6 +1,6 @@
 # Deploy Linux Desktop | Ubuntu XFCE in the Cloud on Railway
 
-Ubuntu XFCE desktop streamed to your browser. Password-gated, persistent.
+Ubuntu XFCE (the Xubuntu desktop) in your browser. Password-gated.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/linux-desktop)
 
@@ -16,7 +16,7 @@ The service streams a GPU-less XFCE desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop | [two-workspaces/webtop](https://github.com/two-workspaces/webtop) | Web service |
+| linux-desktop | `ghcr.io/two-workspaces/webtop:5c89a2b` | Web service |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ The service streams a GPU-less XFCE desktop over WebSockets with the linuxserver
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/linux-desktop)

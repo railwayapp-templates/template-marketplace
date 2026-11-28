@@ -48,10 +48,10 @@ Typical cost: **~$5–15/month** on Railway for NocoBase and Postgres. Retool, A
 | `INIT_LANG` | Nocobase | en-US | - |
 | `DB_DIALECT` | Nocobase | postgres | - |
 | `DB_PASSWORD` | Nocobase | (secret) | - |
-| `INIT_ROOT_EMAIL` | Nocobase | - | Create Admin email (first boot) |
+| `INIT_ROOT_EMAIL` | Nocobase | - | Email of the root admin, created on the first start. |
 | `INIT_ROOT_NICKNAME` | Nocobase | Super Admin | - |
-| `INIT_ROOT_PASSWORD` | Nocobase | (secret) | Create Admin password (first boot) |
-| `INIT_ROOT_USERNAME` | Nocobase | (secret) | Create Admin username |
+| `INIT_ROOT_PASSWORD` | Nocobase | (secret) | Password of the root admin. Only read on the first start. |
+| `INIT_ROOT_USERNAME` | Nocobase | (secret) | Username of the root admin. |
 
 ## Configuration
 

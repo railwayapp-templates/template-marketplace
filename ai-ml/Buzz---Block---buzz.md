@@ -29,11 +29,11 @@ second bill.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.2.1` | Database |
-| buzz | `ghcr.io/hmseeb/buzz-railway:latest` | Web service |
+| Redis | `redis:8.10.3` | Database |
+| buzz | `ghcr.io/hmseeb/buzz-railway:0.3.0-r1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| hmseeb/buzz-railway:latest | `ghcr.io/hmseeb/buzz-railway:latest` | Worker |
-| MinIO | `ghcr.io/hmseeb/buzz-railway-minio:latest` | Database |
+| Pairing | `ghcr.io/hmseeb/buzz-railway:0.3.0-r1` | Web service |
+| MinIO | `ghcr.io/hmseeb/buzz-railway-minio:RELEASE.2026-11-12T00-00-00Z-r1` | Database |
 
 ## Environment variables
 
@@ -50,7 +50,7 @@ second bill.
 | `POSTGRES_DB` | Postgres | railway | - |
 | `POSTGRES_USER` | Postgres | (secret) | - |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | - |
-| `PORT` | hmseeb/buzz-railway:latest | 5000 | - |
+| `PORT` | Pairing | 5000 | - |
 | `PORT` | MinIO | 9000 | - |
 | `MINIO_ROOT_PASSWORD` | MinIO | (secret) | - |
 
@@ -58,6 +58,7 @@ second bill.
 
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **Volume:** `/data`
+- **Healthcheck:** `/_readiness`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/var/lib/postgresql/data`
 - **Start command:** `buzz-pair-relay`

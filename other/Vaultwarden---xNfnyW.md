@@ -18,15 +18,17 @@ Vaultwarden implements the full Bitwarden Server API as a single Rust binary ser
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `PORT` | 8000 |
-| `ADMIN_TOKEN` | (secret) |
-| `ROCKET_PORT` | 8000 |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 8000 | Port Railway routes traffic and healthchecks to. |
+| `DOMAIN` | - | Public URL of the vault; must match the address in your browser. |
+| `ADMIN_TOKEN` | (secret) | Token for the /admin panel, generated at deploy. Clear it to disable the admin panel. |
+| `ROCKET_PORT` | 8000 | Port Vaultwarden listens on; keep it equal to PORT. |
 
 ## Configuration
 
 - **Start command:** `./start.sh`
+- **Healthcheck:** `/alive`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 

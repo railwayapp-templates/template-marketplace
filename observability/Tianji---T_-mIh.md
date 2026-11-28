@@ -35,7 +35,6 @@ Traditional monitoring setups often require juggling multiple specialized tools:
 
 ## Configuration
 
-- **Start command:** `/bin/sh -c "echo 'Waiting for database...'; while ! nc -z ${PGHOST_PRIVATE} ${PGPORT_PRIVATE}; do sleep 1; done; pnpm start:docker:db && pnpm start"`
 - **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`

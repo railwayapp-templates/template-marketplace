@@ -44,15 +44,15 @@ Typical cost: **~$10/month** on Railway for the three services, scaling with how
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | Linkwarden | 3000 | HTTP server port |
-| `MEILI_HOST` | Linkwarden | - | Meilisearch internal URL |
-| `DATABASE_URL` | Linkwarden | - | PostgreSQL connection string |
-| `NEXTAUTH_URL` | Linkwarden | - | Auth callback URL |
-| `STORAGE_FOLDER` | Linkwarden | data | Archive storage directory |
-| `NEXTAUTH_SECRET` | Linkwarden | (secret) | JWT session signing secret |
-| `MEILI_MASTER_KEY` | Linkwarden | - | Meilisearch auth key |
-| `NEXT_PUBLIC_CREDENTIALS_ENABLED` | Linkwarden | (secret) | Enable password auth |
-| `NEXT_PUBLIC_DISABLE_REGISTRATION` | Linkwarden | false | Allow new signups |
+| `PORT` | Linkwarden | 3000 | Port Linkwarden listens on inside the container; the Railway domain points here. Leave it at 3000. |
+| `MEILI_HOST` | Linkwarden | - | Private address of the Meilisearch service, filled in automatically. |
+| `DATABASE_URL` | Linkwarden | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `NEXTAUTH_URL` | Linkwarden | - | Public HTTPS address of Linkwarden, built from the Railway domain. Change it if you add a custom domain. |
+| `STORAGE_FOLDER` | Linkwarden | data | Folder on the volume where saved page archives, screenshots and PDFs are kept. |
+| `NEXTAUTH_SECRET` | Linkwarden | (secret) | Random secret generated at deploy for Linkwarden. Keep it private and don't change it once in use. |
+| `MEILI_MASTER_KEY` | Linkwarden | - | Shared with the Meilisearch service so both use the same value; filled in automatically. |
+| `NEXT_PUBLIC_CREDENTIALS_ENABLED` | Linkwarden | (secret) | Allows signing in with a username and password. |
+| `NEXT_PUBLIC_DISABLE_REGISTRATION` | Linkwarden | false | Set to true after creating your account to stop new sign-ups. |
 
 ## Configuration
 

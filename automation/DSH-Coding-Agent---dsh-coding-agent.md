@@ -18,7 +18,7 @@ The result is a single container with a volume, an agent that keeps its sessions
 
 | Service | Source | Type |
 |---------|--------|------|
-| dsh | `ghcr.io/hmseeb/deepseek-harness-railway:0.1.0-rc.7-r8` | Web service |
+| dsh | `ghcr.io/hmseeb/deepseek-harness-railway:0.2.3-alpha.2-r1` | Web service |
 
 ## Environment variables
 

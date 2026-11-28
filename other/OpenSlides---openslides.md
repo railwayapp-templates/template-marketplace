@@ -6,7 +6,7 @@ Digital meeting, agenda, motion, election, and presentation platform
 
 ## About
 
-OpenSlides is a web platform for organizing meetings, agendas, motions, elections, participants, and projected content. This template deploys stable 4.3.5 using the complete official service architecture, a generated superadmin account, private PostgreSQL and Redis, and durable database storage.
+OpenSlides is a web platform for organizing meetings, agendas, motions, elections, participants, and projected content. This template deploys stable 4.3.6 using the complete official service architecture, a generated superadmin account, private PostgreSQL and Redis, and durable database storage.
 
 Sign in as `superadmin` with `SUPERADMIN_PASSWORD` from the `backend-manage` service.
 
@@ -17,11 +17,11 @@ Sign in as `superadmin` with `SUPERADMIN_PASSWORD` from the `backend-manage` ser
 | projector | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: projector) | Worker |
 | backendAction | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: backend) | Worker |
 | proxy | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) | Web service |
-| client | `ghcr.io/openslides/openslides/openslides-client:4.3.5@sha256:38ea55d8b3958b82aa76a33f9e879c2211a65c0961015eff17160833eb46f4c1` | Worker |
+| client | `ghcr.io/openslides/openslides/openslides-client:4.3.6@sha256:1e9017e3a57c7e47f0577e19cf3ecd5290aeed8da20413ddfc692fef35aadccf` | Worker |
 | icc | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: icc) | Worker |
 | auth | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: auth) | Worker |
 | vote | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: vote) | Worker |
-| redis | `redis:8.4.7-alpine@sha256:0514fa59e3d84e2f3be66731c5401fc2a85b8ea71b49c0116c850f6a558076f4` | Database |
+| redis | `redis:8.10.2-alpine@sha256:0bf6577d7774e592b29d093e3ac9390eb91e13d72c21e506afce736de5e0eeb0` | Database |
 | backendPresenter | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: backend) | Worker |
 | autoupdate | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: autoupdate) | Worker |
 | search | [monotykamary/railway-template-openslides](https://github.com/monotykamary/railway-template-openslides) (root: search) | Worker |

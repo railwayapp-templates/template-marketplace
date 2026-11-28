@@ -33,7 +33,7 @@ The RCON port lets you run admin commands from any RCON client (e.g.
 | Service | Source | Type |
 |---------|--------|------|
 | factorio | [INAPP-Mobile/factorio](https://github.com/INAPP-Mobile/factorio) | Web service |
-| playit | `ghcr.io/playit-cloud/playit-agent:1.0.8` | Worker |
+| playit | `ghcr.io/playit-cloud/playit-agent:1.0.8@sha256:2c69d171b12ea907a1bf1f3fcf06d75de4458c3a3792022fe95375ed922e0bf1` | Worker |
 
 ## Environment variables
 

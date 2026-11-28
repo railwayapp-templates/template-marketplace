@@ -30,19 +30,19 @@ Typical cost: **~$5/month** on Railway for light interactive use, scaling with t
 
 | Service | Source | Type |
 |---------|--------|------|
-| ParrotOS Core Edition (Web Terminal) | [decoge/parrotos-core-edition-webterminal-railway](https://github.com/decoge/parrotos-core-edition-webterminal-railway) | Database |
+| ParrotOS Core Edition (Web Terminal) | [sahilrupani/railway-parrotos-terminal](https://github.com/sahilrupani/railway-parrotos-terminal) | Database |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `PASSWORD` | (secret) | Choose a Password for ttyd web terminal basic authentication. |
-| `USERNAME` | (secret) | Choose a Username for ttyd web terminal basic authentication. |
+| `PASSWORD` | (secret) | Password for the browser terminal. Required; the terminal won't start without it. |
+| `USERNAME` | (secret) | Username for the browser terminal. Required. |
 
 ## Configuration
 
 - **Volume:** `/work`
 
-**Category:** Other · **Languages:** Dockerfile
+**Category:** Other · **Languages:** Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/parrotos-core-web-terminal)

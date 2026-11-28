@@ -37,7 +37,7 @@ Template source and companion storage image: https://github.com/hmseeb/safebucke
 
 | Service | Source | Type |
 |---------|--------|------|
-| MinIO | `ghcr.io/hmseeb/safebucket-railway-minio:latest` | Database |
+| MinIO | `ghcr.io/hmseeb/safebucket-railway-minio:RELEASE.2026-11-12T00-00-00Z-r1` | Database |
 | Safebucket | `ghcr.io/safebucket/safebucket:latest` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 

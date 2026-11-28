@@ -1,6 +1,6 @@
 # Deploy Chatwoot Community on Railway
 
-The modern customer support tool for your business
+The modern customer support tool for your business. Not for the Free plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/chatwoot-community)
 

@@ -14,18 +14,19 @@ Hosting Nginx Proxy Manager means running a persistent web server that manages p
 
 | Service | Source | Type |
 |---------|--------|------|
-| nginx-proxy-manager | `jlesage/nginx-proxy-manager` | Web service |
+| nginx-proxy-manager | `jlesage/nginx-proxy-manager:latest` | Web service |
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `PORT` | 8181 |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 8181 | Port of the Nginx Proxy Manager web UI; Railway routes traffic and healthchecks to it. |
 
 ## Configuration
 
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
-- **Volume:** `/docker/appdata/nginx-proxy-manager`
+- **Volume:** `/config`
 
 **Category:** Other
 

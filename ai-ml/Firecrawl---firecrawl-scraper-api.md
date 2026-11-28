@@ -1,6 +1,6 @@
 # Deploy Firecrawl on Railway
 
-Host Firecrawl [Oct'26] — scrape & crawl any site to clean Markdown
+Host Firecrawl [Nov'26] — scrape & crawl any site to clean Markdown
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/firecrawl-scraper-api)
 
@@ -54,7 +54,7 @@ Typical cost: **~$15–25/month** on Railway across the five services, more if y
 | `HOST` | Firecrawl API | 0.0.0.0 | - |
 | `PORT` | Firecrawl API | 3002 | - |
 | `LOGGING_LEVEL` | Firecrawl API | INFO | - |
-| `OPENAI_API_KEY` | Firecrawl API | (secret) | OpenAI API authentication key |
+| `OPENAI_API_KEY` | Firecrawl API | (secret) | Optional: OpenAI key for AI extraction features. Basic scraping works without it. |
 | `NUM_WORKERS_PER_QUEUE` | Firecrawl API | 8 | - |
 | `USE_DB_AUTHENTICATION` | Firecrawl API | false | - |
 

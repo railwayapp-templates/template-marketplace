@@ -36,7 +36,7 @@ _\*At this stage, accounts seem largely redundant; projects and files are stored
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
-| OpenCut | `ghcr.io/reesmorris/opencut:latest` | Web service |
+| OpenCut | `ghcr.io/reesmorris/opencut-classic-docker:latest` | Web service |
 | Redis | `redis:7-alpine` | Database |
 | Serverless Redis HTTP | `hiett/serverless-redis-http:latest` | Database |
 
@@ -51,10 +51,14 @@ _\*At this stage, accounts seem largely redundant; projects and files are stored
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
 | `PORT` | OpenCut | 8080 | The port the app runs on |
 | `DATABASE_URL` | OpenCut | - | Postgres connection string |
-| `BETTER_AUTH_URL` | OpenCut | - | Base URL of the app |
+| `FREESOUND_API_KEY` | OpenCut | (secret) | Freesound API key (sound library); any value works if unused |
 | `BETTER_AUTH_SECRET` | OpenCut | (secret) | Random value used by the library for encryption and generating hashes |
+| `FREESOUND_CLIENT_ID` | OpenCut | unused | Freesound client ID (sound library); any value works if unused |
+| `MARBLE_WORKSPACE_KEY` | OpenCut | unused | Marble CMS workspace key (blog); any value works if unused |
+| `NEXT_PUBLIC_SITE_URL` | OpenCut | - | Base URL of the app |
 | `UPSTASH_REDIS_REST_URL` | OpenCut | - | The URL of the Serverless Redis HTTP endpoint |
 | `UPSTASH_REDIS_REST_TOKEN` | OpenCut | (secret) | The same token used by Serverless Redis HTTP |
+| `NEXT_PUBLIC_MARBLE_API_URL` | OpenCut | https://api.marblecms.com | Marble CMS API URL (blog) |
 | `REDISHOST` | Redis | - | Railway Private Domain Name. |
 | `REDISPORT` | Redis | 6379 | Port to connect to Redis. |
 | `REDISUSER` | Redis | default | Default user to connect to Redis. |
@@ -77,7 +81,7 @@ _\*At this stage, accounts seem largely redundant; projects and files are stored
 - **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 6379
-- **Volume:** `/bitnami`
+- **Volume:** `/data`
 
 **Category:** Other
 

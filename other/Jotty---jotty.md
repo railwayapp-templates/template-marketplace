@@ -8,13 +8,13 @@ Self-hosted checklists and markdown notes with encryption and SSO
 
 Jotty (jotty.page) is a lightweight, self-hosted app for personal checklists and markdown notes. It stores everything as plain files on your own disk, supports kanban checklists, note encryption, sharing, MFA, OIDC single sign-on and a REST API, and installs as a PWA on phones.
 
-Jotty is a single Next.js service that keeps all data as JSON and markdown files under one directory. This template runs the official `ghcr.io/fccview/jotty:1.27.0` image with a persistent Railway volume mounted at `/app/data`, a health check on `/api/health`, and the HTTPS session mode already wired to your Railway domain. There is no database to provision. Deploy, open the URL, create the admin account, start writing.
+Jotty is a single Next.js service that keeps all data as JSON and markdown files under one directory. This template runs the official `ghcr.io/fccview/jotty:latest` image (the newest stable release; redeploy to pick up new versions) with a persistent Railway volume mounted at `/app/data`, a health check on `/api/health`, and the HTTPS session mode already wired to your Railway domain. There is no database to provision. Deploy, open the URL, create the admin account, start writing.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| jotty | `ghcr.io/fccview/jotty:1.27.0` | Web service |
+| jotty | `ghcr.io/fccview/jotty:latest` | Web service |
 
 ## Environment variables
 

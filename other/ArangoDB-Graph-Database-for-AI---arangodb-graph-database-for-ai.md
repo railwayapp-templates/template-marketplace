@@ -14,7 +14,7 @@ Hosting ArangoDB on Railway provides a scalable, multi-model database solution p
 
 | Service | Source | Type |
 |---------|--------|------|
-| arangodb | `arangodb@sha256:4bc086d5050ca7ea11c6d00a36d8b910c838bb54ad553f8c1b715769d3499bcf` | Web service |
+| arangodb | `arangodb@sha256:ef66017c84c3100f83bccc6bcba542573ec17ecb0034592fcdda57ec808f7c76` | Web service |
 
 ## Environment variables
 

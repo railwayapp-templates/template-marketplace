@@ -16,7 +16,7 @@ The image also validates the Railway volume location, prevents two PostgreSQL pr
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `ghcr.io/ncontiero/postgres-ssl:18.6` | Database |
+| Postgres | `ghcr.io/ncontiero/postgres-ssl:19.0` | Database |
 
 ## Environment variables
 

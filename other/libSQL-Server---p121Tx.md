@@ -46,7 +46,7 @@ libSQL comes with a server mode, libsql-server, and because of other powerful na
 
 | Service | Source | Type |
 |---------|--------|------|
-| libSQL | `ghcr.io/tursodatabase/libsql-server:latest` | Web service |
+| libSQL | `ghcr.io/tursodatabase/libsql-server:latest` | Database |
 
 ## Environment variables
 
@@ -64,7 +64,6 @@ libSQL comes with a server mode, libsql-server, and because of other powerful na
 ## Configuration
 
 - **Healthcheck:** `/health`
-- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/var/lib/sqld`
 
 **Category:** Other

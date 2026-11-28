@@ -46,9 +46,9 @@ Typical cost: **~$5/month** on Railway's Hobby plan for the container, plus Open
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `OPENAI_API_KEY` | (secret) | Your OpenAI API key |
-| `CHATGPT_TRIGGER_KEYWORD` | - | [Optional] Your keyword to trigger auto-reply |
-| `OPENAI_ORGANIZATION_KEY` | - | [Optional] Your OpenAI Organization Key |
+| `OPENAI_API_KEY` | (secret) | Your OpenAI key, used to write the bot's replies. |
+| `CHATGPT_TRIGGER_KEYWORD` | - | Optional: the bot only answers messages that start with this word. |
+| `OPENAI_ORGANIZATION_KEY` | - | Optional: OpenAI organization ID to bill requests to. |
 
 **Category:** Bots · **Languages:** TypeScript, Dockerfile
 

@@ -49,7 +49,7 @@ The worker has no persistent application storage. Add a database deliberately if
 
 ## Configuration
 
-- **Healthcheck:** `/health`
+- **Healthcheck:** `/live`
 
 **Category:** Bots · **Languages:** JavaScript, Dockerfile
 

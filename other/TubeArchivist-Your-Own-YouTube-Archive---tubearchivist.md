@@ -6,7 +6,7 @@ Self-hosted YouTube archive: subscribe, download, search, stream ad-free.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/tubearchivist?utm_medium=integration&utm_source=button&utm_campaign=tubearchivist)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/tubearchivist?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=tubearchivist)
 
 [TubeArchivist](https://www.tubearchivist.com/) is a self-hosted YouTube media server — subscribe to channels, download videos with yt-dlp, index everything with full-text search, and watch ad-free in a clean web player with continue-watching progress. Your archive survives deleted videos, terminated channels, and region blocks.
 
@@ -18,9 +18,9 @@ This template deploys the full three-service stack: the TubeArchivist app, an El
 
 | Service | Source | Type |
 |---------|--------|------|
-| tubearchivist | [nomideusz/tubearchivist-railway](https://github.com/nomideusz/tubearchivist-railway) (root: ta) | Web service |
+| tubearchivist | [two-workspaces/tubearchivist](https://github.com/two-workspaces/tubearchivist) (root: ta) | Web service |
 | archivist-redis | `redis:7` | Database |
-| archivist-es | [nomideusz/tubearchivist-railway](https://github.com/nomideusz/tubearchivist-railway) (root: es) | Database |
+| archivist-es | [two-workspaces/tubearchivist](https://github.com/two-workspaces/tubearchivist) (root: es) | Database |
 
 ## Environment variables
 

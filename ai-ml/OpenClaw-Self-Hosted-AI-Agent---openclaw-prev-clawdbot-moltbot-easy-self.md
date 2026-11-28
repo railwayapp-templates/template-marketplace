@@ -44,14 +44,14 @@ you an autonomous AI agent at a fraction of the cost with full data ownership.
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `PORT` | 8080 | - |
-| `ENABLE_WEB_TUI` | false | Enable / Disable web based TUI |
-| `SETUP_PASSWORD` | (secret) | Password for the setup (no username required) |
-| `OPENCLAW_STATE_DIR` | /data/.openclaw | - |
-| `INTERNAL_GATEWAY_HOST` | 127.0.0.1 | - |
-| `INTERNAL_GATEWAY_PORT` | 18789 | - |
-| `OPENCLAW_GATEWAY_TOKEN` | (secret) | Token for the gateway. Set it to something secure (you need to paste this on the UI on first run) |
-| `OPENCLAW_WORKSPACE_DIR` | /data/workspace | - |
+| `PORT` | 8080 | Port the OpenClaw web app listens on; Railway's domain routes here. Leave it at 8080. |
+| `ENABLE_WEB_TUI` | false | Set to true to turn on the browser terminal at /tui. It stays off by default for safety. |
+| `SETUP_PASSWORD` | (secret) | Your own strong password for the /setup wizard and dashboard. There is no username. |
+| `OPENCLAW_STATE_DIR` | /data/.openclaw | Where OpenClaw keeps its config, credentials and chat history, on the /data volume. |
+| `INTERNAL_GATEWAY_HOST` | 127.0.0.1 | Address of OpenClaw's gateway inside the container. Leave it at 127.0.0.1. |
+| `INTERNAL_GATEWAY_PORT` | 18789 | Port of OpenClaw's gateway inside the container. Leave it at 18789. |
+| `OPENCLAW_GATEWAY_TOKEN` | (secret) | Generated secret that lets the web app talk to OpenClaw's internal gateway. Keep it private and don't change it. |
+| `OPENCLAW_WORKSPACE_DIR` | /data/workspace | Folder for the agent's workspace files, on the /data volume so they survive redeploys. |
 
 ## Configuration
 

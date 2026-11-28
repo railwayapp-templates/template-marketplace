@@ -16,7 +16,7 @@ Obsidian is the local-first Markdown knowledge base with graph view, plugins and
 
 | Service | Source | Type |
 |---------|--------|------|
-| obsidian | [two-workspaces/obsidian](https://github.com/two-workspaces/obsidian) | Web service |
+| obsidian | `ghcr.io/two-workspaces/obsidian:229721c` | Web service |
 
 ## Environment variables
 
@@ -33,6 +33,6 @@ Obsidian is the local-first Markdown knowledge base with graph view, plugins and
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/obsidian)

@@ -6,7 +6,7 @@ Long-term memory and handoffs for Claude Code, Codex, OpenCode over MCP
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/ai-memory-server?referralCode=sLjDXb&amp;utm_medium=integration&amp;utm_source=button&amp;utm_campaign=ai-memory-server)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/ai-memory-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=ai-memory-server)
 
 [ai-memory](https://github.com/akitaonrails/ai-memory) is a long-term memory server for coding agents. Claude Code, Codex, OpenCode, Gemini CLI, Cursor and others send their sessions to it over MCP and lifecycle hooks. The next session, on any machine and with any agent, starts with a handoff of where you left off and can search everything you did before. It's one Rust binary with SQLite full-text search and a git-versioned markdown wiki.
 

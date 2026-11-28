@@ -1,14 +1,16 @@
 # Deploy VPN border0 on Railway
 
-Deploy and Host overflowing-caring with Railway
+Zero-trust Border0 tunnel: SSO access to private services. [Oct '26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/overflowing-caring)
 
 ## About
 
-The border0 railway template is a streamlined deployment package designed to integrate Border0’s zero-trust networking capabilities directly into the Railway ecosystem. It allows developers to securely expose private services—such as databases or internal web apps—using identity-aware tunnels, effectively replacing traditional VPNs with a modern, cloud-native access layer.
+This template deploys a Border0 connector that gives your team identity-aware, zero-trust access to private services — databases, admin panels, internal tools — without a VPN, without open ports, and with SSO (Google, GitHub, Microsoft) and policies on every connection.
 
-Hosting the border0 railway template involves running a lightweight connector as a Railway service that communicates with the Border0 Global Edge. When deployed, this template manages the lifecycle of secure "sockets," which act as encrypted entry points to your infrastructure. The process is primarily configuration-driven; once you provide your Border0 credentials, Railway handles the container orchestration while Border0 manages identity verification (SSO) and policy enforcement. This setup ensures that your backend services remain private and unreachable via the public internet, only becoming visible to authenticated users through the secure Border0 tunnel.
+Border0 replaces traditional VPN access with per-service tunnels governed by identity. The connector runs as a lightweight Railway service, registers with your Border0 organization using a connector token, and maintains encrypted sockets through the Border0 Global Edge. Authorized users reach your private services through those sockets; everyone else sees nothing. All access is authenticated, authorized by policy, and logged.
+
+On Railway, the connector coexists with the services it protects: point a socket at any private-network service in the same project and it becomes reachable — for the right people only — without a public domain.
 
 ## What gets deployed
 

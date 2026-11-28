@@ -56,6 +56,7 @@ visite https://app.teable.io/setting/license-plan to subscribe to the License
 | `USERNAME` | Console | (secret) | - |
 | `CONSOLE_VERSION` | Console | v1.7.4 | - |
 | `PORT` | Teable | 3000 | - |
+| `SECRET_KEY` | Teable | (secret) | Root secret for signing login sessions/JWTs and encrypting stored credentials. Randomly generated per deployment; keep it stable, since changing it signs everyone out and makes saved AI provider keys unreadable. |
 | `BACKEND_CACHE_PROVIDER` | Teable | redis | - |
 | `BACKEND_STORAGE_PROVIDER` | Teable | minio | - |
 | `NEXT_ENV_IMAGES_ALL_REMOTE` | Teable | true | - |

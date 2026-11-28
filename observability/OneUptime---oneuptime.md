@@ -1,6 +1,6 @@
 # Deploy OneUptime on Railway
 
-Open-source monitoring, observability, incidents, and status pages
+Open-source monitoring, incidents and status pages. Needs Hobby plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/oneuptime)
 

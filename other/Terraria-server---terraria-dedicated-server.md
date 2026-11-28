@@ -6,7 +6,7 @@ Self-host a persistent terraria TShock server using Docker Image
 
 ## About
 
-Persistent TShock multiplayer server for Terraria PC 1.4.5.8, with a public TCP proxy.
+For a persistent Terraria PC multiplayer server on Railway, use [this TShock template](https://railway.com/deploy/terraria-dedicated-server). It pins TShock 6.2.1 for Terraria PC 1.4.5.8, starts without interactive setup and stores the world on a volume. Players connect using Railway's public TCP proxy hostname and external port, not the internal port 7777. Match the client version to the server; this is a game server, not a browser-playable Terraria client.
 
 This server pins TShock 6.2.1 for **Terraria PC 1.4.5.8**. Clients must use the
 matching game version. The container runs without interactive setup or a TTY.

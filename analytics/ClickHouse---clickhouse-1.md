@@ -1,36 +1,41 @@
 # Deploy ClickHouse on Railway
 
-Deploy ClickHouse OLAP database with one click - version-agnostic & secure
+ClickHouse OLAP database on tested LTS with persistent volume and auth
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/clickhouse-1)
 
 ## About
 
-ClickHouse is an open-source column-oriented database for real-time analytics, processing billions of rows per second with 100-1000x faster query performance than traditional databases for analytical workloads.
+ClickHouse is an open-source column-oriented database for real-time analytics. It runs analytical queries over billions of rows in seconds, compresses data 5–10x, and speaks SQL over a simple HTTP interface, so almost any language or BI tool can use it.
 
-Hosting ClickHouse requires server configuration, dependency management, networking setup, and security hardening. This template eliminates that complexity with a pre-configured deployment using official Docker images. Set a password, choose any ClickHouse version, and deploy instantly—no Docker expertise or infrastructure management required.
+This template runs the official ClickHouse server image on Railway (LTS release 26.8, prebuilt, no build step), with a persistent volume for your data. User, password and database are created on first start, and the template exposes ready-made connection URLs for other services in your project and for clients outside Railway. ClickHouse's high-volume internal log tables are switched off and the useful ones are kept for 7 days, so the volume holds your data, not diagnostics. A `/ping` healthcheck and restart-on-failure policy keep the service available.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| ClickHouse | [nick0lay/ClickHouse](https://github.com/nick0lay/ClickHouse) | Web service |
+| ClickHouse | `clickhouse/clickhouse-server:26.8` | Database |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `CLICKHOUSE_DB` | - | Database to create on startup |
+| `PORT` | 8123 | - |
+| `CLICKHOUSE_DB` | railway | Database to create on startup |
+| `CLICKHOUSE_URL` | - | Connection URL for other services in the project (private network) |
 | `CLICKHOUSE_USER` | (secret) | User name to create (replaces 'default' user) |
 | `CLICKHOUSE_PASSWORD` | (secret) | User password |
-| `CLICKHOUSE_IMAGE_TAG` | - | ClickHouse Docker image tag to deploy. Check available images https://hub.docker.com/r/clickhouse/clickhouse-server |
+| `CLICKHOUSE_PUBLIC_URL` | - | Connection URL from outside Railway (public domain, HTTPS) |
 | `CLICKHOUSE_SKIP_USER_SETUP` | 0 | Skip all user configuration. WARNING: Makes default user accessible without password |
 | `CLICKHOUSE_ACCESS_MANAGEMENT` | 0 | Grant user access management privileges |
 
 ## Configuration
 
+- **Start command:** `/bin/sh -c 'if [ -n "$RAILWAY_CH_SYSTEM_LOGS_XML" ]; then printf "%s" "$RAILWAY_CH_SYSTEM_LOGS_XML" > /etc/clickhouse-server/config.d/railway-system-logs.xml; fi; exec /entrypoint.sh'`
+- **Healthcheck:** `/ping`
 - **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/var/lib/clickhouse`
 
-**Category:** Analytics · **Languages:** C++, Assembly, Python, Shell, C, Jinja, CMake, HTML, JavaScript, Clojure, Dockerfile, ANTLR, Rust, Java, C#, Perl, Cap'n Proto, Go, PLpgSQL, GAP, PHP, Roff, CSS, Vim Script, DIGITAL Command Language
+**Category:** Analytics
 
 [View on Railway →](https://railway.com/deploy/clickhouse-1)

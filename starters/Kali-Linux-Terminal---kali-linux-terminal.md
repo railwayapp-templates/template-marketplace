@@ -18,17 +18,18 @@ Hosting Kali Linux Terminal on Railway means running a **Kali Linux Rolling cont
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `PORT` | 7681 |
-| `PASSWORD` | (secret) |
-| `USERNAME` | (secret) |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 7681 | - |
+| `PASSWORD` | (secret) | Password for the web terminal, generated once at deploy. Find it under this service’s Variables tab after deploying. |
+| `USERNAME` | (secret) | Username for the web terminal login. Change it if you prefer something other than root. |
+| `INSTALL_CLAUDE_CODE` | false | Set to true to install Claude Code into the terminal on first boot. Off by default; it needs a Claude Pro/Max/Team account or a funded ANTHROPIC_API_KEY. |
 
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/root`
 
-**Category:** Starters · **Languages:** Dockerfile
+**Category:** Starters · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/kali-linux-terminal)

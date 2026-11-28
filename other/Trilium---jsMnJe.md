@@ -1,6 +1,6 @@
 # Deploy Trilium on Railway
 
-Build your personal knowledge base with Trilium Notes.
+[2026-11-04] TriliumNext v0.106. BREAKING: old data see README.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/jsMnJe)
 
@@ -9,11 +9,13 @@ Build your personal knowledge base with Trilium Notes.
 This template deploys a Trilium docker image and mounts the required volume for it to run properly.
 It listens by default on port 8080 and should be accessible instantly (after deployment) without further configuration, just set up a password using it's web interface and you should be golden.
 
+This template deploys everything needed to run Trilium on Railway.
+
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Trilium | `zadam/trilium` | Web service |
+| Trilium | `triliumnext/trilium:v0.106.1` | Web service |
 
 ## Environment variables
 

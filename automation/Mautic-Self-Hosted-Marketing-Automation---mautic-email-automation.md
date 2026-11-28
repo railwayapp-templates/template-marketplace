@@ -46,9 +46,9 @@ Typical cost: **~$10–15/month** on Railway for the three services. Mautic is G
 | `TRUSTED_PROXIES` | Mautic | 0.0.0.0/0 | - |
 | `MAUTIC_SECRET_KEY` | Mautic | (secret) | - |
 | `DOCKER_MAUTIC_ROLE` | Mautic | mautic_web | - |
-| `MAUTIC_ADMIN_EMAIL` | Mautic | - | Create Initial admin email |
+| `MAUTIC_ADMIN_EMAIL` | Mautic | - | Email of the first Mautic admin, created on install. |
 | `MAUTIC_DB_PASSWORD` | Mautic | (secret) | - |
-| `MAUTIC_ADMIN_PASSWORD` | Mautic | (secret) | Create Initial admin password |
+| `MAUTIC_ADMIN_PASSWORD` | Mautic | (secret) | Password of the first Mautic admin. |
 | `MAUTIC_TRUSTED_PROXIES` | Mautic | ["0.0.0.0/0"] | - |
 | `PHP_INI_VALUE_MEMORY_LIMIT` | Mautic | 512M | - |
 | `DOCKER_MAUTIC_LOAD_TEST_DATA` | Mautic | false | - |

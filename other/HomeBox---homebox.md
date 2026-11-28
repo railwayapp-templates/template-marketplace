@@ -1,47 +1,35 @@
 # Deploy HomeBox on Railway
 
-Home inventory and asset tracking with durable records and uploads.
+Self-hosted home inventory: items, locations, warranties and QR labels
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/homebox)
 
 ## About
 
-This template runs the official HomeBox 0.26.2 container on port `7745` and
-publishes only its web interface through Railway HTTPS. HomeBox stores its
-SQLite database and attachments on one persistent volume mounted at `/data`.
-Railway generates the required API-key pepper, supplies safe application
-defaults, and leaves no manual deployment inputs. The service uses `/` for
-Railway liveness and exposes `/api/v1/status` for an application-level probe.
-Back up `/data` before upgrading, especially when moving from a pre-0.26
-release because 0.26 introduced a substantial database and entity-model
-migration.
+HomeBox is an open-source home inventory app. It keeps track of your belongings: where each item is stored, its labels, purchase details, warranties, maintenance records, receipts and photos. You can print QR labels for boxes and shelves. It is a single Go service with an embedded SQLite database, so it runs on very little memory.
+
+This template builds HomeBox 0.27.1 from the [aalfath/homebox-railway-template](https://github.com/aalfath/homebox-railway-template) repository, which pins the official image by digest. Railway gives it a public HTTPS domain and checks `/api/v1/status` before routing traffic. The SQLite database and every uploaded file live on one volume mounted at `/data`, so they survive redeploys. Railway generates the API key pepper HomeBox requires, and nothing has to be filled in at deploy time. Open the URL and register the first account. Because the service builds from the repository, Railway notifies you when a newer HomeBox version is merged, and you choose when to apply it.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| HomeBox | `ghcr.io/sysadminsmedia/homebox:0.26.2@sha256:b1ad7e3c63f732a5f6daa466e8116be4f545b3b120383a64dcb62beb00a660cc` | Web service |
+| HomeBox | [aalfath/homebox-railway-template](https://github.com/aalfath/homebox-railway-template) | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `TZ` | Etc/UTC | Container timezone; change after deployment if needed. |
-| `PORT` | 7745 | Railway edge and health-check port. |
-| `HBOX_WEB_PORT` | 7745 | HomeBox HTTP listen port. |
-| `HBOX_LOG_LEVEL` | info | Use informational application logging. |
-| `HBOX_LOG_FORMAT` | text | Emit readable text logs. |
-| `HBOX_AUTH_API_KEY_PEPPER` | (secret) | Unique 64-character pepper generated at deployment; rotating it invalidates issued API keys. |
-| `HBOX_WEB_MAX_UPLOAD_SIZE` | 10 | Maximum application upload size in megabytes. |
-| `HBOX_OPTIONS_ALLOW_ANALYTICS` | false | Disable optional HomeBox analytics. |
-| `HBOX_OPTIONS_ALLOW_REGISTRATION` | true | Allow creation of the first HomeBox account. |
+| `PORT` | 7745 | Port HomeBox listens on; Railway's domain and health check use it. |
+| `HBOX_AUTH_API_KEY_PEPPER` | (secret) | Generated 64-character secret HomeBox needs to hash API keys; changing it invalidates existing API keys. |
+| `HBOX_OPTIONS_ALLOW_REGISTRATION` | true | Lets the first user sign up; set to false after your accounts exist. |
 
 ## Configuration
 
-- **Healthcheck:** `/`
+- **Healthcheck:** `/api/v1/status`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other
+**Category:** Other · **Languages:** Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/homebox)

@@ -1,6 +1,6 @@
 # Deploy Infisical on Railway
 
-Sync secrets across your team/infrastructure and prevent secret leaks.
+[2026-11-04] Infisical v0.167.6. BREAKING: Mongo to Postgres.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/UAZUjV)
 
@@ -18,47 +18,46 @@ https://github.com/Infisical/infisical/blob/main/.env.example
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `bitnami/redis` | Database |
-| infisical-backend | `infisical/infisical:latest` | Web service |
-| MongoDB | `mongo` | Database |
+| Redis | `redis:8.2.3` | Database |
+| infisical-backend | `infisical/infisical:v0.167.6` | Web service |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `REDISHOST` | Redis | - | Linking variables |
-| `REDISPORT` | Redis | - | linking port |
-| `REDISUSER` | Redis | default | default redis user |
-| `REDIS_URL` | Redis | - | Redis connection url |
-| `REDISPASSWORD` | Redis | (secret) | linking variables |
-| `REDIS_PASSWORD` | Redis | (secret) | Default redis password |
+| `REDISHOST` | Redis | - | Private host |
+| `REDISPORT` | Redis | 6379 | Redis port |
+| `REDISUSER` | Redis | default | Default redis user |
+| `REDIS_URL` | Redis | - | Private connection URL |
+| `REDISPASSWORD` | Redis | (secret) | Alias |
+| `REDIS_PASSWORD` | Redis | (secret) | Redis password |
+| `REDIS_PUBLIC_URL` | Redis | - | Public connection URL |
 | `REDIS_PRIVATE_URL` | Redis | - | Private connection URL |
-| `PORT` | infisical-backend | 8080 | default listen port of infisical |
-| `NODE_ENV` | infisical-backend | production | set it to production to deploy |
-| `SITE_URL` | infisical-backend | - | your url. defaults to railway public domain |
-| `MONGO_URL` | infisical-backend | - | MongoDB connection URL |
-| `REDIS_URL` | infisical-backend | - | Redis connection url |
-| `AUTH_SECRET` | infisical-backend | (secret) | default auth secret used by infisical |
-| `ENCRYPTION_KEY` | infisical-backend | - | default encryption key |
-| `MONGO_PASSWORD` | infisical-backend | (secret) | MongoDB password |
-| `MONGO_USERNAME` | infisical-backend | (secret) | mongodb username |
-| `MONGOHOST` | MongoDB | - | TCP DOMAIN |
-| `MONGOPORT` | MongoDB | - | TPC PROXY PORT |
-| `MONGOUSER` | MongoDB | - | Linking username |
-| `MONGO_URL` | MongoDB | - | mongo connection url |
-| `MONGOPASSWORD` | MongoDB | (secret) | Linking password variable |
-| `MONGO_PRIVATE_URL` | MongoDB | - | mongo private connection url |
-| `MONGO_INITDB_ROOT_PASSWORD` | MongoDB | (secret) | mongodb root password |
-| `MONGO_INITDB_ROOT_USERNAME` | MongoDB | (secret) | default mongo user |
+| `PORT` | infisical-backend | 8080 | Listen port |
+| `NODE_ENV` | infisical-backend | production | Node environment |
+| `SITE_URL` | infisical-backend | - | Public URL of this deployment |
+| `MONGO_URL` | infisical-backend | - | Unused since the upstream migration; safe to delete |
+| `REDIS_URL` | infisical-backend | - | Redis connection URL |
+| `AUTH_SECRET` | infisical-backend | (secret) | Auth secret |
+| `ENCRYPTION_KEY` | infisical-backend | - | 16-byte hex encryption key |
+| `MONGO_PASSWORD` | infisical-backend | (secret) | Unused since the upstream migration; safe to delete |
+| `MONGO_USERNAME` | infisical-backend | (secret) | Unused since the upstream migration; safe to delete |
+| `DB_CONNECTION_URI` | infisical-backend | - | PostgreSQL connection URI |
+| `POSTGRES_DB` | Postgres | railway | Default db name |
+| `DATABASE_URL` | Postgres | - | Private connection URL |
+| `POSTGRES_USER` | Postgres | (secret) | Default user |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Password |
+| `DATABASE_PUBLIC_URL` | Postgres | - | Public connection URL |
 
 ## Configuration
 
+- **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **TCP Proxies:** 6379
-- **Volume:** `/bitnami`
+- **Volume:** `/data`
 - **Networking:** Public domain with automatic HTTPS
-- **Start command:** `docker-entrypoint.sh mongod --ipv6 --bind_ip ::,0.0.0.0`
-- **TCP Proxies:** 27017
-- **Volume:** `/data/db`
+- **TCP Proxies:** 5432
+- **Volume:** `/var/lib/postgresql/data`
 
 **Category:** Automation
 

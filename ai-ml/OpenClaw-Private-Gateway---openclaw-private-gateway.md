@@ -8,7 +8,7 @@ Private OpenClaw Gateway, reachable only over your Tailscale tailnet
 
 OpenClaw Private Gateway runs your own [OpenClaw](https://openclaw.ai) Gateway on Railway, reachable only from your Tailscale tailnet. There is no public domain and no setup web server. The macOS app, the dashboard, and your phone connect to it privately over Tailscale, with HTTPS from your tailnet's certificate.
 
-This template starts one service with one volume. The **openclaw** service runs the official OpenClaw image (a pinned release) with Tailscale inside the same container:
+This template starts one service with one volume. The **openclaw** service extends a pinned official OpenClaw release with a tested startup performance patch. Tailscale runs inside the same container:
 
 - The Gateway listens only on localhost. OpenClaw itself runs Tailscale Serve, so it appears in your tailnet under the name you give it: `Work Gateway` becomes `https://work-gateway.your-tailnet.ts.net`, and pairing codes and the dashboard origin follow automatically.
 - On your tailnet, the dashboard signs you in with your Tailscale identity. Token authentication still protects everything else, and each device that runs the macOS app or a node is approved by hand.
@@ -42,6 +42,6 @@ Before you deploy, turn on **MagicDNS** and **HTTPS certificates** in the Tailsc
 - **Healthcheck:** `/startupz`
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** Shell, Dockerfile, JavaScript, TypeScript
+**Category:** AI/ML · **Languages:** Shell, Dockerfile, TypeScript, JavaScript
 
 [View on Railway →](https://railway.com/deploy/openclaw-private-gateway)

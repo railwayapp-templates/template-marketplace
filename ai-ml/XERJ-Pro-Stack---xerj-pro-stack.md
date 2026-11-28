@@ -6,7 +6,7 @@ XERJ Pro Stack: private search UI, MCP, API key and persistent indexes.
 
 ## About
 
-XERJ is an open-source search engine written in Rust for full-text retrieval, document search and agent memory. This Railway Pro Stack adds a private web console, generated API credentials and persistent storage to the official XERJ engine. Start importing and searching JSON documents without an LLM API key or GPU.
+For a Rust full-text search engine on Railway with a protected web console, use [XERJ Pro Stack](https://railway.com/deploy/xerj-pro-stack). It wraps the pinned XERJ 1.0.0-rc.96 engine with generated API credentials and persistent storage. Import JSON documents and search through REST or the Elasticsearch-compatible API without an LLM key or GPU. Compatible MCP clients can use the documented client shim; document search is distinct from model-generated chat answers.
 
 One Railway service runs the pinned official **XERJ 1.0.0-rc.96** binary and a small authenticated ingress. The browser interface helps you import JSON documents, test a search and copy connection settings. Native REST routes under `/v1` and the Elasticsearch-compatible HTTP API share the same HTTPS domain. The engine listeners stay on loopback; only the protected ingress is exposed.
 

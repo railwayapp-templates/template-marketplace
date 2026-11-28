@@ -16,7 +16,7 @@ This template runs the ready-made image from GitHub, so there is nothing to buil
 
 | Service | Source | Type |
 |---------|--------|------|
-| nextdns-agent-mcp | `ghcr.io/s17sh70x2jfl031ag/nextdns-agent-mcp:latest` | Web service |
+| nextdns-agent-mcp | `ghcr.io/self-hosted-mcp/nextdns-agent-mcp:latest` | Web service |
 
 ## Environment variables
 

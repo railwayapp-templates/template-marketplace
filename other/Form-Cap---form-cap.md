@@ -13,9 +13,9 @@ Eary Form is designed to run on Railway. It uses PostgreSQL for data storage, Ca
 | Service | Source | Type |
 |---------|--------|------|
 | form-api | [INAPP-Mobile/railway-form-template](https://github.com/INAPP-Mobile/railway-form-template) (root: /) | Web service |
-| valkey | `valkey/valkey:8-alpine` | Database |
+| valkey | `valkey/valkey:8-alpine@sha256:2602ace2be6569bc2bbb06f873776516ab9089821525be34f4305c67eb9db02a` | Database |
 | postgres | [INAPP-Mobile/railway-form-template](https://github.com/INAPP-Mobile/railway-form-template) (root: /postgres) | Database |
-| cap | `tiago2/cap:latest` | Web service |
+| cap | `tiago2/cap:latest@sha256:b47424a1b4ab3e6e7205ba1ed35fa25c8817c78bf0a82a0c7dac5d3393167a03` | Web service |
 
 ## Environment variables
 

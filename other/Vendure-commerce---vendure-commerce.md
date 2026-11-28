@@ -8,16 +8,16 @@ Vendure commerce with Dashboard, Redis workers, and durable assets.
 
 Vendure is a headless commerce platform with Shop and Admin GraphQL APIs, a modern operator Dashboard, extensible catalog and order models, and asynchronous workers.
 
-This template runs Vendure 3.7.3 with a public API and compiled Dashboard, a private BullMQ worker, PostgreSQL, authenticated Redis, and a private Railway Bucket for original assets and previews.
+This template runs Vendure 3.8.2 with a public API and compiled Dashboard, a private BullMQ worker, PostgreSQL, authenticated Redis, and a private Railway Bucket for original assets and previews.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Vendure Worker | [tech-progress/railway-template-vendure](https://github.com/tech-progress/railway-template-vendure) (branch: release-v1) (root: /) | Worker |
-| Vendure PostgreSQL | `postgres:17-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193` | Database |
-| Vendure | [tech-progress/railway-template-vendure](https://github.com/tech-progress/railway-template-vendure) (branch: release-v1) (root: /) | Web service |
-| Vendure Redis | `redis:7.2.16-alpine@sha256:29e8589c3f9ba699b5f7aa4b3c7733c58852a3626439e619aa0ee78de08c6ca0` | Database |
+| Vendure Worker | [tech-progress/railway-template-vendure](https://github.com/tech-progress/railway-template-vendure) (branch: release-v2) (root: /) | Worker |
+| Vendure PostgreSQL | `postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73` | Database |
+| Vendure | [tech-progress/railway-template-vendure](https://github.com/tech-progress/railway-template-vendure) (branch: release-v2) (root: /) | Web service |
+| Vendure Redis | `redis:7.2.17-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335` | Database |
 
 ## Environment variables
 
@@ -28,7 +28,7 @@ This template runs Vendure 3.7.3 with a public API and compiled Dashboard, a pri
 | `COOKIE_SECRET` | Vendure Worker | (secret) | Reference to the API cookie signing secret. |
 | `POSTGRES_PORT` | Vendure Worker | 5432 | - |
 | `POSTGRES_USER` | Vendure Worker | (secret) | - |
-| `API_HEALTH_URL` | Vendure Worker | - | Private database-aware API health gate that prevents first-boot migration races. |
+| `API_HEALTH_URL` | Vendure Worker | - | Private API health URL; it answers only after the API has applied migrations, so the worker cannot race first boot. |
 | `REDIS_PASSWORD` | Vendure Worker | (secret) | - |
 | `POSTGRES_PASSWORD` | Vendure Worker | (secret) | - |
 | `WORKER_CONCURRENCY` | Vendure Worker | 3 | Maximum BullMQ jobs processed concurrently by this worker. |

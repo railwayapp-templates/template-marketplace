@@ -6,16 +6,16 @@ Authenticated text-to-diagram rendering API
 
 ## About
 
-Kroki provides a unified HTTP API that turns text descriptions into SVG, PNG, PDF, and other diagram formats. This template deploys stable Kroki 0.33.0 privately behind an authenticated Caddy proxy.
+Kroki provides a unified HTTP API that turns text descriptions into SVG, PNG, PDF, and other diagram formats. This template deploys stable Kroki 0.36.0 privately behind an authenticated Caddy proxy.
 
-Retrieve `BASIC_AUTH_USER` and the generated `BASIC_AUTH_PASSWORD` from the proxy service before calling rendering endpoints. Kroki 0.33.0 includes the secure-mode fix for nested Vega URL SSRF and local-file reads.
+Retrieve `BASIC_AUTH_USER` and the generated `BASIC_AUTH_PASSWORD` from the proxy service before calling rendering endpoints. Kroki 0.36.0 includes the secure-mode fix for nested Vega URL SSRF and local-file reads.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| proxy | [monotykamary/railway-template-kroki](https://github.com/monotykamary/railway-template-kroki) (root: /proxy) | Web service |
-| kroki | [monotykamary/railway-template-kroki](https://github.com/monotykamary/railway-template-kroki) (root: /kroki) | Worker |
+| proxy | [monotykamary/railway-template-kroki](https://github.com/monotykamary/railway-template-kroki) (branch: chore/reviewed-update-20261115-cohort-b) (root: /proxy) | Web service |
+| kroki | [monotykamary/railway-template-kroki](https://github.com/monotykamary/railway-template-kroki) (branch: chore/reviewed-update-20261115-cohort-b) (root: /kroki) | Worker |
 
 ## Environment variables
 

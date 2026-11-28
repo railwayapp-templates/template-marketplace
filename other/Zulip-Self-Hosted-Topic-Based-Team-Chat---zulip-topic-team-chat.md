@@ -51,21 +51,21 @@ Typical cost: **~$15–25/month** on Railway across the five services. Zulip is 
 | `DISABLE_HTTPS` | Zulip | True | - |
 | `LOADBALANCER_IPS` | Zulip | 100.64.0.0/10 | - |
 | `SECRETS_secret_key` | Zulip | (secret) | - |
-| `SETTING_EMAIL_HOST` | Zulip | - | SMTP host |
-| `SETTING_EMAIL_PORT` | Zulip | - | SMTP port (587 for TLS) |
+| `SETTING_EMAIL_HOST` | Zulip | - | Hostname of your SMTP provider, for Zulip's emails. |
+| `SETTING_EMAIL_PORT` | Zulip | - | SMTP port of your provider, usually 587. |
 | `SETTING_EMAIL_USE_TLS` | Zulip | True | - |
-| `SECRETS_email_password` | Zulip | (secret) | SMTP password |
+| `SECRETS_email_password` | Zulip | (secret) | Password or API key for your SMTP provider. |
 | `SECRETS_redis_password` | Zulip | (secret) | - |
-| `SETTING_EMAIL_HOST_USER` | Zulip | (secret) | SMTP username |
+| `SETTING_EMAIL_HOST_USER` | Zulip | (secret) | Login name for your SMTP provider. |
 | `SECRETS_postgres_password` | Zulip | (secret) | - |
 | `SECRETS_rabbitmq_password` | Zulip | (secret) | - |
 | `SETTING_RABBITMQ_PASSWORD` | Zulip | (secret) | - |
 | `SETTING_RABBITMQ_USERNAME` | Zulip | (secret) | - |
 | `SECRETS_memcached_password` | Zulip | (secret) | - |
 | `SETTING_OPEN_REALM_CREATION` | Zulip | True | - |
-| `SETTING_ZULIP_ADMINISTRATOR` | Zulip | - | Admin email |
+| `SETTING_ZULIP_ADMINISTRATOR` | Zulip | - | Email that receives server error reports and admin notices. |
 | `SETTING_REMOTE_POSTGRES_PORT` | Zulip | 5432 | - |
-| `SETTING_NOREPLY_EMAIL_ADDRESS` | Zulip | - | Sender email |
+| `SETTING_NOREPLY_EMAIL_ADDRESS` | Zulip | - | Address Zulip's automatic emails are sent from. |
 | `SETTING_REMOTE_POSTGRES_SSLMODE` | Zulip | disable | - |
 | `SETTING_ADD_TOKENS_TO_NOREPLY_ADDRESS` | Zulip | (secret) | - |
 | `RABBITMQ_DEFAULT_USER` | RabbitMQ | (secret) | - |

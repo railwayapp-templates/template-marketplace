@@ -39,19 +39,20 @@ The following actions are **optional**, but **strongly recommended** by the main
 | `TZ` | - | The timezone for the container (e.g., `Europe/Berlin`). Affects log timestamps and date formatting |
 | `MAIL_HOST` | - | The hostname or IP address of your SMTP server |
 | `MAIL_PORT` | 25 | The port for your SMTP server (e.g., 587 or 465) |
-| `AUTH_SECRET` | (secret) | A secret key (at least 32 characters) for encrypting user sessions |
-| `AUTH_PASSWORD` | (secret) | The password for logging into the application |
-| `AUTH_USERNAME` | (secret) | The username for logging into the application |
 | `MAIL_PASSWORD` | (secret) | The password or app token for SMTP authentication |
 | `MAIL_USERNAME` | (secret) | The username for SMTP authentication |
 | `MAIL_FROM_NAME` | - | The display name for the "from" address |
+| `BETTER_AUTH_URL` | - | The public URL of the app, used for login cookies |
 | `MAIL_TO_ADDRESS` | - | The email address that will receive the notifications |
+| `AUTH_SETUP_TOKEN` | (secret) | One-time token to create the first admin account. Copy it from this variable when you first open the app |
 | `MAIL_FROM_ADDRESS` | - | The email address that notifications will be sent from |
+| `BETTER_AUTH_SECRET` | (secret) | A secret key (at least 32 characters) for signing user sessions |
 | `GITHUB_ACCESS_TOKEN` | (secret) | A GitHub personal access token is not required, but strongly recommended to increase the API rate limit from 60 to 5000 requests per hour. |
+| `AUTH_TRUST_PROXY_HEADERS` | true | Trust Railway's proxy headers for client IPs (used for login rate limits) |
 
 ## Configuration
 
-- **Healthcheck:** `/`
+- **Healthcheck:** `/api/settings-locale`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 

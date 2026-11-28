@@ -34,8 +34,8 @@ Typical cost: **~$8–20/month** for one small service at $10/GB/month RAM and $
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `MINIO_ROOT_USER` | (secret) | Root Username |
-| `MINIO_ROOT_PASSWORD` | (secret) | Root Password |
+| `MINIO_ROOT_USER` | (secret) | Root account name for the console and S3 clients. |
+| `MINIO_ROOT_PASSWORD` | (secret) | Generated password for the root account; use it for the console and S3 clients. |
 
 ## Configuration
 

@@ -1,6 +1,6 @@
 # Deploy OpenClaw (Self-Hosted) on Railway
 
-Self-host OpenClaw with Chromium, persistent memory and the Control UI.
+Self-host OpenClaw with Chromium and persistent memory. Needs Hobby plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-self-hosted)
 

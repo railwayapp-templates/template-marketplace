@@ -1,0 +1,74 @@
+# Deploy Lemmy Communities on Railway
+
+Lemmy communities with UI, pict-rs media, PostgreSQL and federation
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/lemmy-communities)
+
+## About
+
+Lemmy is a federated link aggregator and discussion forum, a self-hosted alternative to Reddit. People create communities, share links, images and text posts, vote and comment, and follow communities on other Lemmy, Mbin and Mastodon servers across the fediverse.
+
+The template runs Lemmy 0.19.21 as five services from official images pinned by digest: the Lemmy backend, the server-rendered Lemmy UI, the pict-rs image server with a 5 GB volume, PostgreSQL 16 with a 5 GB volume, and a small Caddy router that is the only public service. The router sends API, media, and ActivityPub traffic to the backend and pages to the UI, exactly as upstream's nginx setup does. On the first boot Lemmy creates an `admin` account with a generated password, which you copy from the backend's variables, so nobody else can claim the instance. New members apply and wait for admin approval.
+
+## What gets deployed
+
+| Service | Source | Type |
+|---------|--------|------|
+| Lemmy Backend | `dessalines/lemmy:0.19.21@sha256:839d72704b10d574a21dacab046d9369e241366e4092b950d801e821f779de29` | Worker |
+| Lemmy | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |
+| PostgreSQL | `postgres:16.16-alpine@sha256:1d5b02d3a9941fbd52437db4107f8c52d6297dac553ca1e5c299ebb3756b4857` | Database |
+| Lemmy UI | `dessalines/lemmy-ui:0.19.21@sha256:d78d073a888c780f83e10850867841eca03261c8c459b65465fa337b4071768d` | Worker |
+| pict-rs | `asonix/pictrs:0.5.25@sha256:6c64d7d282b67931716861b92bce48392791b57b571f5b7bbe132a10b4f0c39e` | Database |
+
+## Environment variables
+
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `PORT` | Lemmy Backend | 8536 | Private API port used by Railway health checks. |
+| `RUST_LOG` | Lemmy Backend | warn,lemmy_server=info | Backend log level. |
+| `LEMMY_HOSTNAME` | Lemmy Backend | - | Instance domain used in every federated ID. Permanent after the first boot. |
+| `LEMMY_SITE_NAME` | Lemmy Backend | Lemmy | Initial site name (at most 20 characters); change it later in the admin settings. |
+| `LEMMY_IMAGE_MODE` | Lemmy Backend | StoreLinkPreviews | Store link preview thumbnails in pict-rs (None or ProxyAllImages also work). |
+| `LEMMY_PICTRS_URL` | Lemmy Backend | - | Private pict-rs address. |
+| `LEMMY_TLS_ENABLED` | Lemmy Backend | true | Federation requires HTTPS URLs. |
+| `LEMMY_DATABASE_URL` | Lemmy Backend | - | Referenced PostgreSQL connection URL. |
+| `LEMMY_ADMIN_PASSWORD` | Lemmy Backend | (secret) | Generated first-boot administrator password. Change it after signing in. |
+| `LEMMY_ADMIN_USERNAME` | Lemmy Backend | (secret) | Administrator created on the first boot. |
+| `LEMMY_PICTRS_API_KEY` | Lemmy Backend | (secret) | Referenced pict-rs API key. |
+| `LEMMY_DATABASE_POOL_SIZE` | Lemmy Backend | 10 | Database connections Lemmy keeps open. |
+| `PORT` | Lemmy | 8080 | Public router port. |
+| `LEMMY_UI_ADDRESS` | Lemmy | - | Private Lemmy UI address for web pages. |
+| `LEMMY_BACKEND_ADDRESS` | Lemmy | - | Private Lemmy Backend address for API, media and ActivityPub traffic. |
+| `LEMMY_MAX_UPLOAD_SIZE` | Lemmy | 20MB | Largest request body the router accepts. |
+| `LEMMY_TRUSTED_PROXIES` | Lemmy | 100.64.0.0/10 | Railway edge range. Only peers in it may name the client, through X-Real-IP, so rate limits see real client addresses. |
+| `LEMMY_PROXY_ACCESS_LOG` | Lemmy | false | Set true to log every request for troubleshooting. |
+| `POSTGRES_DB` | PostgreSQL | lemmy | Lemmy database name. |
+| `POSTGRES_USER` | PostgreSQL | (secret) | Lemmy database user. |
+| `POSTGRES_PASSWORD` | PostgreSQL | (secret) | Generated database password. |
+| `PORT` | Lemmy UI | 1234 | Private UI port used by Railway health checks. |
+| `LEMMY_UI_HOST` | Lemmy UI | 0.0.0.0:1234 | UI listen address. |
+| `LEMMY_UI_HTTPS` | Lemmy UI | true | Browsers reach the instance over HTTPS. |
+| `LEMMY_UI_LEMMY_EXTERNAL_HOST` | Lemmy UI | - | Public host browsers use for API calls. |
+| `LEMMY_UI_LEMMY_INTERNAL_HOST` | Lemmy UI | - | Private backend address for server-side rendering. |
+| `PORT` | pict-rs | 8080 | Private pict-rs port used by Railway health checks. |
+| `RUST_LOG` | pict-rs | info | pict-rs log level. |
+| `PICTRS__SERVER__ADDRESS` | pict-rs | [::]:8080 | pict-rs listen address. |
+| `PICTRS__SERVER__API_KEY` | pict-rs | (secret) | Generated key Lemmy uses for pict-rs admin routes. |
+| `PICTRS__MEDIA__MAX_FILE_SIZE` | pict-rs | 20 | Largest upload in MB. |
+
+## Configuration
+
+- **Start command:** `/bin/bash -ec "printf %s 'IyEvYmluL2Jhc2gKIyBMZW1teSBCYWNrZW5kIHN0YXJ0IHdyYXBwZXIuIExlbW15IHJlYWRzIGl0cyBzZXR0aW5ncyBmcm9tIGFuIEhKU09OIGZpbGUsIHNvCiMgdGhpcyB3cml0ZXMgb25lIGZyb20gdGhlIHNlcnZpY2UgdmFyaWFibGVzIGludG8gYSBwcml2YXRlIHRlbXBvcmFyeQojIGRpcmVjdG9yeSBhbmQgdGhlbiBleGVjcyB0aGUgdW5tb2RpZmllZCBsZW1teV9zZXJ2ZXIgYmluYXJ5LiBUaGUgZmlyc3QgYm9vdAojIGNyZWF0ZXMgdGhlIGFkbWluaXN0cmF0b3IgZnJvbSBMRU1NWV9BRE1JTl9VU0VSTkFNRSBhbmQgTEVNTVlfQURNSU5fUEFTU1dPUkQKIyBiZWZvcmUgdGhlIEhUVFAgbGlzdGVuZXIgb3BlbnMsIHNvIG5vYm9keSBjYW4gY2xhaW0gdGhlIGluc3RhbmNlIGZpcnN0LgpzZXQgLWV1byBwaXBlZmFpbAoKZmFpbCgpIHsgZWNobyAibGVtbXktc3RhcnQ6ICQqIiA+JjI7IGV4aXQgNjQ7IH0KCnJlcXVpcmUoKSB7CiAgbG9jYWwgbmFtZT0iJDEiIHBhdHRlcm49IiQyIiB2YWx1ZQogIHZhbHVlPSIkeyFuYW1lOi19IgogIFtbIC1uICIke3ZhbHVlfSIgXV0gfHwgZmFpbCAiJHtuYW1lfSBpcyByZXF1aXJlZCIKICBbWyAiJHt2YWx1ZX0iID1+ICR7cGF0dGVybn0gXV0gfHwgZmFpbCAiJHtuYW1lfSBoYXMgYW4gaW52YWxpZCB2YWx1ZSIKfQoKIyBFdmVyeSB2YWx1ZSB3cml0dGVuIGludG8gdGhlIEhKU09OIGlzIGNoZWNrZWQgZmlyc3QsIHNvIG5vIGlucHV0IGNhbiBicmVhawojIG91dCBvZiBpdHMgcXVvdGVkIHN0cmluZy4KcmVxdWlyZSBMRU1NWV9IT1NUTkFNRSAnXltBLVphLXowLTldKFtBLVphLXowLTkuLV0qW0EtWmEtejAtOV0pPyg6WzAtOV17MSw1fSk/JCcKcmVxdWlyZSBMRU1NWV9EQVRBQkFTRV9VUkwgJ15wb3N0Z3JlcyhxbCk/Oi8vW15bOnNwYWNlOl0iXFxdKyQnCnJlcXVpcmUgTEVNTVlfUElDVFJTX1VSTCAnXmh0dHBzPzovL1teWzpzcGFjZTpdIlxcXSsvJCcKcmVxdWlyZSBMRU1NWV9QSUNUUlNfQVBJX0tFWSAnXltBLVphLXowLTldezE2LH0kJwpyZXF1aXJlIExFTU1ZX0FETUlOX1VTRVJOQU1FICdeW0EtWmEtejAtOV9dezMsMjB9JCcKcmVxdWlyZSBMRU1NWV9BRE1JTl9QQVNTV09SRCAnXlteWzpzcGFjZTpdIlxcXXsxMCw2MH0kJwpyZXF1aXJlIExFTU1ZX1NJVEVfTkFNRSAnXlteIlxcWzpjbnRybDpdXXsxLDIwfSQnCnJlcXVpcmUgTEVNTVlfVExTX0VOQUJMRUQgJ14odHJ1ZXxmYWxzZSkkJwpyZXF1aXJlIExFTU1ZX0RBVEFCQVNFX1BPT0xfU0laRSAnXlsxLTldWzAtOV0/JCcKcmVxdWlyZSBMRU1NWV9JTUFHRV9NT0RFICdeKE5vbmV8U3RvcmVMaW5rUHJldmlld3N8UHJveHlBbGxJbWFnZXMpJCcKCnBvcnQ9IiR7UE9SVDotODUzNn0iCltbICIke3BvcnR9IiA9fiBeWzAtOV17Miw1fSQgXV0gfHwgZmFpbCAiUE9SVCBoYXMgYW4gaW52YWxpZCB2YWx1ZSIKCiMgV2FpdCB1cCB0byB0d28gbWludXRlcyBmb3IgUG9zdGdyZVNRTCBzbyBhIGZpcnN0IGRlcGxveSBkb2VzIG5vdCBjcmFzaC1sb29wCiMgd2hpbGUgdGhlIGRhdGFiYXNlIHZvbHVtZSBpbml0aWFsaXplcy4KZGJfaG9zdD0iJHtMRU1NWV9EQVRBQkFTRV9VUkwjKkB9IgpkYl9ob3N0PSIke2RiX2hvc3QlJS8qfSIKZGJfcG9ydD01NDMyCmlmIFtbICIke2RiX2hvc3R9IiA9fiBeKC4qKTooWzAtOV0rKSQgXV07IHRoZW4gZGJfaG9zdD0iJHtCQVNIX1JFTUFUQ0hbMV19IjsgZGJfcG9ydD0iJHtCQVNIX1JFTUFUQ0hbMl19IjsgZmkKZm9yIF8gaW4gJChzZXEgMSA2MCk7IGRvCiAgaWYgKGV4ZWMgMzw+Ii9kZXYvdGNwLyR7ZGJfaG9zdH0vJHtkYl9wb3J0fSIpIDI+L2Rldi9udWxsOyB0aGVuIGJyZWFrOyBmaQogIHNsZWVwIDIKZG9uZQoKdW1hc2sgMDc3CmNvbmZpZ19kaXI9IiQobWt0ZW1wIC1kIC90bXAvbGVtbXktY29uZmlnLlhYWFhYWCkiCmNvbmZpZz0iJHtjb25maWdfZGlyfS9jb25maWcuaGpzb24iCmNhdCA+IiR7Y29uZmlnfSIgPDxFT0YKewogIGhvc3RuYW1lOiAiJHtMRU1NWV9IT1NUTkFNRX0iCiAgYmluZDogIjo6IgogIHBvcnQ6ICR7cG9ydH0KICB0bHNfZW5hYmxlZDogJHtMRU1NWV9UTFNfRU5BQkxFRH0KICBkYXRhYmFzZTogewogICAgdXJpOiAiJHtMRU1NWV9EQVRBQkFTRV9VUkx9IgogICAgcG9vbF9zaXplOiAke0xFTU1ZX0RBVEFCQVNFX1BPT0xfU0laRX0KICB9CiAgcGljdHJzOiB7CiAgICB1cmw6ICIke0xFTU1ZX1BJQ1RSU19VUkx9IgogICAgYXBpX2tleTogIiR7TEVNTVlfUElDVFJTX0FQSV9LRVl9IgogICAgaW1hZ2VfbW9kZTogIiR7TEVNTVlfSU1BR0VfTU9ERX0iCiAgfQogIHNldHVwOiB7CiAgICBhZG1pbl91c2VybmFtZTogIiR7TEVNTVlfQURNSU5fVVNFUk5BTUV9IgogICAgYWRtaW5fcGFzc3dvcmQ6ICIke0xFTU1ZX0FETUlOX1BBU1NXT1JEfSIKICAgIHNpdGVfbmFtZTogIiR7TEVNTVlfU0lURV9OQU1FfSIKICB9Cn0KRU9GCgojIFRoZSBmaWxlIG5vdyBob2xkcyBldmVyeSBjcmVkZW50aWFsIExlbW15IG5lZWRzOyBrZWVwIHRoZW0gb3V0IG9mIHRoZQojIHNlcnZlcidzIGVudmlyb25tZW50IGFzIHdlbGwuCnVuc2V0IExFTU1ZX0RBVEFCQVNFX1VSTCBMRU1NWV9QSUNUUlNfQVBJX0tFWSBMRU1NWV9BRE1JTl9QQVNTV09SRApleHBvcnQgTEVNTVlfQ09ORklHX0xPQ0FUSU9OPSIke2NvbmZpZ30iCmV4ZWMgbGVtbXlfc2VydmVyCg==' | base64 -d >/tmp/lemmy-start.sh; exec /bin/bash /tmp/lemmy-start.sh"`
+- **Healthcheck:** `/api/v3/site`
+- **Start command:** `/bin/sh -ec "printf %s 'IyEvYmluL3NoCiMgTGVtbXkgcHVibGljIHJvdXRlci4gSXQgcmVwcm9kdWNlcyB1cHN0cmVhbSdzIG5naW54IHJvdXRpbmcgaW4gQ2FkZHk6CiMgQVBJLCBtZWRpYSwgZmVlZHMsIG5vZGVpbmZvLCB2ZXJzaW9uIGFuZCAud2VsbC1rbm93biBwYXRocywgZXZlcnkgcmVxdWVzdAojIHRoYXQgaXMgbm90IEdFVCBvciBIRUFELCBhbmQgQWN0aXZpdHlQdWIgcmVhZHMgKHRoZSBBY2NlcHQgbWVkaWEgdHlwZSBpcwojIG1hdGNoZWQgY2FzZS1pbnNlbnNpdGl2ZWx5KSBnbyB0byB0aGUgTGVtbXkgQmFja2VuZDsKIyBldmVyeXRoaW5nIGVsc2UgZ29lcyB0byB0aGUgc2VydmVyLXJlbmRlcmVkIExlbW15IFVJLgojCiMgQ2xpZW50IGFkZHJlc3M6IFJhaWx3YXkncyBlZGdlIChwZWVycyBpbiBMRU1NWV9UUlVTVEVEX1BST1hJRVMsIDEwMC42NC4wLjAvMTApCiMgZGlzY2FyZHMgd2hhdCB0aGUgY2xpZW50IHNlbnQgYW5kIHdyaXRlcyBYLVJlYWwtSVA6IDxjbGllbnQ+IGFuZAojIFgtRm9yd2FyZGVkLUZvcjogPGNsaWVudD4sIDx0aGUgZWRnZSBub2RlJ3Mgb3duIHB1YmxpYyBhZGRyZXNzPi4gUmVhZCByaWdodCB0bwojIGxlZnQsIFgtRm9yd2FyZGVkLUZvciB5aWVsZHMgdGhhdCBlZGdlIGFkZHJlc3MsIHdoaWNoIG1hbnkgdmlzaXRvcnMgc2hhcmUgYW5kCiMgd2hpY2ggY2hhbmdlcyBiZXR3ZWVuIGVkZ2Ugbm9kZXMsIHNvIHRoZSBjbGllbnQgaXMgdGFrZW4gZnJvbSBYLVJlYWwtSVAuIEFueQojIG90aGVyIHBlZXIgaXMgdGhlIGNsaWVudCBpdHNlbGYgYW5kIGl0cyBoZWFkZXJzIGFyZSBpZ25vcmVkLiBMZW1teSAoYWN0aXgtd2ViKQojIGtleXMgaXRzIHJhdGUgbGltaXRzIG9uIHRoZSBmaXJzdCBgRm9yd2FyZGVkOiBmb3I9YCB2YWx1ZSwgdGhlbiB0aGUgZmlyc3QKIyBYLUZvcndhcmRlZC1Gb3IgZW50cnksIHNvIHRoZSByb3V0ZXIgZHJvcHMgRm9yd2FyZGVkIGFuZCBzZW5kcyBib3RoCiMgWC1Gb3J3YXJkZWQtRm9yIGFuZCBYLVJlYWwtSVAgYXMgZXhhY3RseSB0aGF0IG9uZSBhZGRyZXNzLgpzZXQgLWV1CgpmYWlsKCkgeyBlY2hvICJyb3V0ZXItc3RhcnQ6ICQqIiA+JjI7IGV4aXQgNjQ7IH0KCmZvciBuYW1lIGluIFBPUlQgTEVNTVlfQkFDS0VORF9BRERSRVNTIExFTU1ZX1VJX0FERFJFU1MgTEVNTVlfVFJVU1RFRF9QUk9YSUVTIExFTU1ZX01BWF9VUExPQURfU0laRSBMRU1NWV9QUk9YWV9BQ0NFU1NfTE9HOyBkbwogIGV2YWwgInZhbHVlPVwkeyR7bmFtZX06LX0iCiAgWyAtbiAiJHt2YWx1ZX0iIF0gfHwgZmFpbCAiJHtuYW1lfSBpcyByZXF1aXJlZCIKZG9uZQpjYXNlICIke1BPUlR9IiBpbiAqWyEwLTldKikgZmFpbCAiUE9SVCBtdXN0IGJlIG51bWVyaWMiIDs7IGVzYWMKZm9yIGFkZHJlc3MgaW4gIiR7TEVNTVlfQkFDS0VORF9BRERSRVNTfSIgIiR7TEVNTVlfVUlfQUREUkVTU30iOyBkbwogIGNhc2UgIiR7YWRkcmVzc30iIGluICpbIUEtWmEtejAtOS46LV0qIHwgKjopIGZhaWwgImludmFsaWQgdXBzdHJlYW0gYWRkcmVzcyAke2FkZHJlc3N9IiA7OyBlc2FjCiAgY2FzZSAiJHthZGRyZXNzfSIgaW4gKjpbMC05XSopIDs7ICopIGZhaWwgInVwc3RyZWFtIGFkZHJlc3MgJHthZGRyZXNzfSBuZWVkcyBhIHBvcnQiIDs7IGVzYWMKZG9uZQpjYXNlICIke0xFTU1ZX1RSVVNURURfUFJPWElFU30iIGluICpbITAtOWEtZkEtRi46L1wgXSopIGZhaWwgIkxFTU1ZX1RSVVNURURfUFJPWElFUyBtdXN0IGJlIENJRFIgcmFuZ2VzIiA7OyBlc2FjCmNhc2UgIiR7TEVNTVlfTUFYX1VQTE9BRF9TSVpFfSIgaW4gKlshMC05S01HQl0qKSBmYWlsICJMRU1NWV9NQVhfVVBMT0FEX1NJWkUgbXVzdCBsb29rIGxpa2UgMjBNQiIgOzsgZXNhYwpjYXNlICIke0xFTU1ZX1BST1hZX0FDQ0VTU19MT0d9IiBpbgogIHRydWUpIGFjY2Vzc19sb2c9ImxvZyIgOzsKICBmYWxzZSkgYWNjZXNzX2xvZz0iIiA7OwogICopIGZhaWwgIkxFTU1ZX1BST1hZX0FDQ0VTU19MT0cgbXVzdCBiZSB0cnVlIG9yIGZhbHNlIiA7Owplc2FjCgpjb25maWc9IiQobWt0ZW1wIC1kIC90bXAvbGVtbXktcm91dGVyLlhYWFhYWCkvQ2FkZHlmaWxlIgpjYXQgPiIke2NvbmZpZ30iIDw8RU9GCnsKCWFkbWluIG9mZgoJYXV0b19odHRwcyBvZmYKCXBlcnNpc3RfY29uZmlnIG9mZgoJc2VydmVycyB7CgkJdHJ1c3RlZF9wcm94aWVzIHN0YXRpYyAke0xFTU1ZX1RSVVNURURfUFJPWElFU30KCQljbGllbnRfaXBfaGVhZGVycyBYLVJlYWwtSVAKCX0KfQoKOiR7UE9SVH0gewoJJHthY2Nlc3NfbG9nfQoJcmVxdWVzdF9ib2R5IHsKCQltYXhfc2l6ZSAke0xFTU1ZX01BWF9VUExPQURfU0laRX0KCX0KCWhlYWRlciB7CgkJWC1GcmFtZS1PcHRpb25zIFNBTUVPUklHSU4KCQlYLUNvbnRlbnQtVHlwZS1PcHRpb25zIG5vc25pZmYKCQlSZWZlcnJlci1Qb2xpY3kgc2FtZS1vcmlnaW4KCQktU2VydmVyCgl9CgoJQGJhY2tlbmRfcGF0aCBwYXRoX3JlZ2V4cCBeLyhhcGl8cGljdHJzfGZlZWRzfG5vZGVpbmZvfHZlcnNpb258XC53ZWxsLWtub3duKQoJQHdyaXRlIG5vdCBtZXRob2QgR0VUIEhFQUQKCUBhY3Rpdml0eXB1YiBoZWFkZXJfcmVnZXhwIEFjY2VwdCAoP2kpYXBwbGljYXRpb24vKGFjdGl2aXR5fGxkKVwranNvbgoKCXJvdXRlIHsKCQloYW5kbGUgL19fcm91dGVyL2hlYWx0aCB7CgkJCXJlc3BvbmQgIm9rIiAyMDAKCQl9CgkJaGFuZGxlIEBiYWNrZW5kX3BhdGggewoJCQlyZXZlcnNlX3Byb3h5ICR7TEVNTVlfQkFDS0VORF9BRERSRVNTfSB7CgkJCQloZWFkZXJfdXAgWC1Gb3J3YXJkZWQtRm9yIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgWC1SZWFsLUlQIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgLUZvcndhcmRlZAoJCQl9CgkJfQoJCWhhbmRsZSBAd3JpdGUgewoJCQlyZXZlcnNlX3Byb3h5ICR7TEVNTVlfQkFDS0VORF9BRERSRVNTfSB7CgkJCQloZWFkZXJfdXAgWC1Gb3J3YXJkZWQtRm9yIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgWC1SZWFsLUlQIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgLUZvcndhcmRlZAoJCQl9CgkJfQoJCWhhbmRsZSBAYWN0aXZpdHlwdWIgewoJCQlyZXZlcnNlX3Byb3h5ICR7TEVNTVlfQkFDS0VORF9BRERSRVNTfSB7CgkJCQloZWFkZXJfdXAgWC1Gb3J3YXJkZWQtRm9yIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgWC1SZWFsLUlQIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgLUZvcndhcmRlZAoJCQl9CgkJfQoJCWhhbmRsZSB7CgkJCXJldmVyc2VfcHJveHkgJHtMRU1NWV9VSV9BRERSRVNTfSB7CgkJCQloZWFkZXJfdXAgWC1Gb3J3YXJkZWQtRm9yIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgWC1SZWFsLUlQIHtjbGllbnRfaXB9CgkJCQloZWFkZXJfdXAgLUZvcndhcmRlZAoJCQl9CgkJfQoJfQp9CkVPRgoKY2FkZHkgdmFsaWRhdGUgLS1jb25maWcgIiR7Y29uZmlnfSIgLS1hZGFwdGVyIGNhZGR5ZmlsZSA+L2Rldi9udWxsCmV4ZWMgY2FkZHkgcnVuIC0tY29uZmlnICIke2NvbmZpZ30iIC0tYWRhcHRlciBjYWRkeWZpbGUK' | base64 -d >/tmp/router-start.sh; exec /bin/sh /tmp/router-start.sh"`
+- **Healthcheck:** `/__router/health`
+- **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/var/lib/postgresql/data`
+- **Healthcheck:** `/robots.txt`
+- **Start command:** `/bin/sh -ec "printf %s 'IyEvYmluL3NoCiMgcGljdC1ycyBzdGFydCB3cmFwcGVyLiBBIGZyZXNoIFJhaWx3YXkgdm9sdW1lIGlzIG93bmVkIGJ5IHJvb3QsIHdoaWxlIHRoZQojIG9mZmljaWFsIGltYWdlIHJ1bnMgcGljdC1ycyBhcyB0aGUgdW5wcml2aWxlZ2VkIGBhcHBgIHVzZXIgKFVJRCA5OTEpLiBUaGUKIyBzZXJ2aWNlIHRoZXJlZm9yZSBzdGFydHMgYXMgcm9vdCAoUkFJTFdBWV9SVU5fVUlEPTApLCBnaXZlcyB0aGUgdm9sdW1lIHRvCiMgVUlEIDk5MSBvbmNlLCBhbmQgZHJvcHMgYmFjayB0byBgYXBwYCBiZWZvcmUgcGljdC1ycyBzdGFydHMuCnNldCAtZXUKCmZhaWwoKSB7IGVjaG8gInBpY3Rycy1zdGFydDogJCoiID4mMjsgZXhpdCA2NDsgfQoKa2V5PSIke1BJQ1RSU19fU0VSVkVSX19BUElfS0VZOi19IgpbICIkeyNrZXl9IiAtZ2UgMTYgXSB8fCBmYWlsICJQSUNUUlNfX1NFUlZFUl9fQVBJX0tFWSBtdXN0IGhhdmUgYXQgbGVhc3QgMTYgY2hhcmFjdGVycyIKY2FzZSAiJHtrZXl9IiBpbiAqWyFBLVphLXowLTldKikgZmFpbCAiUElDVFJTX19TRVJWRVJfX0FQSV9LRVkgbXVzdCBiZSBhbHBoYW51bWVyaWMiIDs7IGVzYWMKCmRhdGE9IiR7UElDVFJTX0RBVEFfRElSOi0vbW50fSIKaWYgWyAiJChpZCAtdSkiID0gMCBdOyB0aGVuCiAgbWtkaXIgLXAgIiR7ZGF0YX0iCiAgaWYgWyAiJChzdGF0IC1jICV1ICIke2RhdGF9IikiICE9IDk5MSBdOyB0aGVuIGNob3duIC1SIDk5MTo5OTEgIiR7ZGF0YX0iOyBmaQogIGV4ZWMgc3UgLXAgLXMgL2Jpbi9zaCBhcHAgLWMgJ0hPTUU9L3RtcCBleGVjIC9zYmluL3RpbmkgLS0gL3Vzci9sb2NhbC9iaW4vcGljdC1ycyBydW4nCmZpCmV4ZWMgL3NiaW4vdGluaSAtLSAvdXNyL2xvY2FsL2Jpbi9waWN0LXJzIHJ1bgo=' | base64 -d >/tmp/pictrs-start.sh; exec /bin/sh /tmp/pictrs-start.sh"`
+- **Healthcheck:** `/healthz`
+- **Volume:** `/mnt`
+
+**Category:** Other
+
+[View on Railway →](https://railway.com/deploy/lemmy-communities)

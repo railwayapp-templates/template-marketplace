@@ -6,13 +6,13 @@ The self-hosted CAPTCHA for the modern web. Official template for Railway.
 
 ## About
 
-Cap's official Railway template includes everything built-in, including a Valkey database and the v3 dashboard.
+Cap's official Railway template includes everything built-in, including a Valkey database and the capd v4 dashboard.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Cap | `tiago2/cap:3` | Web service |
+| Cap | `tiago2/cap:4` | Web service |
 | Valkey | `valkey/valkey:9-alpine` | Database |
 
 ## Environment variables
@@ -20,15 +20,15 @@ Cap's official Railway template includes everything built-in, including a Valkey
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `ADMIN_KEY` | - | Your admin panel's key |
-| `REDIS_URL` | - | Internal Redis/Valkey DB url |
+| `VALKEY_URL` | - | Internal Valkey URL |
 | `RATELIMIT_IP_HEADER` | x-forwarded-for | Header used for IP-based ratelimiting |
 
 ## Configuration
 
-- **Healthcheck:** `/`
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/usr/src/app/data`
-- **Start command:** `valkey-server --save 60 1 --maxmemory-policy noeviction --loglevel warning`
+- **Start command:** `valkey-server --appendonly yes --appendfsync everysec --save 60 1 --maxmemory-policy noeviction --loglevel warning`
 - **Volume:** `/data`
 
 **Category:** Authentication

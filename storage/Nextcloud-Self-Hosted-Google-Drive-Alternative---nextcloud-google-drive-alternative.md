@@ -60,9 +60,9 @@ data-sovereignty need, or a desire to own your file layer.
 | `OBJECTSTORE_S3_SSL` | Nextcloud | true | - |
 | `OBJECTSTORE_S3_HOST` | Nextcloud | storage.railway.app | - |
 | `OBJECTSTORE_S3_PORT` | Nextcloud | 443 | - |
-| `NEXTCLOUD_ADMIN_USER` | Nextcloud | (secret) | Username for the initial Nextcloud admin account |
+| `NEXTCLOUD_ADMIN_USER` | Nextcloud | (secret) | Admin username Nextcloud creates during setup. |
 | `OBJECTSTORE_S3_SECRET` | Nextcloud | (secret) | - |
-| `NEXTCLOUD_ADMIN_PASSWORD` | Nextcloud | (secret) | Password for the initial Nextcloud admin account |
+| `NEXTCLOUD_ADMIN_PASSWORD` | Nextcloud | (secret) | Admin password Nextcloud sets during setup. |
 
 ## Configuration
 

@@ -12,7 +12,7 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 - **Structured memory** — dated, append-only entries accumulate into a personal knowledge layer. Topic recall answers "what do I think about X?" with the current take and the dated history behind it.
 - **Tasks** — Kanban-aware task queries and updates: triage by status, dates, or priority, then complete, reprioritize, or move tasks between lanes in one call. Parses both Tasks-plugin emoji and Dataview inline-field formats.
 - **Link graph** — backlinks, outgoing links, and orphan detection across the vault.
-- **Files, not just notes** — images arrive as actual images, PDFs as structured text or rendered pages, canvases as readable outlines, data files as text. Their contents are indexed and searchable alongside your notes.
+- **Files, not just notes** — images arrive as actual images, PDFs as structured text or rendered pages, canvases as readable outlines, HTML pages, scripts and data files as text, all indexed and searchable alongside your notes. Agents can also create, replace or delete a canvas, a Base or any other text file.
 - **Obsidian-native** — understands frontmatter, wikilinks, tags, headings, and daily notes. Anything that mirrors an Obsidian concept behaves the way Obsidian does.
 - **Guided workflows** — built-in prompts for vault health, memory review, and daily reconciliation, assembled from live vault data each time.
 
@@ -41,23 +41,23 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `TZ` | - | Your timezone as an IANA name, like America/Toronto (list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) — decides what "today" means for daily notes, task due dates, and memory timestamps. Leave empty for UTC |
+| `TZ` | - | Your timezone as an [IANA name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) (`America/Toronto`) — decides what "today" means for daily notes, task due dates, and memory timestamps. Leave empty for UTC |
 | `PORT` | 8000 | The port the image listens on. Leave as is. |
 | `SYNC_MODE` | bidirectional | Sync direction: bidirectional, pull-only (edits made on the server stay on the server and are never uploaded), or mirror-remote (Obsidian Sync overwrites edits made on the server, so the server always matches your vault). An invalid value stops the container at boot |
 | `VAULT_NAME` | - | Your vault's name, the same as it is in Obsidian |
-| `DEVICE_NAME` | vault-cortex | The device name Obsidian Sync shows for this container |
-| `STORAGE_ROOT` | /persist | Where the volume is mounted — vault, search index, Sync device state, and logs live under it. Leave as is. |
+| `DEVICE_NAME` | vault-cortex | The device name that labels this container's changes in Obsidian's sync log |
+| `STORAGE_ROOT` | /persist | Where the volume is mounted — vault, search index and its models, Sync device state, and logs live under it. Leave as is. |
 | `READONLY_MODE` | false | Set true to hide every tool that changes the vault — clients can only read and search |
 | `MCP_AUTH_TOKEN` | (secret) | Generated for you — the token your MCP client enters on the consent page |
 | `MEMORY_ENABLED` | true | The About Me/ memory layer and its tools. Set false to hide them and skip creating the folder |
 | `VAULT_PASSWORD` | (secret) | Only if your vault uses end-to-end encryption; otherwise leave empty |
-| `SYNC_FILE_TYPES` | - | Attachment types to sync, comma-separated — the same toggles as Obsidian's Sync → Selective sync. **Valid values:** image, audio, video, pdf, unsupported. **Leave empty for the default:** image,audio,video,pdf. To read CSV, JSON, TXT, XML, LOG, and YAML files, enter image,audio,video,pdf,unsupported and turn on **Sync all other types** in Obsidian's Sync settings on the device that has them |
+| `SYNC_FILE_TYPES` | - | Attachment types to sync, comma-separated — the same toggles as Obsidian's Sync → Selective sync. **Valid values:** image, audio, video, pdf, unsupported. **Leave empty for the default:** image,audio,video,pdf,unsupported; a value you enter replaces the whole list. Text files such as CSV, JSON, TXT, HTML and scripts fall under unsupported, Obsidian's **Sync all other types**. The server uploads the ones an agent writes, and other devices send and receive them only with that option turned on in their own Sync settings. To keep them off the server, enter image,audio,video,pdf |
 | `TRUST_PROXY_HOPS` | 2 | Railway proxies between a visitor and the container, so the server sees the visitor's real address |
 | `CONFLICT_STRATEGY` | merge | Obsidian Sync conflict resolution: merge integrates changes automatically; conflict writes a separate conflict file |
 | `EMBEDDING_ENABLED` | true | Semantic search. Set false to skip the models and use keyword search only — fits in much less memory |
-| `FILE_TOOLS_ENABLED` | true | vault_read_file and vault_list_files. Set false when Obsidian Sync has attachment syncing off |
-| `OBSIDIAN_AUTH_TOKEN` | (secret) | Obsidian Sync login token. Leave empty to sign in through the /setup page after deploy, or paste a token from `npx vault-cortex@latest get-sync-token` |
-| `SYNC_EXCLUDED_FOLDERS` | - | Folders to leave out of sync, comma-separated — the same list as Obsidian's Sync → Excluded folders. **Leave Empty** to exclude nothing |
+| `FILE_TOOLS_ENABLED` | true | vault_read_file, vault_write_file, vault_delete_file and vault_list_files. Set false to hide them |
+| `OBSIDIAN_AUTH_TOKEN` | (secret) | Leave empty to sign in through the `/setup` page after deploy, or paste a token from `npx vault-cortex@latest get-sync-token` |
+| `SYNC_EXCLUDED_FOLDERS` | - | Folders to leave out of sync, comma-separated — the same list as Obsidian's Sync → Excluded folders. Leave empty to exclude nothing |
 
 ## Configuration
 

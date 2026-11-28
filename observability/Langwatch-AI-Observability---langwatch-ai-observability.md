@@ -6,20 +6,21 @@ Deploy and Host Langwatch (AI Observability) with Railway
 
 ## About
 
-LangWatch is an open-source LLM observability platform for monitoring, evaluating, and improving AI applications. It captures traces and spans from your LLM calls, runs automated evaluations and guardrails, tracks quality and cost analytics, and includes an optimization studio for prompt and pipeline tuning — giving teams full visibility into how their AI behaves in production.
+Self-host the LangWatch application and background workers with NLP and evaluation services, PostgreSQL, Redis, ClickHouse and private persistent S3-compatible media storage.
 
-Hosting LangWatch means running a multi-service stack: the Next.js app (UI and API), a background workers process, a Go-based NLP engine, the LangEvals evaluation service, plus three datastores — PostgreSQL for primary data, Redis for queues, and ClickHouse for trace indexing and time-series analytics. This template wires all seven services together over Railway's private network, provisions managed Postgres and Redis, mounts persistent volumes for ClickHouse and the databases, and auto-generates the encryption and auth secrets on deploy. The app runs Prisma migrations on first boot, so you get a working instance with no manual database setup.
+The saved template contains eight container services: `app`, `workers`, `nlp`, `langevals`, `Postgres`, `Redis`, `clickhouse` and `object-storage`. PostgreSQL, Redis, ClickHouse and object storage have persistent volumes. These are deployed containers whose upgrades, backups and access you manage; the template does not include a separate fully managed database subscription.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| clickhouse | `clickhouse/clickhouse-server:25.10.2.65` | Database |
+| clickhouse | `langwatch/clickhouse-serverless:0.4.0@sha256:8b9c714f2260fa9953092ba417e71006f68a9f4a5686a2ca8fe232c88b299029` | Database |
 | Redis | `redis:8.2.1` | Database |
-| nlp | `langwatch/langwatch_nlp:latest` | Worker |
-| workers | `langwatch/langwatch:latest` | Worker |
-| langevals | `langwatch/langevals:latest` | Worker |
-| app | `langwatch/langwatch:latest` | Web service |
+| object-storage | `chrislusf/seaweedfs@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8` | Database |
+| nlp | `langwatch/langwatch_nlp:1edc0e59-amd64@sha256:8518783d034aa8d1740c603790cdac28de5b7ef06310f55cd1a4f64a182f1b65` | Worker |
+| workers | `langwatch/langwatch:1edc0e59-amd64@sha256:f245d1613e88fef0c0731af5e06a1f01d2ef7039993042151a79a07d929caef9` | Worker |
+| langevals | `langwatch/langevals:1edc0e59-amd64@sha256:eebabe481b9ce24388a5d621919e866dc0e512f9bca64519976e83ca8add803f` | Worker |
+| app | `langwatch/langwatch:1edc0e59-amd64@sha256:f245d1613e88fef0c0731af5e06a1f01d2ef7039993042151a79a07d929caef9` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
@@ -34,20 +35,29 @@ Hosting LangWatch means running a multi-service stack: the Next.js app (UI and A
 | `REDISPASSWORD` | Redis | (secret) | - |
 | `REDIS_PASSWORD` | Redis | (secret) | - |
 | `REDIS_PUBLIC_URL` | Redis | - | Connection string for connecting to redis externally |
+| `S3_BUCKET` | object-storage | langwatch | - |
+| `AWS_SECRET_ACCESS_KEY` | object-storage | (secret) | - |
+| `SERVER_ADDR` | nlp | :5561 | Private listener for the Langwatch Go NLP engine. |
 | `LANGWATCH_ENDPOINT` | nlp | http://app.railway.internal:5560 | - |
 | `NODE_ENV` | workers | production | - |
-| `NEXTAUTH_URL` | workers | - | --- secrets (CHANGE THESE — see note) --- |
+| `S3_REGION` | workers | us-east-1 | - |
 | `INSTALL_METHOD` | workers | docker | - |
 | `NEXTAUTH_SECRET` | workers | (secret) | - |
 | `NEXTAUTH_PROVIDER` | workers | email | - |
 | `CREDENTIALS_SECRET` | workers | (secret) | - |
 | `SKIP_ENV_VALIDATION` | workers | true | - |
-| `API_TOKEN_JWT_SECRET` | workers | (secret) | --- service wiring (private network) --- |
+| `API_TOKEN_JWT_SECRET` | workers | (secret) | - |
+| `S3_SECRET_ACCESS_KEY` | workers | (secret) | - |
 | `DISABLE_PII_REDACTION` | workers | true | --- public URL (app service) --- |
 | `LW_GATEWAY_JWT_SECRET` | workers | (secret) | - |
+| `STORED_OBJECTS_BACKEND` | workers | s3 | - |
+| `STORED_OBJECTS_UPLOADS` | workers | through-langwatch | - |
 | `LW_GATEWAY_INTERNAL_SECRET` | workers | (secret) | - |
+| `CLICKHOUSE_BACKUP_METRICS_ENABLED` | workers | false | - |
 | `DISABLE_EVALUATORS_PRELOAD` | langevals | true | - |
+| `PORT` | app | 5560 | - |
 | `NODE_ENV` | app | production | - |
+| `S3_REGION` | app | us-east-1 | - |
 | `NEXTAUTH_URL` | app | - | --- secrets (CHANGE THESE — see note) --- |
 | `INSTALL_METHOD` | app | docker | - |
 | `NEXTAUTH_SECRET` | app | (secret) | - |
@@ -55,9 +65,13 @@ Hosting LangWatch means running a multi-service stack: the Next.js app (UI and A
 | `CREDENTIALS_SECRET` | app | (secret) | - |
 | `SKIP_ENV_VALIDATION` | app | true | - |
 | `API_TOKEN_JWT_SECRET` | app | (secret) | --- service wiring (private network) --- |
+| `S3_SECRET_ACCESS_KEY` | app | (secret) | - |
 | `DISABLE_PII_REDACTION` | app | true | --- public URL (app service) --- |
 | `LW_GATEWAY_JWT_SECRET` | app | (secret) | - |
+| `STORED_OBJECTS_BACKEND` | app | s3 | - |
+| `STORED_OBJECTS_UPLOADS` | app | through-langwatch | - |
 | `LW_GATEWAY_INTERNAL_SECRET` | app | (secret) | - |
+| `CLICKHOUSE_BACKUP_METRICS_ENABLED` | app | false | - |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
@@ -70,7 +84,9 @@ Hosting LangWatch means running a multi-service stack: the Next.js app (UI and A
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **TCP Proxies:** 6379
 - **Volume:** `/data`
-- **Start command:** `bash -lc "cd /app/langwatch && while true; do pnpm run start:workers; echo 'worker exited, restarting'; sleep 1; done"`
+- **Start command:** `/usr/bin/weed mini -dir=/data -ip=127.0.0.1 -ip.bind=0.0.0.0 -s3.port=9000 -master.telemetry=false -s3.port.iceberg=0 -s3.port.lance=0`
+- **Start command:** `/usr/local/bin/service nlpgo`
+- **Start command:** `/bin/sh -c 'cd /app/apps/worker && exec pnpm run start'`
 - **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`

@@ -1,6 +1,6 @@
 # Deploy NocoBase on Railway
 
-Host NocoBase [Oct'26] — build CRMs and internal tools on Postgres
+Host NocoBase [Nov'26] — build CRMs and internal tools on Postgres
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nocobase-low-code-apps)
 
@@ -39,21 +39,21 @@ Typical cost: **~$25–45/month** for NocoBase and Postgres at $10/GB/month RAM,
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `TZ` | Nocobase | Etc/UTC | TZ |
-| `PORT` | Nocobase | 13000 | PORT |
-| `APP_ENV` | Nocobase | production | APP_ENV |
-| `APP_KEY` | Nocobase | - | APP_KEY |
-| `DB_HOST` | Nocobase | - | DB_HOST |
-| `DB_PORT` | Nocobase | 5432 | DB_PORT |
-| `DB_USER` | Nocobase | (secret) | DB_USER |
+| `TZ` | Nocobase | Etc/UTC | Time zone NocoBase uses for dates. |
+| `PORT` | Nocobase | 13000 | Port NocoBase listens on inside the container; the Railway domain points here. Leave it at 13000. |
+| `APP_ENV` | Nocobase | production | Runtime environment for NocoBase; keep it as production. |
+| `APP_KEY` | Nocobase | - | Generated key that signs NocoBase login tokens. Keep it unchanged. |
+| `DB_HOST` | Nocobase | - | Private address of the Postgres service, filled in automatically. |
+| `DB_PORT` | Nocobase | 5432 | Postgres port. Leave it at 5432. |
+| `DB_USER` | Nocobase | (secret) | Postgres user from the Postgres service, filled in automatically. |
 | `INIT_LANG` | Nocobase | en-US | INIT_LANG |
 | `DB_DIALECT` | Nocobase | postgres | DB_DIALECT |
-| `DB_DATABASE` | Nocobase | - | DB_DATABASE |
-| `DB_PASSWORD` | Nocobase | (secret) | DB_PASSWORD |
-| `INIT_ROOT_EMAIL` | Nocobase | - | Create Admin email (first boot) |
+| `DB_DATABASE` | Nocobase | - | Postgres database name from the Postgres service, filled in automatically. |
+| `DB_PASSWORD` | Nocobase | (secret) | Postgres password from the Postgres service, filled in automatically. |
+| `INIT_ROOT_EMAIL` | Nocobase | - | Email of the root admin, created on the first start. |
 | `INIT_ROOT_NICKNAME` | Nocobase | Super Admin | INIT_ROOT_NICKNAME |
-| `INIT_ROOT_PASSWORD` | Nocobase | (secret) | Create Admin password (first boot) |
-| `INIT_ROOT_USERNAME` | Nocobase | (secret) | Create Admin username |
+| `INIT_ROOT_PASSWORD` | Nocobase | (secret) | Password of the root admin. Only read on the first start. |
+| `INIT_ROOT_USERNAME` | Nocobase | (secret) | Username of the root admin. |
 | `ENCRYPTION_FIELD_KEY` | Nocobase | - | ENCRYPTION_FIELD_KEY |
 
 ## Configuration

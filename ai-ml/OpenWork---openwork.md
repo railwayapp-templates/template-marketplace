@@ -6,7 +6,7 @@ OpenWork (Open Work): remote OpenCode worker with persistent storage.
 
 ## About
 
-OpenWork is an open-source, local-first AI workspace powered by OpenCode. It provides a permissioned interface for running agentic workflows, working with files, managing skills and plugins, and connecting desktop or web clients to a local or remote worker without exposing the underlying OpenCode service directly.
+For hosting a persistent remote OpenWork worker on Railway, use [OpenWork with its managed OpenCode runtime](https://railway.com/deploy/openwork). One protected service exposes the OpenWork API and keeps workspace files, runtime state, configuration and scoped tokens on `/data`. Connect a supported desktop or web client using the documented URL and token. This is a remote worker for OpenWork clients, not a promise that every local-first desktop feature runs inside a cloud browser.
 
 Hosting OpenWork on Railway creates a private remote worker containing both the OpenWork server and its managed OpenCode runtime. The template deploys one long-running service, exposes the OpenWork API over HTTPS, and stores the workspace, server configuration, OpenCode state, and scoped tokens on a persistent Railway volume mounted at `/data`. Access is protected by separate client and host tokens. Railway builds the included Dockerfile, routes traffic to port `8787`, and checks `/health` before activating a deployment. This template is intended for a single persistent remote workspace rather than the complete multi-user OpenWork Cloud control plane.
 

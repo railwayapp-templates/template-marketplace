@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-N8n in queue mode [Oct'26] — workers, webhooks & Redis. Scales fast.
+N8n in queue mode [Nov'26] — workers, webhooks & Redis. Scales fast.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-queue-mode-workers)
 
@@ -56,7 +56,7 @@ the cap entirely.
 | `REDISPASSWORD` | Redis | (secret) | - |
 | `REDIS_PASSWORD` | Redis | (secret) | - |
 | `REDIS_PUBLIC_URL` | Redis | - | Connection string for connecting to redis externally |
-| `PORT` | main | 5678 | Port on which the n8n service listens (typically 5678). |
+| `PORT` | main | 5678 | Port the n8n editor and webhooks listen on; Railway's public domain routes here. Leave it at 5678. |
 | `DB_TYPE` | main | postgresdb | - |
 | `N8N_PORT` | main | 5678 | - |
 | `NODE_OPTIONS` | main | --max_old_space_size=8192 | - |
@@ -80,27 +80,27 @@ the cap entirely.
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
-| `PORT` | worker | 5678 | Port on which the n8n service listens (typically 5678). |
-| `DB_TYPE` | worker | postgresdb | Specifies the type of database used by n8n — here it’s postgresdb. |
-| `WEBHOOK_URL` | worker | - | Public URL endpoint for receiving external webhook triggers through Railway’s public domain. |
-| `NODE_OPTIONS` | worker | --max_old_space_size=8192 | Configures Node.js memory usage. |
-| `EXECUTIONS_MODE` | worker | queue | Determines how workflows are processed. queue enables distributed execution using Redis. |
-| `DB_POSTGRESDB_HOST` | worker | - | Host address of the PostgreSQL database connected to n8n. |
-| `DB_POSTGRESDB_PORT` | worker | - | Port number where PostgreSQL is running — usually 5432. |
-| `DB_POSTGRESDB_USER` | worker | (secret) | Username used by n8n to authenticate with PostgreSQL. |
-| `N8N_ENCRYPTION_KEY` | worker | - | Secret key used to encrypt sensitive credentials stored in the n8n database. |
-| `N8N_LISTEN_ADDRESS` | worker | :: | Defines which network interfaces n8n binds to — :: allows both IPv4 and IPv6. |
-| `N8N_RUNNERS_ENABLED` | worker | true | Enables “Runners,” allowing distributed workflow execution across multiple worker nodes. |
-| `QUEUE_BULL_REDIS_HOST` | worker | - | Redis host address used by n8n for managing job queues in queue mode. |
-| `QUEUE_BULL_REDIS_PORT` | worker | - | Redis port number — typically 6379. |
-| `DB_POSTGRESDB_DATABASE` | worker | - | The name of the PostgreSQL database that stores n8n’s workflow and execution data. |
-| `DB_POSTGRESDB_PASSWORD` | worker | (secret) | Password for authenticating the PostgreSQL connection. |
-| `QUEUE_BULL_REDIS_PASSWORD` | worker | (secret) | Password used to connect securely to Redis. |
-| `QUEUE_BULL_REDIS_USERNAME` | worker | (secret) | Username used for authenticating Redis connections (if required). |
-| `QUEUE_BULL_REDIS_DUALSTACK` | worker | true | Enables dual IPv4 and IPv6 support for Redis connections. |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | worker | true | Enables private networking between services on Railway’s infrastructure for secure internal communication. |
-| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | worker | true | Runs manual (UI-triggered) executions on worker nodes instead of the main instance to improve performance. |
-| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | worker | true | Ensures configuration files have strict permissions for improved security in production environments. |
+| `PORT` | worker | 5678 | Port the n8n worker uses inside the container. Leave it at 5678. |
+| `DB_TYPE` | worker | postgresdb | Tells n8n to use PostgreSQL; keep postgresdb so the worker shares the main service database. |
+| `WEBHOOK_URL` | worker | - | Public HTTPS address of the main n8n service, used when the worker builds webhook links. |
+| `NODE_OPTIONS` | worker | --max_old_space_size=8192 | Node.js flags for the worker; raises the memory limit for large workflows. |
+| `EXECUTIONS_MODE` | worker | queue | queue makes this service pick up jobs from Redis instead of running its own triggers. Keep it as queue. |
+| `DB_POSTGRESDB_HOST` | worker | - | Private hostname of the bundled Postgres service, referenced automatically. |
+| `DB_POSTGRESDB_PORT` | worker | - | Port of the bundled Postgres service, referenced automatically. |
+| `DB_POSTGRESDB_USER` | worker | (secret) | Postgres user, referenced from the bundled Postgres service. |
+| `N8N_ENCRYPTION_KEY` | worker | - | Must match the main service so the worker can read saved credentials; referenced automatically. Never change it. |
+| `N8N_LISTEN_ADDRESS` | worker | :: | Address the worker binds to; :: listens on IPv6, which Railway private networking uses. |
+| `N8N_RUNNERS_ENABLED` | worker | true | Runs Code node scripts in separate task runners instead of the main process. |
+| `QUEUE_BULL_REDIS_HOST` | worker | - | Private hostname of the bundled Redis service that holds the job queue. |
+| `QUEUE_BULL_REDIS_PORT` | worker | - | Port of the bundled Redis service, referenced automatically. |
+| `DB_POSTGRESDB_DATABASE` | worker | - | Name of the Postgres database where workflows and executions are stored, referenced automatically. |
+| `DB_POSTGRESDB_PASSWORD` | worker | (secret) | Postgres password, referenced from the bundled Postgres service. |
+| `QUEUE_BULL_REDIS_PASSWORD` | worker | (secret) | Redis password, referenced from the bundled Redis service. |
+| `QUEUE_BULL_REDIS_USERNAME` | worker | (secret) | Redis username, referenced from the bundled Redis service. |
+| `QUEUE_BULL_REDIS_DUALSTACK` | worker | true | Lets the Redis client resolve IPv6 addresses on Railway private networking. Keep it true. |
+| `ENABLE_ALPINE_PRIVATE_NETWORKING` | worker | true | Railway setting that makes Alpine-based images resolve private .railway.internal hostnames. Keep it true. |
+| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | worker | true | Sends runs you start from the editor to workers too, keeping the main service responsive. |
+| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | worker | true | Makes n8n lock down its settings file permissions on start. Keep it true. |
 
 ## Configuration
 

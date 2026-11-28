@@ -20,7 +20,7 @@ PostgreSQL is provisioned as a Railway plugin — no manual database setup requi
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `postgres:16-alpine` | Database |
+| Postgres | `postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab` | Database |
 | hoppscotch | [INAPP-Mobile/railway-hoppscotch](https://github.com/INAPP-Mobile/railway-hoppscotch) | Web service |
 
 ## Environment variables

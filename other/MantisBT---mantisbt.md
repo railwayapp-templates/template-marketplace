@@ -8,6 +8,8 @@ Issue tracker with generated admin and private MariaDB
 
 MantisBT is an open-source issue tracker with projects, roles, workflows, custom fields, email notifications, and reporting. This template deploys stable 2.28.4 with generated credentials and private MariaDB.
 
+This maintenance release pins Caddy 2.11.9. MantisBT 2.28.4 and MariaDB 13.0.2 remain unchanged; this is not a database-major upgrade.
+
 Sign in as `administrator` with `MANTIS_ADMIN_PASSWORD`.
 
 ## What gets deployed
@@ -15,7 +17,7 @@ Sign in as `administrator` with `MANTIS_ADMIN_PASSWORD`.
 | Service | Source | Type |
 |---------|--------|------|
 | mantisbt | [monotykamary/railway-template-mantisbt](https://github.com/monotykamary/railway-template-mantisbt) | Web service |
-| mariadb | `mariadb:11.8.9@sha256:2d2f4095530294735a857cfe22bb101e19b0849b416911c796ec4aa81b164a62` | Database |
+| mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 
 ## Environment variables
 
@@ -33,7 +35,7 @@ Sign in as `administrator` with `MANTIS_ADMIN_PASSWORD`.
 | `MARIADB_USER` | mariadb | (secret) | MantisBT database user. |
 | `MARIADB_DATABASE` | mariadb | mantisbt | MantisBT database. |
 | `MARIADB_PASSWORD` | mariadb | (secret) | Generated database password. |
-| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade MariaDB system tables safely. |
+| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade system tables when the image changes. |
 | `MARIADB_RANDOM_ROOT_PASSWORD` | mariadb | (secret) | Generate an unused random root password. |
 
 ## Configuration

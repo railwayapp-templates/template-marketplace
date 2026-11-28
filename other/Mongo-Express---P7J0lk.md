@@ -14,8 +14,8 @@ Hosting Mongo Express gives you a persistent, private web UI for managing any Mo
 
 | Service | Source | Type |
 |---------|--------|------|
-| MongoDB | `mongo` | Database |
-| mongo-express | `mongo-express` | Database |
+| MongoDB | `mongo:7` | Database |
+| mongo-express | `mongo-express:1` | Database |
 
 ## Environment variables
 
@@ -44,6 +44,7 @@ Hosting Mongo Express gives you a persistent, private web UI for managing any Mo
 - **Start command:** `docker-entrypoint.sh mongod --ipv6 --bind_ip ::,0.0.0.0`
 - **TCP Proxies:** 27017
 - **Volume:** `/data/db`
+- **Healthcheck:** `/status`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Other

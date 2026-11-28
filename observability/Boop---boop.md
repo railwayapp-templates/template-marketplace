@@ -14,7 +14,7 @@ This template deploys the Boop server (Go, with the web UI embedded in the binar
 
 | Service | Source | Type |
 |---------|--------|------|
-| boop | [monotykamary/railway-template-boop](https://github.com/monotykamary/railway-template-boop) (root: /server) | Web service |
+| boop | [monotykamary/railway-template-boop](https://github.com/monotykamary/railway-template-boop) (branch: chore/20261115-dependencies) (root: /server) | Web service |
 
 ## Environment variables
 

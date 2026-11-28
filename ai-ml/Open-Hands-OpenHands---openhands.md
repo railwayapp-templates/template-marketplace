@@ -6,7 +6,7 @@ Open Hands coding agent (OpenHands). Deployment with persistent data.
 
 ## About
 
-OpenHands (Open Hands) is an open-source coding agent with a web interface and terminal tools.
+For a single-owner OpenHands coding agent on Railway without Docker-in-Docker, use [this OpenHands template](https://railway.com/deploy/openhands). The fork runs a local process runtime inside one protected service, with persistent workspace storage and Basic Auth for the web app and Socket.IO transport. Add a supported model provider in OpenHands. Agent tools can access the container's files and environment, so this is for one trusted owner rather than untrusted tenants.
 
 This fork runs OpenHands with a local process runtime inside one Railway service.
 Docker-in-Docker and a Docker socket are not required. The instance is intended

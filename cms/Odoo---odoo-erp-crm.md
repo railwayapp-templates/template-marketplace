@@ -54,10 +54,10 @@ Self-hosted Community Edition on Railway carries no license fee and no per-user 
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
-| `ODOO_SMTP_HOST` | Odoo | - | SMTP hostname |
-| `ODOO_SMTP_USER` | Odoo | (secret) | SMTP username |
-| `ODOO_SMTP_PASSWORD` | Odoo | (secret) | SMTP password |
-| `ODOO_SMTP_PORT_NUMBER` | Odoo | - | SMTP port number |
+| `ODOO_SMTP_HOST` | Odoo | - | Optional: your SMTP provider's hostname, for Odoo's outgoing email. |
+| `ODOO_SMTP_USER` | Odoo | (secret) | Optional: login name for your SMTP provider. |
+| `ODOO_SMTP_PASSWORD` | Odoo | (secret) | Optional: password or API key for your SMTP provider. |
+| `ODOO_SMTP_PORT_NUMBER` | Odoo | - | Optional: SMTP port, usually 587. |
 
 ## Configuration
 

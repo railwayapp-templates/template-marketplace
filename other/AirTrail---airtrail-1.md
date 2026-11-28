@@ -14,7 +14,7 @@ Whether you choose to self-host or utilize cloud-based deployment, AirTrail prov
 
 | Service | Source | Type |
 |---------|--------|------|
-| AirTrail | `johly/airtrail:dev` | Web service |
+| AirTrail | `johly/airtrail:v3` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

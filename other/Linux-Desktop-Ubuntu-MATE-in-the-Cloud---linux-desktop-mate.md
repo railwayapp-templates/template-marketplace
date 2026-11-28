@@ -16,7 +16,7 @@ The service streams a GPU-less MATE desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-mate | [two-workspaces/webtop-mate](https://github.com/two-workspaces/webtop-mate) | Web service |
+| linux-desktop-mate | `ghcr.io/two-workspaces/webtop-mate:e4769cb` | Web service |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ The service streams a GPU-less MATE desktop over WebSockets with the linuxserver
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/linux-desktop-mate)

@@ -6,18 +6,18 @@ Open-source ASO keyword rank tracker for the App Store and Google Play
 
 ## About
 
-[AsoBeast](https://asobeast.com) is an open-source App Store Optimization (ASO) tool for the Apple App Store and Google Play. It tracks your keyword rankings every day down to position 200, watches competitors' listings and reviews, and turns that history into a to-do list ranked by impact.
+[AsoBeast](https://asobeast.com) is an open-source App Store Optimization (ASO) tool and keyword rank tracker for the Apple App Store and Google Play. It checks your keyword rankings every day, as deep as each store lists (up to 200), watches competitors' listings and reviews, and turns that history into a to-do list ranked by estimated impact.
 
-AsoBeast runs as four services: a PostgreSQL 18 database, a Redis 8 queue, a NestJS API and a Next.js web app. The API reads public App Store and Google Play data on a daily schedule, keeps ranking history in Postgres and runs its jobs through Redis. Only the web app is public; it reaches the API over Railway's private network. Secrets are generated at deploy time, and the API runs its database migrations on first boot. Open the web domain and create the owner account, after which registration closes automatically. Email alerts and AI summaries stay off until you add their variables, and webhooks are set up inside the app.
+AsoBeast runs as four services: a PostgreSQL 18 database, a Redis 8 queue, a NestJS API and a Next.js web app. The API reads public App Store and Google Play data on a daily schedule, keeps ranking history in Postgres and runs its jobs through Redis. Only the web app is public; it reaches the API over Railway's private network. Secrets are generated at deploy time, and the API runs its database migrations on boot. Open the web domain and create the owner account, after which registration closes automatically. Email alerts and AI features stay off until you add their variables, and webhooks are set up inside the app.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `postgres:18-alpine` | Database |
-| web | `ghcr.io/asobeast/asobeast-web:1` | Web service |
+| web | `ghcr.io/asobeast/asobeast-web:2` | Web service |
 | Redis | `redis:8-alpine` | Database |
-| api | `ghcr.io/asobeast/asobeast-api:1` | Worker |
+| api | `ghcr.io/asobeast/asobeast-api:2` | Worker |
 
 ## Environment variables
 

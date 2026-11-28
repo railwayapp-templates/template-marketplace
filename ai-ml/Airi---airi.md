@@ -6,7 +6,7 @@ AIRI Web, a self-hosted AI companion with Live2D, VRM and voice. airi
 
 ## About
 
-AIRI is an open-source AI virtual companion inspired by AI VTubers such as Neuro-sama. Its browser edition supports Live2D and VRM characters, real-time voice interaction, multiple AI providers, local browser storage, WebGPU features, and Progressive Web App installation across desktop and mobile devices.
+For a browser-based AI companion with Live2D or VRM characters, use [AIRI on Railway](https://railway.com/deploy/airi). The template hosts AIRI Stage Web through Nginx; character interaction, browser storage and supported WebGPU features run on the user's device. Configure your chosen chat and speech providers in AIRI. This is a hosted browser application, not a bundled server-side model or persistent multi-user database.
 
 This template deploys AIRI Stage Web as a prebuilt Docker image served by Nginx. Railway provides the public HTTPS endpoint, health checks, and container hosting, while most AIRI features run directly in the user's browser. No database or Railway volume is required for the standard deployment. Users configure their preferred language model, speech provider, API credentials, and character model from the AIRI interface. This template includes only the browser edition; desktop-only features such as native overlays, CUDA or Metal acceleration, local application awareness, and direct game integrations are not included.
 

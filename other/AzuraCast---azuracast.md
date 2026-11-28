@@ -6,7 +6,7 @@ Self-hosted web radio: Icecast streams, playlists, live DJ, analytics.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/azuracast?utm_medium=integration&amp;utm_source=button&amp;utm_campaign=azuracast)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/azuracast?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=azuracast)
 
 [AzuraCast](https://www.azuracast.com/) is a self-hosted, all-in-one web radio management suite: stream with Icecast, automate playlists with Liquidsoap, broadcast live from your browser with WebDJ, and track listener analytics — all from one dashboard.
 
@@ -16,7 +16,7 @@ AzuraCast normally expects a full Docker Compose stack with ~10 named volumes. T
 
 | Service | Source | Type |
 |---------|--------|------|
-| azuracast | [nomideusz/azuracast-railway](https://github.com/nomideusz/azuracast-railway) | Web service |
+| azuracast | `ghcr.io/two-workspaces/azuracast:35f65fb` | Web service |
 
 ## Environment variables
 
@@ -32,6 +32,6 @@ AzuraCast normally expects a full Docker Compose stack with ~10 named volumes. T
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other · **Languages:** Shell, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/azuracast)

@@ -6,7 +6,7 @@ Self-hosted video platform: uploads, transcoding, HLS, playlists, users.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/mediacms?utm_medium=integration&utm_source=button&utm_campaign=mediacms)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/mediacms?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=mediacms)
 
 [MediaCMS](https://mediacms.io/) is a modern, open-source video and media platform: upload videos, transcode them automatically to multiple resolutions with HLS adaptive streaming, organize with playlists, categories and tags, and manage users — a self-hosted alternative to hosted video platforms, built on Django and React.
 
@@ -16,9 +16,9 @@ This template runs MediaCMS as three Railway services: the main all-in-one conta
 
 | Service | Source | Type |
 |---------|--------|------|
-| mediacms | [nomideusz/mediacms-railway](https://github.com/nomideusz/mediacms-railway) (root: /mediacms) | Web service |
-| postgres | [nomideusz/mediacms-railway](https://github.com/nomideusz/mediacms-railway) (root: /postgres) | Database |
-| redis | `redis:alpine` | Database |
+| mediacms | [two-workspaces/mediacms](https://github.com/two-workspaces/mediacms) (root: /mediacms) | Web service |
+| postgres | [two-workspaces/mediacms](https://github.com/two-workspaces/mediacms) (root: /postgres) | Database |
+| redis | `redis:8-alpine` | Database |
 
 ## Environment variables
 
@@ -41,6 +41,6 @@ This template runs MediaCMS as three Railway services: the main all-in-one conta
 - **Start command:** `redis-server --save "" --appendonly no`
 - **Volume:** `/data`
 
-**Category:** CMS · **Languages:** Shell, Dockerfile
+**Category:** CMS · **Languages:** Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/mediacms)

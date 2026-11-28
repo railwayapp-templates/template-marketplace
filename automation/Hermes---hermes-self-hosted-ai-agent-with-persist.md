@@ -1,6 +1,6 @@
 # Deploy Hermes on Railway
 
-Self-host an AI agent with persistent memory. No per-call fees. [Oct'26]
+Self-host an AI agent with persistent memory. No per-call fees. [Nov'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-self-hosted-ai-agent-with-persist)
 
@@ -39,19 +39,21 @@ LLM token usage.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hermes Agent | [praveen-ks-2001/hermes-agent-template](https://github.com/praveen-ks-2001/hermes-agent-template) | Database |
+| Hermes Agent | [sahilrupani/hermes-agent-on-railway](https://github.com/sahilrupani/hermes-agent-on-railway) | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `ADMIN_PASSWORD` | (secret) | Create admin login password credential |
-| `ADMIN_USERNAME` | (secret) | Create admin login username credential |
+| `PORT` | 9119 | Port the Hermes web dashboard listens on; the public domain routes here. Keep it at 9119. |
+| `ADMIN_PASSWORD` | (secret) | Password for the Hermes dashboard. Use a long random value, since the dashboard can hold API keys. |
+| `ADMIN_USERNAME` | (secret) | Username you choose for signing in to the Hermes dashboard. |
 
 ## Configuration
 
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/data`
 
-**Category:** Automation · **Languages:** Python, HTML, Dockerfile, Shell
+**Category:** Automation · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/hermes-self-hosted-ai-agent-with-persist)

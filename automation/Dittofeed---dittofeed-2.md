@@ -47,7 +47,7 @@ This template runs Dittofeed's **lite** bundle — API, dashboard, and worker in
 | `MALLOC_CONF` | clickhouse | thp:never | Keeps jemalloc off transparent huge pages; without it idle ClickHouse memory creeps up on Railway |
 | `CLICKHOUSE_USER` | clickhouse | (secret) | ClickHouse application user |
 | `CLICKHOUSE_PASSWORD` | clickhouse | (secret) | Auto-generated ClickHouse password |
-| `DB` | temporal | postgresql | Temporal persistence driver - leave as is |
+| `DB` | temporal | postgres12 | Temporal persistence driver - leave as is (older deploys' postgresql is mapped to it) |
 | `DB_PORT` | temporal | 5432 | Postgres port |
 | `POSTGRES_PWD` | temporal | - | Wired to the bundled Postgres - leave as is |
 | `POSTGRES_USER` | temporal | (secret) | Wired to the bundled Postgres - leave as is |

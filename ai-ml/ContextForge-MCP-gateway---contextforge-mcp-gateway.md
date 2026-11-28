@@ -14,9 +14,9 @@ The template runs one ContextForge gateway with private PostgreSQL and authentic
 
 | Service | Source | Type |
 |---------|--------|------|
-| ContextForge Redis | `redis:8-alpine@sha256:978f0e01593e65eed801f2402944efcd936d43b5027e4908a7897baf88ed6241` | Database |
-| ContextForge | `ghcr.io/ibm/mcp-context-forge:v1.0.6@sha256:049b8e61fa1187f72773d94bcf91fc63338f4fea7808949a8a5daacbc89ef92e` | Web service |
-| ContextForge PostgreSQL | `postgres:18@sha256:3a82e1f56c8f0f5616a11103ac3d47e632c3938698946a7ad26da0df1334744a` | Database |
+| ContextForge Redis | `redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3` | Database |
+| ContextForge | `ghcr.io/ibm/mcp-context-forge:v1.1.1@sha256:16c7a8985c1a3528ba49fcab32951e06c9a41a171fc5c41d24b085283c4556a5` | Web service |
+| ContextForge PostgreSQL | `postgres:18.7@sha256:e754b839f447639b7004895f4d8a4bfcb4e9dbe3a1bc035f27f646562a16fd61` | Database |
 
 ## Environment variables
 
@@ -37,14 +37,13 @@ The template runs one ContextForge gateway with private PostgreSQL and authentic
 | `DB_POOL_SIZE` | ContextForge | 10 | Use a small direct PostgreSQL pool for one gateway worker. |
 | `JWT_AUDIENCE` | ContextForge | contextforge-railway | Restrict tokens to this ContextForge deployment class. |
 | `AUTH_REQUIRED` | ContextForge | true | Require authentication across protected routes. |
-| `RUST_MCP_MODE` | ContextForge | off | Use the supported Python transport instead of the deprecated Rust sidecar. |
 | `ENABLE_METRICS` | ContextForge | false | Disable the unused internal metrics endpoint. |
 | `JWT_SECRET_KEY` | ContextForge | (secret) | Generated signing key for sessions and API tokens. |
 | `SECURE_COOKIES` | ContextForge | true | Send session cookies only over Railway HTTPS. |
-| `TRANSPORT_TYPE` | ContextForge | all | Enable supported HTTP, SSE, and streamable HTTP transports. |
+| `TRANSPORT_TYPE` | ContextForge | all | Enable the HTTP, SSE, and streamable HTTP transports; the WebSocket relay stays off. |
 | `BASIC_AUTH_USER` | ContextForge | (secret) | Non-default placeholder for the disabled Basic authentication path. |
 | `DB_MAX_OVERFLOW` | ContextForge | 10 | Bound temporary PostgreSQL connections above the base pool. |
-| `LLMCHAT_ENABLED` | ContextForge | false | Disable the upstream in-memory chat feature with known v1.0.6 issues. |
+| `LLMCHAT_ENABLED` | ContextForge | false | Keep the optional upstream LLM chat feature off; it needs separate provider configuration. |
 | `SKIP_SSL_VERIFY` | ContextForge | false | Validate outbound TLS certificates. |
 | `GUNICORN_WORKERS` | ContextForge | 1 | Run one worker for predictable starter resource use and session continuity. |
 | `MCP_REQUIRE_AUTH` | ContextForge | true | Require authentication on MCP transports. |
@@ -57,7 +56,7 @@ The template runs one ContextForge gateway with private PostgreSQL and authentic
 | `SSRF_DNS_FAIL_CLOSED` | ContextForge | true | Reject targets when DNS safety checks fail. |
 | `DEFAULT_USER_PASSWORD` | ContextForge | (secret) | Generated fallback password for seeded users. |
 | `DOCS_ALLOW_BASIC_AUTH` | ContextForge | false | Keep Basic authentication disabled for documentation routes. |
-| `MCPGATEWAY_UI_ENABLED` | ContextForge | true | Enable the authenticated operator UI; review the documented upstream caveat. |
+| `MCPGATEWAY_UI_ENABLED` | ContextForge | true | Enable the authenticated built-in Admin UI; upstream ends its support on 2027-01-27. |
 | `OTEL_METRICS_EXPORTER` | ContextForge | none | Disable unconfigured OpenTelemetry metric export. |
 | `AUTH_ENCRYPTION_SECRET` | ContextForge | (secret) | Generated key for encrypting stored upstream credentials. |
 | `PLATFORM_ADMIN_PASSWORD` | ContextForge | (secret) | Generated bootstrap administrator password. |
@@ -79,7 +78,7 @@ The template runs one ContextForge gateway with private PostgreSQL and authentic
 
 ## Configuration
 
-- **Start command:** `/bin/sh -ec 'umask 077; printf "appendonly yes\nrequirepass %s\n" "$REDIS_PASSWORD" >/tmp/redis.conf; exec redis-server /tmp/redis.conf'`
+- **Start command:** `/bin/sh -ec 'umask 077; mkdir -p /tmp/redis-conf; printf "appendonly yes\nrequirepass %s\n" "$REDIS_PASSWORD" >/tmp/redis-conf/redis.conf; cd /data; chown -R redis:redis /data /tmp/redis-conf; exec docker-entrypoint.sh /tmp/redis-conf/redis.conf'`
 - **Volume:** `/data`
 - **Healthcheck:** `/ready`
 - **Networking:** Public domain with automatic HTTPS

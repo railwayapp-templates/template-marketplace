@@ -21,8 +21,8 @@ On first boot the signing service creates your own certificate authority on its 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| signing | `ghcr.io/hmseeb/letsseal-railway-signing:latest` | Database |
-| web | `ghcr.io/hmseeb/letsseal-railway-web:latest` | Web service |
+| signing | `ghcr.io/hmseeb/letsseal-railway-signing:0.1.0-15-g14b4d79-r2` | Database |
+| web | `ghcr.io/hmseeb/letsseal-railway-web:0.1.0-15-g14b4d79-r2` | Web service |
 
 ## Environment variables
 

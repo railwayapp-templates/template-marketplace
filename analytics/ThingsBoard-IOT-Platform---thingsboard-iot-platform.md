@@ -16,8 +16,8 @@ ThingsBoard connects devices over MQTT and HTTP, routes their telemetry through 
 
 | Service | Source | Type |
 |---------|--------|------|
-| kafka | `apache/kafka:4.3.1` | Database |
-| thingsboard | `thingsboard/tb-node:4.3.1.6` | TCP service |
+| kafka | `apache/kafka:4.3.2` | Database |
+| thingsboard | `thingsboard/tb-node:4.3.1.8` | TCP service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
@@ -56,6 +56,7 @@ ThingsBoard connects devices over MQTT and HTTP, routes their telemetry through 
 | `MQTT_SSL_PEM_CERT` | thingsboard | /data/mqtt-tls/server.pem | [Do not change] MQTTS server certificate chain, created on first boot. |
 | `MQTT_SSL_BIND_PORT` | thingsboard | 8883 | [Do not change] MQTTS listener port, the TCP proxy's target. |
 | `SPRING_DATASOURCE_URL` | thingsboard | - | [Do not change] Postgres connection URL, from the Postgres service. |
+| `SSRF_PROTECTION_ENABLED` | thingsboard | true | Blocks HTTP requests from rule chains to private and internal network addresses. |
 | `SPRING_DATASOURCE_PASSWORD` | thingsboard | (secret) | [Do not change] Postgres password, from the Postgres service. |
 | `SPRING_DATASOURCE_USERNAME` | thingsboard | (secret) | [Do not change] Postgres user, from the Postgres service. |
 | `DEVICE_CONNECTIVITY_MQTTS_HOST` | thingsboard | - | Hostname devices connect to over MQTTS. The certificate is reissued for this name on the next deploy. |

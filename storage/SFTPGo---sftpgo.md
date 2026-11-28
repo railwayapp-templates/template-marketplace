@@ -1,6 +1,6 @@
 # Deploy SFTPGo on Railway
 
-SFTPGo is an event-driven SFTP, FTP/S, HTTP/S and WebDAV server.
+[2026-10-27] SFTPGo v2.7.6. SFTP/FTPS/WebDAV/HTTP file server.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/sftpgo)
 

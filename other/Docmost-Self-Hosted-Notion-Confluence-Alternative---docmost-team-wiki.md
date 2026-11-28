@@ -48,7 +48,7 @@ Typical cost: **~$5–15/month** on Railway for the three services, scaling with
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `APP_URL` | docmost | - | APP URL |
+| `APP_URL` | docmost | - | Public HTTPS address of Docmost, built from the Railway domain. Change it if you add a custom domain. |
 | `REDIS_URL` | docmost | - | REDIS URL |
 | `APP_SECRET` | docmost | (secret) | APP SECRET |
 | `DATABASE_URL` | docmost | - | DATABASE URL |

@@ -34,13 +34,13 @@ Typical cost: **~$5/month** on Railway for the app itself, **plus Google Veo/Gem
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `CF_ACCESS_AUD` | - | Cloudflare Access application AUD tag (optional) |
-| `GEMINI_API_KEY` | (secret) | Gemini API Key (optional - if set, users get free access) |
+| `CF_ACCESS_AUD` | - | Optional: audience tag of a Cloudflare Access app, if you put the site behind Cloudflare Zero Trust. |
+| `GEMINI_API_KEY` | (secret) | Optional: your Gemini API key. When set, visitors can generate videos without their own key. |
 | `GEMINI_TEXT_MODEL` | gemini-2.5-flash | - |
 | `GEMINI_IMAGE_MODEL` | gemini-3-pro-image-preview | - |
 | `RATE_LIMIT_ENABLED` | true | - |
-| `CF_ACCESS_TEAM_NAME` | - | Cloudflare Zero Trust team name (optional) |
-| `NEXT_PUBLIC_SITE_URL` | - | Site URL for SEO (default: https://igiveup.simoko.com) |
+| `CF_ACCESS_TEAM_NAME` | - | Optional: your Cloudflare Zero Trust team name, used together with CF_ACCESS_AUD. |
+| `NEXT_PUBLIC_SITE_URL` | - | Public address of your site, used in page metadata and share links. |
 | `RATE_LIMIT_WINDOW_MS` | 60000 | - |
 | `GEMINI_THINKING_BUDGET` | 2048 | - |
 | `RATE_LIMIT_MAX_REQUESTS` | 2 | - |

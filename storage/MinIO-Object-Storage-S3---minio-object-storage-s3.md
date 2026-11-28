@@ -14,7 +14,7 @@ This template runs the official `minio/minio` image wired for Railway. MinIO ser
 
 | Service | Source | Type |
 |---------|--------|------|
-| minio | `pgsty/silo:RELEASE.2026-09-16T00-00-00Z` | Web service |
+| minio | `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` | Web service |
 
 ## Environment variables
 

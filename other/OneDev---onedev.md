@@ -12,16 +12,12 @@ Hosting OneDev requires preserving both its relational database and its applicat
 
 The template does not configure a local CI executor. Railway does not provide the Docker socket or privileged nested-container support required by OneDev's Docker executors. Builds remain unassigned until a compatible external agent or shell executor is configured.
 
-### Upgrading an existing deployment to 16.9.3
-
-Back up the `/opt/onedev` volume and Postgres first. OneDev 16.9 replaces the service wrapper inside the persistent volume and moves the data version from 250 to 251, so going back to 16.8.x means restoring those backups.
-
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:3b8bc16ccb823c9a293b09d20d4180049502ee2b243b5989d59e258450044e22` | Database |
-| OneDev | [monotykamary/railway-template-onedev](https://github.com/monotykamary/railway-template-onedev) | Web service |
+| OneDev | [monotykamary/railway-template-onedev](https://github.com/monotykamary/railway-template-onedev) (branch: chore/2026-11-15-reviewed-update) | Web service |
 
 ## Environment variables
 

@@ -41,7 +41,7 @@ Resend's free tier covers most indie projects and early-stage SaaS indefinitely.
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `RESEND_API_KEY` | (secret) | API Key from your Resend account. You can create a new key at https://resend.com/api-keys |
+| `RESEND_API_KEY` | (secret) | Your Resend API key, created in the Resend dashboard under API Keys. |
 
 **Category:** Automation · **Languages:** TypeScript
 

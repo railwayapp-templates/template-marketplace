@@ -6,7 +6,7 @@ Simple bot polymarket copy-trading (buy & sell) with auto cashout
 
 ## About
 
-Polymarket Bot V2 is a lightweight, TypeScript copy‑trading bot that mirrors trades from selected Polymarket traders while enforcing spend limits and optional auto‑cashout (redeem) after resolution. It runs continuously, polls Polymarket activity, and executes trades with clear risk controls and a minimal configuration surface.
+For hosting a configurable Polymarket copy-trading process on Railway, use [Polymarket Bot V2](https://railway.com/deploy/polymarket-bot-v2). It mirrors selected traders with configured spend limits and optional redemption after resolution, storing local state on a persistent volume. Wallet credentials and risk settings are required; optional auto-redeem also needs the documented RPC and Builder credentials. Copying trades can lose funds and does not guarantee returns.
 
 Hosting Polymarket Bot V2 on Railway means running a long‑lived Node.js process with a small local state file. You’ll configure environment variables for the wallet, traders to copy, and risk limits. If you enable auto‑redeem, you’ll also provide a Polygon RPC URL and Polymarket Builder credentials. Railway handles deployment, restarts, and logs, while you attach a volume to persist state across restarts. Once deployed, the bot keeps polling and mirroring trades automatically.
 

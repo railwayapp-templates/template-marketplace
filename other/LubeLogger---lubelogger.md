@@ -12,7 +12,7 @@ reminders, supplies, inspections, equipment, notes, documents, and recurring
 plans, giving individuals and households a durable history of vehicle condition,
 costs, and upcoming work.
 
-This community template runs LubeLogger 1.7.0 from the official digest-pinned
+This community template runs LubeLogger 1.7.5 from the official digest-pinned
 container image. Railway provides a public HTTPS endpoint on port `8080`, checks
 the built-in `/health` endpoint, and mounts one persistent volume at `/App/data`
 for LiteDB, settings, uploads, themes, translations, and ASP.NET data-protection
@@ -26,7 +26,7 @@ maintained and is not affiliated with or endorsed by Hargata Softworks.
 
 | Service | Source | Type |
 |---------|--------|------|
-| LubeLogger | `ghcr.io/hargata/lubelogger:v1.7.0@sha256:01bdb486af71e641c3ae41499e0412a21f2e04fa31b25c5c6531b42c112938e5` | Web service |
+| LubeLogger | `ghcr.io/hargata/lubelogger:v1.7.5@sha256:cdfd841eea84b652cca5401dc7edfca9f400970ab472025246f92323b2ce36e1` | Web service |
 
 ## Configuration
 

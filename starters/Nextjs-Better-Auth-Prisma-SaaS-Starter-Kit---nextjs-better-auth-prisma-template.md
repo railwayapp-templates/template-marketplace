@@ -6,9 +6,9 @@ Next.js starter with Better Auth, Prisma/Postgres and role-based dashboards
 
 ## About
 
-Next.js Better Auth Prisma SaaS Starter Kit is an open-source, production-ready starter for building SaaS products with Next.js 16, Better Auth, Prisma and PostgreSQL. It ships with email and password login, Google OAuth, email verification, password reset, role-based access, admin and user dashboards, and a shadcn/ui interface.
+Next.js Better Auth Prisma SaaS Starter Kit is an open-source, production-ready starter for building SaaS products with Next.js 16, Better Auth, Prisma and PostgreSQL. It includes email and password login, Google OAuth, email verification, password reset, role-based access, admin and user dashboard layouts, a landing page, and a shadcn/ui interface on Base UI with Tailwind CSS 4, dark by default.
 
-Deploying the template on Railway creates two services: the Next.js app and a PostgreSQL database. Railway builds the app, generates the Prisma client, and wires `DATABASE_URL` automatically. On every start the app applies pending database migrations, so the schema is always up to date. A built-in `/api/health` endpoint runs a database check and is used as Railway's healthcheck, with automatic restarts on failure. You get a public HTTPS URL as soon as the first deploy finishes. After that, you only add your auth secret, your public URL, and your Resend and Google credentials, then push to your repository to redeploy.
+Deploying the template on Railway creates two services: the Next.js app and a PostgreSQL database. Railway builds the app with the Node.js and Bun versions set in `engines` in `package.json` (Node.js 26 or newer), generates the Prisma client and wires `DATABASE_URL` automatically. On every start the app applies pending database migrations, so the schema stays up to date. A built-in `/api/health` endpoint checks the database and serves as Railway's healthcheck, with automatic restarts on failure. You get a public HTTPS URL as soon as the first deploy finishes. After that, make sure your auth secret and public URL are set, add your Resend and Google credentials, then push to your repository to redeploy.
 
 ## What gets deployed
 

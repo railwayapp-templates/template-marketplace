@@ -36,8 +36,8 @@ Typical cost: **~$10–15/month** on Railway for Passbolt and MariaDB. Passbolt 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
 | `PORT` | Passbolt | 80 | - |
-| `EMAIL_DEFAULT_FROM` | Passbolt | - | From address — set after deploy (e.g. no-reply@yourdomain.com) |
-| `PASSBOLT_KEY_EMAIL` | Passbolt | - | GPG server key email |
+| `EMAIL_DEFAULT_FROM` | Passbolt | - | Optional: address that outgoing email is sent from. |
+| `PASSBOLT_KEY_EMAIL` | Passbolt | - | Email attached to the server's OpenPGP key that Passbolt generates. |
 | `PASSBOLT_SSL_FORCE` | Passbolt | false | - |
 | `EMAIL_DEFAULT_FROM_NAME` | Passbolt | - | Passbolt |
 | `DATASOURCES_DEFAULT_HOST` | Passbolt | - | ${{MariaDB.RAILWAY_PRIVATE_DOMAIN}} |
@@ -45,11 +45,11 @@ Typical cost: **~$10–15/month** on Railway for Passbolt and MariaDB. Passbolt 
 | `EMAIL_TRANSPORT_DEFAULT_TLS` | Passbolt | true | - |
 | `DATASOURCES_DEFAULT_PASSWORD` | Passbolt | (secret) | - |
 | `DATASOURCES_DEFAULT_USERNAME` | Passbolt | (secret) | - |
-| `EMAIL_TRANSPORT_DEFAULT_HOST` | Passbolt | - | SMTP server (e.g. smtp.gmail.com, smtp.sendgrid.net) |
-| `EMAIL_TRANSPORT_DEFAULT_PORT` | Passbolt | - | SMTP port (587 TLS, 465 SSL) |
+| `EMAIL_TRANSPORT_DEFAULT_HOST` | Passbolt | - | Optional: hostname of your SMTP provider, for outgoing email. |
+| `EMAIL_TRANSPORT_DEFAULT_PORT` | Passbolt | - | SMTP port of your mail provider, usually 587. |
 | `PASSBOLT_REGISTRATION_PUBLIC` | Passbolt | false | - |
-| `EMAIL_TRANSPORT_DEFAULT_PASSWORD` | Passbolt | (secret) | SMTP password / app password — set after deploy |
-| `EMAIL_TRANSPORT_DEFAULT_USERNAME` | Passbolt | (secret) | SMTP username — set after deploy |
+| `EMAIL_TRANSPORT_DEFAULT_PASSWORD` | Passbolt | (secret) | Password or API key for your SMTP provider. |
+| `EMAIL_TRANSPORT_DEFAULT_USERNAME` | Passbolt | (secret) | Login name for your SMTP provider. |
 | `MYSQL_USER` | MariaDB | (secret) | - |
 | `MYSQL_DATABASE` | MariaDB | passbolt | - |
 | `MYSQL_PASSWORD` | MariaDB | (secret) | - |

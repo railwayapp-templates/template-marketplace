@@ -1,6 +1,6 @@
 # Deploy NocoDB on Railway
 
-Host NocoDB [Oct'26]— spreadsheet UI over Postgres, MySQL, your own data
+Host NocoDB [Nov'26]— spreadsheet UI over Postgres, MySQL, your own data
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nocodb-database-ui)
 
@@ -50,7 +50,7 @@ Typical cost: **~$10–20/month** for NocoDB, Postgres and volumes at $10/GB/mon
 | `NC_REDIS_URL` | NocoDB | - | NC_REDIS_URL |
 | `NC_PUBLIC_URL` | NocoDB | - | NC_PUBLIC_URL |
 | `NC_AUTH_JWT_SECRET` | NocoDB | (secret) | NC_AUTH_JWT_SECRET |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | NocoDB | true | ENABLE_ALPINE_PRIVATE_NETWORKING |
+| `ENABLE_ALPINE_PRIVATE_NETWORKING` | NocoDB | true | Lets this Alpine-based image reach the database by its .railway.internal name. |
 
 ## Configuration
 

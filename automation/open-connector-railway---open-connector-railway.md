@@ -6,6 +6,8 @@ Deploy OpenConnector with MCP, APIs, web console, and SQLite storage.
 
 ## About
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/open-connector-railway?utm_medium=integration&utm_source=template&utm_campaign=generic)
+
 OpenConnector provides a web console, MCP endpoint, HTTP and OpenAPI interfaces, and more than 1,000
 provider integrations from a single self-hosted runtime.
 
@@ -20,7 +22,7 @@ remain on the attached volume across normal redeployments.
 
 | Service | Source | Type |
 |---------|--------|------|
-| open-connector | [wsbjj/open-connector-railway](https://github.com/wsbjj/open-connector-railway) | Web service |
+| open-connector | [wsbjj/open-connector-railway](https://github.com/wsbjj/open-connector-railway) (branch: railway) | Web service |
 
 ## Environment variables
 

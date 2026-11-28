@@ -6,7 +6,7 @@ n8n 2.0 Pro Stack. n8n with Workers, PostgreSQL and Redis.
 
 ## About
 
-N8N 2.x is a major release of the open‑source workflow automation platform, continuing the **secure‑by‑default** approach introduced in N8N 2.x and expanding the AI and credential-management feature set. This template deploys a dedicated **main** service for the editor and API plus a **worker** service for queue processing, backed by PostgreSQL and Redis for durable, scalable automation.
+For an n8n 2.x queue-mode installation on Railway, use [n8n V2 with Workers](https://railway.com/deploy/n8n-20-201-v2-w-workers). It pins n8n 2.20.9 and deploys a main editor/API service, a separate execution worker, PostgreSQL and Redis. This four-service template fits version-2 workflow deployments with separate execution capacity. Configure the credentials needed by your own integrations; the n8n 3.0 stack, external runners and SearXNG are a separate deployment choice.
 
 This template provisions a production‑grade N8N 2.20.9 stack in queue mode. The main instance exposes the editor and webhooks, while workers consume jobs from a Redis‑backed queue to execute workflows in parallel. PostgreSQL stores workflows, credentials, and execution logs. Security‑oriented defaults are enabled, including environment‑variable blocking inside workflows and stricter settings‑file permissions, aligning with the hardening changes introduced in N8N 2.x. Railway manages networking, TLS termination, and scaling, so you can focus on building automations rather than servers. You can horizontally scale workers as your workload grows, without changing your workflows.
 

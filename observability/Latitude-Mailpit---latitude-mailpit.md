@@ -8,7 +8,7 @@ LLM and AI agent observability: OTLP traces, evals, MCP. Zero-setup login
 
 Latitude is open-source observability for AI agents. Your apps send OpenTelemetry traces, and Latitude turns them into searchable sessions with token and cost accounting, flags where agents fail, runs evaluations and monitors, and exposes all of it over a REST API and an MCP server.
 
-Latitude is not one container. This template runs the full production stack from upstream's `docker-stack.yml` on the pinned 0.3.118 release: the web app, the public API and MCP server, the OTLP ingest endpoint, background workers, Temporal workflow workers and a one-shot migrations job. Behind them sit Postgres with pgvector, ClickHouse for span analytics, Redis for queues and caching, Temporal, and a Railway Storage Bucket for trace payloads.
+Latitude is not one container. This template runs the full production stack from upstream's `docker-stack.yml` on the pinned 0.3.126 release: the web app, the public API and MCP server, the OTLP ingest endpoint, background workers, Temporal workflow workers and a one-shot migrations job. Behind them sit Postgres with pgvector, ClickHouse for span analytics, Redis for queues and caching, Temporal, and a Railway Storage Bucket for trace payloads.
 
 Latitude signs you in with a magic link sent by email, so an instance with no mail setup can't be logged into. This template bundles a private Mailpit inbox so you can sign in right away. Add SMTP or Mailgun whenever you want real email delivery.
 
@@ -16,17 +16,17 @@ Latitude signs you in with a magic link sent by email, so an instance with no ma
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `pgvector/pgvector:0.8.6-pg16` | Database |
-| Ingest | `latitudedata/ingest:0.3.118` | Web service |
-| Mailpit | `axllent/mailpit:v1.31.2` | Web service |
-| Web | `latitudedata/web:0.3.118` | Web service |
-| API | `latitudedata/api:0.3.118` | Web service |
-| Redis | `redis:7.4.11` | Database |
-| Temporal | `temporalio/auto-setup:1.27.2` | Worker |
+| Postgres | `pgvector/pgvector:0.8.7-pg16` | Database |
+| Ingest | `latitudedata/ingest:0.3.126` | Web service |
+| Mailpit | `axllent/mailpit:latest` | Web service |
+| Web | `latitudedata/web:0.3.126` | Web service |
+| API | `latitudedata/api:0.3.126` | Web service |
+| Redis | `redis:7.4.12` | Database |
+| Temporal | `temporalio/auto-setup:1.27.4` | Worker |
 | ClickHouse | `clickhouse/clickhouse-server:26.2.19.43` | Database |
-| Workflows | `latitudedata/workflows:0.3.118` | Worker |
-| Migrations | `latitudedata/migrations:0.3.118` | Worker |
-| Workers | `latitudedata/workers:0.3.118` | Worker |
+| Workflows | `latitudedata/workflows:0.3.126` | Worker |
+| Migrations | `latitudedata/migrations:0.3.126` | Worker |
+| Workers | `latitudedata/workers:0.3.126` | Worker |
 
 ## Environment variables
 

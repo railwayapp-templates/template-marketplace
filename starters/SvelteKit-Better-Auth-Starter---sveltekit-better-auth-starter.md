@@ -6,7 +6,7 @@ SvelteKit 3, Better Auth, Postgres/Drizzle, i18n, email: a base to build on
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/sveltekit-better-auth-starter?utm_medium=integration&amp;utm_source=button&amp;utm_campaign=sveltekit-better-auth-starter)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/sveltekit-better-auth-starter?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=sveltekit-better-auth-starter)
 
 A minimal, production-shaped SvelteKit app to build on: sign-in, password reset and email verification (Better Auth), Postgres via Drizzle with migrations, URL-locale i18n (`/`, `/pl`, `/de`, `/uk`, `/es`), transactional email, security headers, a health endpoint and one protected area. Source: [nomideusz/sveltekit-better-auth-starter](https://github.com/nomideusz/sveltekit-better-auth-starter).
 

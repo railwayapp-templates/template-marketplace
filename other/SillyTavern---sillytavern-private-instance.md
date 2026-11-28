@@ -1,6 +1,6 @@
 # Deploy SillyTavern on Railway
 
-Self-host SillyTavern [Oct'26]— character chat, your keys, basic auth
+Self-host SillyTavern [Nov'26]— character chat, your keys, basic auth
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/sillytavern-private-instance)
 
@@ -32,9 +32,9 @@ Typical cost: **~$5–10/month** for one small service and a volume at $10/GB/mo
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `PORT` | 8000 | HTTP listening port |
-| `ST_ADMIN_PASSWORD` | (secret) | Password for the default-user admin |
-| `SILLYTAVERN_SESSIONTIMEOUT` | 604800 | Session inactivity timeout, seconds |
+| `PORT` | 8000 | Port SillyTavern listens on inside the container; the Railway domain points here. Leave it at 8000. |
+| `ST_ADMIN_PASSWORD` | (secret) | Generated password for the admin login; copy it from here to sign in. |
+| `SILLYTAVERN_SESSIONTIMEOUT` | 604800 | Seconds of inactivity before you're signed out (604800 is 7 days). |
 
 ## Configuration
 

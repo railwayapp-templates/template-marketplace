@@ -40,10 +40,12 @@ This template deploys a production-ready e-commerce stack:
 
 ## Configuration
 
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/app/media`
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Other · **Languages:** Python, Shell, JavaScript, Dockerfile
+**Category:** Other · **Languages:** Shell, Python, Dockerfile, JavaScript
 
 [View on Railway →](https://railway.com/deploy/evershop-1)

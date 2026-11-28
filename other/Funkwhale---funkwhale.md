@@ -6,7 +6,7 @@ Federated music server — stream your library, playlists, podcasts.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/funkwhale?utm_medium=integration&utm_source=button&utm_campaign=funkwhale)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/funkwhale?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=funkwhale)
 
 [Funkwhale](https://funkwhale.audio/) is a self-hosted, federated audio platform: upload your music library, stream it from any device (web, Subsonic apps), create playlists and radios, publish podcasts and channels, and optionally federate with other Funkwhale pods over ActivityPub.
 
@@ -18,7 +18,7 @@ This template runs Funkwhale as three Railway services. The main service is a co
 |---------|--------|------|
 | redis | `redis:7-alpine` | Database |
 | postgres | `postgres:17-alpine` | Database |
-| funkwhale | [nomideusz/funkwhale-railway](https://github.com/nomideusz/funkwhale-railway) | Web service |
+| funkwhale | [two-workspaces/funkwhale](https://github.com/two-workspaces/funkwhale) | Web service |
 
 ## Environment variables
 

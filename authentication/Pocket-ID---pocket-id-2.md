@@ -23,7 +23,7 @@ set your public URL and an encryption key, and you're running.
 
 | Service | Source | Type |
 |---------|--------|------|
-| pocket-id | `ghcr.io/pocket-id/pocket-id:latest` | Web service |
+| pocket-id | `ghcr.io/pocket-id/pocket-id:v2` | Web service |
 
 ## Environment variables
 
@@ -38,6 +38,7 @@ set your public URL and an encryption key, and you're running.
 
 ## Configuration
 
+- **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 

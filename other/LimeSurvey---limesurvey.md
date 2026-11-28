@@ -6,7 +6,7 @@ Surveys with generated admin, encryption keys, and MariaDB
 
 ## About
 
-LimeSurvey is an open-source platform for surveys, questionnaires, branching logic, invitations, and response analysis. This template deploys stable 7.5.1+261007 with generated credentials and MariaDB.
+LimeSurvey is an open-source platform for surveys, questionnaires, branching logic, invitations, and response analysis. This template deploys stable 7.9.1+261102 with generated credentials and MariaDB.
 
 Sign in with `ADMIN_USER` and `ADMIN_PASSWORD`.
 
@@ -15,7 +15,7 @@ Sign in with `ADMIN_USER` and `ADMIN_PASSWORD`.
 | Service | Source | Type |
 |---------|--------|------|
 | limesurvey | [monotykamary/railway-template-limesurvey](https://github.com/monotykamary/railway-template-limesurvey) | Web service |
-| mariadb | `mariadb:11.8.9@sha256:2d2f4095530294735a857cfe22bb101e19b0849b416911c796ec4aa81b164a62` | Database |
+| mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 
 ## Environment variables
 
@@ -43,7 +43,7 @@ Sign in with `ADMIN_USER` and `ADMIN_PASSWORD`.
 | `MARIADB_USER` | mariadb | (secret) | LimeSurvey database user. |
 | `MARIADB_DATABASE` | mariadb | limesurvey | LimeSurvey database. |
 | `MARIADB_PASSWORD` | mariadb | (secret) | Generated database password. |
-| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade MariaDB system tables safely. |
+| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade system tables when the image changes. |
 | `MARIADB_RANDOM_ROOT_PASSWORD` | mariadb | (secret) | Generate unused random root password. |
 
 ## Configuration
@@ -53,6 +53,6 @@ Sign in with `ADMIN_USER` and `ADMIN_PASSWORD`.
 - **Volume:** `/var/www/html/upload`
 - **Volume:** `/var/lib/mysql`
 
-**Category:** Other · **Languages:** Python, Shell, JavaScript, Dockerfile
+**Category:** Other · **Languages:** Shell, Python, JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/limesurvey)

@@ -47,8 +47,8 @@ Typical cost: **~$5–10/month** on Railway for Kimai and MySQL — a small team
 | `MYSQL_ROOT_PASSWORD` | MySQL | (secret) | Root password for MySQL DB. |
 | `PORT` | Kimai | 8001 | - |
 | `APP_ENV` | Kimai | prod | - |
-| `ADMINMAIL` | Kimai | - | Bootstrap admin email (first deploy only) |
-| `ADMINPASS` | Kimai | - | Bootstrap admin password (first deploy only) |
+| `ADMINMAIL` | Kimai | - | Email of the first Kimai admin. Only used on the first deploy. |
+| `ADMINPASS` | Kimai | - | Password of the first Kimai admin. Only used on the first deploy. |
 | `APP_SECRET` | Kimai | (secret) | - |
 | `MAILER_URL` | Kimai | null://null | - |
 | `MAILER_FROM` | Kimai | kimai@example.com | - |

@@ -1,6 +1,6 @@
 # Deploy AdGuard Home on Railway
 
-AdGuard Home: network-wide ad and tracker blocking DNS on Railway.
+Network-wide ad & tracker blocking DNS. [Aug '26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/adguard-home)
 
@@ -10,8 +10,8 @@ AdGuard Home is a free, open source, network-wide ad and tracker blocking DNS se
 
 This template deploys a pre-configured AdGuard Home container: an admin account is seeded automatically (no setup wizard), the web UI follows Railway's `PORT`, and all state persists on an attached volume.
 
-> [!NOTE]
-> **Source model — hybrid.** The service runs the prebuilt image [`wotonews/adguard-home`](https://hub.docker.com/r/wotonews/adguard-home) (pinned tag `v0.107.79-1`) for fast deploys. This repository is the source of truth for that image. Image-sourced services do not receive updatable-template PR branches — see [Updates](#-updates-rebuilding-the-image).
+&gt; [!NOTE]
+&gt; **Source model — hybrid.** The service runs the prebuilt image [`wotonews/adguard-home`](https://hub.docker.com/r/wotonews/adguard-home) (pinned tag `v0.107.79-1`) for fast deploys. This repository is the source of truth for that image. Image-sourced services do not receive updatable-template PR branches — see [Updates](#-updates-rebuilding-the-image).
 
 ---
 

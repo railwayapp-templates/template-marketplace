@@ -6,7 +6,7 @@ Log exploration and dashboards with private, persistent ClickHouse
 
 ## About
 
-Logchef is an open-source log exploration, dashboarding, alerting, and access-control workspace for ClickHouse and VictoriaLogs. This template deploys a pinned Logchef release with built-in email/password authentication and a private ClickHouse LTS service, giving a new installation durable metadata, durable log storage, and a preconfigured datasource without requiring an external identity provider.
+Logchef is an open-source log exploration, dashboarding, alerting, and access-control workspace for ClickHouse and VictoriaLogs. This template deploys a pinned Logchef release with built-in email/password authentication and a private ClickHouse service, giving a new installation durable metadata, durable log storage, and a preconfigured datasource without requiring an external identity provider.
 
 Hosting Logchef provides a shared query and visualization layer over structured logs. The public Logchef service serves the browser application and API over Railway HTTPS. Its SQLite control-plane database stores users, sessions, teams, sources, dashboards, alerts, and saved queries on a dedicated volume. A separate ClickHouse service stores log events on its own volume and is reachable only through Railway private networking.
 
@@ -16,7 +16,7 @@ The first administrator is created idempotently from `LOGCHEF_AUTH__LOCAL__ADMIN
 
 | Service | Source | Type |
 |---------|--------|------|
-| logchef | [monotykamary/railway-template-logchef](https://github.com/monotykamary/railway-template-logchef) (root: /logchef) | Web service |
+| logchef | [monotykamary/railway-template-logchef](https://github.com/monotykamary/railway-template-logchef) (branch: chore/reviewed-update-20261115-cohort-b) (root: /logchef) | Web service |
 | clickhouse | [monotykamary/railway-template-logchef](https://github.com/monotykamary/railway-template-logchef) (root: /clickhouse) | Database |
 
 ## Environment variables

@@ -12,8 +12,8 @@ This template runs Ghost on Railway, a cloud platform that handles infrastructur
 
 | Service | Source | Type |
 |---------|--------|------|
-| ghost | `ghost:latest` | Web service |
-| ghost-mariadb | `mariadb:11.0` | Database |
+| ghost | `ghost:latest@sha256:c0d83a8d45222b3f37a897572000050ab8e6e507d3eee5a35b3ef8345c7293d6` | Web service |
+| ghost-mariadb | `mariadb:11.0@sha256:9f56b2ac10055b68d07e3dcf2a17109fef77f1f08d504b1f028eb874457963b6` | Database |
 
 ## Environment variables
 

@@ -27,7 +27,7 @@ Updates: the EmDash version, starter template, Astro and Node.js are pinned. A G
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| EmDash | [aimranov27/emdash-railway](https://github.com/aimranov27/emdash-railway) | Web service |
+| EmDash | [railhost/emdash-railway](https://github.com/railhost/emdash-railway) | Web service |
 
 ## Environment variables
 

@@ -34,16 +34,16 @@ Typical cost: **~$5/month** on Railway for the single lightweight container and 
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `TZ` | Etc/UTC | Container and PHP timezone |
-| `PORT` | 80 | Port the web server listens on |
-| `GROCY_CURRENCY` | USD | ISO 4217 code for price formatting |
-| `GROCY_ENTRY_PAGE` | stock | Page Grocy opens on after login |
-| `GROCY_BACKUP_KEEP` | 7 | Nightly database backups retained |
-| `GROCY_ENERGY_UNIT` | kcal | Unit shown for energy values |
-| `GROCY_ADMIN_PASSWORD` | (secret) | Password for the first account |
-| `GROCY_ADMIN_USERNAME` | (secret) | Username of the first account |
-| `GROCY_DEFAULT_LOCALE` | en | Fallback interface language |
-| `GROCY_NGINX_WORKER_PROCESSES` | 2 | nginx worker process count |
+| `TZ` | Etc/UTC | Time zone Grocy uses for due dates and schedules. |
+| `PORT` | 80 | Port Grocy listens on inside the container; the Railway domain points here. Leave it at 80. |
+| `GROCY_CURRENCY` | USD | Currency for prices, as a three-letter code like USD or EUR. |
+| `GROCY_ENTRY_PAGE` | stock | Screen Grocy opens on after you sign in. |
+| `GROCY_BACKUP_KEEP` | 7 | How many nightly database backups to keep on the volume. |
+| `GROCY_ENERGY_UNIT` | kcal | Unit for food energy values, such as kcal or kJ. |
+| `GROCY_ADMIN_PASSWORD` | (secret) | Generated password for the first Grocy account; copy it from here to sign in. |
+| `GROCY_ADMIN_USERNAME` | (secret) | Username for the first Grocy account. |
+| `GROCY_DEFAULT_LOCALE` | en | Interface language used when none is picked, such as en or de. |
+| `GROCY_NGINX_WORKER_PROCESSES` | 2 | Number of nginx worker processes serving Grocy. |
 
 ## Configuration
 

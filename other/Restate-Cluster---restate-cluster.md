@@ -14,9 +14,9 @@ Run Restate Server
 
 | Service | Source | Type |
 |---------|--------|------|
-| restate-3 | `ghcr.io/restatedev/restate:1.6.2` | Database |
-| restate-1 | `ghcr.io/restatedev/restate:1.6.2` | Database |
-| restate-2 | `ghcr.io/restatedev/restate:1.6.2` | Database |
+| restate-3 | `ghcr.io/restatedev/restate:1.8.1` | Database |
+| restate-1 | `ghcr.io/restatedev/restate:1.8.1` | Database |
+| restate-2 | `ghcr.io/restatedev/restate:1.8.1` | Database |
 
 ## Environment variables
 

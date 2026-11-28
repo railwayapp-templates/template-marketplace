@@ -1,6 +1,6 @@
 # Deploy Paperclip on Railway
 
-Paperclip [Oct'26] — run Claude Code and Codex agent teams on Postgres
+Paperclip [Nov'26] — run Claude Code and Codex agent teams on Postgres
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paperclip-agent-orchestration)
 
@@ -39,16 +39,16 @@ Typical cost: **~$25–45/month** for Paperclip and Postgres at $10/GB/month RAM
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | paperclip | 3100 | Port of the board (web UI and API) |
-| `DATABASE_URL` | paperclip | - | Railway Postgres over the private network |
-| `PAPERCLIP_URL` | paperclip | - | Your board. The first admin's invite link is in this service's deploy logs |
-| `BETTER_AUTH_SECRET` | paperclip | (secret) | Signs login sessions (generated) |
-| `PAPERCLIP_PUBLIC_URL` | paperclip | - | Public URL Paperclip uses for logins and invite links |
-| `PAPERCLIP_DEPLOYMENT_MODE` | paperclip | authenticated | Login required (upstream's mode for servers) |
-| `HEARTBEAT_SCHEDULER_ENABLED` | paperclip | true | Wake agents on their schedules |
-| `PAPERCLIP_SECRETS_MASTER_KEY` | paperclip | (secret) | Encrypts the API keys and tokens you store in Paperclip (generated). Keep it: stored secrets can't be read without it |
-| `PAPERCLIP_DEPLOYMENT_EXPOSURE` | paperclip | public | Internet-facing: stricter checks, no browser claim of the instance |
-| `PAPERCLIP_MIGRATION_AUTO_APPLY` | paperclip | true | Apply database migrations on start, so redeploying moves you to the newest release |
+| `PORT` | paperclip | 3100 | Port Paperclip listens on inside the container; the Railway domain points here. Leave it at 3100. |
+| `DATABASE_URL` | paperclip | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `PAPERCLIP_URL` | paperclip | - | Address Paperclip uses for links and sign-in callbacks: the Railway domain. |
+| `BETTER_AUTH_SECRET` | paperclip | (secret) | Generated key that signs login sessions. Keep it unchanged. |
+| `PAPERCLIP_PUBLIC_URL` | paperclip | - | Public address shown to people and agents. Update it with PAPERCLIP_URL for a custom domain. |
+| `PAPERCLIP_DEPLOYMENT_MODE` | paperclip | authenticated | authenticated means everyone must sign in, the right mode for a public server. |
+| `HEARTBEAT_SCHEDULER_ENABLED` | paperclip | true | Wakes agents up on their schedules. |
+| `PAPERCLIP_SECRETS_MASTER_KEY` | paperclip | (secret) | Generated master key that encrypts stored agent secrets. Never change it once in use. |
+| `PAPERCLIP_DEPLOYMENT_EXPOSURE` | paperclip | public | public applies the stricter checks for a server reachable from the internet. |
+| `PAPERCLIP_MIGRATION_AUTO_APPLY` | paperclip | true | Updates the database on start, so a redeploy brings you to the latest version. |
 
 ## Configuration
 
@@ -56,6 +56,6 @@ Typical cost: **~$25–45/month** for Paperclip and Postgres at $10/GB/month RAM
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/paperclip`
 
-**Category:** AI/ML · **Languages:** JavaScript, Shell, Dockerfile
+**Category:** AI/ML · **Languages:** Shell, Dockerfile, JavaScript, TypeScript
 
 [View on Railway →](https://railway.com/deploy/paperclip-agent-orchestration)

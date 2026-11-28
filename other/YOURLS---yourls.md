@@ -45,6 +45,7 @@ From the domain with the “Forbidden” message, add `/admin` to the end of the
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
+| `PORT` | yourls | 8080 | The yourls image's web server listens on 8080 |
 | `YOURLS_PASS` | yourls | - | YOURLS instance password. |
 | `YOURLS_SITE` | yourls | - | YOURLS instance URL, no trailing slash, lowercase. |
 | `YOURLS_USER` | yourls | (secret) | YOURLS instance username. |
@@ -66,7 +67,7 @@ From the domain with the “Forbidden” message, add `/admin` to the end of the
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS
-- **Start command:** `docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0 --innodb-buffer-pool-size=1G`
+- **Start command:** `docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0`
 - **TCP Proxies:** 3306
 - **Volume:** `/var/lib/mysql`
 

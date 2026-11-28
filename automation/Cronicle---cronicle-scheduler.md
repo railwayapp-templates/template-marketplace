@@ -6,15 +6,15 @@ Single-node task scheduling with persistent job history
 
 ## About
 
-Cronicle is a web-based task scheduler and runner with event timing, command plugins, live progress, job history, and operator access control. This template deploys stable version 0.9.137 as a supported single-node scheduler.
+Cronicle is a web-based task scheduler and runner with event timing, command plugins, live progress, job history, and operator access control. This template deploys stable version 0.9.146 as a supported single-node scheduler.
 
-Sign in using `CRONICLE_ADMIN_USERNAME` and the generated `CRONICLE_ADMIN_PASSWORD` service variable. This revision includes Cronicle dependency vulnerability fixes and the Node.js 22.23.3 security release.
+Sign in using `CRONICLE_ADMIN_USERNAME` and the generated `CRONICLE_ADMIN_PASSWORD` service variable. This revision includes Cronicle dependency vulnerability fixes and the Node.js 22.23.4 security release.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| cronicle | [monotykamary/railway-template-cronicle](https://github.com/monotykamary/railway-template-cronicle) (branch: main) | Web service |
+| cronicle | [monotykamary/railway-template-cronicle](https://github.com/monotykamary/railway-template-cronicle) (branch: fix/20261116-public-health) | Web service |
 
 ## Environment variables
 
@@ -29,7 +29,7 @@ Sign in using `CRONICLE_ADMIN_USERNAME` and the generated `CRONICLE_ADMIN_PASSWO
 
 ## Configuration
 
-- **Healthcheck:** `/api/app/status`
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/cronicle/data`
 

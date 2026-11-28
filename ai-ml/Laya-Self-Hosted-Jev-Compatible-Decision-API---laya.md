@@ -6,7 +6,7 @@ Open-weights Laya decision model behind a TypeSafe/Jev-compatible API
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/laya?referralCode=sLjDXb&amp;utm_medium=integration&amp;utm_source=button&amp;utm_campaign=laya)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/laya?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=laya)
 
 [Laya](https://github.com/NandhaKishorM/laya) is an open-weights (Apache-2.0) decision model. You give it a piece of text (a ticket, an email, a JSON record) and typed questions: pick one of several options, place it on a scale, or yes/no. It answers each with calibrated probabilities in a single forward pass and never generates text. The interface follows TypeSafe's Jev, and this template serves Laya over Jev's HTTP API, so code written for the TypeSafe SDKs runs against your own server once you change one environment variable.
 
@@ -21,7 +21,7 @@ One service, no database or volume. The checkpoints ship inside the image.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Laya | [two-workspaces/laya](https://github.com/two-workspaces/laya) (root: /) | Web service |
+| Laya | `ghcr.io/two-workspaces/laya:afd051d` | Web service |
 
 ## Environment variables
 
@@ -36,6 +36,6 @@ One service, no database or volume. The checkpoints ship inside the image.
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** AI/ML · **Languages:** Python, Dockerfile
+**Category:** AI/ML
 
 [View on Railway →](https://railway.com/deploy/laya)

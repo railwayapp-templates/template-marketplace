@@ -32,6 +32,7 @@ Hosting Tailscale Forwarder gives you access to a secure TCP proxy service that 
 
 ## Configuration
 
+- **Start command:** `/bin/sh -c 'if [ "$RAILWAY_ENVIRONMENT_NAME" = "$RAILWAY_ENVIRONMENT_NAME" ]; then exec /usr/local/bin/tailscale_fwdr; fi'`
 - **Volume:** `/data`
 
 **Category:** Other

@@ -28,7 +28,7 @@ The resulting image generates a private CA and a CA-signed server certificate fo
 | `POSTGRES_USER` | (secret) | User to connect to Postgres DB. |
 | `PG_APT_PACKAGES` | - | A comma-separated list of APT package names for the extensions (e.g., postgresql-18-postgis-3,timescaledb-2-postgresql-18). |
 | `PG_DB_EXTENSIONS` | - | A comma-separated list of extension names to enable in the database (e.g., postgis,pg_cron,timescaledb). |
-| `POSTGRES_VERSION` | 18.6 | Specifies the base PostgreSQL version to use when building the image. |
+| `POSTGRES_VERSION` | 19.0 | Specifies the base PostgreSQL version to use when building the image. |
 | `SSL_CA_CERT_DAYS` | 3650 | Private Certificate Authority validity in days. |
 | `POSTGRES_PASSWORD` | (secret) | Password to connect to DB. |
 | `PG_EXTENSION_REPOS` | - | A comma-separated list of APT repository URLs to add (e.g., https://packagecloud.io/timescale/timescaledb/debian/ trixie main). |

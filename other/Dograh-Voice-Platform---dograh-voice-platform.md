@@ -23,18 +23,21 @@ deployment and there are no questions to answer before it starts. Model provider
 keys are entered inside the app after you create your account, so they are never
 stored as Railway variables.
 
-Pinned to release `dograh-v1.45.0` from 11 August 2026, using the images the
-project publishes itself. No source builds.
+The web app and backend use the project's own published images on the `latest`
+tag, which matched release `dograh-v1.51.0` (4 November 2026) when this template
+was last checked. The backend applies database migrations on every start, so a
+new deploy always comes up on the newest release. The database, Redis and storage
+images are pinned to exact versions. No source builds.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| ui | `dograhai/dograh-ui:1.45.0` | Web service |
-| redis | `redis:7.4.2` | Database |
-| api | `dograhai/dograh-api:1.45.0` | Web service |
-| minio | `minio/minio:RELEASE.2025-06-13T11-33-47Z` | Database |
-| postgres | `pgvector/pgvector:0.8.2-pg17-trixie` | Database |
+| ui | `dograhai/dograh-ui:latest` | Web service |
+| redis | `redis:7.4.12` | Database |
+| api | `dograhai/dograh-api:latest` | Web service |
+| minio | `pgsty/minio:RELEASE.2026-08-04T00-00-00Z` | Database |
+| postgres | `pgvector/pgvector:0.8.7-pg17-trixie` | Database |
 
 ## Environment variables
 
@@ -79,8 +82,9 @@ project publishes itself. No source builds.
 
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `/bin/sh -c "exec docker-entrypoint.sh redis-server --requirepass \"$REDIS_PASSWORD\""`
+- **Start command:** `/bin/sh -c "mkdir -p /tmp/dograh-shim && echo 'import botocore.handlers as h; h.BUILTIN_HANDLERS[:] = [x for x in h.BUILTIN_HANDLERS if x[1] is not h.add_expect_header]' > /tmp/dograh-shim/sitecustomize.py && PYTHONPATH=/tmp/dograh-shim:/app exec ./scripts/start_services_docker.sh"`
 - **Healthcheck:** `/api/v1/health`
-- **Start command:** `/bin/sh -c "rm -rf /data/lost+found && mkdir -p /data/voice-audio && exec /usr/bin/minio server /data --console-address :9001"`
+- **Start command:** `/bin/sh -c "rm -rf /data/lost+found && mkdir -p /data/voice-audio && exec minio server /data --console-address :9001"`
 - **Volume:** `/data`
 - **Volume:** `/var/lib/postgresql/data`
 

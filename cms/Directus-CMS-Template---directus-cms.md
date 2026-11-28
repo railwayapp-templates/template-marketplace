@@ -14,7 +14,7 @@ Hosting Directus CMS on Railway provides a complete content management infrastru
 
 | Service | Source | Type |
 |---------|--------|------|
-| PostGIS | `postgis/postgis:17-3.5` | Web service |
+| PostGIS | `postgis/postgis:17-3.5` | Database |
 | Redis | `redis:8.2.1` | Database |
 | Directus CMS | [directus-labs/Directus-Railway-CMS-Template](https://github.com/directus-labs/Directus-Railway-CMS-Template) | Web service |
 
@@ -38,7 +38,7 @@ Hosting Directus CMS on Railway provides a complete content management infrastru
 | `PORT` | Directus CMS | 8055 | Port that Directus runs on. Default is 8055. |
 | `REDIS` | Directus CMS | - | Redis connection for caching. Automatically configured when you add Redis service. |
 | `SECRET` | Directus CMS | (secret) | Encryption key for securing your data. Railway automatically generates this for you. |
-| `NODE_ENV` | Directus CMS | production | - |
+| `NODE_ENV` | Directus CMS | production | Runs Directus in production mode. Leave as production |
 | `DB_CLIENT` | Directus CMS | pg | Database type (PostgreSQL). This is pre-configured. |
 | `LOG_STYLE` | Directus CMS | raw | Format logs for easy reading in Railway's dashboard. |
 | `PUBLIC_URL` | Directus CMS | - | Your public Directus URL. This is where you'll access the admin panel. Automatically set when HTTP proxy is enabled on the service. |
@@ -46,7 +46,7 @@ Hosting Directus CMS on Railway provides a complete content management infrastru
 | `CACHE_STORE` | Directus CMS | redis | Cache storage type. Pre-configured for Redis. |
 | `CACHE_ENABLED` | Directus CMS | true | Enable caching to speed up your Directus instance. |
 | `ADMIN_PASSWORD` | Directus CMS | (secret) | # Your admin account password. Change this in the Directus Admin panel after deployment |
-| `IP_TRUST_PROXY` | Directus CMS | true | - |
+| `IP_TRUST_PROXY` | Directus CMS | true | Trust Railway's reverse proxy so Directus sees real client IPs. This is needed for rate limiting and secure cookies. Directus 12 defaults to false |
 | `STORAGE_S3_KEY` | Directus CMS | - | Storage access key. Automatically provided by Railway. |
 | `CACHE_AUTO_PURGE` | Directus CMS | true | Automatically clear cache when content changes. |
 | `DIRECTUS_TEMPLATE` | Directus CMS | cms | # Automatically load pre-configured content collections (pages, articles, categories) on first deployment. Set to "blank" to not apply template |
@@ -64,11 +64,11 @@ Hosting Directus CMS on Railway provides a complete content management infrastru
 
 ## Configuration
 
-- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/var/lib/postgresql/data`
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **Volume:** `/data`
-- **Healthcheck:** `/server/health`
+- **Healthcheck:** `/server/ping`
+- **Networking:** Public domain with automatic HTTPS
 
 **Category:** CMS · **Verified:** Yes · **Languages:** Shell, Dockerfile
 

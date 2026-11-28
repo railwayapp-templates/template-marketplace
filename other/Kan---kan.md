@@ -16,7 +16,6 @@ Hosting Kan requires a PostgreSQL database for data storage, which Railway provi
 |---------|--------|------|
 | Redis | `redis:8.2.1` | Database |
 | Web | `ghcr.io/kanbn/kan:latest` | Web service |
-| kanbn/kan-migrate:latest | `ghcr.io/kanbn/kan-migrate:latest` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables
@@ -40,6 +39,7 @@ Hosting Kan requires a PostgreSQL database for data storage, which Railway provi
 | `SMTP_SECURE` | Web | - | SMTP connection (defaults to true if not set) |
 | `POSTGRES_URL` | Web | - | PostgreSQL connection URL |
 | `SMTP_PASSWORD` | Web | (secret) | SMTP password/token |
+| `RUN_MIGRATIONS` | Web | true | - |
 | `GOOGLE_CLIENT_ID` | Web | - | Google OAuth client ID |
 | `S3_ACCESS_KEY_ID` | Web | - | S3_ACCESS_KEY_ID |
 | `KAN_ADMIN_API_KEY` | Web | (secret) | Admin API key for stats and admin endpoints |

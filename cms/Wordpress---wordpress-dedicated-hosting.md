@@ -1,6 +1,6 @@
 # Deploy Wordpress on Railway
 
-Host WordPress [Oct'26]— MySQL, persistent media, HTTPS behind the proxy
+Host WordPress [Nov'26]— MySQL, persistent media, HTTPS behind the proxy
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-dedicated-hosting)
 
@@ -43,20 +43,20 @@ Typical cost: **~$15–25/month** for WordPress, MySQL and volumes at $10/GB/mon
 | `MARIADB_PRIVATE_HOST` | MariaDB | - | Database host (private) - default: ${{RAILWAY_PRIVATE_DOMAIN}} |
 | `MARIADB_PRIVATE_PORT` | MariaDB | 3306 | Database port (private) - default: 3306 |
 | `MARIADB_ROOT_PASSWORD` | MariaDB | (secret) | Database root password - default: ${{secret(32, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_!~*")}} |
-| `PORT` | wordpress | 80 | The HTTP port the application runs on. (temporarily unchangeable) |
-| `WORDPRESS_DB_HOST` | wordpress | - | Database host - default: ${{MariaDB.MARIADB_PRIVATE_HOST}}:${{MariaDB.MARIADB_PRIVATE_PORT}} |
-| `WORDPRESS_DB_NAME` | wordpress | - | Database type - default: ${{MariaDB.MARIADB_DATABASE}} |
-| `WORDPRESS_DB_USER` | wordpress | (secret) | Database user - default: ${{MariaDB.MARIADB_USER}} |
-| `WORDPRESS_AUTH_KEY` | wordpress | (secret) | WordPress auth key - default: ${{secret(32)}} |
-| `WORDPRESS_AUTH_SALT` | wordpress | - | WordPress auth salt - default: ${{secret(32)}} |
-| `WORDPRESS_NONCE_KEY` | wordpress | - | WordPress nonce key - default: ${{secret(32)}} |
-| `WORDPRESS_NONCE_SALT` | wordpress | - | WordPress nonce salt - default: ${{secret(32)}} |
-| `WORDPRESS_DB_PASSWORD` | wordpress | (secret) | Database password - default: ${{MariaDB.MARIADB_PASSWORD}} |
-| `WORDPRESS_CONFIG_EXTRA` | wordpress | - | Extra configurations - default: define('DOMAIN_CURRENT_SITE','${{RAILWAY_PUBLIC_DOMAIN}}');define('WP_HOME','https://${{RAILWAY_PUBLIC_DOMAIN}}');define('WP_SITEURL','https://${{RAILWAY_PUBLIC_DOMAIN}}'); |
-| `WORDPRESS_LOGGED_IN_KEY` | wordpress | - | WordPress logged in key - default: ${{secret(32)}} |
-| `WORDPRESS_LOGGED_IN_SALT` | wordpress | - | WordPress logged in salt - default: ${{secret(32)}} |
-| `WORDPRESS_SECURE_AUTH_KEY` | wordpress | (secret) | WordPress secure auth key - default: ${{secret(32)}} |
-| `WORDPRESS_SECURE_AUTH_SALT` | wordpress | - | WordPress secure auth salt - default: ${{secret(32)}} |
+| `PORT` | wordpress | 80 | Port WordPress listens on inside the container; the Railway domain points here. Leave it at 80. |
+| `WORDPRESS_DB_HOST` | wordpress | - | Private address and port of the MariaDB service, filled in automatically. |
+| `WORDPRESS_DB_NAME` | wordpress | - | MariaDB database WordPress uses, from the MariaDB service. |
+| `WORDPRESS_DB_USER` | wordpress | (secret) | MariaDB user from the MariaDB service, filled in automatically. |
+| `WORDPRESS_AUTH_KEY` | wordpress | (secret) | Generated key for WordPress login cookies. |
+| `WORDPRESS_AUTH_SALT` | wordpress | - | Generated salt paired with WORDPRESS_AUTH_KEY. |
+| `WORDPRESS_NONCE_KEY` | wordpress | - | Generated key that protects forms and links against replay. |
+| `WORDPRESS_NONCE_SALT` | wordpress | - | Generated salt paired with WORDPRESS_NONCE_KEY. |
+| `WORDPRESS_DB_PASSWORD` | wordpress | (secret) | MariaDB password from the MariaDB service, filled in automatically. |
+| `WORDPRESS_CONFIG_EXTRA` | wordpress | - | Extra PHP added to wp-config.php; it sets the site domain from Railway's domain. |
+| `WORDPRESS_LOGGED_IN_KEY` | wordpress | - | Generated key for the signed-in user cookie. |
+| `WORDPRESS_LOGGED_IN_SALT` | wordpress | - | Generated salt paired with WORDPRESS_LOGGED_IN_KEY. |
+| `WORDPRESS_SECURE_AUTH_KEY` | wordpress | (secret) | Generated key for login cookies sent over HTTPS. |
+| `WORDPRESS_SECURE_AUTH_SALT` | wordpress | - | Generated salt paired with WORDPRESS_SECURE_AUTH_KEY. |
 
 ## Configuration
 

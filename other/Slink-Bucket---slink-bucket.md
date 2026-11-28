@@ -6,22 +6,15 @@ Self-hosted image sharing service with a bucket!
 
 ## About
 
-> Now with practically unlimited storage!
+This template deploys **Slink 1.14.6**, a self-hosted image-sharing application, using the official image pinned by digest. It includes one Slink service, one persistent application volume, and one Railway bucket for image objects. No separate PostgreSQL or MySQL service is deployed.
 
-&gt; **First login note**
-&gt; After deployment, Railway will generate an `ADMIN_PASSWORD` environment variable. Copy this value and use it to log in with the admin email you configured during setup. You can rotate this password later from the admin settings panel.
-
-![screenshot](https://i.postimg.cc/vmBWVYrk/Screenshot-2026-01-07-at-00-37-24.png)
-
-Slink is a self-hosted image sharing platform that provides private, secure, and fully controlled image hosting without relying on third-party services. Built with Symfony on the backend and SvelteKit on the frontend, it supports modern image formats, tagging, sharing, and API-driven workflows for individuals and teams.
-
-Hosting Slink involves running a PHP/Symfony application alongside its frontend and storage layer. Railway handles container orchestration, environment configuration, and networking, allowing you to deploy Slink without managing servers manually. You configure storage (local or S3-compatible), database access, and admin credentials via environment variables. Railway’s scaling and observability features make it straightforward to operate Slink in both personal and small-team contexts, while keeping the deployment reproducible and easy to update as new releases are published.
+Set `ADMIN_EMAIL` before deployment. Railway generates `ADMIN_PASSWORD`; use it with your configured email for the first login, then change it through Slink. Keep the generated bucket references intact.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| slink | `anirdev/slink:v1.14.2@sha256:2cc66542a4be2b08a13e1215fd58064179331eaa5fdeef36edc66b2f43313de8` | Web service |
+| slink | `anirdev/slink:v1.14.6@sha256:7f7cab180971caeb83ce8818a676be04a7923dff6bf6e201ae0a9ce4f64be593` | Web service |
 
 ## Environment variables
 
@@ -45,6 +38,7 @@ Hosting Slink involves running a PHP/Symfony application alongside its frontend 
 
 ## Configuration
 
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app`
 

@@ -6,7 +6,7 @@ Decentralized video platform — uploads, transcoding, live streaming.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/peertube?utm_medium=integration&amp;utm_source=button&amp;utm_campaign=peertube)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/peertube?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=peertube)
 
 [PeerTube](https://joinpeertube.org/) is the leading free and open source, decentralized video platform — your own YouTube: upload videos, transcode them to multiple resolutions with HLS, stream live via RTMP, build channels and playlists, and optionally federate with thousands of other PeerTube instances over ActivityPub.
 
@@ -16,7 +16,7 @@ This template runs PeerTube as three Railway services: the PeerTube server (Node
 
 | Service | Source | Type |
 |---------|--------|------|
-| peertube | [nomideusz/peertube-railway](https://github.com/nomideusz/peertube-railway) | Web service |
+| peertube | [two-workspaces/peertube](https://github.com/two-workspaces/peertube) | Web service |
 | postgres | `postgres:17-alpine` | Database |
 | redis | `redis:7-alpine` | Database |
 

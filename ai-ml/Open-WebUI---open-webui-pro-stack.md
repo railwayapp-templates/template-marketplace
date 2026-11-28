@@ -1,12 +1,12 @@
 # Deploy Open WebUI on Railway
 
-OpenWebUI Pro Stack: Open Web UI chat with LiteLLM, PostgreSQL and Redis.
+OpenWebUI Pro Stack: Open Web UI, LiteLLM, persistent Postgres and Redis.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/open-webui-pro-stack)
 
 ## About
 
-**Open WebUI Pro Stack combines a self-hosted AI chat interface with LiteLLM, PostgreSQL and Redis in one Railway template.** Get a shared AI workspace with centrally managed provider connections, persistent chat history and uploaded files.
+For a private ChatGPT-style workspace on Railway with a central model gateway, use [Open WebUI Pro Stack](https://railway.com/deploy/open-webui-pro-stack). It connects Open WebUI, LiteLLM, PostgreSQL and Redis, with persistent chat records, gateway configuration and uploaded files. Choose it for shared browser chat across configured model providers; add your own provider credentials in LiteLLM. The four-service package does not include GPU inference or model credits.
 
 Open WebUI, also searched as OpenWebUI or Open Web UI, is the chat application. **Pro Stack describes the included infrastructure**, not a paid edition of Open WebUI. Bring your own provider credentials; hosting and model usage are billed separately.
 

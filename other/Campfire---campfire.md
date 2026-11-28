@@ -16,15 +16,15 @@ Campfire is a Ruby on Rails application that uses SQLite to store its data, so y
 
 | Service | Source | Type |
 |---------|--------|------|
-| Campfire | [heyjorgedev/once-campfire](https://github.com/heyjorgedev/once-campfire) | Web service |
+| Campfire | `ghcr.io/basecamp/once-campfire` | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `PORT` | 80 | Don't change this unless you know what you are doing |
-| `DISABLE_SSL` | true | - |
-| `SECRET_KEY_BASE` | (secret) | - |
+| `DISABLE_SSL` | true | Disables SSL, required here since the Railway Proxy already provides this |
+| `SECRET_KEY_BASE` | (secret) | Secret used by Rails to encrypt |
 | `VAPID_PUBLIC_KEY` | - | set these to a valid keypair to allow sending Web Push notifications. You can generate a new keypair by using https://www.attheminute.com/us/vapid-key-generator |
 | `VAPID_PRIVATE_KEY` | - | set these to a valid keypair to allow sending Web Push notifications. You can generate a new keypair by using https://www.attheminute.com/us/vapid-key-generator |
 
@@ -34,6 +34,6 @@ Campfire is a Ruby on Rails application that uses SQLite to store its data, so y
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/rails/storage`
 
-**Category:** Other · **Languages:** Ruby, HTML, JavaScript, CSS, Shell, Dockerfile, Procfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/campfire)

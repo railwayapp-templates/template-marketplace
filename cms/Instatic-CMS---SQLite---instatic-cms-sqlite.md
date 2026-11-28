@@ -6,9 +6,11 @@ Design, build and manage powerful static sites from state-of-the-art CMS
 
 ## About
 
-Instatic is a self-hosted CMS with a built-in visual editor, clean static publishing, and a first-class plugin system. This template deploys the lightweight SQLite edition on Railway with persistent storage for your database, uploads, published pages, fonts, and plugins.
+Instatic is an open-source, self-hosted CMS with a built-in visual editor, real-time co-editing, and a first-class plugin system. Pages publish as plain, semantic HTML and hand-clean CSS, with no framework runtime shipped to your visitors.
 
-This template runs Instatic from the official Docker image and mounts a Railway volume at `/app/storage`. SQLite stores the CMS database on that volume, while uploaded media, fonts, plugin packages, and published artefacts live alongside it. Railway handles public HTTPS networking, deployment health checks, runtime variables, and persistent storage. The template also generates `INSTATIC_SECRET_KEY` automatically, so encrypted AI provider credentials and TOTP MFA secrets work without a manual setup script.
+Read more: https://instatic.com
+
+This template runs the official Instatic Docker image as a single Bun service backed by SQLite, so there is no separate database to provision or pay for. A Railway volume mounted at `/app/storage` holds the database, uploaded media, fonts, plugin packages, and published pages, so everything survives redeploys. Railway provides the public HTTPS domain, health checks, and the generated encryption key. Open the URL after the first deploy and create your owner account.
 
 ## What gets deployed
 
@@ -18,13 +20,14 @@ This template runs Instatic from the official Docker image and mounts a Railway 
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `PORT` | 8080 |
-| `STATIC_DIR` | /app/dist |
-| `UPLOADS_DIR` | /app/storage/uploads |
-| `DATABASE_URL` | sqlite:/app/storage/data/cms.db |
-| `INSTATIC_SECRET_KEY` | (secret) |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 8080 | Port the Instatic server listens on inside the container. Leave at 8080. |
+| `STATIC_DIR` | /app/dist | Path to the built admin app inside the image. Leave as /app/dist. |
+| `UPLOADS_DIR` | /app/storage/uploads | Where media, fonts, plugins and published pages are stored. Must be on the /app/storage volume. |
+| `DATABASE_URL` | sqlite:/app/storage/data/cms.db | Database connection. Defaults to SQLite on the volume. Use a postgres:// URL to switch to Postgres. |
+| `PUBLIC_ORIGIN` | - | Public URL of the site, used for the login and CSRF origin check. If you add a custom domain, add it here separated by a comma. |
+| `INSTATIC_SECRET_KEY` | (secret) | Encryption key for stored AI credentials, plugin secrets and 2FA seeds. Back it up: if it’s lost or changed, those must be set up again. |
 
 ## Configuration
 

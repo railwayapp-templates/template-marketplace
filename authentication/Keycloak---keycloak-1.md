@@ -14,7 +14,7 @@ Deploying Keycloak on Railway provisions a Keycloak 26.x instance alongside a si
 
 | Service | Source | Type |
 |---------|--------|------|
-| postgres | `postgres:16-alpine` | Database |
+| postgres | `postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab` | Database |
 | keycloak | [INAPP-Mobile/keycloak](https://github.com/INAPP-Mobile/keycloak) | Web service |
 
 ## Environment variables

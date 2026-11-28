@@ -51,10 +51,10 @@ platform transaction fees — you pay only Stripe's 2.9% + $0.30.
 | `NODE_ENV` | Medusa | production | - |
 | `JWT_SECRET` | Medusa | (secret) | - |
 | `COOKIE_SECRET` | Medusa | (secret) | - |
-| `MEDUSA_ADMIN_EMAIL` | Medusa | - | Initial admin user email. Login at /app |
+| `MEDUSA_ADMIN_EMAIL` | Medusa | - | Email of the first admin. Sign in at /app. |
 | `MEDUSA_WORKER_MODE` | Medusa | shared | - |
 | `DISABLE_MEDUSA_ADMIN` | Medusa | false | - |
-| `MEDUSA_ADMIN_PASSWORD` | Medusa | (secret) | Initial admin user password. Login at /app |
+| `MEDUSA_ADMIN_PASSWORD` | Medusa | (secret) | Password of the first admin, used to sign in at /app. |
 | `REDISPORT` | Redis | 6379 | - |
 | `REDISUSER` | Redis | default | - |
 | `REDIS_URL` | Redis | - | Connection string for connecting to redis using the private network |

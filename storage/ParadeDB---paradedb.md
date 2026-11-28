@@ -1,18 +1,18 @@
 # Deploy ParadeDB on Railway
 
-Simple, Elastic-quality search for Postgres
+One Postgres for your app data, full-text & vector search, and aggregates.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paradedb)
 
 ## About
 
-You want better search, not the burden of Elasticsearch. [ParadeDB](https://paradedb.com) is the modern Elastic alternative built as a Postgres extension.
+When Postgres queries get too slow, developers usually reach for systems like Elasticsearch. [ParadeDB](https://paradedb.com) makes text and vector search, filters, facets, and joins fast in Postgres, so you can keep scaling with it.
 
-For support, join the ParadeDB Community Slack: https://paradedb.com/slack
+This Railway template deploys ParadeDB Community as a single-node Postgres database. It runs the ParadeDB Docker image with persistent storage and provides private and public connection strings. You can connect using your existing Postgres clients, drivers, and tools.
 
-ParadeDB runs as a Postgres extension inside a standard PostgreSQL instance. The ParadeDB Docker image ships with pg_search pre-installed on PostgreSQL 18. There is no separate search service to manage — search indexes live in Postgres and are updated transactionally with your data. Deploying on Railway provisions a Docker container with persistent storage and a TCP proxy, giving you a fully functional ParadeDB instance accessible over both private and public connection strings.
+Search indexes live inside Postgres and are updated transactionally with your data. There is no separate search service or ETL pipeline to manage.
 
-For more information on deploying and hosting ParadeDB, see the [ParadeDB deployment documentation](https://docs.paradedb.com/deploy/overview).
+Once deployed, follow the guides to [create your first index](https://www.paradedb.com/docs/start/create-your-first-index) and [run your first queries](https://www.paradedb.com/docs/start/run-queries).
 
 ## What gets deployed
 

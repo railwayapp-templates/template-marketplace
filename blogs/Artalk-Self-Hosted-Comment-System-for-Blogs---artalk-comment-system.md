@@ -42,8 +42,8 @@ Typical cost: **~$5/month** on Railway for the single lightweight service — th
 | `ATK_DB_TYPE` | sqlite | - |
 | `ATK_TIMEZONE` | UTC | - |
 | `ATK_SITE_DEFAULT` | Artalk | - |
-| `ARTALK_ADMIN_NAME` | - | Administrator username used to sign in to Artalk. |
-| `ARTALK_ADMIN_EMAIL` | - | Administrator email used to sign in to Artalk. |
+| `ARTALK_ADMIN_NAME` | - | Name of the Artalk admin account you sign in with. |
+| `ARTALK_ADMIN_EMAIL` | - | Email of the Artalk admin account, also used to sign in. |
 | `ARTALK_ADMIN_PASSWORD` | (secret) | Administrator password. Use at least 12 unique characters. |
 | `ATK_HTTP_PROXY_HEADER` | X-Forwarded-For | - |
 

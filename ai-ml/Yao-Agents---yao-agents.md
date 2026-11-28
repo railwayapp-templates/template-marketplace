@@ -9,7 +9,7 @@ Self-hosted AI agent hub: workspaces, task board, Open API and mobile apps
 [Yao](https://github.com/YaoApp/yao) is a self-hosted hub for AI agents: isolated workspaces, a
 task board that turns conversations into tracked work, a dashboard, an Open API with SSE and
 WebSocket, built-in MCP tools, and desktop and Android clients that connect to the server you
-run. This template deploys the upstream Yao image (1.0.0-rc22) on Railway, with one addition that
+run. This template deploys the upstream Yao image (1.0.0) on Railway, with one addition that
 a public URL requires: the root account's password is yours, generated for this deployment.
 
 Yao publishes a production container image and installs its own application on first start —

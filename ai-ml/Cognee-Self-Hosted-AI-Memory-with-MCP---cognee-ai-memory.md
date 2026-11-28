@@ -42,39 +42,39 @@ Typical cost: **~$10–20/month** on Railway for the three services, plus your L
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `HOST` | cognee-api | 0.0.0.0 | HOST |
 | `DB_HOST` | cognee-api | - | DB HOST |
-| `DB_NAME` | cognee-api | - | Database name used by Cognee relational storage |
-| `DB_PORT` | cognee-api | - | Port for the relational Postgres connection |
-| `LLM_MODEL` | cognee-api | openrouter/openai/gpt-4o-mini | Reliable default OpenRouter model for Cognify extraction, summarization, and responses. Gemma can still be used as an advanced override. |
-| `DB_PASSWORD` | cognee-api | (secret) | Password for the relational Postgres connection |
+| `DB_NAME` | cognee-api | - | Postgres database name from the Postgres service, filled in automatically. |
+| `DB_PORT` | cognee-api | - | Port of the Postgres service for Cognee's relational data, filled in automatically. |
+| `LLM_MODEL` | cognee-api | openrouter/openai/gpt-4o-mini | Model Cognee uses to extract and summarise memories, written as openrouter/provider/model. |
+| `DB_PASSWORD` | cognee-api | (secret) | Postgres password for Cognee's relational data, filled in automatically. |
 | `DB_PROVIDER` | cognee-api | postgres | DB PROVIDER |
 | `DB_USERNAME` | cognee-api | (secret) | DB USERNAME |
-| `ENVIRONMENT` | cognee-api | prod | Application environment label used by the backend service |
-| `LLM_API_KEY` | cognee-api | (secret) | Your OpenRouter API key. Cognee uses it for the OpenRouter LLM and, by default, for embeddings too. |
-| `LLM_ENDPOINT` | cognee-api | https://openrouter.ai/api/v1 | OpenRouter OpenAI-compatible API base URL for chat/completions |
-| `LLM_PROVIDER` | cognee-api | custom | Cognee LLM provider for OpenRouter's OpenAI-compatible API |
-| `VECTOR_DB_URL` | cognee-api | - | Connection URL for pgvector-backed vector storage |
-| `VECTOR_DB_HOST` | cognee-api | - | Private Railway hostname for the pgvector connection |
-| `VECTOR_DB_PORT` | cognee-api | - | Port for the pgvector connection |
+| `ENVIRONMENT` | cognee-api | prod | Runtime environment for Cognee; keep it as prod. |
+| `LLM_API_KEY` | cognee-api | (secret) | Your OpenRouter API key. Cognee uses it for the language model and, by default, for embeddings. |
+| `LLM_ENDPOINT` | cognee-api | https://openrouter.ai/api/v1 | Base URL of the OpenAI-compatible API Cognee calls for the language model. |
+| `LLM_PROVIDER` | cognee-api | custom | custom lets Cognee talk to any OpenAI-compatible API, here OpenRouter. |
+| `VECTOR_DB_URL` | cognee-api | - | Postgres connection string where Cognee stores embeddings (pgvector). |
+| `VECTOR_DB_HOST` | cognee-api | - | Private address of the Postgres service, for vector storage. |
+| `VECTOR_DB_PORT` | cognee-api | - | Postgres port used for vector storage, filled in automatically. |
 | `EMBEDDING_MODEL` | cognee-api | openrouter/google/gemini-embedding-2-preview | OpenRouter embedding model for semantic indexing |
 | `EMBEDDING_API_KEY` | cognee-api | (secret) | Optional separate OpenRouter API key for embeddings. Leave empty to reuse LLM_API_KEY. |
-| `EMBEDDING_ENDPOINT` | cognee-api | https://openrouter.ai/api/v1 | OpenRouter OpenAI-compatible API base URL for embeddings |
-| `EMBEDDING_PROVIDER` | cognee-api | litellm | Embedding provider for semantic indexing |
-| `GRAPH_DATABASE_URL` | cognee-api | - | Postgres connection string for graph persistence in single-user mode |
-| `VECTOR_DB_PASSWORD` | cognee-api | (secret) | Password for the pgvector connection |
-| `VECTOR_DB_PROVIDER` | cognee-api | pgvector | Vector database provider |
-| `VECTOR_DB_USERNAME` | cognee-api | (secret) | Username for the pgvector connection |
-| `GRAPH_DATABASE_HOST` | cognee-api | - | Private Railway hostname for the graph Postgres connection |
-| `GRAPH_DATABASE_PORT` | cognee-api | - | Port for graph persistence in Postgres |
-| `LLM_INSTRUCTOR_MODE` | cognee-api | json_schema_mode | Structured-output mode for the OpenRouter-backed LLM adapter |
-| `CORS_ALLOWED_ORIGINS` | cognee-api | * | Comma-separated allowed CORS origins |
-| `EMBEDDING_DIMENSIONS` | cognee-api | 3072 | Embedding vector dimensions for Gemini Embedding 2 Preview |
-| `REQUIRE_AUTHENTICATION` | cognee-api | false | Disable API auth for a single-user MCP-backed deployment |
-| `GRAPH_DATABASE_PASSWORD` | cognee-api | (secret) | Password for the graph Postgres connection |
-| `GRAPH_DATABASE_PROVIDER` | cognee-api | postgres | Graph database provider for single-user deployments |
-| `GRAPH_DATABASE_USERNAME` | cognee-api | (secret) | Username for the graph Postgres connection |
-| `ENABLE_BACKEND_ACCESS_CONTROL` | cognee-api | false | Disable multi-user dataset isolation for a simpler single-user memory deployment |
-| `VECTOR_DATASET_DATABASE_HANDLER` | cognee-api | pgvector | Dataset handler aligned with the pgvector backend |
-| `API_URL` | cognee-mcp | - | Internal Cognee backend URL used by the MCP service in API mode |
+| `EMBEDDING_ENDPOINT` | cognee-api | https://openrouter.ai/api/v1 | Base URL of the OpenAI-compatible API used to create embeddings. |
+| `EMBEDDING_PROVIDER` | cognee-api | litellm | Library Cognee uses to request embeddings; litellm works with OpenRouter. |
+| `GRAPH_DATABASE_URL` | cognee-api | - | Async Postgres connection string where Cognee stores its knowledge graph. |
+| `VECTOR_DB_PASSWORD` | cognee-api | (secret) | Postgres password for vector storage, filled in automatically. |
+| `VECTOR_DB_PROVIDER` | cognee-api | pgvector | Stores vectors in Postgres with the pgvector extension. |
+| `VECTOR_DB_USERNAME` | cognee-api | (secret) | Postgres user for vector storage, filled in automatically. |
+| `GRAPH_DATABASE_HOST` | cognee-api | - | Private address of the Postgres service, for the knowledge graph. |
+| `GRAPH_DATABASE_PORT` | cognee-api | - | Postgres port used for the knowledge graph, filled in automatically. |
+| `LLM_INSTRUCTOR_MODE` | cognee-api | json_schema_mode | How Cognee asks the model for structured JSON answers. |
+| `CORS_ALLOWED_ORIGINS` | cognee-api | * | Websites allowed to call the API from a browser; * allows any. |
+| `EMBEDDING_DIMENSIONS` | cognee-api | 3072 | Length of each embedding vector. It must match the embedding model you use. |
+| `REQUIRE_AUTHENTICATION` | cognee-api | false | API login. Off for a single-user setup reached through the MCP service. |
+| `GRAPH_DATABASE_PASSWORD` | cognee-api | (secret) | Postgres password for the knowledge graph, filled in automatically. |
+| `GRAPH_DATABASE_PROVIDER` | cognee-api | postgres | Keeps the knowledge graph in Postgres instead of a separate graph database. |
+| `GRAPH_DATABASE_USERNAME` | cognee-api | (secret) | Postgres user for the knowledge graph, filled in automatically. |
+| `ENABLE_BACKEND_ACCESS_CONTROL` | cognee-api | false | Per-user dataset separation. Off for a single-user memory store. |
+| `VECTOR_DATASET_DATABASE_HANDLER` | cognee-api | pgvector | Matches dataset storage to the pgvector backend. Leave it as pgvector. |
+| `API_URL` | cognee-mcp | - | Private address of the cognee-api service, which the MCP server forwards requests to. |
 | `TRANSPORT_MODE` | cognee-mcp | sse | Cognee MCP transport for remote clients. In production API mode, SSE exposes the server at /sse. |
 | `MCP_ALLOWED_HOSTS` | cognee-mcp | - | Comma-separated public hosts allowed by MCP transport security for SSE access |
 
@@ -82,6 +82,6 @@ Typical cost: **~$10–20/month** on Railway for the three services, plus your L
 
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** AI/ML · **Languages:** Python, Shell, Dockerfile, Mako
+**Category:** AI/ML · **Languages:** Dockerfile
 
 [View on Railway →](https://railway.com/deploy/cognee-ai-memory)

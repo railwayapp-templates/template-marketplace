@@ -32,9 +32,9 @@ directory as root and then drops to its own uid before starting.
 
 | Service | Source | Type |
 |---------|--------|------|
-| grafana | `ghcr.io/bon5co/lgtm-railway-grafana:13.0.2` | Web service |
-| loki | `ghcr.io/bon5co/lgtm-railway-loki:3.7.7` | Database |
-| prometheus | `ghcr.io/bon5co/lgtm-railway-prometheus:v3.14.0` | Database |
+| grafana | `ghcr.io/bon5co/lgtm-railway-grafana:13.3.1` | Web service |
+| loki | `ghcr.io/bon5co/lgtm-railway-loki:3.7.10` | Database |
+| prometheus | `ghcr.io/bon5co/lgtm-railway-prometheus:v3.16.0` | Database |
 
 ## Environment variables
 

@@ -53,7 +53,7 @@ Typical cost: **~$10–20/month** on Railway for all five services, plus your mo
 | `JWT_SECRET` | RAG | (secret) | - |
 | `DEBUG_RAG_API` | RAG | false | - |
 | `POSTGRES_USER` | RAG | (secret) | - |
-| `OPENAI_API_KEY` | RAG | (secret) | API key for embeddings provider |
+| `OPENAI_API_KEY` | RAG | (secret) | Key for the embeddings provider used to index uploaded files. |
 | `POSTGRES_PASSWORD` | RAG | (secret) | - |
 | `EMBEDDINGS_PROVIDER` | RAG | openai | - |
 | `HOST` | LibreChat | 0.0.0.0 | - |

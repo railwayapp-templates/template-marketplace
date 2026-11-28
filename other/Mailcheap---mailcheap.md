@@ -18,7 +18,7 @@ The template is pinned to a tested Mailcheap commit. A daily GitHub Action check
 
 | Service | Source | Type |
 |---------|--------|------|
-| Mailcheap | [aimranov27/mailcheap-railway](https://github.com/aimranov27/mailcheap-railway) | Web service |
+| Mailcheap | [railhost/mailcheap-railway](https://github.com/railhost/mailcheap-railway) | Web service |
 | MongoDB | `mongo:8.2` | Database |
 
 ## Environment variables

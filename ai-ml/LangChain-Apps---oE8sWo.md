@@ -1,73 +1,51 @@
 # Deploy LangChain Apps on Railway
 
-Sample LangChain apps for search, text, document, URL, and news summaries.
+LangChain research, summaries, news & doc chat with OpenAI and pgvector
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/oE8sWo)
 
 ## About
 
-### Template
-This template deploys a collection of Streamlit apps that utilize the LangChain framework for interacting with large language models (LLMs).
+LangChain is an open-source framework for building applications with large language models. This template deploys a single Streamlit app with four practical LangChain tools, backed by OpenAI models, your choice of web search API, and Postgres with pgvector.
 
-### Search (langchain-search)
-A sample Streamlit web application for live Google search queries using LangChain and SerpApi. Read more below:
-* [GitHub repo](https://github.com/alphasecio/langchain-examples/blob/main/search)
-* [Google Colab notebook](https://colab.research.google.com/github/alphasecio/langchain-examples/blob/main/search/langchain_search.ipynb)
-
-### Search with Tavily API (langchain-search-tavily)
-A sample Streamlit web application for live Google search queries using LangChain and Tavily Search API. Read more below:
-* [GitHub repo](https://github.com/alphasecio/langchain-examples/blob/main/search-tavily)
-
-### Text Summary (langchain-text-summary)
-A sample Streamlit web application for summarizing text using LangChain and OpenAI. Read more below:
-* [Summarize Text with LangChain and OpenAI](https://alphasec.io/summarize-text-with-langchain-and-openai/)
-* [GitHub repo](https://github.com/alphasecio/langchain-examples/blob/main/text-summary)
-* [Google Colab notebook](https://colab.research.google.com/github/alphasecio/langchain-examples/blob/main/text-summary/langchain_text_summarizer.ipynb)
-
-### Document Summary (langchain-doc-summary)
-A sample Streamlit web application for summarizing documents using LangChain and Chroma. Read more below:
-* [Summarize Documents with LangChain and Chroma](https://alphasec.io/summarize-documents-with-langchain-and-chroma/)
-* [GitHub repo](https://github.com/alphasecio/langchain-examples/blob/main/chroma-summary)
-* [Google Colab notebook](https://colab.research.google.com/github/alphasecio/langchain-examples/blob/main/chroma-summary/langchain_doc_summarizer.ipynb)
-
-### URL Summary (langchain-url-summary)
-A sample Streamlit application for URL summaries using LangChain and OpenAI. Read more below:
-* [GitHub repo](https://github.com/alphasecio/langchain-examples/tree/main/url-summary)
-
-### News Search & Summary (langchain-news-summary)
-A sample Streamlit application for Google news search and summaries using LangChain and Serper API. Read more below:
-* [Summarize Google News Results with LangChain and Serper API](https://alphasec.io/summarize-google-news-results-with-langchain-and-serper-api)
-* [GitHub repo](https://github.com/alphasecio/langchain-examples/tree/main/news-summary)
+The app is built from the root of the [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) repository and runs alongside a pgvector-enabled Postgres database on Railway's private network. The vector table is created automatically on first use, and uploaded documents persist on the database volume. Set `OPENAI_API_KEY` and at least one search provider key (Tavily, Exa, Firecrawl, Parallel, Perplexity, TinyFish, Serper or SerpApi), or enter keys in the app sidebar at runtime, where they last only for that browser session.
+> **Set `APP_PASSWORD` if you put API keys in the template variables.** It is optional and empty by default. Without it, anyone who finds your app's URL can use your keys, spend your credits, and read or delete documents in your library. If you leave the server-side keys empty and enter them in the sidebar instead, the app is safe to leave open.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| langchain-text-summary | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /text-summary) | Web service |
-| langchain-search | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /search) | Web service |
-| langchain-search-tavily | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /search-tavily) | Web service |
-| langchain-doc-summary | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /chroma-summary) | Web service |
-| langchain-news-summary | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /news-summary) | Web service |
-| langchain-url-summary | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /url-summary) | Web service |
-| langchain-gemini-chat-pdf | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (root: /gemini-chat-pdf) | Web service |
+| pgvector | `pgvector/pgvector:pg18` | Database |
+| langchain | [alphasecio/langchain-examples](https://github.com/alphasecio/langchain-examples) (branch: main) | Web service |
 
 ## Environment variables
 
-| Variable | Service | Default |
-| --------- | ------- | ------- |
-| `PORT` | langchain-text-summary | 8501 |
-| `PORT` | langchain-search | 8501 |
-| `PORT` | langchain-search-tavily | 8501 |
-| `PORT` | langchain-doc-summary | 8501 |
-| `PORT` | langchain-news-summary | 8501 |
-| `PORT` | langchain-url-summary | 8501 |
-| `PORT` | langchain-gemini-chat-pdf | 8501 |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `POSTGRES_DB` | pgvector | railway | Database created on first start |
+| `DATABASE_URL` | pgvector | - | Private-network connection string used by the app |
+| `POSTGRES_USER` | pgvector | (secret) | Postgres superuser name |
+| `POSTGRES_PASSWORD` | pgvector | (secret) | Postgres superuser password, generated at deploy |
+| `PORT` | langchain | 8501 | Port Streamlit listens on |
+| `EXA_API_KEY` | langchain | (secret) | Exa web search API key (optional; set at least one here or enter it in the app sidebar) |
+| `APP_PASSWORD` | langchain | (secret) | Password to open the app. Strongly recommended if you set API keys here, otherwise anyone with the URL can use them |
+| `DATABASE_URL` | langchain | - | Postgres connection string over the private network |
+| `OPENAI_MODEL` | langchain | gpt-6.1-terra | Default OpenAI model; can be switched in the app sidebar |
+| `OPENAI_API_KEY` | langchain | (secret) | Your OpenAI API key (platform.openai.com/api-keys) |
+| `SERPER_API_KEY` | langchain | (secret) | Serper web search API key (optional; set at least one here or enter it in the app sidebar) |
+| `TAVILY_API_KEY` | langchain | (secret) | Tavily web search API key (optional; set at least one here or enter it in the app sidebar) |
+| `SERPAPI_API_KEY` | langchain | (secret) | SerpApi web search API key (optional; set at least one here or enter it in the app sidebar) |
+| `PARALLEL_API_KEY` | langchain | (secret) | Parallel web search API key (optional; set at least one here or enter it in the app sidebar) |
+| `TINYFISH_API_KEY` | langchain | (secret) | TinyFish web search API key (optional; set at least one here or enter it in the app sidebar) |
+| `FIRECRAWL_API_KEY` | langchain | (secret) | Firecrawl web search API key (optional; set at least one here or enter it in the app sidebar). Sign up: https://www.firecrawl.dev/referral?rid=XNXRER8X |
+| `PERPLEXITY_API_KEY` | langchain | (secret) | Perplexity web search API key (optional; set at least one here or enter it in the app sidebar) |
 
 ## Configuration
 
-- **Start command:** `streamlit run streamlit_app.py`
+- **Volume:** `/var/lib/postgresql`
+- **Start command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
+- **Healthcheck:** `/_stcore/health`
 - **Networking:** Public domain with automatic HTTPS
-- **Volume:** `/chroma_db`
 
 **Category:** AI/ML · **Languages:** Python, Jupyter Notebook
 

@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Ungoogled Chromium over WebSockets with t
 
 | Service | Source | Type |
 |---------|--------|------|
-| ungoogled-chromium | [two-workspaces/ungoogled-chromium](https://github.com/two-workspaces/ungoogled-chromium) | Web service |
+| ungoogled-chromium | `ghcr.io/two-workspaces/ungoogled-chromium:0b9a480` | Web service |
 
 ## Environment variables
 
@@ -25,7 +25,7 @@ The service streams a GPU-less desktop Ungoogled Chromium over WebSockets with t
 | `TZ` | UTC | Time zone inside the browser session. |
 | `PORT` | 3000 | Port for Railway healthcheck probing. Do not change. |
 | `PASSWORD` | (secret) | Login password for the browser session. Keep it strong - this gates who can use your cloud Ungoogled Chromium. |
-| `CHROME_CLI` | --disable-dev-shm-usage | Extra flags. --disable-dev-shm-usage is required on Railway (small /dev/shm). Append URLs or more flags space-separated. |
+| `CHROME_CLI` | --disable-dev-shm-usage --disable-gpu --disable-software-rasterizer --renderer-process-limit=2 | Extra browser flags. --disable-dev-shm-usage is required on Railway (small /dev/shm). The GPU and renderer flags keep tabs from running out of memory on 0.5 GB plans; they also turn off WebGL. Append URLs or more flags space-separated. |
 | `CUSTOM_USER` | (secret) | Login username for the browser session. |
 
 ## Configuration
@@ -34,6 +34,6 @@ The service streams a GPU-less desktop Ungoogled Chromium over WebSockets with t
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/ungoogled-chromium)

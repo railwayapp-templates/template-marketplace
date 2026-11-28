@@ -43,7 +43,6 @@ Quackback is the open-source alternative to Canny and UserVoice. Collect feature
 | Service | Source | Type |
 |---------|--------|------|
 | Quackback | `ghcr.io/quackbackio/quackback:latest` | Web service |
-| Dragonfly | `ghcr.io/dragonflydb/dragonfly:v1.37.0` | Database |
 | Postgres | `pgvector/pgvector:pg18` | Database |
 
 ## Environment variables
@@ -62,7 +61,6 @@ Quackback is the open-source alternative to Canny and UserVoice. Collect feature
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS
-- **Start command:** `dragonfly --cluster_mode=emulated --lock_on_hashtags`
 - **Volume:** `/var/lib/postgresql/data`
 
 **Category:** Other

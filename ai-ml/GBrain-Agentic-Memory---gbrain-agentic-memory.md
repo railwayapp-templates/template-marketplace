@@ -36,6 +36,6 @@ Most search tools hand back a list of pages and leave the reading to you. GBrain
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** Shell, Dockerfile
+**Category:** AI/ML · **Languages:** Shell, Dockerfile, TypeScript
 
 [View on Railway →](https://railway.com/deploy/gbrain-agentic-memory)

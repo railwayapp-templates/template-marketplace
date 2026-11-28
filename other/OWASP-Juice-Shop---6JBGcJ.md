@@ -16,10 +16,11 @@ Juice Shop is a Node.js application served via Docker that runs entirely in-memo
 
 | Service | Source | Type |
 |---------|--------|------|
-| juice-shop | `bkimminich/juice-shop` | Web service |
+| juice-shop | `bkimminich/juice-shop:latest` | Web service |
 
 ## Configuration
 
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Other

@@ -6,31 +6,16 @@ Self-hosted Ghost with MySQL and persistent volume.
 
 ## About
 
-###Overview
-[Ghost](https://ghost.org/) is a full-featured blogging platform and an open-source alternative to Medium, Substack, WordPress etc. It offers a comprehensive set of features to publish content, send newsletters, and offer paid subscriptions to members. It also offers detailed engagement analytics for your audience and content.
+[Ghost](https://ghost.org/) is an open-source publishing platform for blogs, newsletters and paid memberships, and an alternative to Medium, Substack and WordPress. It includes a modern editor, email newsletters, member subscriptions and engagement analytics.
 
-###Template
-This template deploys the community-maintained [Docker](https://hub.docker.com/_/ghost) image, along with an attached volume and a separate MySQL database, so that configuration and content can persist across deployments.
-
-Note: Once deployed, launch https://[RAILWAY_URL]/ghost to access the admin page and set up Ghost for the first time.
-
-###Mail Configuration
-If you want to send transactional emails, please configure the following optional variables with valid details:
-* `mail__from`: 
-* `mail__transport`: SMTP
-* `mail__options__host`: 
-* `mail__options__port`:
-* `mail__options__auth__user`:
-* `mail__options__auth__pass`: 
-
-For bulk email newsletter delivery, you'll also need to configure the Mailgun service from Ghost Settings.
+This template deploys the official Ghost Docker image (Ghost 6, Alpine) with a persistent volume for themes, images and settings, and a separate MySQL 8 database, which is what Ghost recommends for production. Ghost connects to MySQL over Railway's private network. Once deployed, open `https://<your-domain>/ghost` to create the owner account and set up your site.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | MySQL | `mysql:8` | Database |
-| ghost | `ghost:alpine` | Web service |
+| ghost | `ghost:6-alpine` | Web service |
 
 ## Environment variables
 
@@ -45,12 +30,20 @@ For bulk email newsletter delivery, you'll also need to configure the Mailgun se
 | `MYSQL_DATABASE` | MySQL | railway | Database to be created on image startup. |
 | `MYSQL_PRIVATE_URL` | MySQL | - | URL to connect to MySQL DB, used for Data panel. |
 | `MYSQL_ROOT_PASSWORD` | MySQL | (secret) | Root password for MySQL DB. |
-| `PORT` | ghost | 2368 | - |
-| `mail__transport` | ghost | SMTP | - |
-| `database__client` | ghost | mysql | - |
-| `mail__options__auth__user` | ghost | (secret) | - |
-| `database__connection__user` | ghost | (secret) | - |
-| `database__connection__password` | ghost | (secret) | - |
+| `url` | ghost | - | Public URL of the blog. Change it if you add a custom domain. |
+| `PORT` | ghost | 2368 | Port Ghost listens on. |
+| `mail__from` | ghost | - | Sender address for transactional emails, e.g. noreply@yourdomain.com. Optional. |
+| `mail__transport` | ghost | SMTP | Mail transport; leave as SMTP. |
+| `database__client` | ghost | mysql | Database driver. |
+| `mail__options__host` | ghost | - | SMTP server host. Optional. |
+| `mail__options__port` | ghost | - | SMTP server port, e.g. 587. Optional. |
+| `mail__options__auth__pass` | ghost | - | SMTP password. Optional. |
+| `mail__options__auth__user` | ghost | (secret) | SMTP username. Optional. |
+| `database__connection__host` | ghost | - | MySQL host on Railway's private network. |
+| `database__connection__port` | ghost | 3306 | MySQL port on the private network. |
+| `database__connection__user` | ghost | (secret) | MySQL user. |
+| `database__connection__database` | ghost | - | MySQL database name. |
+| `database__connection__password` | ghost | (secret) | MySQL password, referenced from the MySQL service. |
 
 ## Configuration
 

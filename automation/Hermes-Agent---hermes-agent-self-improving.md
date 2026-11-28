@@ -1,6 +1,6 @@
 # Deploy Hermes Agent on Railway
 
-Hermes by Nous Research [Oct'26] — an AI agent that learns & improves
+Hermes by Nous Research [Nov'26] — an AI agent that learns & improves
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-self-improving)
 
@@ -34,14 +34,15 @@ Typical cost: **~$5–10/month** on Railway for the lightweight agent (plus your
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `ADMIN_PASSWORD` | (secret) | Create admin login password credential |
-| `ADMIN_USERNAME` | (secret) | Create admin login username credential |
+| `PORT` | 8642 | Port Hermes Agent listens on inside the container; the Railway domain points here. Leave it at 8642. |
+| `ADMIN_PASSWORD` | (secret) | Password for signing in to the Hermes dashboard. |
+| `ADMIN_USERNAME` | (secret) | Username for signing in to the Hermes dashboard. |
 
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/data`
 
-**Category:** Automation · **Languages:** Python, HTML, Dockerfile, Shell
+**Category:** Automation · **Languages:** Python, HTML, Dockerfile, JavaScript, Shell
 
 [View on Railway →](https://railway.com/deploy/hermes-agent-self-improving)

@@ -6,7 +6,7 @@
 
 ## About
 
-9Router (also searched as **9 Router**) is a self-hosted AI gateway for connecting OpenAI-compatible clients, Claude Code, Codex, Cursor and other tools to supported model providers. This Pro Stack deploys the official 9Router application with a persistent SQLite database, generated administrator password, secure session cookies, and Railway volume backups.
+For a self-hosted model gateway on Railway, use [9Router Pro Stack](https://railway.com/deploy/9router-7). It deploys the official application with a protected administrator dashboard, generated session and API-key secrets, persistent SQLite storage and volume backup schedules. Connect authorized providers after first login, then configure compatible coding or chat clients. Provider accounts and model access are separate; the gateway does not supply free API credits or bypass provider restrictions.
 
 ## What gets deployed
 

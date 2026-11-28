@@ -8,7 +8,7 @@ Ghost 6 with MySQL, your owner account created at deploy
 
 [Ghost](https://github.com/TryGhost/Ghost) (MIT) is a publishing platform for blogs and newsletters, with memberships and paid subscriptions built in.
 
-This template runs the official Ghost 6 image (6.65.0) with MySQL 8.4 and the content folder (images, themes) on a volume.
+This template runs the official Ghost 6 image (6.78.0) with MySQL 8.4 and the content folder (images, themes) on a volume.
 
 A new Ghost site lets whoever opens `/ghost` first create the owner account. On a public URL that can be anyone, so this template creates the owner for you: the deploy form asks for your email, a password is generated into `GHOST_ADMIN_PASSWORD`, and a start step calls Ghost's own setup API as soon as the site answers. Ghost accepts that call once, so nobody can set the site up after you. Open `GHOST_ADMIN_URL` and sign in.
 

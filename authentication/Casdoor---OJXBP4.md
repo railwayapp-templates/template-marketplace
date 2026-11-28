@@ -1,6 +1,6 @@
 # Deploy Casdoor on Railway
 
-A UI-first Identity Access Management (IAM) / Single-Sign-On (SSO) platform
+[2026-11-04] Casdoor v4.25.0. UI-first IAM / SSO platform.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/OJXBP4)
 
@@ -17,7 +17,7 @@ admin
 
 | Service | Source | Type |
 |---------|--------|------|
-| casdoor | `casbin/casdoor:latest` | Web service |
+| casdoor | `casbin/casdoor:v4.25.0` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
 
 ## Environment variables
@@ -30,7 +30,7 @@ admin
 | `POSTGRES_DB` | Postgres | railway | default db name |
 | `DATABASE_URL` | Postgres | - | default database connection string |
 | `POSTGRES_USER` | Postgres | (secret) | default postgres user |
-| `POSTGRES_PASSWORD` | Postgres | (secret) | Default postgres password |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Postgres password |
 | `DATABASE_PRIVATE_URL` | Postgres | - | default private connection string |
 
 ## Configuration

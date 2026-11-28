@@ -24,7 +24,7 @@ It updates automatically. New CloudCLI releases are tested and ready within a da
 
 | Service | Source | Type |
 |---------|--------|------|
-| CloudCLI | [aimranov27/cloudcli-railway](https://github.com/aimranov27/cloudcli-railway) | Web service |
+| CloudCLI | [railhost/cloudcli-railway](https://github.com/railhost/cloudcli-railway) | Web service |
 
 ## Environment variables
 

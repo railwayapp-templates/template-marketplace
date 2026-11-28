@@ -6,6 +6,8 @@
 
 ## About
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/perplexity-ai?utm_medium=integration&utm_source=template&utm_campaign=generic)
+
 用你自己的 Perplexity 订阅额度，自建一套 **OpenAI 兼容 API + MCP 服务**，并自带号池管理面板。
 
 > Self-host an OpenAI-compatible API and MCP server on top of your own Perplexity
@@ -29,7 +31,7 @@
 
 | Service | Source | Type |
 |---------|--------|------|
-| perplexity-mcp | [wsbjj/perplexity-ai-railway](https://github.com/wsbjj/perplexity-ai-railway) | Web service |
+| perplexity-mcp | [wsbjj/perplexity-ai-railway](https://github.com/wsbjj/perplexity-ai-railway) (branch: main) | Web service |
 
 ## Environment variables
 

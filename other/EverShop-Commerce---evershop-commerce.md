@@ -1,0 +1,56 @@
+# Deploy EverShop Commerce on Railway
+
+EverShop online store on private PostgreSQL with a generated admin login
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/evershop-commerce)
+
+## About
+
+EverShop is an open-source e-commerce platform built with TypeScript, React, GraphQL and PostgreSQL. It gives you a storefront with product pages, cart and checkout, customer accounts and guest orders, plus an admin for products, categories, collections, inventory, orders, shipments, coupons, taxes, CMS pages and CSV imports.
+
+The template runs EverShop 2.4.0 with PostgreSQL 17, both from official images pinned by digest. EverShop is the only public service; PostgreSQL stays on the private network with a generated password. Product images and uploaded files live on a volume attached to EverShop. On the first boot the template runs EverShop's database migrations and creates your administrator from EVERSHOP_ADMIN_EMAIL (set it to your address before deploying) and a generated password, which you copy from the EverShop service's variables; then sign in at /admin. Session cookies and API tokens are signed with generated keys instead of EverShop's public default. Before the first sale, add a shipping zone and enable a payment method (Cash on Delivery, Stripe or PayPal) in the admin.
+
+## What gets deployed
+
+| Service | Source | Type |
+|---------|--------|------|
+| PostgreSQL | `postgres:17.12-alpine3.23@sha256:57a828ad76b719bbed499fc30f71754bbe37d78c8c4c990a1a2096380b8d7ca5` | Database |
+| EverShop | `evershop/evershop:2.4.0@sha256:385934128c115f0ea92df17f5d70998532208d4a94b9b6b28149af74b5b3f6b2` | Web service |
+
+## Environment variables
+
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `POSTGRES_DB` | PostgreSQL | evershop | Database created on the first boot. |
+| `POSTGRES_USER` | PostgreSQL | (secret) | PostgreSQL user created on the first boot. |
+| `POSTGRES_PASSWORD` | PostgreSQL | (secret) | Generated PostgreSQL password, set on the first boot. Change it in PostgreSQL before changing it here. |
+| `PORT` | EverShop | 3000 | EverShop listen port, also used by Railway's health check. |
+| `DB_HOST` | EverShop | - | Referenced private address of the PostgreSQL service. |
+| `DB_NAME` | EverShop | - | Referenced database that holds the catalog, customers, carts and orders. |
+| `DB_PORT` | EverShop | 5432 | PostgreSQL port. |
+| `DB_USER` | EverShop | (secret) | Referenced PostgreSQL user for EverShop. |
+| `DB_SSLMODE` | EverShop | disable | PostgreSQL TLS mode: disable for the private network; require or verify-full (both verify the certificate) or no-verify for an external database. |
+| `DB_PASSWORD` | EverShop | (secret) | Referenced PostgreSQL password. |
+| `JWT_ADMIN_SECRET` | EverShop | (secret) | Generated key that signs administrator API access tokens. Changing it signs administrators out. |
+| `TRUST_PROXY_HOPS` | EverShop | 2 | Proxy hops EverShop trusts for the client address in its per-client rate limits. Railway's edge adds two. |
+| `EVERSHOP_ADMIN_NAME` | EverShop | Store Admin | Display name of the administrator created on the first boot. |
+| `JWT_CUSTOMER_SECRET` | EverShop | (secret) | Generated key that signs customer API access tokens. |
+| `EVERSHOP_ADMIN_EMAIL` | EverShop | admin@evershop.local | Login email of the administrator created on the first boot. Replace it with your own address before deploying. |
+| `EVERSHOP_COOKIE_SECRET` | EverShop | (secret) | Generated key that signs storefront and admin session cookies. Without it EverShop uses a public default. |
+| `EVERSHOP_ADMIN_PASSWORD` | EverShop | (secret) | Generated password of the first administrator, used only while the database has no administrator. Change it in the admin after signing in. |
+| `JWT_ADMIN_REFRESH_SECRET` | EverShop | (secret) | Generated key that signs administrator refresh tokens. |
+| `CART_RECOVERY_TOKEN_SECRET` | EverShop | (secret) | Generated key that signs cart recovery links. Changing it cancels every link already sent. |
+| `JWT_CUSTOMER_REFRESH_SECRET` | EverShop | (secret) | Generated key that signs customer refresh tokens. |
+| `ORDER_TRACKING_TOKEN_SECRET` | EverShop | (secret) | Generated key that signs guest order tracking links. |
+
+## Configuration
+
+- **Volume:** `/var/lib/postgresql/data`
+- **Start command:** `/bin/sh -ec "printf %s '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' | base64 -d | gunzip >/tmp/evershop-start.mjs; printf %s 'H4sIAAAAAAACA4WR3W7TQBCF7/cpTm2LtlKdpNyigCoSQSTahriCC4SabTzNLji77szYKWrz7sguEKQKcTe/Z85+mx4Mb3wYijMp3sag1gdiUFD+gdvImLbEhYv1AIsmCJbUEouLdS5qWQebb4KbGFWUbb2EFViTYuV8VZ5AIixEYw2mu4ZEwWRXjgResXW+oj6wXqW/NY+ia6bi4wdEBjdBTIqNX7NVH4PgyEIcVRXUWYUXzGcTnGLr1cVGYdGZgF+HyCQoZu+upotz2FCatNPfWi4FIarzYX18AnUUwFRXdtVbEqpuezEshbil5W9lk2L6aboo3l/Or88m57OL6/lZUXy+XEzgQ7cICq3nGDYUdGCEFDk1pvQ8TrKj0nOwG0KSjZLjxIRYdvFD6Xk3fE4z2ePEC1P7cpwdmD47/O6rCnn/piR7qH25S/Dy9bCkdhiaqsLjI5QbetUT3Y/8KdO9V4wO0SvMLq6MqNVGxiPzbOFXJ3tjvnT1p3SXIKc7jPC1G+nV/uo9mcz36nRPqw4M8uaf+P4Lo/8I8xMMDMtnpQIAAA==' | base64 -d | gunzip >/tmp/evershop-launch.sh; exec /bin/sh /tmp/evershop-launch.sh"`
+- **Healthcheck:** `/`
+- **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/app/media`
+
+**Category:** Other
+
+[View on Railway →](https://railway.com/deploy/evershop-commerce)

@@ -18,20 +18,21 @@ Hosting Zoe-XD on Railway is straightforward and beginner-friendly. You’ll nee
 
 | Service | Source | Type |
 |---------|--------|------|
-| xirtexe/zoe-xd:latest | `quay.io/xirtexe/zoe-xd:latest` | Worker |
 | Zoe | [Xirtexe/Zoe](https://github.com/Xirtexe/Zoe) | Worker |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `MODE` | private | Bot mode (public or private) |
-| `HANDLER` | . | Handler for bot .ping |
-| `SESSION` | your_session_id | session ID |
+| `MODE` | private | Defines Zoe's operating mode. Use private to restrict access or public to allow everyone to use the bot. |
+| `SUDO` | your_number | Comma-separated WhatsApp phone numbers authorized to access Zoe's owner-level commands. Include country codes without the plus sign. |
+| `HANDLER` | . | Sets the command prefix used to trigger Zoe commands. Default: dot (.). |
+| `SESSION` | your_session_id | WhatsApp session ID used to authenticate and connect Zoe to your WhatsApp account. Keep this value private. |
 
 ## Configuration
 
-- **Start command:** `yarn start`
+- **Start command:** `npm start`
+- **Healthcheck:** `/`
 
 **Category:** Bots · **Languages:** JavaScript, Dockerfile
 

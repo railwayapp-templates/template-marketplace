@@ -37,64 +37,64 @@ Typical cost: **~$25–40/month** for the full six-service v5 stack at $10/GB/mo
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | hub | 8080 | HTTP listening port |
-| `API_KEY` | hub | (secret) | Shared secret with the web app |
-| `LOG_LEVEL` | hub | info | Log level |
-| `LOG_FORMAT` | hub | json | Structured log output |
-| `DATABASE_URL` | hub | - | Same database as Formbricks |
-| `DATABASE_MAX_CONNS` | hub | 15 | Postgres connection pool size |
+| `PORT` | hub | 8080 | Port the Hub API listens on inside the project. Leave it at 8080. |
+| `API_KEY` | hub | (secret) | Same Hub API key as the formbricks service, referenced automatically. |
+| `LOG_LEVEL` | hub | info | How much Formbricks writes to the logs (info). Use debug when troubleshooting. |
+| `LOG_FORMAT` | hub | json | Writes logs as JSON lines. |
+| `DATABASE_URL` | hub | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `DATABASE_MAX_CONNS` | hub | 15 | Most Postgres connections the Hub opens. |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | cube | 4000 | HTTP listening port |
-| `CUBEJS_DB_HOST` | cube | - | Postgres private hostname |
-| `CUBEJS_DB_NAME` | cube | - | Database name |
-| `CUBEJS_DB_PASS` | cube | - | Database password |
-| `CUBEJS_DB_PORT` | cube | - | Postgres port |
-| `CUBEJS_DB_TYPE` | cube | postgres | Upstream database driver |
-| `CUBEJS_DB_USER` | cube | (secret) | Database user |
-| `CUBEJS_API_SECRET` | cube | (secret) | Verifies JWTs from the web app |
-| `CUBEJS_JWT_ISSUER` | cube | formbricks-web | Required JWT issuer claim |
-| `CUBEJS_JWT_AUDIENCE` | cube | formbricks-cube | Required JWT audience claim |
-| `CUBEJS_EXTERNAL_DEFAULT` | cube | false | No external pre-aggregations |
-| `CUBEJS_DEFAULT_API_SCOPES` | cube | meta,data | Only meta and data endpoints |
-| `CUBEJS_CACHE_AND_QUEUE_DRIVER` | cube | memory | Single-replica in-memory driver |
+| `PORT` | cube | 4000 | Port the Cube analytics API listens on inside the project. Leave it at 4000. |
+| `CUBEJS_DB_HOST` | cube | - | Private address of the Postgres service, filled in automatically. |
+| `CUBEJS_DB_NAME` | cube | - | Postgres database name from the Postgres service, filled in automatically. |
+| `CUBEJS_DB_PASS` | cube | - | Postgres password from the Postgres service, filled in automatically. |
+| `CUBEJS_DB_PORT` | cube | - | Postgres port from the Postgres service, filled in automatically. |
+| `CUBEJS_DB_TYPE` | cube | postgres | Database Cube reads from; postgres. |
+| `CUBEJS_DB_USER` | cube | (secret) | Postgres user from the Postgres service, filled in automatically. |
+| `CUBEJS_API_SECRET` | cube | (secret) | Same Cube secret as the formbricks service, referenced automatically. |
+| `CUBEJS_JWT_ISSUER` | cube | formbricks-web | Issuer that request tokens must carry; matches the formbricks service. |
+| `CUBEJS_JWT_AUDIENCE` | cube | formbricks-cube | Audience that request tokens must carry; matches the formbricks service. |
+| `CUBEJS_EXTERNAL_DEFAULT` | cube | false | Keeps pre-aggregations in Postgres instead of an external store. |
+| `CUBEJS_DEFAULT_API_SCOPES` | cube | meta,data | Cube endpoints that are switched on: meta and data only. |
+| `CUBEJS_CACHE_AND_QUEUE_DRIVER` | cube | memory | Keeps Cube's cache and queue in memory, fine for one instance. |
 | `REDISHOST` | Redis | - | Private network hostname of the Redis service, only resolvable from services in the same environment |
 | `REDISPORT` | Redis | 6379 | Port that Redis listens on |
 | `REDISUSER` | Redis | default | Username for authenticating with Redis |
 | `REDIS_URL` | Redis | - | Connection string for connecting to Redis using the private network |
 | `REDISPASSWORD` | Redis | (secret) | Alias of REDIS_PASSWORD for clients that expect the unseparated name |
 | `REDIS_PASSWORD` | Redis | (secret) | Randomly generated password for authenticating with Redis |
-| `API_KEY` | hub-worker | (secret) | Shared secret with the web app |
-| `LOG_LEVEL` | hub-worker | info | Log level |
-| `LOG_FORMAT` | hub-worker | json | Structured log output |
-| `DATABASE_URL` | hub-worker | - | Same database as Formbricks |
-| `PORT` | formbricks | 3000 | HTTP listening port |
-| `LOG_LEVEL` | formbricks | info | Application log level |
-| `REDIS_URL` | formbricks | - | Cache, rate limit, queue |
-| `S3_REGION` | formbricks | - | Bucket region |
-| `WEBAPP_URL` | formbricks | - | Public URL of the instance |
-| `CRON_SECRET` | formbricks | (secret) | Authenticates scheduled job endpoints |
-| `HUB_API_KEY` | formbricks | (secret) | Shared secret for the Hub API |
-| `HUB_API_URL` | formbricks | http://hub.railway.internal:8080 | Private Hub endpoint |
-| `DATABASE_URL` | formbricks | - | Postgres connection string |
-| `NEXTAUTH_URL` | formbricks | - | Auth callback base, matches WEBAPP_URL |
-| `NODE_OPTIONS` | formbricks | --max-old-space-size=2048 | Node heap ceiling |
-| `S3_ACCESS_KEY` | formbricks | - | Object storage access key |
-| `S3_SECRET_KEY` | formbricks | (secret) | Object storage secret key |
-| `CUBEJS_API_URL` | formbricks | http://cube.railway.internal:4000 | Private Cube endpoint |
-| `ENCRYPTION_KEY` | formbricks | - | Encrypts 2FA and single-use links |
-| `S3_BUCKET_NAME` | formbricks | - | Upload bucket name |
-| `NEXTAUTH_SECRET` | formbricks | (secret) | Session signing key |
-| `S3_ENDPOINT_URL` | formbricks | - | S3-compatible endpoint |
-| `SESSION_MAX_AGE` | formbricks | 604800 | Session lifetime in seconds |
-| `AUDIT_LOG_ENABLED` | formbricks | 1 | Write audit log through Redis |
-| `CUBEJS_API_SECRET` | formbricks | (secret) | Signs JWTs sent to Cube |
-| `CUBEJS_JWT_ISSUER` | formbricks | formbricks-web | Expected JWT issuer claim |
-| `CUBEJS_JWT_AUDIENCE` | formbricks | formbricks-cube | Expected JWT audience claim |
-| `S3_FORCE_PATH_STYLE` | formbricks | 1 | Use path-style addressing |
-| `PASSWORD_RESET_DISABLED` | formbricks | (secret) | Set 0 once SMTP is configured |
+| `API_KEY` | hub-worker | (secret) | Same Hub API key as the formbricks service, so the worker can call it. |
+| `LOG_LEVEL` | hub-worker | info | How much Formbricks writes to the logs (info). Use debug when troubleshooting. |
+| `LOG_FORMAT` | hub-worker | json | Writes the worker's logs as JSON lines. |
+| `DATABASE_URL` | hub-worker | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `PORT` | formbricks | 3000 | Port Formbricks listens on inside the container; the Railway domain points here. Leave it at 3000. |
+| `LOG_LEVEL` | formbricks | info | How much Formbricks writes to the logs (info). Use debug when troubleshooting. |
+| `REDIS_URL` | formbricks | - | Redis connection string from the Redis service, filled in automatically over the private network. |
+| `S3_REGION` | formbricks | - | Region of the uploads bucket, filled in automatically. |
+| `WEBAPP_URL` | formbricks | - | Public address of Formbricks used in survey links and emails. |
+| `CRON_SECRET` | formbricks | (secret) | Generated key that protects Formbricks' scheduled-job endpoints. |
+| `HUB_API_KEY` | formbricks | (secret) | Generated key the hub services use to talk to Formbricks. |
+| `HUB_API_URL` | formbricks | http://hub.railway.internal:8080 | Private address of the hub service. |
+| `DATABASE_URL` | formbricks | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `NEXTAUTH_URL` | formbricks | - | Address the sign-in system redirects back to: the Railway domain. |
+| `NODE_OPTIONS` | formbricks | --max-old-space-size=2048 | Node.js flags; raises the memory limit to 2 GB. |
+| `S3_ACCESS_KEY` | formbricks | - | Access key ID of the uploads bucket, filled in automatically. |
+| `S3_SECRET_KEY` | formbricks | (secret) | Secret key of the uploads bucket, filled in automatically. |
+| `CUBEJS_API_URL` | formbricks | http://cube.railway.internal:4000 | Private address of the cube analytics service. |
+| `ENCRYPTION_KEY` | formbricks | - | Generated key that encrypts sensitive data. Never change it once in use. |
+| `S3_BUCKET_NAME` | formbricks | - | Bucket where survey uploads are stored. |
+| `NEXTAUTH_SECRET` | formbricks | (secret) | Generated key that signs login sessions. Keep it unchanged. |
+| `S3_ENDPOINT_URL` | formbricks | - | Endpoint of the formbricks-uploads bucket, filled in automatically. |
+| `SESSION_MAX_AGE` | formbricks | 604800 | How long a login lasts, in seconds (604800 is 7 days). |
+| `AUDIT_LOG_ENABLED` | formbricks | 1 | Records admin actions in an audit log, using Redis. |
+| `CUBEJS_API_SECRET` | formbricks | (secret) | Generated key that signs requests to the Cube service. |
+| `CUBEJS_JWT_ISSUER` | formbricks | formbricks-web | Issuer name put on tokens sent to the cube service. |
+| `CUBEJS_JWT_AUDIENCE` | formbricks | formbricks-cube | Audience name put on tokens sent to the cube service. |
+| `S3_FORCE_PATH_STYLE` | formbricks | 1 | Uses bucket-in-path URLs, which Railway buckets need. |
+| `PASSWORD_RESET_DISABLED` | formbricks | (secret) | Password reset emails are off. Set to 0 after you add SMTP settings. |
 
 ## Configuration
 

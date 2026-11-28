@@ -1,12 +1,10 @@
 # Deploy Hermes on Railway
 
-Hermes Agent Pro Stack: Nous' Hermes AI, web dashboard, SearXNG, browser.
+Hermes Agent Pro Stack with web chat, SearXNG search and Chromium browser.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-3)
 
 ## About
-
-Hermes Agent by Nous Research is a self-hosted AI assistant with memory, skills and scheduled tasks. This **Hermes Pro Stack** combines the native web dashboard and browser chat with a private SearXNG search service, local Chromium and persistent storage.
 
 This template uses the official **Hermes Agent v0.22.2** image, pinned by digest, with a small Railway lifecycle adapter. Both the dashboard and the gateway use the upstream s6 supervisor even when Railway owns PID 1. You can start, stop and restart the gateway from the dashboard. Initial setup does not require a Telegram or Discord bot.
 
@@ -27,7 +25,6 @@ This template uses the official **Hermes Agent v0.22.2** image, pinned by digest
 | Local Chromium and a bundled rendered-page extraction provider | Read pages, including JavaScript content, without a cloud extraction or browser subscription |
 | Research skill with a cited-report workflow | Save useful Markdown reports with source links in the persistent workspace |
 | `hermes-railway-doctor` diagnostics command | Check the real supervisor, runtime, search connection and local browser without printing API keys |
-| Upstream s6 gateway lifecycle adapted for Railway's wrapped runtime | Dashboard and gateway work together; gateway controls use the real supervisor |
 | Unique generated login and stable signing secret | No shared default password; login sessions can survive a service restart |
 | Persistent `/opt/data` volume | Keep conversations, memory, skills, model setup and workspace files across container replacement |
 
@@ -55,7 +52,7 @@ Use one replica for this volume-backed personal agent. Enable Railway volume bac
 | Hermes | `HERMES_DASHBOARD_BASIC_AUTH_SECRET` | `${{secret(32)}}`, stable session-signing secret |
 | Hermes | `HERMES_DASHBOARD_PUBLIC_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}`, trusted public dashboard origin |
 | Hermes | `SEARXNG_URL` | `http://${{SearXNG.RAILWAY_PRIVATE_DOMAIN}}:8080`, internal search endpoint |
-| Hermes | `RAILWAY_RUN_UID` | `0`, permits initial volume repair; runtime processes then drop to the unprivileged Hermes user |
+| Hermes | `RAILWAY_RUN_UID` | `0` |
 | Both | `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` | `30`, graceful shutdown window |
 | SearXNG | `PORT` | `8080`, private HTTP port |
 | SearXNG | `SEARXNG_SECRET` | `${{secret(32)}}`, private instance signing secret |

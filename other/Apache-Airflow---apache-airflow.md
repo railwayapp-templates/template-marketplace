@@ -1,15 +1,18 @@
 # Deploy Apache Airflow on Railway
 
-Apache Airflow is an open-source platform.
+Apache Airflow 3 standalone on Railway; needs at least 2 GB RAM
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/apache-airflow)
 
 ## About
 
+&gt; **Resources:** this template runs `airflow standalone` in one container. Plan for at least 2 GB RAM (4 GB recommended); with less memory startup is OOM-killed and the healthcheck never passes.
+
+
 ![Template Header](./template-header.svg)
 
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9jXQaO?referralCode=2_sIT9&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9jXQaO?referralCode=2_sIT9&amp;utm_medium=integration&amp;utm_source=template&amp;utm_campaign=generic)
 
 Apache Airflow is an open-source platform for authoring, scheduling, and monitoring workflows as code. You define pipelines in Python (DAGs), and Airflow runs them on a schedule or on demand, with a web UI for logs, retries, and task dependencies. It is widely used for data engineering, ETL, and orchestrating jobs across databases, APIs, and cloud services.
 

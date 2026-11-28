@@ -6,9 +6,9 @@ Livewire starter kit powered by FrankenPHP and MySQL
 
 ## About
 
-Laravel Starter Kit Livewire (MySQL) offers a production-ready foundation based on the official Livewire Starter Kit. It deploys a Laravel application running on the Server Side Up FrankenPHP image, a managed MySQL database, and S3-compatible file storage via Railway Buckets, giving you a modern, scalable starting point with minimal setup.
+Laravel Starter Kit Livewire (MySQL) deploys Laravel's official Livewire starter kit with single-file components, built with Livewire, Flux UI and Tailwind CSS. It runs an APP service on the Server Side Up FrankenPHP image, dedicated Queue and Scheduler workers, a managed MySQL database and S3-compatible file storage on a Railway Bucket.
 
-Hosting Laravel Starter Kit Livewire (MySQL) on Railway provides a complete application architecture out of the box. The application service runs on the Server Side Up FrankenPHP image, while dedicated queue worker and scheduler services use the Server Side Up CLI image. A managed MySQL database is provisioned automatically, and file storage is handled via S3-compatible Railway Buckets. Environment variables are preconfigured for a smooth first deployment, and database migrations run automatically on startup through Server Side Up Laravel automations. Railway runs the infrastructure for you, letting you focus on shipping features.
+This template builds the application from the public repository https://github.com/hosmelq/railway-template-laravel-starter-kit-livewire with its own Dockerfiles. Railway builds three services from the same source: APP serves the site on port 8080 and runs database migrations when it starts, Queue runs `php artisan queue:work`, and Scheduler runs `php artisan schedule:work`. MySQL also stores cache, sessions and queued jobs, as Laravel does by default. Uploaded files go to the bucket through Laravel's `s3` disk. Variables such as `APP_KEY`, `APP_URL`, the database URL and the bucket credentials are preconfigured, and the health check uses `/up`.
 
 ## What gets deployed
 
@@ -25,7 +25,7 @@ Hosting Laravel Starter Kit Livewire (MySQL) on Railway provides a complete appl
 | --------- | ------- | ------- | ----------- |
 | `DB_URL` | Scheduler | - | Database connection URL. |
 | `APP_ENV` | Scheduler | production | Application environment. |
-| `APP_KEY` | Scheduler | base64:0Cjeqw0u0qki6ddp+2Npz5DemRkQhkmut7xCT5r9V7g= | Application encryption key. |
+| `APP_KEY` | Scheduler | - | Application encryption key. |
 | `APP_URL` | Scheduler | - | Public application URL. |
 | `AWS_BUCKET` | Scheduler | - | S3 compatible storage bucket name. |
 | `LOG_CHANNEL` | Scheduler | stderr | Sends application logs to stderr. |
@@ -39,7 +39,7 @@ Hosting Laravel Starter Kit Livewire (MySQL) on Railway provides a complete appl
 | `AWS_SECRET_ACCESS_KEY` | Scheduler | (secret) | S3 compatible storage secret key. |
 | `DB_URL` | APP | - | Database connection URL. |
 | `APP_ENV` | APP | production | Application environment. |
-| `APP_KEY` | APP | base64:0Cjeqw0u0qki6ddp+2Npz5DemRkQhkmut7xCT5r9V7g= | Application encryption key. |
+| `APP_KEY` | APP | - | Application encryption key. |
 | `APP_URL` | APP | - | Public application URL. |
 | `AWS_BUCKET` | APP | - | S3 compatible storage bucket name. |
 | `LOG_CHANNEL` | APP | stderr | Sends application logs to stderr. |
@@ -62,7 +62,7 @@ Hosting Laravel Starter Kit Livewire (MySQL) on Railway provides a complete appl
 | `MYSQL_ROOT_PASSWORD` | MySQL | (secret) | Root password for MySQL DB. |
 | `DB_URL` | Queue | - | Database connection URL. |
 | `APP_ENV` | Queue | production | Application environment. |
-| `APP_KEY` | Queue | base64:0Cjeqw0u0qki6ddp+2Npz5DemRkQhkmut7xCT5r9V7g= | Application encryption key. |
+| `APP_KEY` | Queue | - | Application encryption key. |
 | `APP_URL` | Queue | - | Public application URL. |
 | `AWS_BUCKET` | Queue | - | S3 compatible storage bucket name. |
 | `LOG_CHANNEL` | Queue | stderr | Sends application logs to stderr. |

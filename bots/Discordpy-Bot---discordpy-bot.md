@@ -56,7 +56,8 @@ The worker has no durable data store. Local mock-provider tests cannot verify Di
 
 ## Configuration
 
-- **Healthcheck:** `/health`
+- **Start command:** `python bot.py`
+- **Healthcheck:** `/live`
 
 **Category:** Bots · **Languages:** Python, Dockerfile
 

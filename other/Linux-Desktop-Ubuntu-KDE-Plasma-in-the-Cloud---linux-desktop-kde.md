@@ -1,6 +1,6 @@
 # Deploy Linux Desktop | Ubuntu KDE Plasma in the Cloud on Railway
 
-Ubuntu KDE Plasma desktop in your browser. Password-gated, persistent.
+Ubuntu KDE Plasma (the Kubuntu desktop) in your browser. Password-gated.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/linux-desktop-kde)
 
@@ -16,7 +16,7 @@ The service streams a GPU-less KDE Plasma desktop over WebSockets with the linux
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-kde | [two-workspaces/webtop-kde](https://github.com/two-workspaces/webtop-kde) | Web service |
+| linux-desktop-kde | `ghcr.io/two-workspaces/webtop-kde:d3a513e` | Web service |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ The service streams a GPU-less KDE Plasma desktop over WebSockets with the linux
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/linux-desktop-kde)

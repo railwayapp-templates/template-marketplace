@@ -8,7 +8,7 @@ kanboard template with PostgreSQL
 
 # Kanboard on Railway
 
-This template deploys the official **`kanboard/kanboard`** image on Railway and uses **PostgreSQL** as the database. It also enables installing plugins from the web interface and **persists installed plugins across restarts and redeployments**.
+For a self-hosted Kanban task board on Railway with persistent plugins, use [Kanboard with PostgreSQL](https://railway.com/deploy/kanboard). The official Kanboard image connects to the database and enables the web plugin installer, with installed plugins retained across ordinary restarts and redeployments. Open the deployed URL, change the initial administrator password promptly, and configure SMTP separately if you need email notifications.
 
 ## Required environment variables
 
@@ -65,6 +65,10 @@ https://${{RAILWAY_PUBLIC_DOMAIN}}/user/1/password
 ---
 
 For further configuration options, consult the official documentation at **docs.kanboard.org**.
+
+## Other deployment choices from this publisher
+
+- [For a broader team project-management workspace: Kaneo](https://railway.com/deploy/kaneo-new-version-self-hosted-project-ma)
 
 ## What gets deployed
 

@@ -19,7 +19,7 @@ The deploy form is empty. `POSTGRES_PASSWORD` and `ELECTRIC_SECRET` are generate
 | Service | Source | Type |
 |---------|--------|------|
 | postgres | `postgres:18.4-trixie` | Database |
-| electric | `electricsql/electric:1.7.8` | Web service |
+| electric | `electricsql/electric:1.8.1` | Web service |
 
 ## Environment variables
 

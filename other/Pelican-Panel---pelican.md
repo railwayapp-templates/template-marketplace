@@ -43,9 +43,9 @@ Key environment variables (pre-configured):
 
 | Service | Source | Type |
 |---------|--------|------|
-| pelican-db | `postgres:16` | Database |
+| pelican-db | `postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97` | Database |
 | pelican | [INAPP-Mobile/pelican](https://github.com/INAPP-Mobile/pelican) (root: services/pelican) | Web service |
-| pelican-redis | `redis:7` | Database |
+| pelican-redis | `redis:7@sha256:bd28fff4b665fdf1b73e8b5b73ec05d2f858f4fa3c8ea0d7c9bc09f7f6bf7039` | Database |
 
 ## Environment variables
 
@@ -79,6 +79,7 @@ Key environment variables (pre-configured):
 ## Configuration
 
 - **Volume:** `/var/lib/postgresql/data`
+- **Healthcheck:** `/up`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/pelican-data`
 - **Volume:** `/data`

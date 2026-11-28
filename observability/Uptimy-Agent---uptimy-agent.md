@@ -31,6 +31,6 @@ The agent runs as a single service with a volume at `/data` for its SQLite datab
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Observability
+**Category:** Observability · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/uptimy-agent)

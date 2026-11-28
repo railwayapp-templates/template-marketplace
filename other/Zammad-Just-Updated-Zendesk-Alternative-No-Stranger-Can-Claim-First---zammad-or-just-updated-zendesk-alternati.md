@@ -52,7 +52,7 @@ only and an unrequested upgrade on redeploy is not a feature.
 | Service | Source | Type |
 |---------|--------|------|
 | postgres | `postgres:17.10-alpine` | Database |
-| zammad | `ghcr.io/bon5co/zammad-railway:7.2.2` | Web service |
+| zammad | `ghcr.io/bon5co/zammad-railway:7.2.3` | Web service |
 | redis | `redis:7.4-alpine` | Database |
 
 ## Environment variables

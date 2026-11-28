@@ -6,19 +6,20 @@ Self-hosted project tracker with boards, cycles and AI agents
 
 ## About
 
-It's a Plan is a self-hosted project tracker. It holds projects, issues, boards, cycles and initiatives, and every project defines its own columns, issue types, labels and custom fields. Dashboards, webhooks, a Telegram bot, an MCP server and AI agents that work on issues are included. The source is AGPL-3.0.
+It's a Plan is a project tracker you host yourself, an open-source alternative to Linear and Jira. Plan work on boards and in cycles, and add AI agents that pick up tasks alongside your team.
 
-The stack is four services, a database and a bucket. Each service runs a published image from `ghcr.io/croffasia/itsaplan-<service>`, so nothing is built at deploy time. `api` is an Elysia server on Bun that applies its own database migrations on startup and serves the REST API, the MCP endpoint and the auth handler. `web` is a Next.js app rendered on the server; it reads the API origin from its environment at startup, so a changed origin needs a restart, not a rebuild. `worker` delivers webhooks and notifications and runs agent schedules. `bot` runs Telegram long polling and stays at a single replica. Postgres holds all data and the bucket holds issue attachments. Secrets are generated at deploy time — you supply two hostnames and nothing else.
+One click sets up everything: the app, a database, file storage for attachments, and a proxy that gives you a single link to open. Passwords and keys are generated for you, and updates install automatically.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| bot | `ghcr.io/croffasia/itsaplan-bot:latest` | Worker |
-| worker | `ghcr.io/croffasia/itsaplan-worker:latest` | Worker |
-| web | `ghcr.io/croffasia/itsaplan-web:latest` | Web service |
-| api | `ghcr.io/croffasia/itsaplan-api:latest` | Web service |
+| bot | `ghcr.io/croffasia/itsaplan-pro-bot:latest` | Worker |
+| worker | `ghcr.io/croffasia/itsaplan-pro-worker:latest` | Worker |
+| proxy | `caddy:2-alpine` | Web service |
+| web | `ghcr.io/croffasia/itsaplan-pro-web:latest` | Worker |
+| api | `ghcr.io/croffasia/itsaplan-pro-api:latest` | Worker |
 
 ## Environment variables
 
@@ -38,10 +39,35 @@ The stack is four services, a database and a bucket. Each service runs a publish
 | `SERVICE_URL_API` | worker | - | Private address of the API inside the project. |
 | `APP_ENCRYPTION_KEY` | worker | - | Encryption Key |
 | `WORKER_INTERNAL_TOKEN` | worker | (secret) | Shared secret for the API internal routes. |
+| `PORT` | proxy | 8080 | Port Caddy listens on and Railway routes public traffic to. |
+| `CADDYFILE` | proxy | {
+	auto_https off
+	admin off
+	servers {
+		trusted_proxies static 0.0.0.0/0 ::/0
+	}
+}
+
+:{$PORT} {
+	handle /healthz {
+		respond "ok" 200
+	}
+	handle_path /api/* {
+		reverse_proxy api.railway.internal:3000
+	}
+	@oauth path /.well-known/oauth-authorization-server* /.well-known/oauth-protected-resource* /.well-known/openid-configuration*
+	handle @oauth {
+		reverse_proxy api.railway.internal:3000
+	}
+	handle {
+		reverse_proxy web.railway.internal:3001
+	}
+}
+ | Caddy config. One public domain: /api/* goes to the api with the prefix removed, OAuth discovery to the api, everything else to web. |
 | `PORT` | web | 3001 | Port the web server listens on. |
-| `API_URL` | web | - | Public origin of the API, e.g. https://api.example.com. Attach this hostname to the api service after deploy. |
-| `APP_URL` | web | - | Public origin of this web app, e.g. https://app.example.com. Attach this hostname to this service after deploy. |
-| `HOSTNAME` | web | 0.0.0.0 | Interface the web server binds to. |
+| `API_URL` | web | - | Public origin of the api. Set automatically to the proxy domain with /api. With your own domain on proxy: https://your-domain/api |
+| `APP_URL` | web | - | Public origin of the web app. Set automatically to the proxy domain. With your own domain on proxy: https://your-domain |
+| `HOSTNAME` | web | :: | Interface the web server binds to. :: listens on IPv6 and IPv4, so the proxy reaches web over the private network. |
 | `NODE_ENV` | web | production | Runtime mode. Keep it on production. |
 | `PORT` | api | 3000 | Port Railway routes traffic to. |
 | `API_URL` | api | - | Public origin of the API. Taken from the web service. |
@@ -62,8 +88,10 @@ The stack is four services, a database and a bucket. Each service runs a publish
 ## Configuration
 
 - **Volume:** `/var/lib/postgresql/data`
-- **Healthcheck:** `/login`
+- **Start command:** `sh -c 'printf "%s" "$CADDYFILE" > /etc/caddy/Caddyfile && exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile'`
+- **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
+- **Healthcheck:** `/login`
 - **Healthcheck:** `/`
 
 **Category:** Other · **Verified:** Yes

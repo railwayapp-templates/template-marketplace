@@ -32,7 +32,7 @@ Typical cost: **~$10–15/month** on Railway for the three services, plus object
 |---------|--------|------|
 | Redis | `redis:8.2.1` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| cloudreve | [Shinyduo/cloudreve-railway](https://github.com/Shinyduo/cloudreve-railway) | Database |
+| cloudreve | [sahilrupani/railway-cloudreve](https://github.com/sahilrupani/railway-cloudreve) | Database |
 
 ## Environment variables
 

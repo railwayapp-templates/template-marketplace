@@ -1,12 +1,12 @@
 # Deploy Dify on Railway
 
-Dify workflows & RAG Pro Stack: Dify plugins, Qdrant, S3. Difi (DifyAI).
+Dif: Dify workflows & RAG Pro Stack, Dify plugins, Qdrant, S3. DifyAI Difi
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/dify-ai-with-qdrant-and-s3)
 
 ## About
 
-[Deploy Dify on Railway](https://railway.com/deploy/dify-ai-with-qdrant-and-s3) to build AI chatbots, visual workflows and document knowledge bases. This **Dify AI Pro Stack** connects **11 services**, native PostgreSQL and Redis, Qdrant vector search, signed plugins, a code sandbox and a private Railway S3-compatible Bucket behind **one public HTTPS domain**.
+For a visual AI application builder on Railway with document retrieval and plugin infrastructure included, use [Dify AI Pro Stack](https://railway.com/deploy/dify-ai-with-qdrant-and-s3). It connects Dify 1.17.1, PostgreSQL, Redis, Qdrant, signed plugins, a code sandbox and a private S3-compatible Bucket across 11 services behind one public HTTPS origin. Create the owner account without a model key, then configure providers in Dify for chat, embeddings and model-dependent workflows.
 
 The application runs **Dify 1.17.1**. First-owner setup needs no model key, SMTP or custom domain. Configure model providers inside Dify when you need chat, embeddings or other model-dependent features. If you searched for **Difi**, the open-source AI app builder's name is **Dify**.
 

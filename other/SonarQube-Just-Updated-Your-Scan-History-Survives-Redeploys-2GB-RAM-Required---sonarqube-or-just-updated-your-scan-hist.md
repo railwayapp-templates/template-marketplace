@@ -37,7 +37,7 @@ limits cannot run it — deploy on Hobby or above.
 
 | Service | Source | Type |
 |---------|--------|------|
-| sonarqube | `ghcr.io/bon5co/sonarqube-railway@sha256:bcf3e0b742aba79f7dd27243122f2bf038b58a5ae171a5b3d3e9bdd594e668b6` | Web service |
+| sonarqube | `ghcr.io/bon5co/sonarqube-railway@sha256:b16257819daae106a7c5b0c9740d8e4a85f895e45e69ec5fd5f3df69dd0aa3e9` | Web service |
 | postgres | `postgres:17-alpine` | Database |
 
 ## Environment variables

@@ -1,6 +1,6 @@
 # Deploy Finance Tracker Lite on Railway
 
-Single-service household finance ledger on SQLite with a data volume.
+Household finance ledger on SQLite with a data volume. [Sep '26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/finance-tracker-lite)
 

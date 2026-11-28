@@ -29,7 +29,7 @@ thread pool is sized from the container's actual CPU quota.
 
 | Service | Source | Type |
 |---------|--------|------|
-| paperless | `ghcr.io/bon5co/paperless-railway:3.1.1` | Web service |
+| paperless | `ghcr.io/bon5co/paperless-railway:3.5.1` | Web service |
 | redis | `redis:8.2.1-alpine` | Database |
 | postgres | `postgres:17.10-alpine` | Database |
 

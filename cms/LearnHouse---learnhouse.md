@@ -6,7 +6,7 @@ Deploy LearnHouse with PostgreSQL, Redis, and durable S3 media storage.
 
 ## About
 
-LearnHouse is an open-source platform for creating courses and collaborative learning experiences. This template deploys the single-tenant Community edition at stable release `1.4.0`, with durable PostgreSQL, Redis, and S3-compatible media storage.
+LearnHouse is an open-source platform for creating courses and collaborative learning experiences. This template deploys the single-tenant Community edition at stable release `1.4.2`, with durable PostgreSQL, Redis, and S3-compatible media storage.
 
 ## What gets deployed
 

@@ -26,8 +26,8 @@ Deploying on Railway means you get automatic HTTPS, persistent storage, and cont
 
 | Service | Source | Type |
 |---------|--------|------|
-| postgres | `postgres:16-alpine` | Database |
-| umami | `ghcr.io/umami-software/umami:postgresql-latest` | Database |
+| postgres | `postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab` | Database |
+| umami | `ghcr.io/umami-software/umami:postgresql-latest@sha256:e69d1a7932e9dab0fc523edc7be1f3a53f3c261f57856fc2167ae74a8fc022e8` | Database |
 
 ## Environment variables
 

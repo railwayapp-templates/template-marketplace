@@ -14,7 +14,7 @@ This template deploys one service from the public `ghcr.io/nuphos/runtime` image
 
 | Service | Source | Type |
 |---------|--------|------|
-| runtime | `ghcr.io/nuphos/runtime:0.1.18-claude-code` | Web service |
+| runtime | `ghcr.io/nuphos/runtime:0.1.39-claude-code` | Web service |
 
 ## Environment variables
 

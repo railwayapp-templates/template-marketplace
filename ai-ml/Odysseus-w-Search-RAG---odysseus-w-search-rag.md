@@ -39,9 +39,9 @@ anyway.
 
 | Service | Source | Type |
 |---------|--------|------|
-| odysseus | `ghcr.io/hmseeb/odysseus-railway:latest` | Web service |
+| odysseus | `ghcr.io/hmseeb/odysseus-railway:main-9d0d372-r1` | Web service |
 | chromadb | `chromadb/chroma:1.5.9` | Database |
-| searxng | `ghcr.io/hmseeb/odysseus-railway-searxng:latest` | Worker |
+| searxng | `ghcr.io/hmseeb/odysseus-railway-searxng:main-9d0d372-r1` | Worker |
 
 ## Environment variables
 

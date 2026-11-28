@@ -46,13 +46,13 @@ Typical cost: **~$10–15/month** on Railway for the gateway, Postgres, and Redi
 | `REDIS_URL` | Redis | - | Connection string for connecting to Redis using the private network |
 | `REDISPASSWORD` | Redis | (secret) | Alias of REDIS_PASSWORD for clients that expect the unseparated name |
 | `REDIS_PASSWORD` | Redis | (secret) | Randomly generated password for authenticating with Redis |
-| `PORT` | Evolution API | 8080 | PORT |
+| `PORT` | Evolution API | 8080 | Port Evolution API listens on inside the container; the Railway domain points here. Leave it at 8080. |
 | `SERVER_URL` | Evolution API | - | SERVER URL |
-| `CACHE_REDIS_URI` | Evolution API | - | Redis connection URI |
-| `DATABASE_PROVIDER` | Evolution API | postgresql | Database provider |
-| `CACHE_REDIS_ENABLED` | Evolution API | true | Redis cache enabled |
-| `AUTHENTICATION_API_KEY` | Evolution API | (secret) | Required: API key for authentication (use in header: apikey) |
-| `DATABASE_CONNECTION_URI` | Evolution API | - | Database connection URI |
+| `CACHE_REDIS_URI` | Evolution API | - | Redis connection string from the Redis service, filled in automatically over the private network. |
+| `DATABASE_PROVIDER` | Evolution API | postgresql | Stores instances and messages in the included PostgreSQL. |
+| `CACHE_REDIS_ENABLED` | Evolution API | true | Caches WhatsApp sessions in Redis. |
+| `AUTHENTICATION_API_KEY` | Evolution API | (secret) | Generated global key; send it as the apikey header on every request. Keep it private. |
+| `DATABASE_CONNECTION_URI` | Evolution API | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
 
 ## Configuration
 

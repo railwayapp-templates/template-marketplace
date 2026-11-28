@@ -18,8 +18,8 @@ Tududi runs as a single Docker container on port 9292. Railway provides compute,
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.2.1` | Database |
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
+| Redis | `redis:8.2.1@sha256:5fa2edb1e408fa8235e6db8fab01d1afaaae96c9403ba67b70feceb8661e8621` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:4fc833b43d2aaf6ecc9b18615f5533602b723a32d0e2efe2dae8ca0f7217c863` | Database |
 | paperless-ngx | [INAPP-Mobile/paperless-ngx-railway](https://github.com/INAPP-Mobile/paperless-ngx-railway) | Web service |
 
 ## Environment variables

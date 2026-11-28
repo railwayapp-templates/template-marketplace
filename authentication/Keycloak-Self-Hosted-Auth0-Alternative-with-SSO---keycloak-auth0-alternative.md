@@ -56,7 +56,7 @@ SAML, organizations, and log streaming are bundled. Keycloak self-hosted has no 
 | `KC_HTTP_PORT` | Keycloak | 8080 | - |
 | `KC_DB_PASSWORD` | Keycloak | (secret) | - |
 | `KC_DB_USERNAME` | Keycloak | (secret) | - |
-| `KEYCLOAK_ADMIN` | Keycloak | - | Your default admin username |
+| `KEYCLOAK_ADMIN` | Keycloak | - | Username of the first Keycloak admin account. |
 | `KC_HTTP_ENABLED` | Keycloak | true | - |
 | `KC_HEALTH_ENABLED` | Keycloak | true | - |
 | `KC_HOSTNAME_STRICT` | Keycloak | true | - |
@@ -73,6 +73,6 @@ SAML, organizations, and log streaming are bundled. Keycloak self-hosted has no 
 - **Volume:** `/var/lib/postgresql/data`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Authentication · **Languages:** FreeMarker, Dockerfile
+**Category:** Authentication · **Languages:** FreeMarker, Dockerfile, Shell, Java
 
 [View on Railway →](https://railway.com/deploy/keycloak-auth0-alternative)

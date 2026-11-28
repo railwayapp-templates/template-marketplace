@@ -15,7 +15,7 @@ Sign in at `/admin` as `admin` with `OMEKA_ADMIN_PASSWORD`.
 | Service | Source | Type |
 |---------|--------|------|
 | omeka | [monotykamary/railway-template-omeka](https://github.com/monotykamary/railway-template-omeka) | Web service |
-| mariadb | `mariadb:11.8.9@sha256:2d2f4095530294735a857cfe22bb101e19b0849b416911c796ec4aa81b164a62` | Database |
+| mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 
 ## Environment variables
 
@@ -36,7 +36,7 @@ Sign in at `/admin` as `admin` with `OMEKA_ADMIN_PASSWORD`.
 | `MARIADB_USER` | mariadb | (secret) | Omeka database user. |
 | `MARIADB_DATABASE` | mariadb | omeka | Omeka database. |
 | `MARIADB_PASSWORD` | mariadb | (secret) | Generated database password. |
-| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade MariaDB system tables safely. |
+| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade system tables when the image changes. |
 | `MARIADB_RANDOM_ROOT_PASSWORD` | mariadb | (secret) | Generate an unused random root password. |
 
 ## Configuration

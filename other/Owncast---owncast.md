@@ -6,7 +6,7 @@ Self-hosted live streaming — your own Twitch with chat and RTMP ingest.
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/owncast?utm_medium=integration&utm_source=button&utm_campaign=owncast)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/owncast?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=owncast)
 
 [Owncast](https://owncast.online/) is a free and open source live streaming and chat server: point OBS (or any RTMP source) at it and you get your own Twitch-style stream page with built-in chat, viewer stats, and Fediverse integration — fully under your control, with no platform ads or rules.
 
@@ -16,7 +16,7 @@ This template runs Owncast as a single Railway service. The web interface and HL
 
 | Service | Source | Type |
 |---------|--------|------|
-| owncast | [nomideusz/owncast-railway](https://github.com/nomideusz/owncast-railway) | Web service |
+| owncast | `ghcr.io/two-workspaces/owncast:4b024dd` | Web service |
 
 ## Environment variables
 
@@ -32,6 +32,6 @@ This template runs Owncast as a single Railway service. The web interface and HL
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** Other · **Languages:** Shell, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/owncast)

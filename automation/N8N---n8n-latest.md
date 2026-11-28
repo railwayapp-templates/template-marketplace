@@ -1,6 +1,6 @@
 # Deploy N8N on Railway
 
-N8N [Oct'26]: unlimited executions, no Zapier fees. 188k+ GitHub stars.
+N8N [Nov'26]: unlimited executions, no Zapier fees. 188k+ GitHub stars.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-latest)
 

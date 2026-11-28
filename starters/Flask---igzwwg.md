@@ -20,6 +20,7 @@ Hosting Flask means running a Python web application through a WSGI server that 
 
 ## Configuration
 
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Starters · **Languages:** HTML, CSS, Python, Procfile

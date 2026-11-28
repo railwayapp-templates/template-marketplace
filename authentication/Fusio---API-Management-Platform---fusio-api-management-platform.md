@@ -6,7 +6,7 @@ fusio 6.2 Self-hosted API management with OAuth2, OpenAPI and admin UI.
 
 ## About
 
-Fusio is an open-source API management platform for building, securing, and operating REST APIs. It provides an admin UI to design endpoints, apply OAuth2 authentication, manage consumers/apps, and automatically generate an OpenAPI specification. Fusio is ideal for self-hosted API gateways, developer portals, and scalable backend integrations.
+For self-hosted REST API management on Railway, use [Fusio with MySQL](https://railway.com/deploy/fusio-api-management-platform). It combines the Fusio administration interface and API platform with a database, generated project credentials and configured public URLs. Choose it for endpoint design, OAuth2 scopes, consumer management and OpenAPI definitions. An AI model key is not a prerequisite; configure the application operations and integrations you need after deployment.
 
 This Railway template deploys Fusio with a MySQL database in a production-ready setup. Railway manages the infrastructure and networking, while Fusio runs as a containerized service connected to MySQL using internal service variables. The template initializes an admin account from environment variables, sets a secure project key, and configures the public base URLs used by OAuth2, redirects, and web apps. After deployment, you can access the Fusio backend UI, create Operations (routes), attach Actions (logic), secure endpoints with scopes, and export your API definition via OpenAPI.
 

@@ -1,6 +1,6 @@
 # Deploy Appwrite (Full Stack) on Railway
 
-Appwrite 2.2 full stack: auth, DB, storage, realtime. Firebase alternative
+Appwrite 2.7 full stack: auth, DB, storage, realtime. Firebase alternative
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/appwrite-full-stack)
 
@@ -8,14 +8,14 @@ Appwrite 2.2 full stack: auth, DB, storage, realtime. Firebase alternative
 
 Appwrite is an open source backend-as-a-service: authentication, databases, file
 storage, realtime subscriptions, and messaging behind one API, with a web console
-to manage it all. This template deploys the full Appwrite 2.2 self-hosted stack as
-13 wired services with one public domain.
+to manage it all. This template deploys the full Appwrite 2.7 self-hosted stack
+(appwrite 2.7.2, console 1.2.181) as 13 wired services with one public domain.
 
 Appwrite is normally a 30+ container Docker Compose stack with a traefik reverse
 proxy routing by hostname and path. On Railway it runs as a set of small services:
 the API, the console, realtime, a combined queue worker, scheduled tasks,
-PostgreSQL (main database), MongoDB (DocumentsDB), Redis, and two Appwrite helper
-services. A tiny Caddy router replaces traefik: it owns the public domain and
+PostgreSQL (main database and VectorsDB), MongoDB (DocumentsDB), Redis, and two
+Appwrite helper services. A tiny Caddy router replaces traefik: it owns the public domain and
 splits `/v1` API traffic from console pages and `/v1/realtime` websockets, so
 SDKs, the console, and realtime all share one domain exactly like upstream.
 
@@ -27,19 +27,19 @@ wait a minute and refresh.
 
 | Service | Source | Type |
 |---------|--------|------|
-| scheduler | `appwrite/appwrite:2.2.0` | Worker |
+| scheduler | `appwrite/appwrite:2.7.2` | Worker |
 | postgresql | `appwrite/postgres:0.1.0` | Database |
-| realtime | `appwrite/appwrite:2.2.0` | Worker |
-| maintenance | `appwrite/appwrite:2.2.0` | Worker |
-| appwrite | `appwrite/appwrite:2.2.0` | Database |
-| redis | `redis:7.4.7-alpine` | Database |
-| mongodb | `mongo:8.2.5` | Database |
-| geo | `appwrite/geo:0.3.1` | Worker |
-| autogravity | `ghcr.io/appwrite/autogravity:0.0.10` | Worker |
+| realtime | `appwrite/appwrite:2.7.2` | Worker |
+| maintenance | `appwrite/appwrite:2.7.2` | Worker |
+| appwrite | `appwrite/appwrite:2.7.2` | Database |
+| redis | `redis:7.4.12-alpine` | Database |
+| mongodb | `mongo:8.2.12` | Database |
+| geo | `appwrite/geo:0.3.2` | Worker |
+| autogravity | `ghcr.io/appwrite/autogravity:0.0.11` | Worker |
 | router | `caddy:2-alpine` | Web service |
-| interval | `appwrite/appwrite:2.2.0` | Worker |
-| worker | `appwrite/appwrite:2.2.0` | Database |
-| console | `appwrite/new:1.1.96-self-hosted` | Worker |
+| interval | `appwrite/appwrite:2.7.2` | Worker |
+| worker | `appwrite/appwrite:2.7.2` | Database |
+| console | `appwrite/new:1.2.181-self-hosted` | Worker |
 
 ## Environment variables
 
@@ -57,12 +57,14 @@ wait a minute and refresh.
 | `_APP_JOBS_HOST` | scheduler | http://orchestrator:8080 |
 | `_APP_SMTP_HOST` | scheduler | maildev |
 | `_APP_SMTP_PORT` | scheduler | 1025 |
+| `_APP_VECTORSDB` | scheduler | enabled |
 | `_APP_DB_ADAPTER` | scheduler | postgresql |
 | `_APP_GEO_SECRET` | scheduler | (secret) |
 | `_APP_REDIS_PORT` | scheduler | 6379 |
 | `_APP_REDIS_USER` | scheduler | (secret) |
 | `_APP_USAGE_PASS` | scheduler | appwrite |
 | `COMPOSE_PROFILES` | scheduler | mongodb |
+| `_APP_DOCUMENTSDB` | scheduler | enabled |
 | `_APP_JOBS_SECRET` | scheduler | (secret) |
 | `_APP_USAGE_STATS` | scheduler | disabled |
 | `_APP_WORKERS_NUM` | scheduler | 1 |
@@ -200,12 +202,14 @@ wait a minute and refresh.
 | `_APP_JOBS_HOST` | realtime | http://orchestrator:8080 |
 | `_APP_SMTP_HOST` | realtime | maildev |
 | `_APP_SMTP_PORT` | realtime | 1025 |
+| `_APP_VECTORSDB` | realtime | enabled |
 | `_APP_DB_ADAPTER` | realtime | postgresql |
 | `_APP_GEO_SECRET` | realtime | (secret) |
 | `_APP_REDIS_PORT` | realtime | 6379 |
 | `_APP_REDIS_USER` | realtime | (secret) |
 | `_APP_USAGE_PASS` | realtime | appwrite |
 | `COMPOSE_PROFILES` | realtime | mongodb |
+| `_APP_DOCUMENTSDB` | realtime | enabled |
 | `_APP_JOBS_SECRET` | realtime | (secret) |
 | `_APP_USAGE_STATS` | realtime | disabled |
 | `_APP_WORKERS_NUM` | realtime | 1 |
@@ -340,12 +344,14 @@ wait a minute and refresh.
 | `_APP_JOBS_HOST` | maintenance | http://orchestrator:8080 |
 | `_APP_SMTP_HOST` | maintenance | maildev |
 | `_APP_SMTP_PORT` | maintenance | 1025 |
+| `_APP_VECTORSDB` | maintenance | enabled |
 | `_APP_DB_ADAPTER` | maintenance | postgresql |
 | `_APP_GEO_SECRET` | maintenance | (secret) |
 | `_APP_REDIS_PORT` | maintenance | 6379 |
 | `_APP_REDIS_USER` | maintenance | (secret) |
 | `_APP_USAGE_PASS` | maintenance | appwrite |
 | `COMPOSE_PROFILES` | maintenance | mongodb |
+| `_APP_DOCUMENTSDB` | maintenance | enabled |
 | `_APP_JOBS_SECRET` | maintenance | (secret) |
 | `_APP_USAGE_STATS` | maintenance | disabled |
 | `_APP_WORKERS_NUM` | maintenance | 1 |
@@ -480,12 +486,14 @@ wait a minute and refresh.
 | `_APP_JOBS_HOST` | appwrite | http://orchestrator:8080 |
 | `_APP_SMTP_HOST` | appwrite | maildev |
 | `_APP_SMTP_PORT` | appwrite | 1025 |
+| `_APP_VECTORSDB` | appwrite | enabled |
 | `_APP_DB_ADAPTER` | appwrite | postgresql |
 | `_APP_GEO_SECRET` | appwrite | (secret) |
 | `_APP_REDIS_PORT` | appwrite | 6379 |
 | `_APP_REDIS_USER` | appwrite | (secret) |
 | `_APP_USAGE_PASS` | appwrite | appwrite |
 | `COMPOSE_PROFILES` | appwrite | mongodb |
+| `_APP_DOCUMENTSDB` | appwrite | enabled |
 | `_APP_JOBS_SECRET` | appwrite | (secret) |
 | `_APP_USAGE_STATS` | appwrite | disabled |
 | `_APP_WORKERS_NUM` | appwrite | 1 |
@@ -614,6 +622,7 @@ wait a minute and refresh.
 | `MONGO_INITDB_ROOT_PASSWORD` | mongodb | (secret) |
 | `MONGO_INITDB_ROOT_USERNAME` | mongodb | (secret) |
 | `GEO_SECRET` | geo | (secret) |
+| `MODEL_BACKEND` | autogravity | focalnet |
 | `PORT` | router | 80 |
 | `_APP_DNS` | interval | 172.16.238.100 |
 | `_APP_ENV` | interval | production |
@@ -627,12 +636,14 @@ wait a minute and refresh.
 | `_APP_JOBS_HOST` | interval | http://orchestrator:8080 |
 | `_APP_SMTP_HOST` | interval | maildev |
 | `_APP_SMTP_PORT` | interval | 1025 |
+| `_APP_VECTORSDB` | interval | enabled |
 | `_APP_DB_ADAPTER` | interval | postgresql |
 | `_APP_GEO_SECRET` | interval | (secret) |
 | `_APP_REDIS_PORT` | interval | 6379 |
 | `_APP_REDIS_USER` | interval | (secret) |
 | `_APP_USAGE_PASS` | interval | appwrite |
 | `COMPOSE_PROFILES` | interval | mongodb |
+| `_APP_DOCUMENTSDB` | interval | enabled |
 | `_APP_JOBS_SECRET` | interval | (secret) |
 | `_APP_USAGE_STATS` | interval | disabled |
 | `_APP_WORKERS_NUM` | interval | 1 |
@@ -767,12 +778,14 @@ wait a minute and refresh.
 | `_APP_JOBS_HOST` | worker | http://orchestrator:8080 |
 | `_APP_SMTP_HOST` | worker | maildev |
 | `_APP_SMTP_PORT` | worker | 1025 |
+| `_APP_VECTORSDB` | worker | enabled |
 | `_APP_DB_ADAPTER` | worker | postgresql |
 | `_APP_GEO_SECRET` | worker | (secret) |
 | `_APP_REDIS_PORT` | worker | 6379 |
 | `_APP_REDIS_USER` | worker | (secret) |
 | `_APP_USAGE_PASS` | worker | appwrite |
 | `COMPOSE_PROFILES` | worker | mongodb |
+| `_APP_DOCUMENTSDB` | worker | enabled |
 | `_APP_JOBS_SECRET` | worker | (secret) |
 | `_APP_USAGE_STATS` | worker | disabled |
 | `_APP_WORKERS_NUM` | worker | 1 |
@@ -897,6 +910,7 @@ wait a minute and refresh.
 | `_APP_OPTIONS_ABUSE_INCREASED_LIMIT_PROJECTS` | worker | increased-limit-project |
 | `HOST` | console | :: |
 | `VITE_CONSOLE_PROFILE` | console | self-hosted |
+| `VITE_APPWRITE_VERSION` | console | 2.7.2 |
 | `APPWRITE_ENDPOINT_SAME_ORIGIN` | console | true |
 
 ## Configuration
@@ -909,7 +923,7 @@ wait a minute and refresh.
 - **Volume:** `/storage`
 - **Start command:** `redis-server --bind 0.0.0.0 :: --protected-mode no --maxmemory 512mb --maxmemory-policy allkeys-lru --maxmemory-samples 5`
 - **Volume:** `/data`
-- **Start command:** `/bin/sh -c "set -e; mkdir -p /data/db /data/configdb /data/keyfile /docker-entrypoint-initdb.d; if [ ! -f /data/keyfile/mongo-keyfile ]; then openssl rand -base64 756 > /data/keyfile/mongo-keyfile; fi; chmod 400 /data/keyfile/mongo-keyfile; chown 999:999 /data/keyfile/mongo-keyfile || true; echo Y29uc3QgYWRtaW5EYiA9IGRiLmdldFNpYmxpbmdEQignYWRtaW4nKTsKYWRtaW5EYi5jcmVhdGVVc2VyKHsKICB1c2VyOiBwcm9jZXNzLmVudi5NT05HT19JTklUREJfVVNFUk5BTUUsCiAgcHdkOiBwcm9jZXNzLmVudi5NT05HT19JTklUREJfUEFTU1dPUkQsCiAgcm9sZXM6IFt7IHJvbGU6ICdyZWFkV3JpdGUnLCBkYjogcHJvY2Vzcy5lbnYuTU9OR09fSU5JVERCX0RBVEFCQVNFIH1dCn0pOwo= | base64 -d > /docker-entrypoint-initdb.d/mongo-init.js; echo IyEvYmluL2Jhc2gKUlNfU1RBVFVTPSQobW9uZ29zaCAtLXVzZXJuYW1lIHJvb3QgLS1wYXNzd29yZCAiJHtNT05HT19JTklUREJfUk9PVF9QQVNTV09SRH0iIC0tYXV0aGVudGljYXRpb25EYXRhYmFzZSBhZG1pbiAtLXF1aWV0IC0tZXZhbCAndHJ5IHsgcnMuc3RhdHVzKCkub2sgfSBjYXRjaChlKSB7IDAgfScgMj4vZGV2L251bGwgfHwgZWNobyAwKQppZiBbICIkUlNfU1RBVFVTIiA9ICIxIiBdOyB0aGVuIGV4aXQgMDsgZmkKbW9uZ29zaCAtLXVzZXJuYW1lIHJvb3QgLS1wYXNzd29yZCAiJHtNT05HT19JTklUREJfUk9PVF9QQVNTV09SRH0iIC0tYXV0aGVudGljYXRpb25EYXRhYmFzZSBhZG1pbiAtLXF1aWV0IC0tZXZhbCAicnMuaW5pdGlhdGUoeyBfaWQ6ICdyczAnLCBtZW1iZXJzOiBbeyBfaWQ6IDAsIGhvc3Q6ICcke1JBSUxXQVlfUFJJVkFURV9ET01BSU46LTEyNy4wLjAuMX06MjcwMTcnIH1dIH0pIgpmb3IgaSBpbiAkKHNlcSAxIDE1KTsgZG8KICBTVD0kKG1vbmdvc2ggLS11c2VybmFtZSByb290IC0tcGFzc3dvcmQgIiR7TU9OR09fSU5JVERCX1JPT1RfUEFTU1dPUkR9IiAtLWF1dGhlbnRpY2F0aW9uRGF0YWJhc2UgYWRtaW4gLS1xdWlldCAtLWV2YWwgJ3RyeSB7IHJzLnN0YXR1cygpLm15U3RhdGUgfSBjYXRjaChlKSB7IDAgfScgMj4vZGV2L251bGwpCiAgWyAiJFNUIiA9ICIxIiBdICYmIGJyZWFrCiAgc2xlZXAgMgpkb25lCg== | base64 -d > /docker-entrypoint-initdb.d/rs-init.sh; exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --auth --keyFile /data/keyfile/mongo-keyfile"`
+- **Start command:** `/bin/sh -c "set -e; mkdir -p /data/db /data/configdb /data/keyfile /docker-entrypoint-initdb.d; if [ ! -f /data/keyfile/mongo-keyfile ]; then openssl rand -base64 756 > /data/keyfile/mongo-keyfile; fi; chmod 400 /data/keyfile/mongo-keyfile; chown 999:999 /data/keyfile/mongo-keyfile || true; echo Y29uc3QgYWRtaW5EYiA9IGRiLmdldFNpYmxpbmdEQignYWRtaW4nKTsKYWRtaW5EYi5jcmVhdGVVc2VyKHsKICB1c2VyOiBwcm9jZXNzLmVudi5NT05HT19JTklUREJfVVNFUk5BTUUsCiAgcHdkOiBwcm9jZXNzLmVudi5NT05HT19JTklUREJfUEFTU1dPUkQsCiAgcm9sZXM6IFt7IHJvbGU6ICdyZWFkV3JpdGUnLCBkYjogcHJvY2Vzcy5lbnYuTU9OR09fSU5JVERCX0RBVEFCQVNFIH1dCn0pOwo= | base64 -d > /docker-entrypoint-initdb.d/mongo-init.js; echo IyEvYmluL2Jhc2gKIyBSYWlsd2F5IGhhcyBubyBleGVjIGhlYWx0aGNoZWNrLCBzbyB0aGlzIHJlcGxhY2VzIHVwc3RyZWFtJ3MgY29tcG9zZSBoZWFsdGhjaGVjazoKIyBwb2xsIHVudGlsIHRoZSByZWFsIG1vbmdvZCAoLS1yZXBsU2V0IHJzMCkgaXMgdXAsIHRoZW4gcnMuaW5pdGlhdGUgb25jZS4gSWRlbXBvdGVudC4KSD0iJHtSQUlMV0FZX1BSSVZBVEVfRE9NQUlOOi0xMjcuMC4wLjF9OjI3MDE3Igpmb3IgaSBpbiAkKHNlcSAxIDE4MCk7IGRvCiAgc2xlZXAgNQogIFI9JChtb25nb3NoIC11IHJvb3QgLXAgIiRNT05HT19JTklUREJfUk9PVF9QQVNTV09SRCIgLS1hdXRoZW50aWNhdGlvbkRhdGFiYXNlIGFkbWluIC0tcXVpZXQgLS1ldmFsICIKICAgIHRyeSB7IGNvbnN0IGggPSBkYi5hZG1pbkNvbW1hbmQoe2hlbGxvOiAxfSk7IGlmIChoLmlzV3JpdGFibGVQcmltYXJ5ICYmIGguc2V0TmFtZSA9PT0gJ3JzMCcpIHsgcHJpbnQoJ3ByaW1hcnknKTsgcXVpdCgwKTsgfSB9IGNhdGNoIChlKSB7fQogICAgdHJ5IHsgcnMuaW5pdGlhdGUoe19pZDogJ3JzMCcsIG1lbWJlcnM6IFt7X2lkOiAwLCBob3N0OiAnJEgnfV19KTsgcHJpbnQoJ2luaXRpYXRlZCcpOyB9IGNhdGNoIChlKSB7IHByaW50KCd3YWl0ICcgKyBlLmNvZGVOYW1lKTsgfQogICIgMj4vZGV2L251bGwpCiAgY2FzZSAiJFIiIGluICpwcmltYXJ5KikgZWNobyAicnMtaW5pdDogcnMwIHByaW1hcnkgYXQgJEgiOyBleGl0IDA7OyBlc2FjCmRvbmUKZWNobyAicnMtaW5pdDogZ2F2ZSB1cCB3YWl0aW5nIGZvciByczAgcHJpbWFyeSIgPiYyCg== | base64 -d > /rs-init-loop.sh; rm -f /docker-entrypoint-initdb.d/rs-init.sh; (bash /rs-init-loop.sh &); exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --auth --keyFile /data/keyfile/mongo-keyfile"`
 - **Start command:** `/bin/sh -c "echo ':80 {' > /etc/caddy/Caddyfile; echo 'handle /__health {' >> /etc/caddy/Caddyfile; echo 'respond 200' >> /etc/caddy/Caddyfile; echo '}' >> /etc/caddy/Caddyfile; echo 'handle /v1/realtime* {' >> /etc/caddy/Caddyfile; echo 'reverse_proxy {$REALTIME_HOST}:8080' >> /etc/caddy/Caddyfile; echo '}' >> /etc/caddy/Caddyfile; echo 'handle /v1/* {' >> /etc/caddy/Caddyfile; echo 'reverse_proxy {$APPWRITE_HOST}:8080' >> /etc/caddy/Caddyfile; echo '}' >> /etc/caddy/Caddyfile; echo 'handle /.well-known/* {' >> /etc/caddy/Caddyfile; echo 'reverse_proxy {$APPWRITE_HOST}:8080' >> /etc/caddy/Caddyfile; echo '}' >> /etc/caddy/Caddyfile; echo 'handle {' >> /etc/caddy/Caddyfile; echo 'reverse_proxy {$CONSOLE_HOST}:8080' >> /etc/caddy/Caddyfile; echo '}' >> /etc/caddy/Caddyfile; echo '}' >> /etc/caddy/Caddyfile; exec caddy run --config /etc/caddy/Caddyfile"`
 - **Healthcheck:** `/__health`
 - **Networking:** Public domain with automatic HTTPS

@@ -6,13 +6,13 @@ Private push notifications with durable auth and bucket-backed attachments
 
 ## About
 
-ntfy is an HTTP-based pub/sub notification service with web, desktop, Android, and iOS clients. This template deploys a private-by-default ntfy `v2.32.0` server with persistent users, cached messages, and S3-compatible attachments.
+ntfy is an HTTP-based pub/sub notification service with web, desktop, Android, and iOS clients. This template deploys a private-by-default ntfy `v2.38.0` server with persistent users, cached messages, and S3-compatible attachments.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| ntfy | [monotykamary/railway-template-ntfy](https://github.com/monotykamary/railway-template-ntfy) | Web service |
+| ntfy | [monotykamary/railway-template-ntfy](https://github.com/monotykamary/railway-template-ntfy) (branch: chore/2026-11-15-ntfy-2.38.0) | Web service |
 
 ## Environment variables
 

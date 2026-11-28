@@ -27,13 +27,12 @@ Once deployed, 9Router can be used as a centralized AI gateway for developer too
 | --------- | ------- | ----------- |
 | `PORT` | 20128 | The service port |
 | `API_KEY` | (secret) | The generated API KEY |
-| `BASE_URL` | - | The public base url  |
+| `BASE_URL` | - | The public base url |
 | `DATA_DIR` | app/data | The path of data directory |
 | `HOSTNAME` | 0.0.0.0 | The hostname |
 | `NODE_ENV` | production | The environment variable to enable optimization |
 | `CLOUD_URL` | https://9router.com | The 9router cloud URL |
 | `JWT_SECRET` | (secret) | The super secret JWT secret |
-| `HEADROOM_URL` | http://headroom:8787 | The headroom url |
 | `MACHINE_ID_SALT` | - | The super secret Machine ID Salt |
 | `INITIAL_PASSWORD` | (secret) | The generated initial password |
 | `NEXT_PUBLIC_BASE_URL` | - | The public URL visible to frontend |

@@ -48,15 +48,15 @@ Typical cost: **~$10–20/month** on Railway for the four services, plus your LL
 | `PORT` | Khoj | 42110 | - |
 | `KHOJ_DEBUG` | Khoj | False | - |
 | `POSTGRES_DB` | Khoj | khoj | - |
-| `RESEND_EMAIL` | Khoj | - | Sender email for magic link delivery |
+| `RESEND_EMAIL` | Khoj | - | Optional: address that sign-in link emails come from, via Resend. |
 | `KHOJ_NO_HTTPS` | Khoj | False | - |
 | `POSTGRES_PORT` | Khoj | 5432 | - |
 | `POSTGRES_USER` | Khoj | (secret) | - |
-| `RESEND_API_KEY` | Khoj | (secret) | Resend API key for magic link emails |
+| `RESEND_API_KEY` | Khoj | (secret) | Optional: Resend API key, so Khoj can email sign-in links. |
 | `GUNICORN_WORKERS` | Khoj | 2 | - |
-| `KHOJ_ADMIN_EMAIL` | Khoj | - | Admin account email |
+| `KHOJ_ADMIN_EMAIL` | Khoj | - | Email of the Khoj admin account. |
 | `POSTGRES_PASSWORD` | Khoj | (secret) | - |
-| `KHOJ_ADMIN_PASSWORD` | Khoj | (secret) | Admin password (bootstrap-only) |
+| `KHOJ_ADMIN_PASSWORD` | Khoj | (secret) | Password of the Khoj admin account. Only read on the first start. |
 | `KHOJ_DJANGO_SECRET_KEY` | Khoj | (secret) | - |
 | `KHOJ_TELEMETRY_DISABLE` | Khoj | True | - |
 | `SEARXNG_BASE_URL` | SearxNG | http://localhost:8080/ | - |

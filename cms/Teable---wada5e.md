@@ -128,6 +128,7 @@ Choose the SQL database you like
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 | `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
 | `PORT` | teable | 3000 | port |
+| `SECRET_KEY` | teable | (secret) | Root secret for signing login sessions/JWTs and encrypting stored credentials. Randomly generated per deployment; keep it stable, since changing it signs everyone out and makes saved AI provider keys unreadable. |
 | `PUBLIC_ORIGIN` | teable | - | website domain name |
 | `PRISMA_DATABASE_URL` | teable | - | database connection address |
 | `PUBLIC_DATABASE_PROXY` | teable | - | for external database access |

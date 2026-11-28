@@ -1,6 +1,6 @@
 # Deploy Keycloak on Railway
 
-Keycloak template with keywind theme + apple and discord providers
+[2026-11-04] Keycloak with keywind theme + Apple & Discord providers
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mSwigX)
 

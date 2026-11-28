@@ -1,12 +1,12 @@
 # Deploy Langfuse on Railway
 
-Langfuse LLM observability V4 Pro Stack. Langfuse ClickHouse/S3. Lang Fuse.
+Langfuse v4 Pro Stack LLM observability. Langfuse ClickHouse/S3. Lang Fuse.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/langfuse-v4-1)
 
 ## About
 
-[Deploy Langfuse V4 on Railway](https://railway.com/deploy/langfuse-v4-1) to trace, debug and evaluate AI applications on infrastructure you control. This **Langfuse Pro Stack** runs **Langfuse 4.59.0** with a matching worker, native PostgreSQL, ClickHouse, Redis and a private Railway S3-compatible Bucket.
+For self-hosted LLM tracing and evaluation on Railway using Langfuse V4, use [this Langfuse Pro Stack](https://railway.com/deploy/langfuse-v4-1). It pins matching 4.59.0 web and worker images and connects PostgreSQL, ClickHouse, Redis and private S3-compatible storage. Administrator, organization, project and API keys are initialized at startup. Send V4-compatible observations from your applications; receiving traces does not require an OpenAI or Claude model key.
 
 Langfuse, also searched as **Lang Fuse**, records model/agent observations, latency and supplied usage/cost metadata. Your **administrator, organization, project and API keys are created at startup**. No model key or custom domain is required.
 

@@ -10,17 +10,17 @@ Deploy a production-ready **Lemmy** instance on Railway. Lemmy is an open-source
 
 A Lemmy deployment needs an API and federation server, server-rendered web UI, PostgreSQL database, persistent image service, and a shared public origin. This template provisions those components as five Railway services connected through private networking. Only the Proxy service is publicly exposed.
 
-The template pins Lemmy and Lemmy UI 0.19.20, Pict-rs 0.5.24, and Caddy 2.11.4. It generates independent administrator, media, and database secrets and persists both application data and uploaded media across redeployments.
+The template pins Lemmy and Lemmy UI 0.19.21, Pict-rs 0.5.25, and Caddy 2.11.4. It generates independent administrator, media, and database secrets and persists both application data and uploaded media across redeployments.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Lemmy UI | `dessalines/lemmy-ui:0.19.20@sha256:e5e67f73ad589f24712a2eb56ef9ce2854cc7c770bd28af59804335283257592` | Worker |
-| Lemmy | `ghcr.io/monotykamary/railway-template-lemmy-lemmy:0.19.20-r2@sha256:abfa6db5b0aecdd326bf86a45455820f5998da850aa6f1a2e5f898d53c49178` | Worker |
+| Lemmy UI | `dessalines/lemmy-ui:0.19.21@sha256:d78d073a888c780f83e10850867841eca03261c8c459b65465fa337b4071768d` | Worker |
+| Lemmy | [monotykamary/railway-template-lemmy](https://github.com/monotykamary/railway-template-lemmy) (root: /) | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:3b8bc16ccb823c9a293b09d20d4180049502ee2b243b5989d59e258450044e22` | Database |
-| Pict-rs | `asonix/pictrs:0.5.24@sha256:ccaf207cb6bc859893db0b51738a17f955e14569de64b50c41d3cd66f171a90a` | Database |
-| Proxy | `ghcr.io/monotykamary/railway-template-lemmy-proxy:0.19.20-r2@sha256:b3e8d0fa00c0d0290db64d03e0aaee813423a147b02f068829cea236d0898f4` | Web service |
+| Pict-rs | `asonix/pictrs:0.5.25@sha256:6c64d7d282b67931716861b92bce48392791b57b571f5b7bbe132a10b4f0c39e` | Database |
+| Proxy | `ghcr.io/monotykamary/railway-template-lemmy-proxy:0.19.20-r2@sha256:b3e8d0fa00c0d0290db64d03e0aaee813423a147b02f068829cea236d0898f45` | Web service |
 
 ## Environment variables
 
@@ -62,6 +62,6 @@ The template pins Lemmy and Lemmy UI 0.19.20, Pict-rs 0.5.24, and Caddy 2.11.4. 
 - **Volume:** `/mnt`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Other
+**Category:** Other · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/lemmy)

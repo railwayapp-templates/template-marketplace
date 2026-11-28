@@ -33,7 +33,7 @@ Typical cost: **~$5–10/month** on Railway's Hobby plan for all services, flat 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `LOG_LEVEL` | warn | - |
-| `ADMIN_PASSWORD` | (secret) | Password for web access |
+| `ADMIN_PASSWORD` | (secret) | Password for opening the analytics dashboard. |
 | `ADMIN_USERNAME` | (secret) | - |
 
 ## Configuration

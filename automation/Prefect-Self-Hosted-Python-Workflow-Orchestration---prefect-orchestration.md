@@ -39,7 +39,7 @@ Typical cost: **~$10–15/month** on Railway for the server and PostgreSQL — t
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | prefect-server | 4200 | PORT |
+| `PORT` | prefect-server | 4200 | Port Prefect listens on inside the container; the Railway domain points here. Leave it at 4200. |
 | `PREFECT_UI_URL` | prefect-server | - | PREFECT UI URL |
 | `PREFECT_API_URL` | prefect-server | - | PREFECT API URL |
 | `PREFECT_SERVER_API_HOST` | prefect-server | 0.0.0.0 | PREFECT SERVER API HOST |

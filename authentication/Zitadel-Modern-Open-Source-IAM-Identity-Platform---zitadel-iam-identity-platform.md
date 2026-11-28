@@ -29,7 +29,7 @@ Typical cost: **~$10–20/month** on Railway for Zitadel and Postgres, more if y
 | Service | Source | Type |
 |---------|--------|------|
 | zitadel-postgres | `ghcr.io/railwayapp-templates/postgres-ssl` | Database |
-| Zitadel | [sethumadhavan-k/zitadel](https://github.com/sethumadhavan-k/zitadel) | Worker |
+| Zitadel | [sahilrupani/railway-zitadel](https://github.com/sahilrupani/railway-zitadel) | Worker |
 
 ## Environment variables
 
@@ -38,7 +38,7 @@ Typical cost: **~$10–20/month** on Railway for Zitadel and Postgres, more if y
 | `POSTGRES_DB` | zitadel-postgres | railway | - |
 | `POSTGRES_USER` | zitadel-postgres | (secret) | - |
 | `POSTGRES_PASSWORD` | zitadel-postgres | (secret) | - |
-| `ZITADEL_EXTERNALDOMAIN` | Zitadel | - | Publicly accessible domain for your Zitadel instance (e.g., auth.example.com) |
+| `ZITADEL_EXTERNALDOMAIN` | Zitadel | - | Your public domain without https://, such as auth.example.com or the Railway domain. |
 | `ZITADEL_EXTERNALSECURE` | Zitadel | true | - |
 | `ZITADEL_DATABASE_POSTGRES_DATABASE` | Zitadel | zitadel | - |
 | `ZITADEL_DATABASE_POSTGRES_USER_PASSWORD` | Zitadel | (secret) | - |

@@ -6,7 +6,7 @@ Self-hosted registry for AI agent skills: publish, scan, version, RBAC
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/skillhub-registry?referralCode=sLjDXb&amp;utm_medium=integration&amp;utm_source=button&amp;utm_campaign=skillhub-registry)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/skillhub-registry?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=skillhub-registry)
 
 [SkillHub](https://github.com/iflytek/skillhub) is iFLYTEK's open-source, self-hosted registry for AI agent skills: the `SKILL.md` packages used by Claude Code, Codex, OpenClaw and other agents. Your team publishes skills to it, and every upload is checked by a security scanner before it goes live. Skills are organised in namespaces with roles and review, and versions are kept. Agents install skills with one CLI command. It also speaks the ClawHub registry protocol, so existing ClawHub-style clients can point at it.
 

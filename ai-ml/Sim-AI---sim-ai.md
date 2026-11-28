@@ -6,7 +6,7 @@ Deploy and Host Sim AI with Railway
 
 ## About
 
-Deploy Sim AI `v0.9.26`, an open-source visual platform for building, running, and scheduling AI-agent workflows.
+Deploy Sim AI `v0.9.32`, an open-source visual platform for building, running, and scheduling AI-agent workflows.
 
 This template deploys five coordinated services: the Sim web application and API, its realtime Socket.IO service, PostgreSQL 17 with pgvector, a one-shot database migration job, and the Sim cron scheduler. The application and realtime service each receive a Railway HTTPS domain; PostgreSQL, migrations, and cron remain private.
 
@@ -16,11 +16,11 @@ Open the `simstudio` domain to register the first account. Configure model-provi
 
 | Service | Source | Type |
 |---------|--------|------|
-| realtime | `ghcr.io/simstudioai/realtime:v0.9.26@sha256:4933bb15a72ce263ad1586bba8014d9461bfaf5af6a72a6f1a9061cab54ffd2c` | Web service |
-| simstudio | `ghcr.io/simstudioai/simstudio:v0.9.26@sha256:c8497809d08830b9126a686803aa6867f5e0cf40a7d0bc1fa989c70a3c136bfb` | Web service |
+| realtime | `ghcr.io/simstudioai/realtime:v0.9.32@sha256:ed5e1c7191c0b416766877160ef60a9437aa0baa06900095939fb6d7b18368f4` | Web service |
+| simstudio | `ghcr.io/simstudioai/simstudio:v0.9.32@sha256:6ab0f0246107f2b57b086fc091f64ecff176cf688031a5f4a216e0bcee741042` | Web service |
 | pgvector | `pgvector/pgvector:pg17@sha256:dca0d688bbb31d3f851502ffcb9c7791387b4fcc544ae434dab41761e5ece317` | Database |
-| migrations | `ghcr.io/simstudioai/migrations:v0.9.26@sha256:9ec1485c135bb8b11efcdd1f4ba6f2142a3e1e62715ff967c77028e9d224c6b4` | Worker |
-| cron | `ghcr.io/simstudioai/cron:v0.9.26@sha256:8c3d2b53fd10d08ffe151869758b2c582b3882da1743daf5d9b74952ef6a92bd` | Worker |
+| migrations | `ghcr.io/simstudioai/migrations:v0.9.32@sha256:2b0d88caab891c0cb0431182c8dcec46690cfc759944ff8affc3ee3bdf81f14e` | Worker |
+| cron | `ghcr.io/simstudioai/cron:v0.9.32@sha256:1949869ee92a98a097525b1ffc3786e832633d7b19f545395ba3f38bbc7ca387` | Worker |
 
 ## Environment variables
 

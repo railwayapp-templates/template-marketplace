@@ -15,19 +15,26 @@ The template runs two services from the released images: `api` (FastAPI, SQLite 
 | Service | Source | Type |
 |---------|--------|------|
 | web | `ghcr.io/tiko-run/tiko-web:latest` | Web service |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | api | `ghcr.io/tiko-run/tiko-api:latest` | Database |
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `PORT` | 8000 |
-| `TIKO_PASSWORD` | (secret) |
-| `TIKO_SECRET_KEY` | (secret) |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
+| `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
+| `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
+| `PORT` | api | 8000 | - |
+| `DATABASE_URL` | api | - | Postgres connection string; points at the Postgres service |
+| `TIKO_PASSWORD` | api | (secret) | - |
+| `TIKO_SECRET_KEY` | api | (secret) | - |
 
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/var/lib/postgresql/data`
 - **Healthcheck:** `/health`
 - **Volume:** `/app/data`
 

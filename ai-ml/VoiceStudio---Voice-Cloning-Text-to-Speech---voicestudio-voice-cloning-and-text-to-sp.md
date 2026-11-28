@@ -6,7 +6,7 @@ VoiceStudio web: voice cloning, TTS & transcription on CPU. voice studio
 
 ## About
 
-VoiceStudio is an open-source voice production studio for voice cloning, text-to-speech, transcription, video dubbing and audiobook creation. This template hosts the official browser interface and audio API on Railway, with persistent storage and administrator authentication. Open the Railway URL in a browser to use the studio; no desktop installation is needed.
+For a browser-accessible voice production studio on Railway, use [VoiceStudio](https://railway.com/deploy/voicestudio-voice-cloning-and-text-to-sp). It hosts the VoiceStudio 0.5.6 UI and audio API with administrator authentication and persistent projects, voice profiles, audio and models. Choose it for voice cloning, text-to-speech, transcription or dubbing with compatible installed models. Inference runs on CPU; install the required models from the catalogue and size memory and storage accordingly.
 
 This template deploys one service from the official VoiceStudio 0.5.6 Docker image. The container serves the web interface and backend together on port 3900. Railway provides HTTPS networking, health checks and a persistent volume for your projects, voice profiles, generated audio, settings and downloaded models. Every deployment receives its own administrator key. Inference runs on Railway CPU resources because Railway does not provide GPUs. Install the models you need from the studio's Model Catalogue after signing in. The standard OmniVoice workflow does not require a paid AI provider or a Hugging Face token.
 

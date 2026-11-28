@@ -45,9 +45,9 @@ Typical cost: **~$15–25/month** on Railway across the services, more under hea
 | `CADDYFILE` | op-proxy | :{$PORT} {	handle_path /api/* {		reverse_proxy {$API_URL} {			header_up openpanel-client-ip {http.request.header.X-Real-Ip}			header_up x-client-ip {http.request.header.X-Real-Ip}		}	}	reverse_proxy /* {$DASHBOARD_URL}} | - |
 | `PORT` | op-api | 3000 | - |
 | `SELF_HOSTED` | op-api | true | - |
-| `EMAIL_SENDER` | op-api | - | Email address to send notification emails as |
+| `EMAIL_SENDER` | op-api | - | Optional: address that outgoing email is sent from. |
 | `COOKIE_SECRET` | op-api | (secret) | - |
-| `RESEND_API_KEY` | op-api | (secret) | API key for Resend, to send notification emails |
+| `RESEND_API_KEY` | op-api | (secret) | Optional: Resend API key, so OpenPanel can send invites and alert emails. |
 | `ALLOW_INVITATION` | op-api | true | - |
 | `ALLOW_REGISTRATION` | op-api | false | - |
 | `PORT` | op-dashboard | 3000 | - |

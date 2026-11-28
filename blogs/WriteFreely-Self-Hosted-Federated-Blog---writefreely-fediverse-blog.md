@@ -42,11 +42,11 @@ Typical cost: **~$5/month** on Railway — WriteFreely is remarkably light. It's
 | `WRITEFREELY_BIND_HOST` | 0.0.0.0 | - |
 | `WRITEFREELY_BIND_PORT` | 8080 | - |
 | `WRITEFREELY_SITE_NAME` | Write Freely | - |
-| `WRITEFREELY_ADMIN_USER` | (secret) | Admin username (admin is reserved) |
+| `WRITEFREELY_ADMIN_USER` | (secret) | Username of the first admin. The name admin itself is reserved, so pick another. |
 | `WRITEFREELY_FEDERATION` | true | - |
 | `WRITEFREELY_SINGLE_USER` | (secret) | - |
 | `WRITEFREELY_PUBLIC_STATS` | false | - |
-| `WRITEFREELY_ADMIN_PASSWORD` | (secret) | Admin password at first boot |
+| `WRITEFREELY_ADMIN_PASSWORD` | (secret) | Password of the first admin, set on the first start. |
 | `WRITEFREELY_LOCAL_TIMELINE` | true | - |
 | `WRITEFREELY_OPEN_REGISTRATION` | false | - |
 

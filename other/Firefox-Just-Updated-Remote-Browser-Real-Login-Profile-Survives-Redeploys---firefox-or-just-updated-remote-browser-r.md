@@ -22,6 +22,36 @@ path Firefox actually uses, and CJK fonts are enabled so Japanese, Chinese and K
 pages render instead of showing empty boxes. TLS is terminated at Railway's edge, so
 the container speaks plain HTTP behind it.
 
+### Signing in
+
+Open the service's public URL and log in with:
+
+- **Username:** `admin`
+- **Password:** the value of `WEB_AUTHENTICATION_PASSWORD` in the Firefox service's
+  **Variables** tab (generated fresh for every deploy).
+
+To change either, set `WEB_AUTHENTICATION_USERNAME` or `WEB_AUTHENTICATION_PASSWORD`
+on the service and redeploy.
+
+### Agent contract
+
+- Public URL: `https://`
+- Private URL: `http://firefox.railway.internal:8080`
+- Credentials: username `admin` (`WEB_AUTHENTICATION_USERNAME`), password
+  `WEB_AUTHENTICATION_PASSWORD`; raw VNC channel password `VNC_PASSWORD`
+- Auth: form login, `POST /login/login` with `username` and `password` fields after a
+  first `GET /` sets the session cookies; the returned cookie gates every request
+- Health: `GET /` returns 302 to `/login/` when signed out, 200 once signed in
+
+```bash
+U="https://$RAILWAY_PUBLIC_DOMAIN"; J=$(mktemp)
+curl -s -c "$J" -b "$J" -o /dev/null "$U/"
+curl -s -c "$J" -b "$J" -o /dev/null -X POST \
+  --data-urlencode "username=admin" \
+  --data-urlencode "password=$WEB_AUTHENTICATION_PASSWORD" "$U/login/login"
+curl -s -b "$J" -o /dev/null -w '%{http_code}\n' "$U/"   # 200
+```
+
 ## What gets deployed
 
 | Service | Source | Type |

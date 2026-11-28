@@ -10,7 +10,7 @@ Multica is a self-hosted issue tracker whose assignees can be AI coding agents.
 Assign work to Claude Code, Codex, Cursor, Copilot CLI, OpenCode or another
 supported agent, and it runs on a machine you control.
 
-This template uses prebuilt images based on Multica v0.5.1 with an owner-password
+This template uses prebuilt images based on Multica v0.13.0 with an owner-password
 login patch. Enter your owner email and password during deployment, then sign in
 with those credentials. No email provider or verification code is required.
 
@@ -27,8 +27,8 @@ session signing keys are generated uniquely for each deployment.
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `pgvector/pgvector:pg17` | Database |
-| multica-web | `ghcr.io/hmseeb/multica-web@sha256:d6ea63062f1dd35ca7c9e0f4235ed9e96bf74b27b9268e7cd6ef61d2c74646bf` | Web service |
-| multica-api | `ghcr.io/hmseeb/multica-backend@sha256:3357e63d44f82b1fd88e9c5bb1c1b5b4ce525bdb0acc5e05bfd493089395eb82` | Web service |
+| multica-web | `ghcr.io/hmseeb/multica-web:v0.13.0-r1` | Web service |
+| multica-api | `ghcr.io/hmseeb/multica-backend:v0.13.0-r1` | Web service |
 
 ## Environment variables
 

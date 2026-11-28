@@ -16,7 +16,7 @@ Need your phone to reach Orca on a computer you own as well? Use the sibling tem
 
 | Service | Source | Type |
 |---------|--------|------|
-| orca | `ghcr.io/hmseeb/orca-railway:1.4.210` | Web service |
+| orca | `ghcr.io/hmseeb/orca-railway:1.4.277` | Web service |
 
 ## Environment variables
 

@@ -6,17 +6,29 @@ A simple API that returns a random rejection reason.
 
 ## About
 
-![no](https://raw.githubusercontent.com/hotheadhacker/no-as-a-service/main/assets/imgs/naas-with-no-logo-bunny.png)
+# Deploy No-as-a-Service on Railway
 
-No-as-a-Service (NaaS) is a lightweight HTTP API that returns a random rejection reason in JSON format. It provides generic, creative, and often humorous ways to say “no,” making it useful for demos, bots, developer tools, landing pages, and playful integrations that need a realistic or witty refusal.
+A small public API that returns a rejection reason as JSON. This template runs the upstream application in a purpose-specific wrapper with Node.js **22.23.5 LTS** pinned by image digest and npm dependencies pinned by lockfile.
 
-Hosting No-as-a-Service is intentionally minimal. The project is a small Express-based Node.js server that exposes a single `/no` endpoint backed by a static JSON file containing over 1,000 curated rejection reasons. Deployment involves running a single process with no external state, databases, or background workers. Railway handles process orchestration, port management, and scaling automatically, allowing you to deploy the service with near-zero configuration. Optional rate limiting is already built into the app, making it safe to expose publicly without additional infrastructure.
+## Use it
+
+Send `GET /no` to your deployment's HTTPS domain. A successful response has the form `{"reason":"…"}`. Other paths and `POST /no` return 404. The service is anonymous; do not use its humorous responses as authorization or security decisions.
+
+## Runtime and storage
+
+One service, no database, no volume, and no application secrets. Railway supplies the public HTTPS endpoint and runtime port. The service is stateless; redeploying does not preserve request history. The wrapper changes the runtime packaging, not the upstream routes or reasons.
+
+The release checks exercised the JSON schema, nonempty reasons, negative routes and methods, and stability through upgrade and redeployment. They do not claim statistical randomness or exhaustive rate-limit behavior.
+
+## Source and license
+
+[Railway wrapper](https://github.com/monotykamary/railway-template-no-as-a-service) · [Upstream](https://github.com/hotheadhacker/no-as-a-service) · MIT license. The template icon is a repository-owned typographic “NO” mark, not the upstream mascot.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| No-as-a-Service | [hotheadhacker/no-as-a-service](https://github.com/hotheadhacker/no-as-a-service) | Web service |
+| No-as-a-Service | [monotykamary/railway-template-no-as-a-service](https://github.com/monotykamary/railway-template-no-as-a-service) | Web service |
 
 ## Environment variables
 

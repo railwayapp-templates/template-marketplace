@@ -14,7 +14,7 @@ Hosting n8n with SQLite on Railway provides a budget-friendly solution for workf
 
 | Service | Source | Type |
 |---------|--------|------|
-| n8n | `n8nio/n8n:1.123.82` | Web service |
+| n8n | `n8nio/n8n:1.123.96` | Web service |
 
 ## Environment variables
 

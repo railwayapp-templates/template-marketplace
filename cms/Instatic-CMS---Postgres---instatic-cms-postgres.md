@@ -6,9 +6,11 @@ Design, build and manage powerful static sites from state-of-the-art CMS
 
 ## About
 
-Instatic is a self-hosted CMS with a built-in visual editor, clean static publishing, media management, and a plugin system. This template deploys Instatic on Railway with a managed Postgres database and persistent storage for uploads, fonts, plugins, and published pages.
+Instatic is an open-source, self-hosted CMS with a built-in visual editor, real-time co-editing, and a first-class plugin system. Pages publish as plain, semantic HTML and hand-clean CSS, with no framework runtime shipped to your visitors.
 
-This template provisions an Instatic web service, a Railway Postgres database, and a persistent app volume. Postgres stores CMS content, users, sessions, settings, and structured data, while the attached volume stores uploaded media, fonts, plugin packages, and published static artefacts. The app runs from the official Docker image, applies database migrations automatically on boot, and uses Railway-managed environment variables for the database connection, public networking, storage paths, and secret generation.
+Read more: https://instatic.com
+
+This template runs the official Instatic Docker image as a Bun service connected to a Railway-managed Postgres database over Railway's private network. Postgres stores all content, users, and settings. A Railway volume mounted at `/app/storage` on the app service holds uploaded media, fonts, plugin packages, and published pages, so they survive redeploys. Railway provides the public HTTPS domain, health checks, and the generated encryption key. Open the URL after the first deploy and create your owner account.
 
 ## What gets deployed
 
@@ -21,10 +23,12 @@ This template provisions an Instatic web service, a Railway Postgres database, a
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | corebunch/instatic:latest | 8080 | - |
-| `STATIC_DIR` | corebunch/instatic:latest | /app/dist | - |
-| `UPLOADS_DIR` | corebunch/instatic:latest | /app/storage/uploads | - |
-| `INSTATIC_SECRET_KEY` | corebunch/instatic:latest | (secret) | - |
+| `PORT` | corebunch/instatic:latest | 8080 | Port the Instatic server listens on inside the container. Leave at 8080. |
+| `STATIC_DIR` | corebunch/instatic:latest | /app/dist | Path to the built admin app inside the image. Leave as /app/dist. |
+| `UPLOADS_DIR` | corebunch/instatic:latest | /app/storage/uploads | Where media, fonts, plugins and published pages are stored. Must be on the /app/storage volume. The database doesn’t hold these files, so back up this volume as well as Postgres. |
+| `DATABASE_URL` | corebunch/instatic:latest | - | Connection to the Railway Postgres service over the private network. Set by the template; leave as is. |
+| `PUBLIC_ORIGIN` | corebunch/instatic:latest | - | Public URL of the site, used for the login and CSRF origin check. If you add a custom domain, add it here separated by a comma. |
+| `INSTATIC_SECRET_KEY` | corebunch/instatic:latest | (secret) | Encryption key for stored AI credentials, plugin secrets and 2FA seeds. Back it up: if it’s lost or changed, those must be set up again. |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |

@@ -16,9 +16,9 @@ The Posta server service owns the public Railway HTTPS domain. The worker, Postg
 
 | Service | Source | Type |
 |---------|--------|------|
-| Posta | `jkaninda/posta:0.17.0@sha256:971a70c8618ea1051cc6ce6e2f1d7925ef0a4930b3def9eca97cab85744f5353` | Web service |
-| Redis | `redis:8.2.10@sha256:47670742d7924adbcdb404d1288b6327815b23141969c0939b8e5d61f78c2634` | Database |
-| Worker | `jkaninda/posta:0.17.0@sha256:971a70c8618ea1051cc6ce6e2f1d7925ef0a4930b3def9eca97cab85744f5353` | Worker |
+| Posta | `jkaninda/posta:0.20.1@sha256:dad937819b5828ef5f1ee8a8dc54e6932e36111681da4d850522c7790d0b493b` | Web service |
+| Redis | `redis:8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901` | Database |
+| Worker | `jkaninda/posta:0.20.1@sha256:dad937819b5828ef5f1ee8a8dc54e6932e36111681da4d850522c7790d0b493b` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:3b8bc16ccb823c9a293b09d20d4180049502ee2b243b5989d59e258450044e22` | Database |
 
 ## Environment variables
@@ -40,6 +40,7 @@ The Posta server service owns the public Railway HTTPS domain. The worker, Postg
 | `POSTA_CORS_ORIGINS` | Posta | - | Browser origin allowed to call the API. Scoped to the dashboard domain. |
 | `POSTA_ADMIN_PASSWORD` | Posta | (secret) | Initial administrator password, generated at deploy. Sign in with it, then change it in the dashboard. |
 | `POSTA_ENCRYPTION_KEY` | Posta | - | AES-256-GCM key used to encrypt stored SMTP credentials at rest. |
+| `POSTA_TRUSTED_PROXIES` | Posta | 127.0.0.1/32,::1/128 | Trust only loopback peers. Railway edge client IP forwarding is intentionally untrusted; client-IP rate limits/audit see the immediate proxy. |
 | `REDISHOST` | Redis | - | Private hostname mirrored for clients. |
 | `REDISPORT` | Redis | 6379 | Redis listen port. |
 | `REDISUSER` | Redis | default | Redis ACL username (default). |
@@ -56,6 +57,7 @@ The Posta server service owns the public Railway HTTPS domain. The worker, Postg
 | `POSTA_DB_PASSWORD` | Worker | (secret) | PostgreSQL password. Managed by the Postgres service. |
 | `POSTA_DB_SSL_MODE` | Worker | disable | TLS mode for the database connection. Private networking is plaintext by design. |
 | `POSTA_ENCRYPTION_KEY` | Worker | - | Must match the Posta server value so workers can decrypt SMTP credentials. Referenced from the Posta service. |
+| `POSTA_TRUSTED_PROXIES` | Worker | 127.0.0.1/32,::1/128 | Trust only loopback peers. Railway edge client IP forwarding is intentionally untrusted; client-IP rate limits/audit see the immediate proxy. |
 | `POSTA_WORKER_CONCURRENCY` | Worker | 5 | Asynq jobs processed concurrently. Scale the service up for higher volume. |
 | `POSTGRES_DB` | Postgres | railway | Database created on first boot. |
 | `DATABASE_URL` | Postgres | - | Standard connection string over private networking. |

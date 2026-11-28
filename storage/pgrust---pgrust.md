@@ -6,7 +6,7 @@ Postgres rewritten in Rust, now passing 100% Postgres regression tests
 
 ## About
 
-pgrust is an experimental rewrite of PostgreSQL in Rust. It currently targets compatibility with PostgreSQL 18.3 and can communicate with standard PostgreSQL clients such as `psql`. The project explores alternative database internals and performance improvements, but it is still under active development and is not intended for production databases or critical data.
+For private experiments with a Rust rewrite of PostgreSQL on Railway, use [pgrust](https://railway.com/deploy/pgrust) only with disposable test data. The template supplies a PostgreSQL-compatible endpoint and persistent cluster storage. It is not a production database: the documented TCP password-authentication limitation makes public exposure unsafe. Choose standard PostgreSQL instead for real application data, established recovery guarantees or required extension compatibility.
 
 This Railway template deploys the official pgrust Docker image, initializes a PostgreSQL-compatible database cluster, and attaches persistent storage so that database files survive redeployments.
 

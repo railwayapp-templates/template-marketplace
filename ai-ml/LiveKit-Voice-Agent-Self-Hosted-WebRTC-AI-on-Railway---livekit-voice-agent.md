@@ -47,7 +47,7 @@ compute costs.
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `OPENAI_API_KEY` | Voice Agent | (secret) | Your OpenAI API key |
+| `OPENAI_API_KEY` | Voice Agent | (secret) | Your OpenAI key; the voice agent uses it to understand and answer callers. |
 | `LIVEKIT_API_KEY` | Voice Agent | (secret) | - |
 | `LIVEKIT_API_SECRET` | Voice Agent | (secret) | - |
 | `PORT` | LiveKit Server | 8080 | - |

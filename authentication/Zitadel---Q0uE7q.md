@@ -1,6 +1,6 @@
 # Deploy Zitadel on Railway
 
-Robust & customizable turnkey solution for authentication and authorization
+[2026-11-04] Zitadel v4.20.1, classic login kept (see README).
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/Q0uE7q)
 
@@ -22,7 +22,7 @@ RootPassword1!
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | Zitadel-railway | [leonardochappuis/Zitadel-railway](https://github.com/leonardochappuis/Zitadel-railway) | Web service |
 
 ## Environment variables
@@ -32,15 +32,15 @@ RootPassword1!
 | `POSTGRES_DB` | Postgres | railway | Default DB name |
 | `DATABASE_URL` | Postgres | - | Connection URL |
 | `POSTGRES_USER` | Postgres | (secret) | default postgres user |
-| `POSTGRES_PASSWORD` | Postgres | (secret) | Default Postgres Password |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Postgres password |
 | `DATABASE_PRIVATE_URL` | Postgres | - | private connection URL string |
 | `PORT` | Zitadel-railway | 8080 | Internal Zitadel Port |
 | `ZITADEL_MASTERKEY` | Zitadel-railway | - | Zitadel masterkey |
 | `ZITADEL_EXTERNALPORT` | Zitadel-railway | 443 | default https port |
 | `ZITADEL_EXTERNALDOMAIN` | Zitadel-railway | - | your public accessible domain |
 | `ZITADEL_EXTERNALSECURE` | Zitadel-railway | true | If access should be ssl |
-| `ZITADEL_DATABASE_POSTGRES_HOST` | Zitadel-railway | - | Postgres HOST |
-| `ZITADEL_DATABASE_POSTGRES_PORT` | Zitadel-railway | - | Postgres PORT |
+| `ZITADEL_DATABASE_POSTGRES_HOST` | Zitadel-railway | - | DB host (private) |
+| `ZITADEL_DATABASE_POSTGRES_PORT` | Zitadel-railway | 5432 | DB port |
 | `ZITADEL_FIRSTINSTANCE_ORG_NAME` | Zitadel-railway | First | First organization name |
 | `ZITADEL_DATABASE_POSTGRES_DATABASE` | Zitadel-railway | - | Postgres Database Name |
 | `ZITADEL_DATABASE_POSTGRES_USER_PASSWORD` | Zitadel-railway | (secret) | Postgres PASSWORD |
@@ -52,6 +52,7 @@ RootPassword1!
 | `ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD` | Zitadel-railway | (secret) | admin password |
 | `ZITADEL_FIRSTINSTANCE_ORG_HUMAN_USERNAME` | Zitadel-railway | (secret) | admin username |
 | `ZITADEL_FIRSTINSTANCE_ORG_HUMAN_EMAIL_ADDRESS` | Zitadel-railway | root@email.com | Admin login |
+| `ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED` | Zitadel-railway | (secret) | Keep the built-in v1 login. Only set true if you also run ghcr.io/zitadel/zitadel-login |
 
 ## Configuration
 

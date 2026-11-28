@@ -34,7 +34,7 @@ the public domain, and use it to sign into the dashboard.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Tallylamp | `ghcr.io/nxfi777/tallylamp@sha256:33557d1796c3ba09b3482827245a1203e2e9e45e172f49f86d07c7dd0441f179` | Web service |
+| Tallylamp | `ghcr.io/nxfi777/tallylamp@sha256:0f276a5f79eeedd0ce36f353061f03f23252feb6b190ef8904341c6e760813b7` | Web service |
 
 ## Environment variables
 

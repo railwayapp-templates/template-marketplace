@@ -1,0 +1,60 @@
+# Deploy OpenSEO (w/ team accounts) on Railway
+
+Open-source SEO suite with team accounts, invitations and closed sign-up.
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openseo-w-team-accounts)
+
+## About
+
+OpenSEO is an open-source Semrush and Ahrefs alternative: keywords, rankings, backlinks and site audits. This template runs its current edition with real accounts: your login from the deploy form, teammates by invitation.
+
+![OpenSEO: your team searches, tracks rankings and keeps its data in Storage](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@28e1951/open-seo/banner.png)
+
+OpenSEO 0.1.27 keeps its database and files in Storage (RustFS). Sign in at your OpenSEO URL with the deploy form's email and password; site audits work at once. SEO data needs a DataForSEO key (pay as you go), the AI assistant an OpenRouter key: add them on the form or later.
+
+![OpenSEO keyword research](https://github.com/user-attachments/assets/8ebdc439-3e72-41ab-8bde-8cda771ef2e8)
+
+## What gets deployed
+
+| Service | Source | Type |
+|---------|--------|------|
+| Storage | `rustfs/rustfs:1.0.3` | Database |
+| OpenSEO | `ghcr.io/every-app/open-seo-standalone:0.1.27` | Web service |
+
+## Environment variables
+
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `PORT` | Storage | 9000 | RustFS S3 port, also used by the health check. |
+| `RUSTFS_ACCESS_KEY` | Storage | - | RustFS access key (its S3 user name). OpenSEO reads it by reference. |
+| `RUSTFS_SECRET_KEY` | Storage | (secret) | RustFS secret key. OpenSEO reads it by reference; keep it, it guards every project and audit. |
+| `PORT` | OpenSEO | 3001 | The proxy in front of OpenSEO (takes nginx's place in upstream's setup). |
+| `RUST_LOG` | OpenSEO | warn,cell_console=info | - |
+| `AUTH_MODE` | OpenSEO | password | password: accounts with email and password; sign-up closed except for invited teammates. |
+| `AWS_REGION` | OpenSEO | us-east-1 | - |
+| `ADMIN_EMAIL` | OpenSEO | - | Your email. It becomes the OpenSEO administrator's sign-in. |
+| `S3_ENDPOINT` | OpenSEO | - | RustFS on the private network, where OpenSEO keeps its database and files. |
+| `CELLD_BUCKET` | OpenSEO | openseo | - |
+| `ADMIN_PASSWORD` | OpenSEO | (secret) | Your password, 8 to 128 characters. Used once to create your account; change it later in OpenSEO. |
+| `BETTER_AUTH_URL` | OpenSEO | - | OpenSEO's public URL, for sign-in and invitation links. Change it if you add a custom domain. |
+| `CELLD_MAX_RSS_MB` | OpenSEO | 1536 | Upstream's memory ceiling for the OpenSEO runtime, in MB. |
+| `DATAFORSEO_API_KEY` | OpenSEO | (secret) | Optional: keyword, rank, backlink and SERP data. The "Base64" credential from app.dataforseo.com/api-access (pay as you go, $1 free credit). Site audits work without it. |
+| `OPENROUTER_API_KEY` | OpenSEO | (secret) | Optional: turns on SAM, the in-app SEO assistant. A key from openrouter.ai/keys. |
+| `AWS_SECRET_ACCESS_KEY` | OpenSEO | (secret) | - |
+| `CRAWLER_ACCESS_SECRET` | OpenSEO | (secret) | Encrypts saved crawler signatures for site audits. |
+| `CELLD_V8_HEAP_LIMIT_MB` | OpenSEO | 256 | - |
+| `CELLD_MAX_RESIDENT_CELLS` | OpenSEO | 64 | - |
+| `CELLD_MAX_REQUEST_BODY_BYTES` | OpenSEO | 33554432 | - |
+
+## Configuration
+
+- **Healthcheck:** `/health`
+- **Volume:** `/data`
+- **Start command:** `/bin/sh -c "echo IyEvYmluL2Jhc2gKIyBPcGVuU0VPIHN0YW5kYWxvbmUgb24gUmFpbHdheSwgZnJvbSB0aGUgb2ZmaWNpYWwgaW1hZ2UgKGdoY3IuaW8vZXZlcnktYXBwL29wZW4tc2VvLXN0YW5kYWxvbmUpLgojIFVwc3RyZWFtJ3MgQ29tcG9zZSBmaWxlIHJ1bnMgZm91ciBjb250YWluZXJzIG5leHQgdG8gUnVzdEZTOiBydW50aW1lIChjZWxsZCksIGluaXQgKHdoaWNoIHNoYXJlcwojIHRoZSBydW50aW1lJ3MgbmV0d29yayB0byByZWFjaCBpdHMgaW50ZXJuYWwgcG9ydCksIGNyYXdsLWdhdGV3YXkgKHJlYWNoZWQgYXMgaHR0cDovL2NyYXdsLWdhdGV3YXk6ODA5MCkKIyBhbmQgbmdpbnguIFJhaWx3YXkgY2FuJ3Qgc2hhcmUgYSBuZXR3b3JrIG5hbWVzcGFjZSBiZXR3ZWVuIHNlcnZpY2VzLCBzbyB0aGlzIG9uZSBjb250YWluZXIgcnVucwojIHRoZSBmaXJzdCB0aHJlZSBhcyB1cHN0cmVhbSdzIG93biBzY3JpcHRzIGRvLCBhbmQgYSBzbWFsbCBOb2RlIHByb3h5IHRha2VzIG5naW54J3MgcGxhY2UuCiMgUnVucyBhcyByb290IChSQUlMV0FZX1JVTl9VSUQ9MCkgb25seSB0byBwcmVwYXJlIHRoZSB2b2x1bWUgYW5kIC9ldGMvaG9zdHM7IGV2ZXJ5IHByb2Nlc3MgcnVucyBhcyBgbm9kZWAuCnNldCAtdQpQPS9wZXJzaXN0CgojIE9uZSBSYWlsd2F5IHZvbHVtZSBhdCAvcGVyc2lzdCBob2xkcyB3aGF0IHVwc3RyZWFtIGtlZXBzIGluIHR3byB2b2x1bWVzOiAvY29uZmlnICh0aGUgYXBwLAojIGl0cyBnZW5lcmF0ZWQgc2VjcmV0cykgYW5kIC9kYXRhIChjZWxsZCdzIHdvcmtpbmcgc3RhdGUpLiBUaGUgcmVzdCBsaXZlcyBpbiBSdXN0RlMuCnJtIC1yZiAiJFAvbG9zdCtmb3VuZCIKbWtkaXIgLXAgIiRQL2NvbmZpZyIgIiRQL2RhdGEiCmNob3duIG5vZGU6bm9kZSAiJFAiICIkUC9jb25maWciICIkUC9kYXRhIgpjaG1vZCA3MDAgIiRQL2NvbmZpZyIKZm9yIGQgaW4gY29uZmlnIGRhdGE7IGRvCiAgaWYgWyAhIC1MICIvJGQiIF07IHRoZW4gcm0gLXJmICIvJGQiICYmIGxuIC1zICIkUC8kZCIgIi8kZCI7IGZpCmRvbmUKIyBUaGUgYXBwIHJlYWNoZXMgaXRzIGNyYXdsIGdhdGV3YXkgYXQgYSBmaXhlZCBuYW1lIChzY3JpcHRzL2NlbGxkL3J1bnRpbWUvY29uZmlndXJlLm1qcykuCmdyZXAgLXEgJyBjcmF3bC1nYXRld2F5JCcgL2V0Yy9ob3N0cyAyPi9kZXYvbnVsbCB8fCBlY2hvICcxMjcuMC4wLjEgY3Jhd2wtZ2F0ZXdheScgPj4gL2V0Yy9ob3N0cwoKZXhwb3J0IEhPTUU9L2hvbWUvbm9kZQphc19ub2RlKCkgeyBzZXRwcml2IC0tcmV1aWQ9bm9kZSAtLXJlZ2lkPW5vZGUgLS1pbml0LWdyb3VwcyAtLSAiJEAiOyB9CgojIG5naW54J3Mgam9iIGZyb20gZGVwbG95L3N0YW5kYWxvbmUvbmdpbnguY29uZjogaGlkZSB0aGUgb3BlcmF0b3Igcm91dGVzLCBhbmQgbmV2ZXIgcGFzcyBvbiBhCiMgY2xpZW50J3MgQ0YtQ29ubmVjdGluZy1JUCAoQmV0dGVyIEF1dGggcmVhZHMgaXQgZmlyc3QpLiBSYWlsd2F5J3MgZWRnZSBzZXRzIFgtUmVhbC1JUCB0byB0aGUKIyB2aXNpdG9yJ3MgYWRkcmVzcywgd2hpY2ggZ29lcyBvbiBhcyBYLVJlYWwtSVAgYW5kIFgtRm9yd2FyZGVkLUZvci4KY2F0ID4gL3RtcC9yYWlsd2F5LXByb3h5Lm1qcyA8PCdFT0YnCmltcG9ydCBodHRwIGZyb20gJ25vZGU6aHR0cCc7CmltcG9ydCBuZXQgZnJvbSAnbm9kZTpuZXQnOwpjb25zdCBQT1JUID0gTnVtYmVyKHByb2Nlc3MuZW52LlBPUlQgfHwgMzAwMSk7CmNvbnN0IFVQID0geyBob3N0OiAnMTI3LjAuMC4xJywgcG9ydDogODA4MCB9OwpmdW5jdGlvbiBpc09wZXJhdG9yUGF0aCh1cmwpIHsKICBsZXQgcCA9ICh1cmwgfHwgJy8nKS5zcGxpdCgnPycpWzBdOwogIHRyeSB7IHAgPSBkZWNvZGVVUklDb21wb25lbnQocCk7IH0gY2F0Y2ggeyByZXR1cm4gdHJ1ZTsgfQogIHAgPSBwLnJlcGxhY2UoL1wvezIsfS9nLCAnLycpLnRvTG93ZXJDYXNlKCk7CiAgcmV0dXJuIHAgPT09ICcvYXBpL3N0YW5kYWxvbmUnIHx8IHAuc3RhcnRzV2l0aCgnL2FwaS9zdGFuZGFsb25lLycpOwp9CmZ1bmN0aW9uIGhlYWRlcnNGb3IocmVxKSB7CiAgY29uc3QgaCA9IHsgLi4ucmVxLmhlYWRlcnMgfTsKICBkZWxldGUgaFsnY2YtY29ubmVjdGluZy1pcCddOwogIGNvbnN0IGlwID0gU3RyaW5nKHJlcS5oZWFkZXJzWyd4LXJlYWwtaXAnXSB8fCByZXEuc29ja2V0LnJlbW90ZUFkZHJlc3MgfHwgJycpOwogIGhbJ3gtcmVhbC1pcCddID0gaXA7CiAgaFsneC1mb3J3YXJkZWQtZm9yJ10gPSBpcDsKICBoWyd4LWZvcndhcmRlZC1ob3N0J10gPSByZXEuaGVhZGVycy5ob3N0IHx8ICcnOwogIGhbJ3gtZm9yd2FyZGVkLXByb3RvJ10gPSByZXEuaGVhZGVyc1sneC1mb3J3YXJkZWQtcHJvdG8nXSB8fCAnaHR0cHMnOwogIHJldHVybiBoOwp9CmNvbnN0IHNlcnZlciA9IGh0dHAuY3JlYXRlU2VydmVyKChyZXEsIHJlcykgPT4gewogIGlmIChpc09wZXJhdG9yUGF0aChyZXEudXJsKSkgeyByZXMud3JpdGVIZWFkKDQwNCwgeyAnY29udGVudC10eXBlJzogJ3RleHQvcGxhaW4nIH0pLmVuZCgnTm90IGZvdW5kJyk7IHJldHVybjsgfQogIGNvbnN0IHVwID0gaHR0cC5yZXF1ZXN0KHsgLi4uVVAsIG1ldGhvZDogcmVxLm1ldGhvZCwgcGF0aDogcmVxLnVybCwgaGVhZGVyczogaGVhZGVyc0ZvcihyZXEpIH0sIChyKSA9PiB7CiAgICByZXMud3JpdGVIZWFkKHIuc3RhdHVzQ29kZSwgci5zdGF0dXNNZXNzYWdlLCByLnJhd0hlYWRlcnMpOwogICAgci5waXBlKHJlcyk7CiAgfSk7CiAgdXAub24oJ2Vycm9yJywgKCkgPT4gewogICAgaWYgKCFyZXMuaGVhZGVyc1NlbnQpIHJlcy53cml0ZUhlYWQoNTAyLCB7ICdjb250ZW50LXR5cGUnOiAndGV4dC9wbGFpbicgfSkuZW5kKCdPcGVuU0VPIGlzIHN0YXJ0aW5nJyk7CiAgICBlbHNlIHJlcy5kZXN0cm95KCk7CiAgfSk7CiAgcmVxLnBpcGUodXApOwp9KTsKc2VydmVyLm9uKCd1cGdyYWRlJywgKHJlcSwgc29jaywgaGVhZCkgPT4gewogIGlmIChpc09wZXJhdG9yUGF0aChyZXEudXJsKSkgeyBzb2NrLmRlc3Ryb3koKTsgcmV0dXJuOyB9CiAgY29uc3QgdXAgPSBuZXQuY29ubmVjdChVUC5wb3J0LCBVUC5ob3N0LCAoKSA9PiB7CiAgICBsZXQgcyA9IGAke3JlcS5tZXRob2R9ICR7cmVxLnVybH0gSFRUUC8xLjFcclxuYDsKICAgIGZvciAoY29uc3QgW2ssIHZdIG9mIE9iamVjdC5lbnRyaWVzKGhlYWRlcnNGb3IocmVxKSkpIGZvciAoY29uc3QgeCBvZiBbXS5jb25jYXQodikpIHMgKz0gYCR7a306ICR7eH1cclxuYDsKICAgIHVwLndyaXRlKHMgKyAnXHJcbicpOwogICAgaWYgKGhlYWQgJiYgaGVhZC5sZW5ndGgpIHVwLndyaXRlKGhlYWQpOwogICAgc29jay5waXBlKHVwKS5waXBlKHNvY2spOwogIH0pOwogIHVwLm9uKCdlcnJvcicsICgpID0+IHNvY2suZGVzdHJveSgpKTsKICBzb2NrLm9uKCdlcnJvcicsICgpID0+IHVwLmRlc3Ryb3koKSk7Cn0pOwpzZXJ2ZXIucmVxdWVzdFRpbWVvdXQgPSAwOwpzZXJ2ZXIuaGVhZGVyc1RpbWVvdXQgPSA2NTAwMDsKc2VydmVyLmtlZXBBbGl2ZVRpbWVvdXQgPSA2NTAwMDsKc2VydmVyLmxpc3RlbihQT1JULCAnOjonLCAoKSA9PiBjb25zb2xlLmxvZyhgcHJveHk6IGxpc3RlbmluZyBvbiAke1BPUlR9YCkpOwpFT0YKY2htb2QgNjQ0IC90bXAvcmFpbHdheS1wcm94eS5tanMKCnBpZHM9KCkKc3RvcCgpIHsga2lsbCAtVEVSTSAiJHtwaWRzW0BdfSIgMj4vZGV2L251bGw7IHdhaXQ7IGV4aXQgMDsgfQp0cmFwIHN0b3AgVEVSTSBJTlQKCmFzX25vZGUgc2ggL29wdC9zdGFuZGFsb25lL3J1bi5zaCAmIHBpZHMrPSgkISkKYXNfbm9kZSBub2RlIC90bXAvcmFpbHdheS1wcm94eS5tanMgJiBwaWRzKz0oJCEpCgojIFVwc3RyZWFtJ3MgaW5pdDogY29uZmlndXJhdGlvbiAoc2VjcmV0cyBnZW5lcmF0ZWQgb25jZSBpbnRvIC9jb25maWcpLCBkZXBsb3ksIG1pZ3JhdGlvbnMuCiMgSXQgcnVucyBhdCBldmVyeSBzdGFydCwgc28gY2hhbmdlZCBrZXlzIChEYXRhRm9yU0VPLCBPcGVuUm91dGVyLCBHb29nbGUpIGFwcGx5IG9uIHJlZGVwbG95LgppZiAhIGFzX25vZGUgc2ggL29wdC9zdGFuZGFsb25lL2luaXQuc2g7IHRoZW4KICBlY2hvICdyYWlsd2F5OiBPcGVuU0VPIGluaXRpYWxpemF0aW9uIGZhaWxlZDsgc2VlIHRoZSBsaW5lcyBhYm92ZS4gUmVzdGFydGluZy4nID4mMgogIGtpbGwgLVRFUk0gIiR7cGlkc1tAXX0iIDI+L2Rldi9udWxsOyB3YWl0OyBleGl0IDEKZmkKYXNfbm9kZSBub2RlIC9vcHQvc3RhbmRhbG9uZS9jcmF3bC1nYXRld2F5Lm1qcyAmIHBpZHMrPSgkISkKCiMgVGhlIGFkbWluaXN0cmF0b3IgZnJvbSB0aGUgZGVwbG95IGZvcm0sIG9uY2UuIFVwc3RyZWFtJ3Mgb3duIG9wZXJhdG9yIGNvbW1hbmQgY3JlYXRlcyBpdDsKIyBzaWduLXVwIGlzIHRoZW4gY2xvc2VkIGV4Y2VwdCBmb3IgaW52aXRlZCBhZGRyZXNzZXMgKHNyYy9zZXJ2ZXIvc3RhbmRhbG9uZS9zaWduLXVwLnRzKS4KbWFya2VyPSIkUC9jb25maWcvLnJhaWx3YXktYWRtaW4tY3JlYXRlZCIKaWYgWyAtZiAiJG1hcmtlciIgXTsgdGhlbgogIGVjaG8gJ3JhaWx3YXk6IGFkbWluaXN0cmF0b3IgYWxyZWFkeSBjcmVhdGVkIG9uIGFuIGVhcmxpZXIgc3RhcnQ7IG5vdGhpbmcgdG8gZG8uJwplbGlmIFsgLXogIiR7QURNSU5fRU1BSUw6LX0iIF0gfHwgWyAteiAiJHtBRE1JTl9QQVNTV09SRDotfSIgXTsgdGhlbgogIGVjaG8gJ3JhaWx3YXk6IEFETUlOX0VNQUlMIG9yIEFETUlOX1BBU1NXT1JEIGlzIGVtcHR5LCBzbyBubyBhZG1pbmlzdHJhdG9yIHdhcyBjcmVhdGVkLiBUaGUgZmlyc3QgYWNjb3VudCBtYWRlIGluIHRoZSBhcHAgYmVjb21lcyB0aGUgYWRtaW5pc3RyYXRvcjogb3BlbiBpdCBub3csIG9yIHNldCBib3RoIG9uIHRoZSBPcGVuU0VPIHNlcnZpY2UgYW5kIHJlZGVwbG95LicKZWxpZiBbICIkeyNBRE1JTl9QQVNTV09SRH0iIC1sdCA4IF0gfHwgWyAiJHsjQURNSU5fUEFTU1dPUkR9IiAtZ3QgMTI4IF07IHRoZW4KICBlY2hvICJyYWlsd2F5OiBBRE1JTl9QQVNTV09SRCBoYXMgJHsjQURNSU5fUEFTU1dPUkR9IGNoYXJhY3RlcnM7IE9wZW5TRU8gbmVlZHMgOCB0byAxMjgsIHNvIG5vIGFkbWluaXN0cmF0b3Igd2FzIGNyZWF0ZWQuIENoYW5nZSBpdCBvbiB0aGUgT3BlblNFTyBzZXJ2aWNlIChWYXJpYWJsZXMpIGFuZCByZWRlcGxveS4iCmVsc2UKICBuYW1lPSIke0FETUlOX05BTUU6LSR7QURNSU5fRU1BSUwlJUAqfX0iCiAgZG9uZT0wCiAgZm9yIGF0dGVtcHQgaW4gMSAyIDMgNCA1OyBkbwogICAgaWYgb3V0PSQocHJpbnRmICclcycgIiRBRE1JTl9QQVNTV09SRCIgfCBhc19ub2RlIG5vZGUgL29wdC9zdGFuZGFsb25lL2FkbWluLm1qcyBjcmVhdGUtdXNlciAiJEFETUlOX0VNQUlMIiAiJG5hbWUiIDI+JjEpOyB0aGVuIGRvbmU9MTsgYnJlYWs7IGZpCiAgICBjYXNlICIkb3V0IiBpbiAqeGlzdCopIGRvbmU9MTsgYnJlYWs7OyBlc2FjCiAgICBzbGVlcCAzCiAgZG9uZQogIGVjaG8gInJhaWx3YXk6ICRvdXQiCiAgaWYgWyAiJGRvbmUiID0gMSBdOyB0aGVuCiAgICB0b3VjaCAiJG1hcmtlciIgJiYgY2hvd24gbm9kZTpub2RlICIkbWFya2VyIgogICAgZWNobyAicmFpbHdheTogc2lnbiBpbiBhdCAkQkVUVEVSX0FVVEhfVVJMIHdpdGggJEFETUlOX0VNQUlMLiBTaWduLXVwIGlzIGNsb3NlZDsgaW52aXRlIHRlYW1tYXRlcyBmcm9tIHRoZSBhcHAuIgogIGZpCmZpCgp3YWl0IC1uICIke3BpZHNbQF19Igpjb2RlPSQ/CmVjaG8gInJhaWx3YXk6IGEgcHJvY2VzcyBzdG9wcGVkIChleGl0ICRjb2RlKTsgc3RvcHBpbmcgdGhlIG90aGVycyBzbyBSYWlsd2F5IHJlc3RhcnRzIHRoZSBzZXJ2aWNlLiIgPiYyCmtpbGwgLVRFUk0gIiR7cGlkc1tAXX0iIDI+L2Rldi9udWxsCndhaXQKZXhpdCAxCg== | base64 -d > /tmp/start.sh && exec bash /tmp/start.sh"`
+- **Healthcheck:** `/api/health`
+- **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/persist`
+
+**Category:** Analytics
+
+[View on Railway →](https://railway.com/deploy/openseo-w-team-accounts)

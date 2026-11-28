@@ -44,7 +44,7 @@ Typical cost: **~$10–20/month** on Railway for LightRAG and Postgres, plus you
 | `LLM_BINDING` | openai | - |
 | `WORKING_DIR` | /app/data/rag_storage | - |
 | `TOKEN_SECRET` | (secret) | - |
-| `AUTH_ACCOUNTS` | - | Web UI login credentials. Please provide in format: 'username:password' |
+| `AUTH_ACCOUNTS` | - | Web UI login as username:password. |
 | `EMBEDDING_DIM` | 3072 | - |
 | `EMBEDDING_MODEL` | <user-provided> | - |
 | `LIGHTRAG_API_KEY` | (secret) | - |

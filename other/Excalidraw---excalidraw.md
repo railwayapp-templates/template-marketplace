@@ -6,9 +6,15 @@ Self-hosted virtual whiteboard for diagrams and system design.
 
 ## About
 
-Excalidraw is a free, open-source virtual whiteboard for creating hand-drawn style diagrams directly in the browser. It requires no account, stores nothing on third-party servers, and exports to PNG and SVG — making it a popular tool for engineers, designers, and teams.
+Excalidraw is a virtual whiteboard with a hand-drawn look: architecture diagrams, wireframes, flowcharts and sequence sketches, drawn quickly and legibly. This template runs your own instance of the editor, so the tool lives on a URL you control instead of a third-party domain.
 
-Excalidraw is a single-container static web app served via nginx. There is no database, no authentication layer, and no runtime configuration required. Hosting it on Railway takes under a minute — Railway pulls the official `excalidraw/excalidraw` Docker image, provisions a public HTTPS URL, and handles SSL automatically. No environment variables, no volume mounts, no external services needed.
+Excalidraw is a client-side application. The editor runs entirely in the browser, and by default your drawing is held in that browser's local storage — it is not uploaded anywhere, and the server here does nothing but serve the app.
+
+That has two consequences worth understanding before you deploy.
+
+**Your drawings are not stored on the server.** Clearing site data or switching machines loses them unless you export. Excalidraw exports to `.excalidraw`, SVG and PNG, and those files are the durable artefact. This is a feature if your reason for self-hosting is that diagrams should never leave the device; it is a surprise if you expected a shared document store.
+
+**Live collaboration needs a second service.** The multiplayer rooms on excalidraw.com are powered by a separate WebSocket server, which this template does not deploy. Single-user drawing, export and import all work; real-time collaborative rooms do not.
 
 ## What gets deployed
 

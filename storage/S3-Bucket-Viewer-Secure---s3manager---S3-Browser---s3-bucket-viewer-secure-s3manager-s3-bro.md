@@ -6,7 +6,7 @@ Secure S3 viewer web with Railway Buckets, Basic Auth, UI explorer
 
 ## About
 
-S3 Bucket Viewer (Secure) is a lightweight web UI for browsing an S3-compatible bucket on Railway. It deploys **s3manager** as the file explorer and places **caddy-zero-trust** in front as an authentication gateway, so the viewer can be exposed safely while the S3 browser stays on Railway’s private network.
+For browsing an existing S3-compatible bucket through a protected web interface on Railway, use [S3 Bucket Viewer](https://railway.com/deploy/s3-bucket-viewer-secure-s3manager-s3-bro). It pairs s3manager with a Caddy Basic Auth gateway, keeping the file browser private behind authenticated HTTPS access. Supply your bucket endpoint, region and access credentials as documented below. This is a storage browser, not a replacement object-storage service or a source of free storage.
 
 This template deploys two services: **s3manager** (the S3 web UI) and **caddy-zero-trust** (a Basic Auth reverse proxy). Configure your Railway Bucket credentials (ENDPOINT, REGION, ACCESS_KEY_ID, SECRET_ACCESS_KEY) and s3manager will connect to your S3-compatible storage. Then caddy-zero-trust publishes a single public URL and forwards authenticated traffic to s3manager over Railway Private Networking. Keep s3manager private (no public domain) so only the proxy is reachable from the internet.
 

@@ -14,23 +14,21 @@ PostgreSQL S3 Backups runs as a Node.js application that executes pg_dump operat
 
 | Service | Source | Type |
 |---------|--------|------|
-| Backup CRON | [railwayapp-templates/postgres-s3-backups](https://github.com/railwayapp-templates/postgres-s3-backups) | Worker |
+| Backup CRON | [brody192/pg_backup](https://github.com/brody192/pg_backup) | Worker |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `PG_VERSION` | 17 | - |
-| `NODE_VERSION` | 22 | - |
+| `PG_VERSION` | 18 | - |
 | `AWS_S3_BUCKET` | - | The name of the S3 bucket. |
 | `AWS_S3_REGION` | auto | The region the S3 bucket is in. |
+| `RUN_ON_STARTUP` | true | Run a backup once at start. |
 | `AWS_S3_ENDPOINT` | - | A custom S3 endpoint if using a separate S3 compatible service. |
-| `SINGLE_SHOT_MODE` | true | Run a backup once at start. |
 | `AWS_ACCESS_KEY_ID` | - | The access key ID for the IAM user. |
 | `BACKUP_DATABASE_URL` | - | The database url for the database to backup. |
 | `AWS_SECRET_ACCESS_KEY` | (secret) | The secret access key for the IAM user. |
-| `AWS_S3_FORCE_PATH_STYLE` | false | - |
 
-**Category:** Automation · **Languages:** TypeScript, Dockerfile
+**Category:** Automation · **Languages:** Go, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/I4zGrH)

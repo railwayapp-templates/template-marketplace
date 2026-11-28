@@ -6,18 +6,25 @@ WhatsApp, Telegram & Postgres MCP for Claude | Alt to Zapier, Composio
 
 ## About
 
-Automata is a self-hosted MCP server that connects Claude to your WhatsApp, Telegram and PostgreSQL. Link an account by QR code or paste a database URL, then issue connector tokens limited to specific chats, tables and tools. Teams share connections inside an organization, with roles, invitations and email alerts when a connection drops.
+Automata is a self-hosted MCP server that connects Claude, ChatGPT, Codex, Cursor and other AI assistants to your WhatsApp, Telegram and PostgreSQL. Link an account by QR code or paste a database URL, then issue connector tokens limited to specific chats, tables and tools. Teams share connections inside an organization, with roles, invitations and email alerts when a connection drops.
 
-The template deploys the Automata web app (dashboard plus the `/mcp` endpoint), PostgreSQL, Evolution API with Redis for WhatsApp, and a Telegram bridge. Everything shares one Postgres, each part in its own schema, and the app runs its migrations at boot. After deploying, open the web app and sign up, which creates your organization. Then add a connection and mint a token. Paste the `/mcp/` URL into Claude as a custom connector. Telegram needs an API ID and hash from my.telegram.org. These are optional: without them, WhatsApp and SQL work normally. Add SMTP settings to send alert and invitation emails.
+The template deploys five services that share one Postgres, each in its own schema:
+
+- **Automata MCP**: the dashboard and the `/mcp` endpoint. Runs its migrations at boot.
+- **Evolution API** ([evolution-api-reforged](https://github.com/Operational-Intelligence-Inc/evolution-api-reforged)) + **Redis**: WhatsApp.
+- **Automata MCP Telegram Bridge**: Telegram.
+- **Postgres**: app data, WhatsApp messages, Telegram sync.
+
+Every secret is generated at deploy. Nothing is required to get WhatsApp and SQL working.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Automata MCP | `ghcr.io/ju-li/automata-mcp-web:1` | Web service |
+| Automata MCP | `ghcr.io/ju-li/automata-mcp-web:latest` | Web service |
 | Redis | `redis:8.2` | Database |
-| Automata MCP Telegram Bridge | `ghcr.io/ju-li/automata-mcp-telegram-bridge:1` | Worker |
-| Evolution API | `evoapicloud/evolution-api:latest` | Web service |
+| Automata MCP Telegram Bridge | `ghcr.io/ju-li/automata-mcp-telegram-bridge:latest` | Worker |
+| Evolution API Reforged | `ghcr.io/operational-intelligence-inc/evolution-api-reforged:latest` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
@@ -53,23 +60,23 @@ The template deploys the Automata web app (dashboard plus the `/mcp` endpoint), 
 | `TELEGRAM_BRIDGE_ADMIN_KEY` | Automata MCP Telegram Bridge | - | Admin key the app uses only to create and delete Telegram sessions, generated at deploy. Keep it secret |
 | `TELEGRAM_BRIDGE_DATABASE_URL` | Automata MCP Telegram Bridge | - | Postgres connection URL. The bridge stores sessions and synced chats in its own telegram schema |
 | `TELEGRAM_SESSION_ENCRYPTION_KEY` | Automata MCP Telegram Bridge | - | Encrypts stored Telegram sessions, generated at deploy. Never change or lose it: doing so unlinks every Telegram account |
-| `SERVER_URL` | Evolution API | - | Public URL of the Evolution API, used in links it generates |
-| `SERVER_PORT` | Evolution API | 8080 | Port Evolution listens on. Fixed here because Evolution reads SERVER_PORT, not Railway's PORT |
-| `CACHE_REDIS_URI` | Evolution API | - | Redis connection URL for Evolution's cache, on the private network |
-| `DATABASE_PROVIDER` | Evolution API | postgresql | Database engine Evolution stores sessions, chats and messages in |
-| `TELEMETRY_ENABLED` | Evolution API | false | Turns off Evolution's anonymous usage telemetry |
-| `CACHE_LOCAL_ENABLED` | Evolution API | false | Turns off the in-memory cache; Redis is used instead |
-| `CACHE_REDIS_ENABLED` | Evolution API | true | Uses Redis as Evolution's cache |
-| `AUTHENTICATION_API_KEY` | Evolution API | (secret) | Global admin key for Evolution, generated at deploy. Automata uses it only to create and delete WhatsApp instances. Keep it secret |
-| `CACHE_REDIS_PREFIX_KEY` | Evolution API | evolution | Prefix for Evolution's keys in Redis |
-| `WEBHOOK_GLOBAL_ENABLED` | Evolution API | false | Keep false. Automata registers a webhook per connection; enabling the global one delivers every event twice |
-| `DATABASE_CONNECTION_URI` | Evolution API | - | Postgres connection URL. Evolution writes to the public schema of the shared database |
-| `DATABASE_SAVE_DATA_CHATS` | Evolution API | true | Stores chats, used for the chat list and token scoping |
-| `DATABASE_SAVE_DATA_CONTACTS` | Evolution API | true | Stores contacts, used to show names instead of phone numbers |
-| `DATABASE_SAVE_DATA_HISTORIC` | Evolution API | true | Imports past conversations when a number is linked. Must be true before the QR code is scanned |
-| `DATABASE_SAVE_DATA_INSTANCE` | Evolution API | true | Stores WhatsApp instance records |
-| `DATABASE_SAVE_MESSAGE_UPDATE` | Evolution API | true | Stores message status updates such as delivered and read |
-| `DATABASE_SAVE_DATA_NEW_MESSAGE` | Evolution API | true | Stores incoming and outgoing messages so Claude can read and search them |
+| `SERVER_URL` | Evolution API Reforged | - | Public URL of the Evolution API, used in links it generates |
+| `SERVER_PORT` | Evolution API Reforged | 8080 | Port Evolution listens on. Fixed here because Evolution reads SERVER_PORT, not Railway's PORT |
+| `CACHE_REDIS_URI` | Evolution API Reforged | - | Redis connection URL for Evolution's cache, on the private network |
+| `DATABASE_PROVIDER` | Evolution API Reforged | postgresql | Database engine Evolution stores sessions, chats and messages in |
+| `TELEMETRY_ENABLED` | Evolution API Reforged | false | Turns off Evolution's anonymous usage telemetry |
+| `CACHE_LOCAL_ENABLED` | Evolution API Reforged | false | Turns off the in-memory cache; Redis is used instead |
+| `CACHE_REDIS_ENABLED` | Evolution API Reforged | true | Uses Redis as Evolution's cache |
+| `AUTHENTICATION_API_KEY` | Evolution API Reforged | (secret) | Global admin key for Evolution, generated at deploy. Automata uses it only to create and delete WhatsApp instances. Keep it secret |
+| `CACHE_REDIS_PREFIX_KEY` | Evolution API Reforged | evolution | Prefix for Evolution's keys in Redis |
+| `WEBHOOK_GLOBAL_ENABLED` | Evolution API Reforged | false | Keep false. Automata registers a webhook per connection; enabling the global one delivers every event twice |
+| `DATABASE_CONNECTION_URI` | Evolution API Reforged | - | Postgres connection URL. Evolution writes to the public schema of the shared database |
+| `DATABASE_SAVE_DATA_CHATS` | Evolution API Reforged | true | Stores chats, used for the chat list and token scoping |
+| `DATABASE_SAVE_DATA_CONTACTS` | Evolution API Reforged | true | Stores contacts, used to show names instead of phone numbers |
+| `DATABASE_SAVE_DATA_HISTORIC` | Evolution API Reforged | true | Imports past conversations when a number is linked. Must be true before the QR code is scanned |
+| `DATABASE_SAVE_DATA_INSTANCE` | Evolution API Reforged | true | Stores WhatsApp instance records |
+| `DATABASE_SAVE_MESSAGE_UPDATE` | Evolution API Reforged | true | Stores message status updates such as delivered and read |
+| `DATABASE_SAVE_DATA_NEW_MESSAGE` | Evolution API Reforged | true | Stores incoming and outgoing messages so Claude can read and search them |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |

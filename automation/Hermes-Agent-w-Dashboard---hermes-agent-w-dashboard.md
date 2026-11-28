@@ -1,6 +1,6 @@
 # Deploy Hermes Agent (w/ Dashboard) on Railway
 
-Hermes AI agent for Telegram, Discord and Slack with a locked web dashboard
+Hermes AI agent for Telegram, Discord, Slack + web dashboard. Needs Hobby+
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-w-dashboard)
 
@@ -32,7 +32,7 @@ The dashboard is protected by Hermes' own auth gate. A username and a generated 
 | `TELEGRAM_ALLOWED_USERS` | - | Optional. Comma separated numeric Telegram IDs allowed to talk to the agent, no brackets or quotes. Get yours from @userinfobot. Leave empty to approve senders from the dashboard instead. |
 | `HERMES_DASHBOARD_PUBLIC_URL` | - | Public origin Hermes builds OAuth redirect URIs from. |
 | `HERMES_DASHBOARD_BASIC_AUTH_SECRET` | (secret) | Signs dashboard session cookies so logins survive restarts and redeploys. |
-| `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` | (secret) | Choose the password for the dashboard login page. Clearing it later does not open the dashboard up, it stops the dashboard from starting. |
+| `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` | (secret) | Choose the password for the dashboard login page. Use a long, unique value with no spaces at the start or end. Clearing it later does not open the dashboard up, it stops the dashboard from starting. |
 | `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` | (secret) | Choose the username for the dashboard login page. |
 
 ## Configuration
@@ -41,6 +41,6 @@ The dashboard is protected by Hermes' own auth gate. A username and a generated 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/data`
 
-**Category:** Automation · **Languages:** Python, Shell, Dockerfile
+**Category:** Automation · **Languages:** Shell, Python, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/hermes-agent-w-dashboard)

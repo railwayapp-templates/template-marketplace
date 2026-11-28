@@ -38,23 +38,23 @@ Typical cost: **~$10–15/month** on Railway for the three services, plus storag
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | Paperless-ngx | 8000 | HTTP server listening port |
-| `PAPERLESS_URL` | Paperless-ngx | - | Public URL for CORS and links |
-| `PAPERLESS_REDIS` | Paperless-ngx | - | Redis connection for Celery task queue |
-| `PAPERLESS_DBHOST` | Paperless-ngx | - | PostgreSQL host address |
-| `PAPERLESS_DBNAME` | Paperless-ngx | - | PostgreSQL database name |
-| `PAPERLESS_DBPASS` | Paperless-ngx | - | PostgreSQL password |
-| `PAPERLESS_DBPORT` | Paperless-ngx | - | PostgreSQL port |
-| `PAPERLESS_DBUSER` | Paperless-ngx | - | PostgreSQL username |
-| `PAPERLESS_DATA_DIR` | Paperless-ngx | /data/data | Application data directory |
-| `PAPERLESS_TIME_ZONE` | Paperless-ngx | UTC | Container timezone |
-| `PAPERLESS_ADMIN_MAIL` | Paperless-ngx | - | Create Superuser email address |
-| `PAPERLESS_ADMIN_USER` | Paperless-ngx | (secret) | Create Superuser username |
-| `PAPERLESS_MEDIA_ROOT` | Paperless-ngx | /data/media | Document storage directory |
-| `PAPERLESS_SECRET_KEY` | Paperless-ngx | (secret) | Django secret key for sessions |
-| `PAPERLESS_OCR_LANGUAGE` | Paperless-ngx | eng | Default OCR language |
-| `PAPERLESS_ADMIN_PASSWORD` | Paperless-ngx | (secret) | Create Superuser password |
-| `PAPERLESS_CONSUMPTION_DIR` | Paperless-ngx | /data/consume | Document intake directory |
+| `PORT` | Paperless-ngx | 8000 | Port Paperless-ngx listens on inside the container; the Railway domain points here. Leave it at 8000. |
+| `PAPERLESS_URL` | Paperless-ngx | - | Public HTTPS address of Paperless-ngx, built from the Railway domain. Change it if you add a custom domain. |
+| `PAPERLESS_REDIS` | Paperless-ngx | - | Redis connection with password for Paperless's background tasks, filled in from the Redis service. |
+| `PAPERLESS_DBHOST` | Paperless-ngx | - | Private address of the Postgres service, filled in automatically. |
+| `PAPERLESS_DBNAME` | Paperless-ngx | - | Postgres database name from the Postgres service, filled in automatically. |
+| `PAPERLESS_DBPASS` | Paperless-ngx | - | Postgres password from the Postgres service, filled in automatically. |
+| `PAPERLESS_DBPORT` | Paperless-ngx | - | Postgres port from the Postgres service, filled in automatically. |
+| `PAPERLESS_DBUSER` | Paperless-ngx | - | Postgres user from the Postgres service, filled in automatically. |
+| `PAPERLESS_DATA_DIR` | Paperless-ngx | /data/data | Folder on the volume for the search index and app data. |
+| `PAPERLESS_TIME_ZONE` | Paperless-ngx | UTC | Time zone for document dates, such as Europe/Berlin. |
+| `PAPERLESS_ADMIN_MAIL` | Paperless-ngx | - | Email of the admin account created on the first start. |
+| `PAPERLESS_ADMIN_USER` | Paperless-ngx | (secret) | Username of the admin account created on the first start. |
+| `PAPERLESS_MEDIA_ROOT` | Paperless-ngx | /data/media | Folder on the volume where your documents are stored. |
+| `PAPERLESS_SECRET_KEY` | Paperless-ngx | (secret) | Random secret generated at deploy for Paperless-ngx. Keep it private and don't change it once in use. |
+| `PAPERLESS_OCR_LANGUAGE` | Paperless-ngx | eng | Language used to read text from scans, as a three-letter code like eng or deu. |
+| `PAPERLESS_ADMIN_PASSWORD` | Paperless-ngx | (secret) | Password of the admin account created on the first start. |
+| `PAPERLESS_CONSUMPTION_DIR` | Paperless-ngx | /data/consume | Folder Paperless watches for new files to import. |
 | `REDISHOST` | Redis | - | REDISHOST |
 | `REDISPORT` | Redis | 6379 | REDISPORT |
 | `REDISUSER` | Redis | default | REDISUSER |

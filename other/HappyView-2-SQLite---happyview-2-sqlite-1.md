@@ -16,7 +16,7 @@ If you'd prefer to use PostgreSQL, check out the [HappyView w/ Postgres template
 
 | Service | Source | Type |
 |---------|--------|------|
-| HappyView | `ghcr.io/gamesgamesgamesgamesgames/happyview:2.16.0` | Web service |
+| HappyView | `ghcr.io/gamesgamesgamesgamesgames/happyview:2.17.6` | Web service |
 
 ## Environment variables
 

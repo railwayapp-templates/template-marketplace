@@ -18,12 +18,14 @@ Open WebUI is a single Docker container that serves a full-featured chat interfa
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `OLLAMA_BASE_URL` | https://ollama.com |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 8080 | Port Open WebUI listens on; Railway routes traffic and healthchecks to it. |
+| `OLLAMA_BASE_URL` | https://ollama.com | Ollama API URL. The default points at Ollama Cloud; set it to your own Ollama service (e.g. http://ollama.railway.internal:11434) for local models. |
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/backend/data`
 

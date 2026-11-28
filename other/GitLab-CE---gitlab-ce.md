@@ -1,12 +1,15 @@
 # Deploy GitLab CE on Railway
 
-Deploy a self-hosted GitLab CE instance on Railway.
+Self-hosted GitLab CE on Railway; needs at least 4 GB RAM
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gitlab-ce)
 
 ## About
 
 # GitLab CE
+
+> **Resources:** GitLab CE needs at least 4 GB RAM (8 GB recommended) and 2 vCPU. The first boot (reconfigure + migrations) can take 10-20 minutes before the healthcheck passes.
+
 
 ![Template Header](./template-header.svg)
 

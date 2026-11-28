@@ -48,11 +48,11 @@ blocks, which is free and is the strongest evidence there is.
 
 | Service | Source | Type |
 |---------|--------|------|
-| agent | `ghcr.io/hmseeb/comp-ai-crm-railway:1.13.0-r1` | Worker |
+| agent | `ghcr.io/hmseeb/comp-ai-crm-railway:1.16.0-r2` | Worker |
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| api | `ghcr.io/hmseeb/comp-ai-crm-railway:1.13.0-r1` | Worker |
-| app | `ghcr.io/hmseeb/comp-ai-crm-railway:1.13.0-r1` | Web service |
-| cron | `ghcr.io/hmseeb/comp-ai-crm-railway:1.13.0-r1` | Worker |
+| api | `ghcr.io/hmseeb/comp-ai-crm-railway:1.16.0-r2` | Worker |
+| app | `ghcr.io/hmseeb/comp-ai-crm-railway:1.16.0-r2` | Web service |
+| cron | `ghcr.io/hmseeb/comp-ai-crm-railway:1.16.0-r2` | Worker |
 
 ## Environment variables
 

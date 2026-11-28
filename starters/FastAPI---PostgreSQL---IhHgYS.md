@@ -58,7 +58,7 @@ Whether you're prototyping a side project or scaffolding a production service, t
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Fullstack-FastAPI | [yuting1214/Fullstack-FastAPI](https://github.com/yuting1214/Fullstack-FastAPI) | Web service |
 
 ## Environment variables
@@ -79,8 +79,9 @@ Whether you're prototyping a side project or scaffolding a production service, t
 
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Starters · **Languages:** Python, CSS, HTML, Dockerfile
+**Category:** Starters · **Languages:** Python, CSS, HTML, Dockerfile, Mako
 
 [View on Railway →](https://railway.com/deploy/IhHgYS)

@@ -14,12 +14,14 @@ Automated PostgreSQL backups to S3-compatible storage with encryption
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `RUN_ONCE` | true | Run once and exit |
-| `BACKUP_TIME` | 00:00 | Daily backup time (UTC, HH:MM) |
+| `RUN_MODE` | railway | Execution mode: railway (one-shot), cli (manual), daemon (daily scheduler) |
+| `S3_REGION` | us-east-1 | S3-compatible storage region |
+| `BACKUP_TIME` | 00:00 | Daily backup time (UTC, HH:MM) - daemon mode only |
 | `DUMP_FORMAT` | dump | Backup format: sql, plain, dump, custom, tar |
 | `MAX_BACKUPS` | 7 | Number of backups to keep before auto-deletion |
 | `R2_ENDPOINT` | - | Your Cloudflare R2 endpoint URL |
 | `DATABASE_URL` | - | Your private PostgreSQL connection URL (eg: ${{ Postgres.DATABASE_URL }}) |
+| `BACKUP_PREFIX` | postgres-backups/ | R2 folder/prefix for storing backups |
 | `R2_ACCESS_KEY` | - | Cloudflare R2 access key |
 | `R2_SECRET_KEY` | (secret) | Cloudflare R2 secret key |
 | `R2_BUCKET_NAME` | - | Cloudflare R2 bucket name |

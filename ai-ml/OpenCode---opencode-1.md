@@ -6,9 +6,9 @@ OpenCode AI Pro Stack: Open Code WebUI, terminal, Git and persistent files.
 
 ## About
 
-OpenCode (Open Code) is an open-source AI coding agent. This template gives you the official OpenCode web interface, browser terminal and HTTP API in a private, persistent Railway workspace.
+For an AI coding agent with a browser terminal and persistent workspace on Railway, use [OpenCode](https://railway.com/deploy/opencode-1). One protected service hosts the OpenCode web interface and HTTP API, with Git, Bash, Node.js, Python and a `/data` volume for projects and agent state. Configure your supported provider before running model-dependent tasks. This is a single-owner coding workspace, not an isolated execution service for unrelated tenants.
 
-One service runs OpenCode **1.19.2**, the current stable release of the 1.x line, with a persistent volume at `/data`. Caddy exposes the service on Railway's HTTPS domain, forwards streaming responses and WebSockets, and provides a real readiness check. The agent runs as an unprivileged user. Git, Bash, Node.js, npm, Python, SSH client tools and ripgrep are installed for coding tasks.
+One service runs OpenCode **1.19.2**, the pinned release used by this template, with a persistent volume at `/data`. Caddy exposes the service on Railway's HTTPS domain, forwards streaming responses and WebSockets, and provides a real readiness check. The agent runs as an unprivileged user. Git, Bash, Node.js, npm, Python, SSH client tools and ripgrep are installed for coding tasks.
 
 Projects, Git repositories, conversations, provider credentials, configuration and caches survive container replacement. OpenCode uses its embedded SQLite storage; no separate database or Redis service is needed.
 

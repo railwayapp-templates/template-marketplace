@@ -6,7 +6,7 @@ On-call scheduling and escalations — self-hosted PagerDuty alternative
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/goalert?utm_medium=integration&utm_source=button&utm_campaign=goalert)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/goalert?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=goalert)
 
 [GoAlert](https://goalert.me/) is open-source on-call scheduling, automated escalations, and notifications — built and battle-tested by Target. Rotations, escalation policies, and alerts that reach the right person by SMS, voice call, Slack, email, or web push, so you never miss a critical page. A self-hosted alternative to PagerDuty and the sunsetting Opsgenie, with no per-user pricing.
 
@@ -16,7 +16,7 @@ This template runs GoAlert as a single service next to a Postgres database — t
 
 | Service | Source | Type |
 |---------|--------|------|
-| goalert | [nomideusz/goalert-railway](https://github.com/nomideusz/goalert-railway) (root: /) | Web service |
+| goalert | [two-workspaces/goalert](https://github.com/two-workspaces/goalert) (root: /) | Web service |
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables

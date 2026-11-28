@@ -6,7 +6,7 @@ Sentry-SDK error tracking, logs and traces in one ~60 MB Rust process
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/rustrak?referralCode=sLjDXb&amp;utm_medium=integration&amp;utm_source=button&amp;utm_campaign=rustrak)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/rustrak?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=rustrak)
 
 [Rustrak](https://github.com/rustrak/rustrak) is a self-hosted error tracker that speaks the Sentry protocol. The Sentry SDK already in your app works with it: change the DSN and your errors, stack traces, logs, transactions and release health go to your own server instead of sentry.io. It's a single Rust process with SQLite and a built-in dashboard, so there's no Postgres, Redis, Kafka or ClickHouse to run.
 
@@ -21,7 +21,7 @@ It's one service and a Railway volume.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Rustrak | `rustrak/rustrak-server:v0.16.3` | Web service |
+| Rustrak | `rustrak/rustrak-server:v0.32.0` | Web service |
 
 ## Environment variables
 

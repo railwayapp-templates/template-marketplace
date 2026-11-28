@@ -6,7 +6,7 @@ Collaborative plant care, inventory, and task tracking
 
 ## About
 
-HortusFox is a collaborative plant-management application for locations, plants, photos, care tasks, inventory, calendar entries, chat, history, and API integrations. This template deploys stable version 6.2 — which carries upstream's accumulated security and reliability fixes through v6.3 — with MariaDB and generated administrator credentials.
+HortusFox is a collaborative plant-management application for locations, plants, photos, care tasks, inventory, calendar entries, chat, history, and API integrations. This template deploys stable version 6.2 — which carries upstream's accumulated security and reliability fixes through v6.4 — with MariaDB and generated administrator credentials.
 
 Sign in using `APP_ADMIN_EMAIL` and the generated `APP_ADMIN_PASSWORD` service variable.
 
@@ -40,6 +40,7 @@ Sign in using `APP_ADMIN_EMAIL` and the generated `APP_ADMIN_PASSWORD` service v
 | `MARIADB_USER` | mariadb | (secret) | Database application user. |
 | `MARIADB_DATABASE` | mariadb | hortusfox | Database initialized for HortusFox. |
 | `MARIADB_PASSWORD` | mariadb | (secret) | Generated password for the HortusFox database user. |
+| `MARIADB_AUTO_UPGRADE` | mariadb | 1 | Upgrade system tables when the image changes. |
 | `MARIADB_ROOT_PASSWORD` | mariadb | (secret) | Generated MariaDB root password. |
 
 ## Configuration

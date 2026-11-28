@@ -29,7 +29,7 @@ Before publishing I tested it through the same HTTP API the web UI uses. Without
 | `GIT_USER_NAME` | - | Optional: name for commits the agent makes |
 | `GIT_USER_EMAIL` | - | Optional: email for commits the agent makes |
 | `OPENAI_API_KEY` | (secret) | Optional: OpenAI API key |
-| `OPENCODE_VERSION` | 1.19.3 | OpenCode version, used at build time. Change it and redeploy to upgrade |
+| `OPENCODE_VERSION` | 1.19.4 | OpenCode version, used at build time. Change it and redeploy to upgrade |
 | `ANTHROPIC_API_KEY` | (secret) | Optional: Anthropic API key |
 | `OPENROUTER_API_KEY` | (secret) | Optional: OpenRouter key. Or connect providers from the web UI |
 | `OPENCODE_SERVER_PASSWORD` | (secret) | Login password (generated) |

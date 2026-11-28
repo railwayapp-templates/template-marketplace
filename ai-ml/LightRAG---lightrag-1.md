@@ -6,28 +6,21 @@ Light RAG Pro Stack: LightRAG, GraphRAG, PostgreSQL, pgvector and auth.
 
 ## About
 
-Deploy [LightRAG on Railway](https://railway.com/deploy/lightrag-1) to build a document knowledge base combining a knowledge graph with vector search. This **LightRAG Pro Stack** connects the native Web UI and authenticated API to **PostgreSQL 18 with pgvector**, with two persistent volumes and generated administrator credentials. **No model API key is required to deploy:** enter it in Railway or in the protected application setup screen afterward.
+For a document knowledge graph with vector retrieval on Railway, use [LightRAG Pro Stack](https://railway.com/deploy/lightrag-1). It combines the LightRAG Web UI and authenticated API with PostgreSQL and pgvector, using PostgreSQL table-backed graph storage. Deploy without a provider key and configure it in the protected `/setup` screen, or supply Railway variables. Document processing still needs working language-model and embedding providers; no GPU or model credits are bundled.
 
-LightRAG, also written **Light RAG**, supports document Q&A and relationship exploration. It runs **v1.5.7** with a setup extension on the official container pinned by digest. Inference uses your configured provider.
+This template runs **LightRAG v1.5.7** and **Railway PostgreSQL 18 with pgvector** using a small setup extension built on the official LightRAG image pinned by digest, plus Railway’s native PostgreSQL SSL image. PostgreSQL stores the documents, processing status, embeddings, entities and relationships. Native `PGTableGraphStorage` keeps the knowledge graph in PostgreSQL as well.
 
-| Service | Storage | Purpose |
-| --- | --- | --- |
-| LightRAG v1.5.7 + setup extension | `/app/data` | Web UI, APIs, uploaded/working files, prompts, logs, encrypted provider settings |
-| Native Railway PostgreSQL 18 | `/var/lib/postgresql/data` | All four storage backends and pgvector; `PGDATA` is the `pgdata` subdirectory |
+There are two services and two persistent volumes. The PostgreSQL service includes Railway’s standard `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` and `DATABASE_URL` variables for the Data and Connect panels. The database is reachable over Railway's private network; only LightRAG receives a public HTTPS domain. An administrator password, API key and token signing secret are generated separately for every deployment.
 
-Only LightRAG has a public HTTPS domain. PostgreSQL uses private networking, the native SSL image and standard `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` and `DATABASE_URL` variables.
+### Get started
 
-| Variable | Purpose |
-| --- | --- |
-| `LLM_BINDING_API_KEY` | Optional chat key; leave empty to configure chat in `/setup` |
-| `LLM_MODEL`, `LLM_BINDING_HOST` | Chat model and API base |
-| `EMBEDDING_BINDING_API_KEY` | Optional embedding key; references the Railway chat key by default |
-| `EMBEDDING_MODEL`, `EMBEDDING_DIM`, `EMBEDDING_BINDING_HOST` | Embedding model, dimension and API base |
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Administrator login; default username `admin`, generated password |
-| `LIGHTRAG_API_KEY` | Generated application API credential |
-| `TOKEN_SECRET` | Generated signing/encryption secret; keep stable |
+1. **Deploy immediately** with no model key, or enter `LLM_BINDING_API_KEY` in Railway if you already have it. The key is optional at deployment.
+2. Wait for both services to start, then open the LightRAG public URL.
+3. If no key was provided, sign into the protected setup screen as **admin** using the generated **ADMIN_PASSWORD** from Railway. Configure chat and embeddings, save, and wait for LightRAG to restart. Then sign into the native LightRAG interface with the same administrator credentials. The setup screen remains available at `/setup`.
+4. Upload a text document or a PDF containing selectable text. Wait until its status is **Processed**.
+5. Open Retrieval and ask a question about the document. You can also explore its entities and relationships in the graph view.
 
-Saving configuration gracefully restarts the worker. Update admin variables in Railway and redeploy to change login.
+You can change `ADMIN_USERNAME` and `ADMIN_PASSWORD` in Railway variables, then redeploy LightRAG. The API key is a separate credential; it is not your administrator password or your model provider key.
 
 ## What gets deployed
 

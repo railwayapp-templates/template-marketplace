@@ -6,7 +6,7 @@ SendPortal template with PostgreSQL & Redis
 
 ## About
 
-**SendPortal** is an open‑source, self‑hosted email marketing app (built on Laravel) for creating lists, tags, templates and sending campaigns via your own email provider. It is lightweight, database‑backed, and supports multiple ESPs (Postmark, SES, Mailgun, SendGrid, Mailjet, SMTP).
+For self-hosted newsletters and email campaigns on Railway with your own sending provider, use [SendPortal](https://railway.com/deploy/sendportal). This Laravel deployment connects its web application, PostgreSQL and Redis, with Horizon queues and the scheduler configured. Bring a supported email service or SMTP account and a verified sender domain. The template hosts campaign management; it does not include email delivery credits or remove your provider's sending limits.
 
 This template provisions a ready‑to‑run container that serves SendPortal (via FrankenPHP/Caddy), a PostgreSQL database for application data, and Redis for queues/caching. Laravel Horizon is enabled to process SendPortal queues (`sendportal-message-dispatch`, `sendportal-webhook-process`) and the Laravel scheduler runs every minute to progress campaigns and housekeeping tasks. A health endpoint is exposed at `/health` for Railway checks.
 

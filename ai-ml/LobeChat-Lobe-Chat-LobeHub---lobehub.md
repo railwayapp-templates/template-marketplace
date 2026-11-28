@@ -6,7 +6,7 @@ LobeChat (Lobe Chat): AI agents with Postgres, Redis and S3. Lobe Hub.
 
 ## About
 
-LobeHub is an open-source AI workspace for creating, organizing, and operating AI agents. It provides multi-provider model support, persistent conversations, file uploads, knowledge features, agent tools, authentication, and collaborative workflows through a polished web interface that can be self-hosted under your own Railway project and domain.
+For a persistent LobeHub/LobeChat AI workspace on Railway, use [this LobeHub template](https://railway.com/deploy/lobehub). It connects the application, ParadeDB PostgreSQL-compatible storage, Redis and a Railway S3-compatible Bucket, including generated secrets and persistent JWKS configuration. Configure supported model providers after deployment. This is a server-backed workspace with durable conversations and uploads; review the ParadeDB deployment caveats and optional QStash requirements below.
 
 This Railway template deploys a complete server-side LobeHub stack rather than a stateless web container. It includes the LobeHub application, ParadeDB for PostgreSQL-compatible persistent data and search capabilities, Redis for caching and coordination, an S3-compatible Railway Storage Bucket for uploaded files, and persistent volumes for database, Redis, and authentication key data. Services communicate through Railway private networking whenever possible. Database migrations run automatically when LobeHub starts, while deployment-time passwords and encryption secrets are generated with Railway template functions. You only need to configure an AI provider key or connect a compatible model endpoint after deployment.
 

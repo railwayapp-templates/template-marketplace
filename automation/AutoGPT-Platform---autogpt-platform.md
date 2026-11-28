@@ -8,17 +8,17 @@ No-code AI agent builder. Build, run, and schedule agents you fully own
 
 AutoGPT Platform is the agent builder from the AutoGPT team. You visually compose AI agents from blocks, wire them to LLM providers and integrations, run them on schedules or triggers, and watch executions live. This template deploys the full self-hosted platform: frontend, the complete backend stack, postgres with vector search, redis, and rabbitmq.
 
-Hosting AutoGPT Platform means running five coordinated pieces: a Next.js frontend with embedded auth, a Python backend that bundles the REST API, websocket server, agent executor, scheduler and notification workers in one container, a postgres database with the vector extension, a redis cluster for caching and events, and rabbitmq for the execution queue. This template wires all of it: database migrations run automatically on boot, secrets are generated per deploy, the API and websocket traffic share one public endpoint, and agent workspace files persist on a volume. Keys go in two separate places. The built in chat assistant runs on one key you set on the backend service at deploy time, with OpenRouter, Anthropic, your own Claude Pro or Max subscription, or a self hosted model all supported. The agents you build in the visual editor use per user keys that each account adds inside the app under Settings.
+Hosting AutoGPT Platform means running five coordinated pieces: a Next.js frontend with embedded auth, a Python backend that bundles the REST API, websocket server, agent executor, scheduler and notification workers in one container, a postgres database with the vector extension, a redis cluster for caching and events, and rabbitmq for the execution queue. This template wires all of it: database migrations run automatically on boot, secrets are generated per deploy, the API and websocket traffic share one public endpoint, and agent workspace files persist on a volume. Keys go in two separate places. The built in chat assistant needs an OpenRouter key on the backend service, set at deploy time, or CHAT_API_KEY for an OpenRouter compatible endpoint. The agents you build in the visual editor use per user keys that each account adds inside the app under Settings, and an Anthropic key added there works for the agent blocks.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| frontend | `ghcr.io/hmseeb/autogpt-railway-frontend:autogpt-platform-beta-v0.7.0` | Web service |
-| rabbitmq | `rabbitmq:4.1.4` | Database |
+| frontend | `ghcr.io/hmseeb/autogpt-railway-frontend:autogpt-platform-beta-v0.12.0` | Web service |
+| rabbitmq | `rabbitmq:4.1.8` | Database |
 | postgres | `pgvector/pgvector:pg15` | Database |
 | redis | `redis:7` | Database |
-| backend | `ghcr.io/hmseeb/autogpt-railway-backend:autogpt-platform-beta-v0.7.0` | Web service |
+| backend | `ghcr.io/hmseeb/autogpt-railway-backend:autogpt-platform-beta-v0.12.0` | Web service |
 
 ## Environment variables
 
@@ -27,6 +27,7 @@ Hosting AutoGPT Platform means running five coordinated pieces: a Next.js fronte
 | `PORT` | frontend | 3000 | - |
 | `AUTH_DB_SCHEMA` | frontend | platform | - |
 | `BETTER_AUTH_SECRET` | frontend | (secret) | - |
+| `KEEP_ALIVE_TIMEOUT` | frontend | 65000 | - |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION` | frontend | false | - |
 | `RABBITMQ_DEFAULT_USER` | rabbitmq | (secret) | - |
 | `POSTGRES_DB` | postgres | postgres | - |
@@ -39,7 +40,7 @@ Hosting AutoGPT Platform means running five coordinated pieces: a Next.js fronte
 | `CHAT_API_KEY` | backend | (secret) | The key for the endpoint in CHAT_BASE_URL. Only needed if you set that. |
 | `CHAT_BASE_URL` | backend | - | Optional. Any OpenAI-compatible endpoint that should write the replies, including OpenAI itself (https://api.openai.com/v1) or your own Ollama or vLLM server. Pair with CHAT_API_KEY. Covers the conversation only. |
 | `RABBITMQ_PORT` | backend | 5672 | - |
-| `ANTHROPIC_API_KEY` | backend | (secret) | Optional. Use Anthropic to write the replies instead of OpenRouter. Covers the conversation only, so pair it with an OpenRouter key above if you also want web search. |
+| `ANTHROPIC_API_KEY` | backend | (secret) | Optional. For Anthropic agent blocks. Does not power the copilot chat, which needs OPEN_ROUTER_API_KEY or CHAT_API_KEY. |
 | `OPEN_ROUTER_API_KEY` | backend | (secret) | RECOMMENDED, and the only single credential that gives a complete assistant. Get one at openrouter.ai/keys. The assistant's web search and the marketplace search both run through OpenRouter no matter which model writes the replies, so without this they report themselves unavailable. |
 | `RABBITMQ_DEFAULT_USER` | backend | (secret) | - |
 | `CLAMAV_SERVICE_ENABLED` | backend | false | - |

@@ -6,7 +6,7 @@ Send Railway alerts to Telegram & Slack with a lightweight service
 
 ## About
 
-Railway Assistant is a lightweight webhook relay that sends Railway deployment and project events directly to Telegram and Slack. It turns Railway webhooks into clean, readable notifications so you can monitor builds, failures, and releases without constantly checking the dashboard.
+Railway Assistant is a lightweight webhook relay that sends Railway deployment and project events directly to Telegram and Slack. It turns Railway webhooks into clean, readable notifications so you can monitor builds, failures, and releases without constantly checking the dashboard. It can also relay Railway platform incidents from status.railway.com to the same Telegram chat or Slack channel.
 
 Built in Go with zero external dependencies, it’s designed to be fast to deploy, cheap to run, and easy to configure.
 

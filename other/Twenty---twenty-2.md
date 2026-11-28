@@ -8,7 +8,7 @@ Twenty CRM with worker, Postgres and file storage, admin set at deploy
 
 [Twenty](https://github.com/twentyhq/twenty) is an open-source CRM: companies, people, opportunities, notes and tasks, custom objects and fields, email and calendar sync, workflows, and a GraphQL and REST API.
 
-This template runs the official image (v2.42.6) the way upstream's Docker Compose file does, as a server and a background worker, with Postgres, Redis and a private Railway Bucket for files.
+This template runs the official image (v2.59.0) the way upstream's Docker Compose file does, as a server and a background worker, with Postgres, Redis and a private Railway Bucket for files.
 
 On a fresh Twenty, the first person who signs up creates the workspace and becomes the server admin. On a public URL that can be anyone. This template does it for you: the deploy form asks for your email, a password is generated into `TWENTY_ADMIN_PASSWORD`, and a start step creates your account and the workspace as soon as the server answers. After that, signing up needs an invitation. Open `TWENTY_URL` and sign in with that email and password.
 
@@ -24,7 +24,7 @@ Before publishing I tested the final version on a fresh deploy. The start step r
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
 | Twenty | [dektionstudio/railway-template-images](https://github.com/dektionstudio/railway-template-images) (root: /twenty) | Web service |
-| Twenty Worker | `twentycrm/twenty:v2.42.6` | Worker |
+| Twenty Worker | `twentycrm/twenty:v2.59.0` | Worker |
 | Redis | `redis:7.4` | Database |
 
 ## Environment variables
@@ -43,7 +43,7 @@ Before publishing I tested the final version on a fresh deploy. The start step r
 | `NODE_OPTIONS` | Twenty | --max-old-space-size=640 | Node heap limit. Twenty needs more than Node's default on a 1 GB service; raise it on bigger plans |
 | `STORAGE_TYPE` | Twenty | s3 | Files go to the Railway Bucket |
 | `ENCRYPTION_KEY` | Twenty | - | Encrypts stored secrets such as OAuth tokens (generated). Keep it; changing it needs Twenty's key rotation |
-| `TWENTY_VERSION` | Twenty | v2.42.6 | Image tag the server is built from. To upgrade, change it here and in the worker's image |
+| `TWENTY_VERSION` | Twenty | v2.59.0 | Image tag the server is built from. To upgrade, change it here and in the worker's image |
 | `PG_DATABASE_URL` | Twenty | - | Postgres over the private network |
 | `STORAGE_S3_NAME` | Twenty | - | Bucket name |
 | `STORAGE_S3_REGION` | Twenty | - | Bucket region |
@@ -82,6 +82,6 @@ Before publishing I tested the final version on a fresh deploy. The start step r
 - **Start command:** `/bin/sh -c 'exec redis-server --requirepass "$REDIS_PASSWORD" --maxmemory-policy noeviction --appendonly yes --dir /data'`
 - **Volume:** `/data`
 
-**Category:** Other · **Tags:** twenty, crm, salesforce-alternative, sales, postgres, open-source · **Languages:** JavaScript, Shell, Dockerfile
+**Category:** Other · **Tags:** twenty, crm, salesforce-alternative, sales, postgres, open-source · **Languages:** Shell, Dockerfile, JavaScript, TypeScript
 
 [View on Railway →](https://railway.com/deploy/twenty-2)

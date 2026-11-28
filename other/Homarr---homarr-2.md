@@ -12,7 +12,7 @@ Homarr is a lightweight, self-contained Node.js application that can run on mini
 
 | Service | Source | Type |
 |---------|--------|------|
-| homarr | `ghcr.io/homarr-labs/homarr:latest` | Web service |
+| homarr | `ghcr.io/homarr-labs/homarr:latest@sha256:9421086c541f0e83057eaac7b6181c6d3044835227017bea9fc4d0fffee49aa6` | Web service |
 
 ## Environment variables
 

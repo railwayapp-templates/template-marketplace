@@ -18,6 +18,7 @@ This template deploys a static website with Caddy from the [alphasecio/caddy-ser
 
 ## Configuration
 
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Starters · **Tags:** static site, caddy · **Languages:** CSS, HTML, Dockerfile

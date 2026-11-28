@@ -41,13 +41,13 @@ Typical cost: **~$5–15/month** on Railway for Cal.com and PostgreSQL — a sma
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
-| `PORT` | calcom | 3000 | The port the Cal.com container listens on. Set to 3000. |
-| `DATABASE_URL` | calcom | - | PostgreSQL connection string for the application. Auto-set from the Postgres service. |
-| `NEXTAUTH_URL` | calcom | - | Auth callback URL. Auto-set to your Railway domain. |
-| `NEXTAUTH_SECRET` | calcom | (secret) | Secret key for NextAuth authentication. Auto-generated. |
-| `DATABASE_DIRECT_URL` | calcom | - | PostgreSQL connection string for Prisma migrations. Auto-set from the Postgres service |
-| `NEXT_PUBLIC_WEBAPP_URL` | calcom | - | Public URL of your Cal.com instance. Auto-set to your Railway domain. |
-| `CALENDSO_ENCRYPTION_KEY` | calcom | - | Auto-generated encryption key for Cal.com data protection. |
+| `PORT` | calcom | 3000 | Port Cal.com listens on inside the container; the Railway domain points here. Leave it at 3000. |
+| `DATABASE_URL` | calcom | - | Postgres connection string from the Postgres service, used by Cal.com at runtime. |
+| `NEXTAUTH_URL` | calcom | - | Address the sign-in system redirects back to; built from the Railway domain. |
+| `NEXTAUTH_SECRET` | calcom | (secret) | Generated key that signs login sessions. Keep it unchanged. |
+| `DATABASE_DIRECT_URL` | calcom | - | Direct Postgres connection used for database migrations; same database as DATABASE_URL. |
+| `NEXT_PUBLIC_WEBAPP_URL` | calcom | - | Public address of Cal.com used in booking links and emails. Update it for a custom domain. |
+| `CALENDSO_ENCRYPTION_KEY` | calcom | - | Generated key that encrypts saved calendar and app credentials. Never change it once in use. |
 
 ## Configuration
 

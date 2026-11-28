@@ -34,7 +34,7 @@ Typical cost: **~$5/month** on Railway's Hobby plan — one service, no database
 
 | Variable | Description |
 | --------- | ----------- |
-| `GENERIC_TIMEZONE` | The n8n instance timezone |
+| `GENERIC_TIMEZONE` | Time zone for schedules and cron triggers, such as Europe/London. |
 
 ## Configuration
 

@@ -6,7 +6,7 @@ Chromium browser Pro Stack: private remote browser with persistent profile.
 
 ## About
 
-Deploy a **private remote Chromium browser** with a persistent profile, generated password, XFCE desktop, noVNC access and daily plus weekly volume backup schedules. Open your browser in the cloud from any normal web browser; no API key or external database is required.
+For a private remote browser with a persistent profile on Railway, use [Chromium Pro Stack](https://railway.com/deploy/chromium-1). It provides Chromium in an XFCE desktop through noVNC, generated password protection, persistent storage and configured volume backup schedules. Connect through the Railway HTTPS URL; no AI API key is needed. Choose it for an interactive browser workspace, not a headless automation API or a multi-user isolated browser pool.
 
 Chromium is the open-source web browser behind Google Chrome. This template runs the maintained Debian security package in a private graphical desktop, with noVNC providing remote keyboard, pointer, resize and clipboard text over Railway HTTPS/WebSockets. It is a visible browser workspace, not a headless automation endpoint.
 

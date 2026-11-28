@@ -6,18 +6,18 @@ Self-host your personal finances with Securo on Railway
 
 ## About
 
-Securo is an open-source, self-hosted personal finance manager focused on privacy and ownership of financial data. This template deploys the stable release `0.16.4` with durable PostgreSQL (including pgvector), Redis-backed task queues, and persistent attachment storage.
+Securo is an open-source, self-hosted personal finance manager focused on privacy and ownership of financial data. This template deploys the stable release `0.16.5` with durable PostgreSQL (including pgvector), Redis-backed task queues, and persistent attachment storage.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| celery-beat | `ghcr.io/securo-finance/securo-backend:0.16.4@sha256:e26dcb1bbef76758961cce9fa7af4264107089be237397d92172c7d7621603ab` | Worker |
+| celery-beat | `ghcr.io/securo-finance/securo-backend:0.16.5@sha256:0e40c6858fb39c74889da20af6c36a354732ba0b6ac1a4fb7e797bdf129b28ec` | Worker |
 | frontend | [monotykamary/railway-template-securo](https://github.com/monotykamary/railway-template-securo) | Web service |
 | redis | `redis:8-alpine@sha256:978f0e01593e65eed801f2402944efcd936d43b5027e4908a7897baf88ed6241` | Database |
-| backend | `ghcr.io/securo-finance/securo-backend:0.16.4@sha256:e26dcb1bbef76758961cce9fa7af4264107089be237397d92172c7d7621603ab` | Database |
+| backend | `ghcr.io/securo-finance/securo-backend:0.16.5@sha256:0e40c6858fb39c74889da20af6c36a354732ba0b6ac1a4fb7e797bdf129b28ec` | Database |
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:3b8bc16ccb823c9a293b09d20d4180049502ee2b243b5989d59e258450044e22` | Database |
-| celery-worker | `ghcr.io/securo-finance/securo-backend:0.16.4@sha256:e26dcb1bbef76758961cce9fa7af4264107089be237397d92172c7d7621603ab` | Worker |
+| celery-worker | `ghcr.io/securo-finance/securo-backend:0.16.5@sha256:0e40c6858fb39c74889da20af6c36a354732ba0b6ac1a4fb7e797bdf129b28ec` | Worker |
 
 ## Environment variables
 

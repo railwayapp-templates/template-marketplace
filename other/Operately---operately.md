@@ -26,10 +26,13 @@ proxy to configure by hand.
 
 | Variable | Service | Default |
 | --------- | ------- | ------- |
+| `POSTGRES_DB` | Postgres | railway |
 | `POSTGRES_USER` | Postgres | (secret) |
 | `POSTGRES_PASSWORD` | Postgres | (secret) |
 | `SECRET_KEY_BASE` | Operately | (secret) |
+| `OPERATELY_URL_SCHEME` | Operately | https |
 | `ALLOW_LOGIN_WITH_EMAIL` | Operately | (secret) |
+| `ALLOW_SIGNUP_WITH_EMAIL` | Operately | yes |
 | `OPERATELY_BLOB_TOKEN_SECRET_KEY` | Operately | (secret) |
 
 ## Configuration

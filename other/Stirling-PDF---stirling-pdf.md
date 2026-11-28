@@ -27,21 +27,25 @@ Railway volumes ensure your configuration, pipelines, logs, and OCR data persist
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `UI_APPNAME` | Stirling-PDF | - |
-| `METRICS_ENABLED` | true | UI Branding (Optional) |
-| `UI_APPNAMENAVBAR` | Stirling-PDF | Optional: API Key for external API access |
-| `SYSTEM_MAXFILESIZE` | 100 | - |
-| `SECURITY_ENABLELOGIN` | (secret) | - |
-| `SYSTEM_DEFAULTLOCALE` | en-US | - |
-| `DOCKER_ENABLE_SECURITY` | true | - |
-| `SECURITY_INITIALLOGIN_PASSWORD` | (secret) | System Settings |
-| `SECURITY_INITIALLOGIN_USERNAME` | (secret) | - |
+| `PORT` | 8080 | Port Stirling-PDF listens on. Must match the public domain port. |
+| `UI_APPNAME` | Stirling-PDF | App name shown in the browser tab and on the login page. |
+| `METRICS_ENABLED` | true | Expose usage and health metrics endpoints for admins. |
+| `UI_APPNAMENAVBAR` | Stirling-PDF | App name shown in the navigation bar. |
+| `SYSTEM_MAXFILESIZE` | 100 | Maximum upload size in MB. |
+| `SECURITY_ENABLELOGIN` | (secret) | Require login for the web UI and API. |
+| `SYSTEM_DEFAULTLOCALE` | en-US | Default UI language, for example en-US or de-DE. |
+| `DOCKER_ENABLE_SECURITY` | true | Enables Stirling-PDF security features (login, users, API key). Keep true. |
+| `SYSTEM_ENABLEANALYTICS` | false | Send anonymous usage analytics to Stirling-PDF. false also skips the analytics prompt on first login. |
+| `SECURITY_CUSTOMGLOBALAPIKEY` | - | API key for the REST API, sent in the X-API-KEY header. Auto-generated. |
+| `SECURITY_INITIALLOGIN_PASSWORD` | (secret) | Password of the first admin user. Auto-generated; read it here after deploy. |
+| `SECURITY_INITIALLOGIN_USERNAME` | (secret) | Username of the first admin user. |
 
 ## Configuration
 
+- **Healthcheck:** `/api/v1/info/status`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other · **Languages:** Python, Shell, Dockerfile
+**Category:** Other · **Languages:** Shell, Python, Dockerfile, JavaScript
 
 [View on Railway →](https://railway.com/deploy/stirling-pdf)

@@ -34,7 +34,7 @@ Typical cost: **~$2–5/month** on Railway — ntfy is one of the lightest servi
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `PORT` | 80 | Port |
+| `PORT` | 80 | Port ntfy listens on inside the container; the Railway domain points here. Leave it at 80. |
 | `NTFY_BASE_URL` | - | NTFY BASE URL |
 | `NTFY_UPSTREAM_BASE_URL` | https://ntfy.sh | NTFY UPSTREAM BASE URL |
 

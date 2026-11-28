@@ -16,8 +16,8 @@ This template runs Plane's all-in-one community image (web, API, background work
 |---------|--------|------|
 | redis | `redis:8.2.1-alpine` | Database |
 | postgres | `postgres:16.4-alpine` | Database |
-| plane | `ghcr.io/bon5co/plane-railway:1.4.1` | Web service |
-| minio | `pgsty/silo:RELEASE.2026-09-16T00-00-00Z` | Web service |
+| plane | `ghcr.io/bon5co/plane-railway:1.5.0` | Web service |
+| minio | `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` | Web service |
 | rabbitmq | `rabbitmq:4.1-alpine` | Database |
 
 ## Environment variables
@@ -44,6 +44,7 @@ This template runs Plane's all-in-one community image (web, API, background work
 - **Start command:** `/bin/sh -c 'chown -R redis:redis /data && exec docker-entrypoint.sh redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --dir /data'`
 - **Volume:** `/data`
 - **Volume:** `/var/lib/postgresql`
+- **Start command:** `/bin/sh -c 'export APP_PROTOCOL=https BUCKET_NAME=uploads FILE_SIZE_LIMIT=5242880 GUNICORN_WORKERS=1 NODE_OPTIONS=--max-old-space-size=512; exec /railway-entrypoint.sh'`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `/bin/sh -c 'rm -rf /data/lost+found; exec silo server --address "[::]:$PORT" --console-address 127.0.0.1:9001 /data'`
 - **Volume:** `/var/lib/rabbitmq`

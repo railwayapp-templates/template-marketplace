@@ -14,12 +14,13 @@ Hosting your own ntfy server gives you full control over who can publish and sub
 
 | Service | Source | Type |
 |---------|--------|------|
-| ntfy | `binwiederhier/ntfy` | Web service |
+| ntfy | `binwiederhier/ntfy:v2` | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
+| `PORT` | 80 | Port ntfy listens on; Railway's healthcheck probes this port. |
 | `NTFY_BASE_URL` | - | Public facing base URL of the service |
 | `NTFY_AUTH_FILE` | /var/lib/ntfy/auth.db | Database file for authentication and access control |
 | `NTFY_CACHE_FILE` | /var/lib/ntfy/cache.db | Database file for the message cache |

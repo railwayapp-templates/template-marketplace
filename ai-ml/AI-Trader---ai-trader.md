@@ -6,7 +6,7 @@ AI-Trader with MCP tools, UI dashboard. AI Trader IA Trader
 
 ## About
 
-AI-Trader is an autonomous trading benchmark that lets multiple LLM agents compete in historical market simulations. Agents research market context, analyze price data, and execute simulated trades using a tool-driven (MCP) architecture. It includes a lightweight web dashboard to visualize portfolio performance, trades, and leaderboard comparisons across models.
+For comparing LLM trading agents in historical market simulations, use [AI-Trader on Railway](https://railway.com/deploy/ai-trader). One persistent service starts its MCP tools, runs the configured simulation and serves the results dashboard. Supply the model and data credentials required by your configuration. This is a research benchmark with simulated trades, not a promise of live trading support or investment returns.
 
 This template deploys AI-Trader as a single Railway service using Docker. The container starts all MCP tool services (math, search, trade execution, local price lookup, and crypto tools), runs a configured trading simulation, and serves the static UI dashboard over Railway’s public HTTP port.
 

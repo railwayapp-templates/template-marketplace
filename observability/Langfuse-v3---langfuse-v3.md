@@ -26,8 +26,8 @@ This template deploys the production Langfuse v3 stack on Railway as a 6-service
 | Service | Source | Type |
 |---------|--------|------|
 | minio | [INAPP-Mobile/railway-langfuse-v3](https://github.com/INAPP-Mobile/railway-langfuse-v3) (root: minio) | Database |
-| clickhouse | `clickhouse/clickhouse-server:25.12` | Database |
-| postgres | `postgres:17` | Database |
+| clickhouse | `clickhouse/clickhouse-server:25.12@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6` | Database |
+| postgres | `postgres:17@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe` | Database |
 | langfuse-worker | [INAPP-Mobile/railway-langfuse-v3](https://github.com/INAPP-Mobile/railway-langfuse-v3) (root: services/langfuse-worker) | Worker |
 | redis | [INAPP-Mobile/railway-langfuse-v3](https://github.com/INAPP-Mobile/railway-langfuse-v3) (root: services/redis) | Database |
 | langfuse-web | [INAPP-Mobile/railway-langfuse-v3](https://github.com/INAPP-Mobile/railway-langfuse-v3) (root: services/langfuse-web) | Web service |

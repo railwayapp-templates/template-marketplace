@@ -6,7 +6,7 @@ Aurelio Finance Pro Stack: private wealth dashboard, AI and SQLite volume.
 
 ## About
 
-Aurelio Finance is an open-source wealth dashboard and financial-planning app with an optional AI advisor. Track banks, brokers, investments, real assets, debts, income, expenses and financial goals from one private workspace. This Railway Pro Stack adds a generated password, protected UI and API, and persistent SQLite storage to the original Aurelio application.
+For a private personal-finance and wealth dashboard on Railway, use [Aurelio Finance Pro Stack](https://railway.com/deploy/aurelio-finance-pro-stack). It packages the native React/FastAPI app with generated authentication and persistent SQLite records for assets, debts, income, expenses and goals. Core financial tracking works without an OpenRouter key; configure one only for the optional AI advisor. The dashboard is a record-keeping and planning tool, not a guarantee of investment performance.
 
 The template builds the native React interface and FastAPI backend from a fixed upstream revision. One service runs them behind a private HTTPS gateway. SQLite, application records and settings are stored on an attached Railway volume. You can open and use the core application without creating an OpenRouter account or providing a model API key.
 

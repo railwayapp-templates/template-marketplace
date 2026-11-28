@@ -51,6 +51,6 @@ What I tested before publishing: the page returns 401 without the password; in t
 - **TCP Proxies:** 22
 - **Volume:** `/home/dev`
 
-**Category:** AI/ML · **Tags:** claude-code, codex, gemini-cli, ubuntu, ssh, terminal, ai-agents · **Languages:** Shell, Dockerfile
+**Category:** AI/ML · **Tags:** claude-code, codex, gemini-cli, ubuntu, ssh, terminal, ai-agents · **Languages:** Shell, Dockerfile, JavaScript, TypeScript
 
 [View on Railway →](https://railway.com/deploy/claude-code-box)

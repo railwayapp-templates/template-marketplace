@@ -26,7 +26,7 @@ Image auto updates are on, so new releases arrive in your maintenance window.
 | `PORT` | 8787 | The port Cairn listens on. |
 | `CAIRN_PLATFORM` | railway | Tells Cairn how it was deployed. |
 | `CAIRN_AUTH_TOKEN` | (secret) | Your sign-in token. Copy it from this tab to sign in; it is also your recovery key. |
-| `CAIRN_FEEDBACK_URL` | https://feedback.cairn.fit | Where Send feedback delivers (only when you press Send). Delete it to open a GitHub issue instead. |
+| `CAIRN_FEEDBACK_URL` | https://feedback.cairn.fit | Where Send feedback delivers (only when you press Send). Set it to off (or an empty value) to turn the feedback service off; feedback then opens a GitHub issue. |
 | `CAIRN_REQUIRE_AUTH` | 1 | Refuse to start without a token: a Railway URL is public. |
 | `CAIRN_BLANK_PROFILE` | 1 | Start with an empty profile, with no demo data. |
 | `CAIRN_SINGLE_VOLUME` | 1 | Keep sign-ins and AI tools on the one volume at /data. |

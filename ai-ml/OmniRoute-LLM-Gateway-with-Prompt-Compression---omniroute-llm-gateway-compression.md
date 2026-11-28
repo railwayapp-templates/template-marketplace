@@ -30,7 +30,7 @@ Typical cost: **~$5–10/month** on Railway for the single service, plus whateve
 
 | Service | Source | Type |
 |---------|--------|------|
-| Omniroute | [INAPP-Mobile/railway-omniroute](https://github.com/INAPP-Mobile/railway-omniroute) | Web service |
+| Omniroute | [sahilrupani/railway-omniroute](https://github.com/sahilrupani/railway-omniroute) | Web service |
 
 ## Environment variables
 
@@ -47,6 +47,6 @@ Typical cost: **~$5–10/month** on Railway for the single service, plus whateve
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** AI/ML · **Languages:** Dockerfile
+**Category:** AI/ML · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/omniroute-llm-gateway-compression)

@@ -1,6 +1,6 @@
 # Deploy NextJS16 with MongoDB and better-auth on Railway
 
-NextJS with best practices and screaming architecture
+NextJS 16 screaming architecture + MongoDB + better-auth. [Mar '26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs16-with-mongodb-and-better-auth)
 

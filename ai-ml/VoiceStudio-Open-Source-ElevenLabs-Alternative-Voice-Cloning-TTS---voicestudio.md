@@ -6,7 +6,7 @@ Voice cloning, text-to-speech, dubbing and transcription in your browser
 
 ## About
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/voicestudio?referralCode=sLjDXb&amp;utm_medium=integration&amp;utm_source=button&amp;utm_campaign=voicestudio)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/voicestudio?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=voicestudio)
 
 [VoiceStudio](https://github.com/debpalash/VoiceStudio) is an open-source alternative to ElevenLabs. It clones a voice from a short sample, designs new voices from a description, generates speech in hundreds of languages, dubs videos, transcribes audio and builds audiobooks. This template runs the official VoiceStudio server image, so you get the full Studio web UI in your browser plus an OpenAI-compatible speech API. The models run inside the container, so your text and voice samples never go to a third-party API.
 
@@ -22,7 +22,7 @@ It's one service and a Railway volume.
 
 | Service | Source | Type |
 |---------|--------|------|
-| VoiceStudio | `ghcr.io/debpalash/voicestudio:0.5.6` | Web service |
+| VoiceStudio | `ghcr.io/debpalash/voicestudio:0.5.8` | Web service |
 
 ## Environment variables
 
@@ -33,6 +33,7 @@ It's one service and a Railway volume.
 | `MKL_NUM_THREADS` | - | Same thread cap for the math library - leave as is |
 | `OMP_NUM_THREADS` | 8 | CPU threads for inference - match your plan's vCPUs (Hobby 8, Pro up to 32). Without it PyTorch oversubscribes and stalls |
 | `OMNIVOICE_API_KEY` | (secret) | Admin key - the web UI asks for it once; also the Bearer token for the API |
+| `OMNIVOICE_DATA_DIR` | /app/omnivoice_data | Where VoiceStudio keeps its database, voices and settings: the volume, so they survive redeploys - leave as is |
 
 ## Configuration
 

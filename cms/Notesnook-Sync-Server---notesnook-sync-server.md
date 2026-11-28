@@ -35,13 +35,15 @@ account, and then disable further signups.
 
 ## Environment variables
 
-| Variable | Service | Default |
-| --------- | ------- | ------- |
-| `NOTESNOOK_API_SECRET` | sse | (secret) |
-| `NOTESNOOK_API_SECRET` | notesnook-server | (secret) |
-| `MINIO_ROOT_USER` | minio | (secret) |
-| `MINIO_ROOT_PASSWORD` | minio | (secret) |
-| `NOTESNOOK_API_SECRET` | identity | (secret) |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `NOTESNOOK_API_SECRET` | sse | (secret) | - |
+| `NOTESNOOK_API_SECRET` | notesnook-server | (secret) | - |
+| `MINIO_ROOT_USER` | minio | (secret) | - |
+| `MINIO_ROOT_PASSWORD` | minio | (secret) | - |
+| `INSTANCE_NAME` | identity | my-notesnook-server | Server name the Notesnook apps show on the login screen. |
+| `DISABLE_SIGNUPS` | identity | false | Set to true and redeploy identity after you create your account, so no one else can register. |
+| `NOTESNOOK_API_SECRET` | identity | (secret) | - |
 
 ## Configuration
 

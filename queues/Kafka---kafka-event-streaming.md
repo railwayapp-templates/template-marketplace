@@ -32,18 +32,18 @@ Typical cost: **~$20–35/month** for the broker and a 10 GB volume at light tra
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `KAFKA_NODE_ID` | 1 | Unique identifier for broker node |
-| `KAFKA_LOG_DIRS` | /var/lib/kafka/data | Directory storing Kafka log data |
-| `KAFKA_LISTENERS` | INTERNAL://:9092,EXTERNAL://:9094,CONTROLLER://:9093 | Kafka listener endpoints configuration |
-| `KAFKA_PROCESS_ROLES` | broker,controller | Node roles in Kafka cluster |
-| `KAFKA_ADVERTISED_LISTENERS` | - | Broker advertised internal and external listeners |
-| `KAFKA_CONTROLLER_QUORUM_VOTERS` | 1@localhost:9093 | Controller quorum voters configuration |
-| `KAFKA_CONTROLLER_LISTENER_NAMES` | CONTROLLER | Listener name used by controller |
-| `KAFKA_INTER_BROKER_LISTENER_NAME` | INTERNAL | Listener used for broker communication |
-| `KAFKA_TRANSACTION_STATE_LOG_MIN_ISR` | 1 | Minimum in-sync replicas transactions |
-| `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` | INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT | Map listeners to security protocols |
-| `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR` | 1 | Replication factor for offsets topic |
-| `KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR` | 1 | Replication factor transaction state logs |
+| `KAFKA_NODE_ID` | 1 | ID of this Kafka node. Keep 1 for a single-node setup. |
+| `KAFKA_LOG_DIRS` | /var/lib/kafka/data | Folder on the volume where topic data is stored. |
+| `KAFKA_LISTENERS` | INTERNAL://:9092,EXTERNAL://:9094,CONTROLLER://:9093 | Ports Kafka opens: 9092 private, 9094 public TCP, 9093 controller. |
+| `KAFKA_PROCESS_ROLES` | broker,controller | This node acts as both broker and controller (KRaft, no ZooKeeper). |
+| `KAFKA_ADVERTISED_LISTENERS` | - | Addresses Kafka gives to clients: the private domain inside Railway, the TCP proxy outside. |
+| `KAFKA_CONTROLLER_QUORUM_VOTERS` | 1@localhost:9093 | Controller nodes that vote on cluster state; just this node. |
+| `KAFKA_CONTROLLER_LISTENER_NAMES` | CONTROLLER | Listener the controller uses. |
+| `KAFKA_INTER_BROKER_LISTENER_NAME` | INTERNAL | Listener brokers use to talk to each other. |
+| `KAFKA_TRANSACTION_STATE_LOG_MIN_ISR` | 1 | Copies needed for transaction writes; 1 on a single node. |
+| `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` | INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT | Protocol for each listener; all plain text here. |
+| `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR` | 1 | Copies kept of consumer offsets; 1 on a single node. |
+| `KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR` | 1 | Copies kept of the transaction log; 1 on a single node. |
 
 ## Configuration
 

@@ -1,6 +1,6 @@
 # Deploy Open WebUI + Ollama on Railway
 
-Self-host a private, login-gated chat UI — your data stays yours [Oct'26]
+Self-host a private, login-gated chat UI — your data stays yours [Nov'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openwebui-ollama-private-ai)
 
@@ -39,38 +39,38 @@ Typical cost: **~$5–15/month** on Railway for the two services and model stora
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | OpenWebUI | 8080 | PORT |
-| `HF_HOME` | OpenWebUI | /app/backend/data/cache/embedding/models | Baked-in Hugging Face cache |
-| `DATA_DIR` | OpenWebUI | /data | Volume path for uploads and vectors |
-| `REDIS_URL` | OpenWebUI | - | Shared application state store |
-| `WEBUI_URL` | OpenWebUI | - | Public URL for OAuth and search |
-| `USER_AGENT` | OpenWebUI | open-webui-railway/1.0 | Identifier for outbound fetches |
-| `WEBUI_AUTH` | OpenWebUI | true | Require login for access |
-| `DATABASE_URL` | OpenWebUI | - | Postgres connection string |
-| `ENABLE_SIGNUP` | OpenWebUI | true | Open signup until first admin exists |
-| `OLLAMA_BASE_URL` | OpenWebUI | - | Private Ollama endpoint |
-| `OMP_NUM_THREADS` | OpenWebUI | 8 | Caps PyTorch threads to vCPU |
-| `UVICORN_WORKERS` | OpenWebUI | 1 | Single worker avoids duplicate automations |
-| `WEBUI_SECRET_KEY` | OpenWebUI | (secret) | Signs JWTs, cookies, sessions |
-| `CORS_ALLOW_ORIGIN` | OpenWebUI | - | Restrict browser origins |
-| `DEFAULT_USER_ROLE` | OpenWebUI | pending | New signups await admin review |
-| `ENABLE_OLLAMA_API` | OpenWebUI | true | Enable the Ollama model provider |
-| `ENABLE_OPENAI_API` | OpenWebUI | false | Keep the stack fully self-contained |
-| `WEBSOCKET_MANAGER` | OpenWebUI | redis | Use Redis for websockets |
-| `WHISPER_MODEL_DIR` | OpenWebUI | /app/backend/data/cache/whisper/models | Baked-in Whisper model cache |
-| `DATABASE_POOL_SIZE` | OpenWebUI | 10 | Postgres connection pool size |
-| `TIKTOKEN_CACHE_DIR` | OpenWebUI | (secret) | Baked-in tiktoken encoding cache |
-| `WEBSOCKET_REDIS_URL` | OpenWebUI | - | Websocket coordination backend |
-| `DATABASE_POOL_TIMEOUT` | OpenWebUI | 30 | Seconds to wait for connection |
-| `AIOHTTP_CLIENT_TIMEOUT` | OpenWebUI | 300 | Upstream Ollama request timeout |
-| `ENABLE_WEBSOCKET_SUPPORT` | OpenWebUI | true | Enable realtime streaming and channels |
-| `WHISPER_MODEL_AUTO_UPDATE` | OpenWebUI | false | Use baked-in Whisper model |
-| `DATABASE_POOL_MAX_OVERFLOW` | OpenWebUI | 5 | Extra pool connections allowed |
-| `SENTENCE_TRANSFORMERS_HOME` | OpenWebUI | /app/backend/data/cache/embedding/models | Baked-in embedding model cache |
-| `ENABLE_VERSION_UPDATE_CHECK` | OpenWebUI | false | Skip outbound version check calls |
-| `RAG_EMBEDDING_MODEL_AUTO_UPDATE` | OpenWebUI | false | Use baked-in embedding model |
-| `RAG_RERANKING_MODEL_AUTO_UPDATE` | OpenWebUI | false | Use baked-in reranking model |
-| `OAUTH_SESSION_TOKEN_ENCRYPTION_KEY` | OpenWebUI | (secret) | Encrypts OAuth session tokens |
+| `PORT` | OpenWebUI | 8080 | Port Open WebUI listens on inside the container; the Railway domain points here. Leave it at 8080. |
+| `HF_HOME` | OpenWebUI | /app/backend/data/cache/embedding/models | Folder holding the Hugging Face models built into the image. |
+| `DATA_DIR` | OpenWebUI | /data | Folder on the volume for uploads, chats and search indexes. |
+| `REDIS_URL` | OpenWebUI | - | Redis address for app state, filled in from the Redis service. |
+| `WEBUI_URL` | OpenWebUI | - | Public HTTPS address of Open WebUI, built from the Railway domain. Change it if you add a custom domain. |
+| `USER_AGENT` | OpenWebUI | open-webui-railway/1.0 | Name Open WebUI sends when it fetches web pages. |
+| `WEBUI_AUTH` | OpenWebUI | true | Requires a login to use the app. |
+| `DATABASE_URL` | OpenWebUI | - | Postgres connection string from the Postgres service, filled in automatically over the private network. |
+| `ENABLE_SIGNUP` | OpenWebUI | true | Sign-up stays open so you can create the first admin; new users then wait for approval. |
+| `OLLAMA_BASE_URL` | OpenWebUI | - | Private address of the Ollama service that Open WebUI sends prompts to. |
+| `OMP_NUM_THREADS` | OpenWebUI | 8 | Limits PyTorch threads to match the service's CPUs. |
+| `UVICORN_WORKERS` | OpenWebUI | 1 | Runs one web worker so scheduled tasks don't run twice. |
+| `WEBUI_SECRET_KEY` | OpenWebUI | (secret) | Generated key that signs login sessions. Keep it unchanged. |
+| `CORS_ALLOW_ORIGIN` | OpenWebUI | - | Browser origin allowed to call Open WebUI: its own public address. |
+| `DEFAULT_USER_ROLE` | OpenWebUI | pending | New sign-ups start as pending until an admin approves them. |
+| `ENABLE_OLLAMA_API` | OpenWebUI | true | Uses the included Ollama service for models. |
+| `ENABLE_OPENAI_API` | OpenWebUI | false | Off, so no prompts leave your Railway project. |
+| `WEBSOCKET_MANAGER` | OpenWebUI | redis | Coordinates websockets through Redis. |
+| `WHISPER_MODEL_DIR` | OpenWebUI | /app/backend/data/cache/whisper/models | Folder holding the speech-to-text model built into the image. |
+| `DATABASE_POOL_SIZE` | OpenWebUI | 10 | Postgres connections kept open for the app. |
+| `TIKTOKEN_CACHE_DIR` | OpenWebUI | (secret) | Folder holding the token-counting files built into the image. |
+| `WEBSOCKET_REDIS_URL` | OpenWebUI | - | Redis address used to relay streaming replies. |
+| `DATABASE_POOL_TIMEOUT` | OpenWebUI | 30 | Seconds the app waits for an open Postgres connection before giving up. |
+| `AIOHTTP_CLIENT_TIMEOUT` | OpenWebUI | 300 | Seconds to wait for Ollama to answer; large models can be slow. |
+| `ENABLE_WEBSOCKET_SUPPORT` | OpenWebUI | true | Streams replies and channel messages live. |
+| `WHISPER_MODEL_AUTO_UPDATE` | OpenWebUI | false | Keeps the built-in speech model instead of downloading a new one. |
+| `DATABASE_POOL_MAX_OVERFLOW` | OpenWebUI | 5 | Extra database connections allowed when busy. |
+| `SENTENCE_TRANSFORMERS_HOME` | OpenWebUI | /app/backend/data/cache/embedding/models | Folder holding the document-search model built into the image. |
+| `ENABLE_VERSION_UPDATE_CHECK` | OpenWebUI | false | Stops Open WebUI checking online for new versions. |
+| `RAG_EMBEDDING_MODEL_AUTO_UPDATE` | OpenWebUI | false | Keeps the built-in embedding model instead of downloading updates. |
+| `RAG_RERANKING_MODEL_AUTO_UPDATE` | OpenWebUI | false | Keeps the built-in reranking model instead of downloading updates. |
+| `OAUTH_SESSION_TOKEN_ENCRYPTION_KEY` | OpenWebUI | (secret) | Generated key that encrypts stored sign-in tokens. Never change it once in use. |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
@@ -81,14 +81,14 @@ Typical cost: **~$5–15/month** on Railway for the two services and model stora
 | `REDIS_URL` | Redis | - | Connection string for connecting to Redis using the private network |
 | `REDISPASSWORD` | Redis | (secret) | Alias of REDIS_PASSWORD for clients that expect the unseparated name |
 | `REDIS_PASSWORD` | Redis | (secret) | Randomly generated password for authenticating with Redis |
-| `PORT` | Ollama | 11434 | Port Railway health-checks |
-| `OLLAMA_HOST` | Ollama | [::]:11434 | IPv6 bind, required for private DNS |
-| `OLLAMA_MODELS` | Ollama | /root/.ollama/models | Model storage path on volume |
-| `OLLAMA_NO_CLOUD` | Ollama | 1 | Disable remote cloud model inference |
-| `OLLAMA_KEEP_ALIVE` | Ollama | 10m | Loaded model idle retention |
-| `OLLAMA_NUM_PARALLEL` | Ollama | 1 | Concurrent request slots per model |
-| `OLLAMA_CONTEXT_LENGTH` | Ollama | 4096 | Pinned context window size |
-| `OLLAMA_MAX_LOADED_MODELS` | Ollama | 1 | Max simultaneously resident models |
+| `PORT` | Ollama | 11434 | Port Ollama listens on inside the project. Leave it at 11434. |
+| `OLLAMA_HOST` | Ollama | [::]:11434 | Address and port Ollama binds to; [::] is needed for Railway's private network. |
+| `OLLAMA_MODELS` | Ollama | /root/.ollama/models | Folder on the volume where downloaded models are kept. |
+| `OLLAMA_NO_CLOUD` | Ollama | 1 | Blocks Ollama's cloud models so everything runs on this service. |
+| `OLLAMA_KEEP_ALIVE` | Ollama | 10m | How long a model stays in memory after its last request. |
+| `OLLAMA_NUM_PARALLEL` | Ollama | 1 | Requests one model can handle at the same time. |
+| `OLLAMA_CONTEXT_LENGTH` | Ollama | 4096 | Default context window in tokens. Larger values use more memory. |
+| `OLLAMA_MAX_LOADED_MODELS` | Ollama | 1 | Most models kept in memory at once. |
 
 ## Configuration
 

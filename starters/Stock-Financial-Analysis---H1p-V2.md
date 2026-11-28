@@ -1,32 +1,35 @@
 # Deploy Stock Financial Analysis on Railway
 
-Streamlit apps for stock financial analysis using YFinance/Polygon API.
+Stock financial analysis using Yahoo Finance data via yfinance; no API key.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/H1p-V2)
 
 ## About
 
-Stock financial analysis involves retrieving and visualising real-time and historical market data for a given stock ticker. This template uses [Streamlit](https://streamlit.io/) with the [YFinance](https://github.com/ranaroussi/yfinance) and [Massive](https://massive.com/) (formerly Polygon.io) APIs to display key financial metrics interactively.
+Stock financial analysis involves retrieving and visualising current and historical market data for a given stock ticker. This template uses [Streamlit](https://streamlit.io/) with the [yfinance](https://github.com/ranaroussi/yfinance) library to display key financial metrics interactively, with no API key required.
 
-Hosting a stock financial analysis app requires a Python runtime with access to financial data APIs and a web server to serve the Streamlit interface. This template deploys two Streamlit apps — one powered by the YFinance API and one by the Massive API (formerly Polygon.io). Each app retrieves stock ticker details, plots a 30-day historical price chart, and displays key financial metrics including market cap, revenue, assets, liabilities, EPS, and previous day's OHLCV data. Railway handles all infrastructure provisioning, so no manual server configuration is required.
+*Updated November 2026*
+
+Hosting a stock financial analysis app requires a Python runtime with access to market data and a web server to serve the Streamlit interface. This template deploys a single Streamlit app that pulls Yahoo Finance data through yfinance. The app shows company details (sector, industry, market cap, enterprise value, employees), a price chart with selectable ranges from 1 day to 5 years, price metrics including day and 52-week highs and lows, business metrics such as forward EPS, forward P/E, PEG ratio, dividends and analyst recommendation, and the share price move after each of the last 12 earnings reports. Railway handles all infrastructure provisioning, so no manual server configuration is required.
+
+Yahoo sometimes rate-limits requests from cloud servers. The app caches responses for 15 minutes to reduce repeat calls, and shows a short message asking you to retry if Yahoo does block a request.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | streamlit-yfinance | [alphasecio/streamlit-yfinance](https://github.com/alphasecio/streamlit-yfinance) | Web service |
-| streamlit-polygon | [alphasecio/streamlit-polygon](https://github.com/alphasecio/streamlit-polygon) | Web service |
 
 ## Environment variables
 
-| Variable | Service | Default |
-| --------- | ------- | ------- |
-| `PORT` | streamlit-yfinance | 8501 |
-| `PORT` | streamlit-polygon | 8501 |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 8501 | Port Streamlit listens on; Railway routes public traffic to it. |
 
 ## Configuration
 
 - **Start command:** `streamlit run streamlit_app.py`
+- **Healthcheck:** `/_stcore/health`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Starters · **Languages:** Python, Jupyter Notebook

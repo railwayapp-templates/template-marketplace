@@ -14,7 +14,7 @@ Hosting Discourse involves setting up a server environment utilizing a bash scri
 
 | Service | Source | Type |
 |---------|--------|------|
-| Discourse | `discourse/discourse:2026.7.1` | Web service |
+| Discourse | `discourse/discourse:2026.11.0-latest.2` | Web service |
 | Mock Email | `maildev/maildev:3.0.0-rc.1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Redis | `redis:8.2` | Database |

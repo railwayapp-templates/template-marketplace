@@ -8,7 +8,7 @@ Self-hosted Excalidraw dashboard with storage, sharing and collaboration
 
 ExcaliDash is a self-hosted dashboard for Excalidraw. Save drawings, organize collections, restore previous versions, and collaborate through scoped sharing links.
 
-This template deploys the upstream 0.6.0 frontend and backend images. The frontend provides the public HTTPS address and proxies API and collaboration traffic to a private backend. A persistent volume stores SQLite, drawings, embedded image data, and authentication state. Authentication is enabled before the first public request.
+This template deploys the upstream 0.7.0 frontend and backend images. The frontend provides the public HTTPS address and proxies API and collaboration traffic to a private backend. A persistent volume stores SQLite, drawings, embedded image data, and authentication state. Authentication is enabled before the first public request.
 
 ExcaliDash is beta software. Back up your data before upgrading.
 
@@ -16,8 +16,8 @@ ExcaliDash is beta software. Back up your data before upgrading.
 
 | Service | Source | Type |
 |---------|--------|------|
-| backend | `zimengxiong/excalidash-backend:0.6.0` | Database |
-| frontend | `zimengxiong/excalidash-frontend:0.6.0` | Web service |
+| backend | `zimengxiong/excalidash-backend:0.7.0` | Database |
+| frontend | `zimengxiong/excalidash-frontend:0.7.0` | Web service |
 
 ## Environment variables
 
@@ -38,10 +38,10 @@ ExcaliDash is beta software. Back up your data before upgrading.
 
 ## Configuration
 
-- **Start command:** `/bin/sh -c "set -e; grep -q RAILWAY_BOOTSTRAP_SQL /app/docker-entrypoint.sh || sed -i '/^# 4. Start Application/i printenv RAILWAY_BOOTSTRAP_SQL | su-exec nodejs npx prisma db execute --stdin --schema=/app/prisma/schema.prisma' /app/docker-entrypoint.sh; exec /app/docker-entrypoint.sh"`
+- **Start command:** `/bin/sh -c "set -e; grep -q '^# 4. Start Application' /app/docker-entrypoint.sh; sed '/^# 4. Start Application/i printenv RAILWAY_BOOTSTRAP_SQL | run_as_app_user node /app/node_modules/prisma/build/index.js db execute --stdin --schema=/app/prisma/schema.prisma' /app/docker-entrypoint.sh > /tmp/excalidash-entrypoint.sh; cd /app; exec /bin/sh /tmp/excalidash-entrypoint.sh"`
 - **Healthcheck:** `/health`
 - **Volume:** `/app/prisma`
-- **Start command:** `/bin/sh -c "set -e; grep -q 'upstream excalidash_api' /etc/nginx/nginx.conf.template || sed -i 's/http {/http { resolver [fd12::10] valid=10s; upstream excalidash_api { zone excalidash_api 64k; server __BACKEND_URL__ resolve; }/; s@proxy_pass http://__BACKEND_URL__@proxy_pass http://excalidash_api@g' /etc/nginx/nginx.conf.template; exec /docker-entrypoint.sh nginx -g 'daemon off;'"`
+- **Start command:** `/bin/sh -c "set -e; T=/etc/nginx/nginx.conf.template; grep -q __BACKEND_RESOLVE__ $T; grep -q $T /docker-entrypoint.sh; sed -e 's/__BACKEND_RESOLVER_CONFIG__/resolver [fd12::10] valid=10s;/' -e 's/__BACKEND_RESOLVE__/resolve/' $T > /tmp/nginx.conf.template; sed 's@/etc/nginx/nginx.conf.template@/tmp/nginx.conf.template@' /docker-entrypoint.sh > /tmp/excalidash-entrypoint.sh; exec /bin/sh /tmp/excalidash-entrypoint.sh nginx -c /tmp/nginx.conf -g 'daemon off;'"`
 - **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 

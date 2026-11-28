@@ -33,29 +33,29 @@ Both get a public domain: the service's is your **S3 endpoint**, the console's i
 
 | Service | Source | Type |
 |---------|--------|------|
-| feather-io console | [Root-101/feather-io](https://github.com/Root-101/feather-io) (root: /console) | Web service |
-| feather-io storage | [Root-101/feather-io](https://github.com/Root-101/feather-io) (root: /service) | Web service |
+| feather-io.s3 | `ghcr.io/root-101/feather-io:latest` | Web service |
+| feather-io.console | `ghcr.io/root-101/feather-io-console:latest` | Web service |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | feather-io console | 80 | The port of the running console |
-| `SERVICE_URL` | feather-io console | - | URL of the backend service. |
-| `PORT` | feather-io storage | 8080 | The port of the running storage |
-| `JWT_SECRET` | feather-io storage | (secret) | Secret key used to sign the JWTs |
-| `FEATHER_ACCESS` | feather-io storage | - | Access key used to authenticate requests |
-| `FEATHER_SECRET` | feather-io storage | (secret) | Secret key used to authenticate requests |
-| `STORAGE_VOLUME_PATH` | feather-io storage | /data | Local path of the volume where buckets, objects and the database are stored. Must match the path of attached volume |
-| `KEYS_ENCRYPTION_SECRET` | feather-io storage | (secret) | Encrypts the secrets of the access keys in the database. Changing it makes the stored keys unusable. |
+| `PORT` | feather-io.s3 | 8080 | The port of the running storage |
+| `JWT_SECRET` | feather-io.s3 | (secret) | Secret key used to sign the JWTs |
+| `FEATHER_ACCESS` | feather-io.s3 | - | Access key used to authenticate requests |
+| `FEATHER_SECRET` | feather-io.s3 | (secret) | Secret key used to authenticate requests |
+| `STORAGE_VOLUME_PATH` | feather-io.s3 | /data | Local path of the volume where buckets, objects and the database are stored. Must match the path of attached volume |
+| `KEYS_ENCRYPTION_SECRET` | feather-io.s3 | (secret) | Encrypts the secrets of the access keys in the database. Changing it makes the stored keys unusable. |
+| `PORT` | feather-io.console | 80 | The port of the running console |
+| `SERVICE_URL` | feather-io.console | - | URL of the backend service. |
 
 ## Configuration
 
-- **Healthcheck:** `/health`
-- **Networking:** Public domain with automatic HTTPS
 - **Healthcheck:** `/_admin/health`
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
+- **Healthcheck:** `/health`
 
-**Category:** Storage · **Languages:** Dart, Python, Shell, HTML, Dockerfile
+**Category:** Storage
 
 [View on Railway →](https://railway.com/deploy/feather-io)

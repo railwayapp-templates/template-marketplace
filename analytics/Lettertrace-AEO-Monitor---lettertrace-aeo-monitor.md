@@ -36,7 +36,7 @@ it is stored. Every model call your deployment makes is billed to that key.
 | Service | Source | Type |
 |---------|--------|------|
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| lettertrace | `ghcr.io/hmseeb/lettertrace-railway:0.1.0-r3` | Web service |
+| lettertrace | `ghcr.io/hmseeb/lettertrace-railway:0.1.0-r5` | Web service |
 
 ## Environment variables
 

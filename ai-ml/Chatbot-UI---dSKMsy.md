@@ -18,10 +18,13 @@ Chatbot UI v2.0 is a Next.js application that requires a [Supabase](https://supa
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `PORT` | 3000 |
-| `OPENAI_API_KEY` | (secret) |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `PORT` | 3000 | Port the app listens on. |
+| `OPENAI_API_KEY` | (secret) | Optional server-side OpenAI key shared by all users. |
+| `NEXT_PUBLIC_SUPABASE_URL` | - | Your Supabase project URL (Supabase → Settings → API). |
+| `SUPABASE_SERVICE_ROLE_KEY` | - | Supabase service role key (Supabase → Settings → API). Keep it secret. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | - | Supabase anon public key (Supabase → Settings → API). |
 
 ## Configuration
 

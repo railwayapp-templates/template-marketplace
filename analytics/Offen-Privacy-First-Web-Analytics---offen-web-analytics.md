@@ -30,7 +30,7 @@ Typical cost: **~$5/month** on Railway for the Go service and Postgres. Offen is
 
 | Service | Source | Type |
 |---------|--------|------|
-| offen | [monotykamary/railway-template-offen](https://github.com/monotykamary/railway-template-offen) | Worker |
+| offen | [sahilrupani/railway-template-offen](https://github.com/sahilrupani/railway-template-offen) | Worker |
 | postgres | `postgres:17.6-alpine` | Database |
 
 ## Environment variables
@@ -38,7 +38,7 @@ Typical cost: **~$5/month** on Railway for the Go service and Postgres. Offen is
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
 | `OFFEN_SECRET` | offen | (secret) | - |
-| `OFFEN_ADMIN_EMAIL` | offen | - | Email address for the initial Offen operator. |
+| `OFFEN_ADMIN_EMAIL` | offen | - | Email of the first Offen account, used to sign in to the dashboard. |
 | `OFFEN_ACCOUNT_NAME` | offen | My Website | - |
 | `OFFEN_ADMIN_PASSWORD` | offen | (secret) | - |
 | `POSTGRES_DB` | postgres | offen | - |

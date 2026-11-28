@@ -14,7 +14,7 @@ Hosting OpenResty provides an event-driven server that can execute Lua directly 
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenResty | [monotykamary/railway-template-openresty](https://github.com/monotykamary/railway-template-openresty) | Web service |
+| OpenResty | [monotykamary/railway-template-openresty](https://github.com/monotykamary/railway-template-openresty) (branch: chore/reviewed-update-20261115-cohort-b) | Web service |
 
 ## Environment variables
 

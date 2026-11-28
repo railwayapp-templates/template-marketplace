@@ -44,7 +44,7 @@ versus a VPS where you manage the OS, database, and SSL yourself.
 |---------|--------|------|
 | MariaDB | `mariadb:11.8.8` | Database |
 | Redis | `redis:8.2.1` | Database |
-| Pterodactyl | [ak40u/pterodactyl-railway-starter](https://github.com/ak40u/pterodactyl-railway-starter) | Web service |
+| Pterodactyl | [sahilrupani/pterodactyl-railway-starter](https://github.com/sahilrupani/pterodactyl-railway-starter) | Web service |
 
 ## Environment variables
 

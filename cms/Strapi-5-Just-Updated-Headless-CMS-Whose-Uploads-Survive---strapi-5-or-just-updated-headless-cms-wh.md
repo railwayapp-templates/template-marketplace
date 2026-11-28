@@ -15,7 +15,7 @@ This template runs Strapi 5.52.1 as two services: the app, with its media librar
 | Service | Source | Type |
 |---------|--------|------|
 | postgres | `postgres:17.10-alpine` | Database |
-| strapi | `ghcr.io/bon5co/strapi-railway:5.52.1` | Web service |
+| strapi | `ghcr.io/bon5co/strapi-railway:5.63.0` | Web service |
 
 ## Environment variables
 

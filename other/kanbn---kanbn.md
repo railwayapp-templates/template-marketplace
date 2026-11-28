@@ -91,7 +91,7 @@ Once both services are running:
 
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
-- **Healthcheck:** `/`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Other

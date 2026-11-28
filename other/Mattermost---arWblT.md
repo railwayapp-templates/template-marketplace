@@ -17,7 +17,7 @@ If you add a different domain, you just need to re-deploy the app for the change
 | Service | Source | Type |
 |---------|--------|------|
 | mattermost/mattermost-team-edition:latest | `mattermost/mattermost-team-edition:latest` | Web service |
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
 
 ## Environment variables
 
@@ -26,6 +26,7 @@ If you add a different domain, you just need to re-deploy the app for the change
 | `TZ` | mattermost/mattermost-team-edition:latest | UTC | - |
 | `PORT` | mattermost/mattermost-team-edition:latest | 8065 | - |
 | `MM_BLEVESETTINGS_INDEXDIR` | mattermost/mattermost-team-edition:latest | /mattermost/bleve-indexes | - |
+| `MM_SQLSETTINGS_DATASOURCE` | mattermost/mattermost-team-edition:latest | - | Private network connection to Postgres (no egress charges) |
 | `MM_SQLSETTINGS_DRIVERNAME` | mattermost/mattermost-team-edition:latest | postgres | - |
 | `MM_SERVICESETTINGS_LISTENADDRESS` | mattermost/mattermost-team-edition:latest | :8065 | - |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
@@ -39,6 +40,7 @@ If you add a different domain, you just need to re-deploy the app for the change
 
 - **Healthcheck:** `/api/v4/system/ping`
 - **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/mattermost/data`
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
 

@@ -8,7 +8,7 @@ Complete Zulip team chat with durable messaging, search, and uploads.
 
 Run a private Zulip workspace with durable message history, threaded conversations, file uploads, background queues, and outbound email. Railway terminates TLS for the public Zulip service while PostgreSQL, RabbitMQ, Redis, and Memcached stay on private networking.
 
-Zulip is an open-source team chat product organized around topics, which keeps long-running technical and operational conversations easier to follow than one continuous channel. This template deploys the official Zulip 12.1 container with its supported service dependencies and persistent storage paths.
+Zulip is an open-source team chat product organized around topics, which keeps long-running technical and operational conversations easier to follow than one continuous channel. This template deploys the official Zulip 12.5 container with its supported service dependencies and persistent storage paths.
 
 The deployment is sized and documented for one application server serving a small team. It is not a high-availability topology, and the Zulip service should have access to at least 2 GB of memory.
 
@@ -16,11 +16,11 @@ The deployment is sized and documented for one application server serving a smal
 
 | Service | Source | Type |
 |---------|--------|------|
-| RabbitMQ | `rabbitmq@sha256:83522278ca69414e4895b3ea3c0f943c63ad316c063f9cda9c32fd42fe800f47` | Database |
-| PostgreSQL | `zulip/zulip-postgresql@sha256:e71ba8616fa42cdc1b248f51263d9290c29681cb8c1992eb9b498af0bb656b29` | Database |
-| Redis | `redis@sha256:987c376c727652f99625c7d205a1cba3cb2c53b92b0b62aade2bd48ee1593232` | Database |
-| Memcached | `memcached@sha256:c8503d4491edd3110cc07d0465089d3a41cf1daf8645e71149e39a51835e92cd` | Database |
-| Zulip | `ghcr.io/zulip/zulip-server@sha256:1e9235b345ac86ff97168055d5c7e35e314dd9aa96e343be28583ab2b61b1bb0` | Web service |
+| RabbitMQ | `rabbitmq:4.2.9-alpine@sha256:cd4f5c5bb4ffe530dba84770a8d139b8518470cdd385fec9cf014ebfff6bb009` | Database |
+| PostgreSQL | `zulip/zulip-postgresql:14@sha256:e71ba8616fa42cdc1b248f51263d9290c29681cb8c1992eb9b498af0bb656b29` | Database |
+| Redis | `redis:8.2.11-alpine@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95` | Database |
+| Memcached | `memcached:1.6.45-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d` | Database |
+| Zulip | `ghcr.io/zulip/zulip-server:12.5-0@sha256:9d9913108822c72b8ea2687a3bdb24e2e944e1f0fc4a145f1096936949c8689e` | Web service |
 
 ## Environment variables
 
@@ -36,7 +36,7 @@ The deployment is sized and documented for one application server serving a smal
 | `MEMCACHED_PASSWORD` | Memcached | (secret) | - |
 | `MEMCACHED_SASL_PWDB` | Memcached | /home/memcache/memcached-sasl-db | - |
 | `CERTIFICATES` | Zulip | - | Leave empty because Railway terminates public TLS before forwarding traffic to Zulip. |
-| `LOADBALANCER_IPS` | Zulip | 100.64.0.0/10 | - |
+| `LOADBALANCER_IPS` | Zulip | 100.64.0.0/10 | Railway's edge and private network reach Zulip from 100.64.0.0/10, so Zulip trusts forwarding headers from that range (plus the container's default gateway while TRUST_GATEWAY_IP is True). |
 | `TRUST_GATEWAY_IP` | Zulip | True | - |
 | `SECRETS_secret_key` | Zulip | (secret) | - |
 | `SETTING_EMAIL_HOST` | Zulip | - | Hostname of the transactional SMTP server. |
@@ -51,6 +51,7 @@ The deployment is sized and documented for one application server serving a smal
 | `SECRETS_memcached_password` | Zulip | (secret) | - |
 | `SETTING_ZULIP_ADMINISTRATOR` | Zulip | - | Email address for the Zulip administrator and operational notifications. |
 | `SETTING_REMOTE_POSTGRES_SSLMODE` | Zulip | disable | - |
+| `CONFIG_loadbalancer__true_client_header` | Zulip | X-Real-IP | Zulip takes the client address from X-Real-IP, which Railway's edge sets, so per-IP rate limits apply to each visitor. |
 | `CONFIG_application_server__queue_workers_multiprocess` | Zulip | False | - |
 
 ## Configuration

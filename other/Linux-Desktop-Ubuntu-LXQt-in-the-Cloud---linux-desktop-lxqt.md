@@ -1,6 +1,6 @@
 # Deploy Linux Desktop | Ubuntu LXQt in the Cloud on Railway
 
-Ubuntu LXQt desktop in your browser. Password-gated, persistent.
+Ubuntu LXQt (the Lubuntu desktop) in your browser. Password-gated.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/linux-desktop-lxqt)
 
@@ -16,7 +16,7 @@ The service streams a GPU-less LXQt desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-lxqt | [two-workspaces/webtop-lxqt](https://github.com/two-workspaces/webtop-lxqt) | Web service |
+| linux-desktop-lxqt | `ghcr.io/two-workspaces/webtop-lxqt:3275672` | Web service |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ The service streams a GPU-less LXQt desktop over WebSockets with the linuxserver
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/linux-desktop-lxqt)

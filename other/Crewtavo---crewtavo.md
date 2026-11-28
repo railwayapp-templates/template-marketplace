@@ -6,9 +6,21 @@ Free, open-source field service software: quotes, crews, invoices
 
 ## About
 
-Crewtavo is free, open-source field-service software for lawn care, paving, roofing, cleaning, HVAC and other service businesses: requests, quotes, scheduling, a crew app on every phone, invoicing, online payments and a client portal. It's free for companies with up to 50 employees, and every business runs its own copy, with its own data.
+![Crewtavo's home screen: today's workflow from requests to invoices, today's visits, and money collected this month](https://raw.githubusercontent.com/jviars/crewtavo/main/docs/images/dashboard.png)
 
-This template creates one complete Crewtavo in your Railway project: the Crewtavo app (web app, API and background tasks), a Postgres database, sign-ins, a data API and file storage on a volume. Only the app is public. It reaches the other services over Railway's private network and generates their keys from one shared secret, so there's nothing to copy or configure, and database migrations run on every start. After a few minutes, open the address on the crewtavo service and create the owner account. To use your own domain, add it to the crewtavo service and set APP_URL to it.
+Crewtavo is free, open-source field service software for lawn care, paving, roofing, cleaning, HVAC and any trade that quotes work, schedules crews, works at a property and gets paid. It does what Jobber does, plus an SOP knowledge base, equipment maintenance, satellite map measuring, plan sets on jobs, and connections to QuickBooks, Zoho, Claude and ChatGPT.
+
+Every business runs its own copy: the app, its own database and its own files, in a Railway account the business owns. Nobody else holds its data, and there's no per-seat subscription.
+
+[Website](https://crewtavo.com) · [Docs](https://crewtavo.com/docs/) · [Crewtavo vs. Jobber](https://crewtavo.com/jobber-alternative/) · [Source on GitHub](https://github.com/jviars/crewtavo)
+
+This template creates one complete Crewtavo in your Railway project: the Crewtavo app (web app, API and background tasks), a Postgres database, and the services behind sign-in, data and file storage. Only the app is public; it reaches the rest over Railway's private network. Every password and key is generated for you, so there's nothing to fill in, and database migrations run on every start.
+
+1. Press **Deploy**. Railway's free trial is enough to try Crewtavo.
+2. After a few minutes, open the address shown on the **crewtavo** service and create the owner account.
+3. Setup walks you through the rest: a key file that gets you back in if you lose your password, your business's name, trade and terms, connecting to Railway (so Crewtavo can show what Railway charges and warn you before the trial runs out), and your own web address. Then invite your team from **Settings → People**.
+
+If something isn't ready yet, that address shows a **Finish setting up** page saying what to do, instead of an error.
 
 ## What gets deployed
 

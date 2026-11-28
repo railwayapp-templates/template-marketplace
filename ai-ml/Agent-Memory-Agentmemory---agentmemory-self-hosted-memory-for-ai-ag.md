@@ -6,7 +6,7 @@ Persistent memory server for MCP agents. agentmemory agent memory
 
 ## About
 
-Agentmemory (github : https://github.com/rohitg00/agentmemory) is a persistent memory server for AI coding agents. It stores useful project context across sessions on a Railway volume and exposes that memory through REST and MCP so tools such as OpenAI Codex CLI, Claude Code, Cursor, Cline, Goose, and other compatible agents can share the same long-term project memory.
+For persistent memory shared by coding assistants through REST and MCP, use [Agentmemory on Railway](https://railway.com/deploy/agentmemory-self-hosted-memory-for-ai-ag). This template pins Agentmemory 0.9.30 with iii 0.22.1, persistent storage and a Caddy-protected viewer. It suits Codex CLI, Claude Code, Cursor and compatible clients that need reusable project context across sessions. Follow the client configuration below; LLM-backed compression is optional and needs its own provider credentials.
 
 This Railway template pins Agentmemory 0.9.30 and iii engine/SDK 0.22.1, with noninteractive startup and a Caddy-protected viewer. It runs Agentmemory as an always-on backend for your AI coding tools. Railway provides the public HTTPS URL, runtime variables, and persistent storage volume. Agentmemory stores memory under `/data`, keeps state across redeploys, and exposes a protected REST API under `/agentmemory/*`.
 

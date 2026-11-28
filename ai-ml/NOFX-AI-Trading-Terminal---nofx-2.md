@@ -10,9 +10,13 @@ Self-hosted [NOFX](https://github.com/NoFxAiOS/nofx) with a persistent SQLite vo
 
 **Do not attach real funds or credentials based on deployment tests.** Automated trading can lose money. No real trading, deposits, funded wallets, or model/exchange credentials are covered by the audit.
 
-One container runs nginx on port `8080` and the Go backend internally on `8081`. SQLite, RSA, and fallback AES key material live on `/app/data`. Railway checks `GET /health`, which proxies to the backend's `/api/health`.
+One container runs nginx on port `8080` and the Go backend on `127.0.0.1:8081`, reachable only from inside the container. Both run as an unprivileged `nofx` user with no capabilities and `no_new_privs`; the wrapper uses root only at startup to write nginx's configuration and take ownership of the volume. SQLite, RSA, and fallback AES key material live on `/app/data`. Railway checks `GET /health`, which proxies to the backend's `/api/health`.
 
-The startup wrapper requires a setup password and protects **only** `/api/register` (including its trailing-slash form) with nginx HTTP Basic authentication. Other APIs retain their normal Bearer-token authentication. The backend port must never receive a public domain or TCP proxy; publish nginx only.
+The startup wrapper requires a setup password and protects `/api/register` (including its trailing-slash form) with nginx HTTP Basic authentication. Upstream's anonymous trader-data endpoints (`/api/traders`, `/api/competition`, `/api/top-traders`, equity history and public trader config) list every trader's name, exchange, equity and PnL by default, so nginx requires a signed-in owner for them; the competition page needs login. Other APIs retain their normal Bearer-token authentication. Publish port `8080` only. Upstream throttles login attempts per client address (8, then one every 6 seconds). For connections from Railway's edge range (`100.64.0.0/10`), nginx takes the client address from `X-Real-IP`, which the edge sets itself, so each internet client has its own limit and nobody can escape it by forging forwarding headers.
+
+Other services in the same Railway project reach NOFX only through nginx on `8080`, with the same setup gate and login as the public domain. Services that connect over the private network also come from `100.64.0.0/10`, so they can set `X-Real-IP` and are not reliably rate-limited; keep untrusted software out of the project.
+
+Upstream's usage telemetry (Google Analytics events for startup, model usage, and each trade's exchange, symbol, USD amount and leverage) is off unless you set `EXPERIENCE_IMPROVEMENT=true`.
 
 Each startup derives a new effective JWT signing key from the private JWT seed and fresh random entropy. **All sessions expire on restart/redeploy; log in again.** SQLite, RSA and data-encryption keys are not rotated. Use one replica and the supplied startup wrapper, not the backend binary directly.
 
@@ -20,7 +24,7 @@ Each startup derives a new effective JWT signing key from the private JWT seed a
 
 | Service | Source | Type |
 |---------|--------|------|
-| nofx | [leoisadev1/railway-template-nofx](https://github.com/leoisadev1/railway-template-nofx) | Web service |
+| nofx | [leoisadev1/railway-template-nofx](https://github.com/leoisadev1/railway-template-nofx) (branch: release-v1) | Web service |
 
 ## Environment variables
 
@@ -37,6 +41,6 @@ Each startup derives a new effective JWT signing key from the private JWT seed a
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** AI/ML · **Languages:** Python, Shell, Dockerfile
+**Category:** AI/ML · **Languages:** Shell, Python, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/nofx-2)
