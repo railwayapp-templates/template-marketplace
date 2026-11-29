@@ -1,6 +1,6 @@
 # Deploy PrestoDB on Railway
 
-Analyze data across multiple sources with fast distributed SQL.
+Query multiple data sources with fast distributed SQL.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/prestodb)
 

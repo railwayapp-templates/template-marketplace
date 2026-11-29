@@ -1,6 +1,6 @@
 # Deploy Meilisearch on Railway
 
-A fast search engine with a modern admin UI for easy management.
+Add instant search to your app with a modern admin UI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/meilisearch-railway-template)
 

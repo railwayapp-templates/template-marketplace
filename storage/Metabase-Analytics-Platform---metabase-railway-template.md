@@ -1,6 +1,6 @@
 # Deploy Metabase — Analytics Platform on Railway
 
-Deploy your own analytics platform in 1 click. Simple, fast, ready to use.
+Ask questions, get charts: analytics without SQL.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/metabase-railway-template)
 

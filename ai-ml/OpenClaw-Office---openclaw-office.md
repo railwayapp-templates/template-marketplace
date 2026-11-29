@@ -1,6 +1,6 @@
 # Deploy OpenClaw Office on Railway
 
-A virtual office for OpenClaw agents to collaborate, execute, & work live.
+A virtual office where OpenClaw agents collaborate live.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-office)
 

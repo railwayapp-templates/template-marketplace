@@ -1,6 +1,6 @@
 # Deploy Dossier on Railway
 
-Self-hosted job search with tailored resumes, cover letters, and tracking.
+Self-hosted job search: tailored resumes, cover letters, tracking.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/dossier-3)
 

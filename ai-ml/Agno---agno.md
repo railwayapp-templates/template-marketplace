@@ -1,6 +1,6 @@
 # Deploy Agno on Railway
 
-A production-ready agent runtime with API, MCP, memory and observability.
+Run AI agents with built-in API, MCP, memory, and observability.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agno)
 

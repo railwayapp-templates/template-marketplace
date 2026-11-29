@@ -1,6 +1,6 @@
 # Deploy Google Chrome on Railway
 
-A private Google Chrome cloud browser with remote desktop access
+A private Chrome browser in the cloud, from any device.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/chrome)
 

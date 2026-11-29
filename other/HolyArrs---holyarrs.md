@@ -1,6 +1,6 @@
 # Deploy HolyArrs on Railway
 
-One self-hosted app for shows, movies, and music. 18 MB, no database.
+One self-hosted app for shows, movies, and music. 18 MB.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/holyarrs)
 

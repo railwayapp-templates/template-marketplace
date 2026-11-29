@@ -1,6 +1,6 @@
 # Deploy Hermes Agent by Nous Research on Railway
 
-A self-hosted Hermes Agent using Nous Research's official Docker image
+Self-host Hermes Agent from the official Nous Research image.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-official-dashboard)
 

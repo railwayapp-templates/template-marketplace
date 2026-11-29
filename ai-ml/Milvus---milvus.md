@@ -1,6 +1,6 @@
 # Deploy Milvus on Railway
 
-Scalable vector database for GenAI applications and semantic search.
+Search billions of embeddings at scale for GenAI and RAG.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/milvus)
 

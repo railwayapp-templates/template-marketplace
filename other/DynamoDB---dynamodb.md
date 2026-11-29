@@ -1,6 +1,6 @@
 # Deploy DynamoDB on Railway
 
-A self-hosted DynamoDB for application development and testing.
+Test DynamoDB apps without an AWS bill.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/dynamodb)
 

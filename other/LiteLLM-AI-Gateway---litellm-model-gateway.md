@@ -1,6 +1,6 @@
 # Deploy LiteLLM — AI Gateway on Railway
 
-One gateway for 100+ AI models, ready to deploy in just 1 click.
+One API for 100+ AI models. Bring your own keys.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/litellm-model-gateway)
 

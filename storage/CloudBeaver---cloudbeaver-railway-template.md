@@ -1,6 +1,6 @@
 # Deploy CloudBeaver on Railway
 
-A web-based database manager for working with multiple SQL databases.
+Manage any SQL database from one web interface.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cloudbeaver-railway-template)
 

@@ -1,6 +1,6 @@
 # Deploy PgDog with Postgres on Railway
 
-A high-performance PostgreSQL proxy with pooling, routing, and sharding.
+PostgreSQL with PgDog proxy: pooling, routing, and sharding.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgdog-with-postgres)
 

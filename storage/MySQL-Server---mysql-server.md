@@ -1,6 +1,6 @@
 # Deploy MySQL Server on Railway
 
-Production-ready MySQL with persistent storage and TCP access.
+Production-ready MySQL with persistent storage and TCP.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mysql-server)
 

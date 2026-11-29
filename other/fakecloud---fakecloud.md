@@ -1,6 +1,6 @@
 # Deploy fakecloud on Railway
 
-An open-source AWS emulator for development, testing, and automation.
+Test AWS apps without an AWS bill: open-source emulator.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/fakecloud)
 

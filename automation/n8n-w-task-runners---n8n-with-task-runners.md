@@ -1,6 +1,6 @@
 # Deploy n8n (w/ task runners) on Railway
 
-n8n with external task runners for isolated and reliable code execution
+n8n with isolated task runners for reliable code execution.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-with-task-runners)
 

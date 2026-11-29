@@ -1,6 +1,6 @@
 # Deploy PrestoDB Cluster on Railway
 
-Analyze data faster with distributed SQL across multiple worker nodes.
+Distributed SQL across worker nodes: query data lakes fast.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/prestodb-cluster)
 

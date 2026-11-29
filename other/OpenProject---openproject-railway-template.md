@@ -1,6 +1,6 @@
 # Deploy OpenProject on Railway
 
-An open-source project management platform for teams and enterprises.
+Manage projects, tasks, and teams with open-source tools.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openproject-railway-template)
 

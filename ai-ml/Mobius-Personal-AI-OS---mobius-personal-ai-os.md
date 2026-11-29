@@ -1,6 +1,6 @@
 # Deploy Mobius — Personal AI OS on Railway
 
-Your self-hosted AI agent that builds apps, learns, and gets things done.
+Your AI agent that builds apps, learns, and gets things done.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mobius-personal-ai-os)
 

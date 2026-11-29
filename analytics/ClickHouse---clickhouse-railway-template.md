@@ -1,6 +1,6 @@
 # Deploy ClickHouse on Railway
 
-Fast column-oriented database for real-time analytics and data workloads.
+Real-time analytics at scale: column-store for billions of rows.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/clickhouse-railway-template)
 

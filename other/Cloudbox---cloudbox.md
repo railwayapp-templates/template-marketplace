@@ -1,6 +1,6 @@
 # Deploy Cloudbox on Railway
 
-A GCP emulator for Storage, Pub/Sub, Firestore, BigQuery, and web UI.
+Test GCP apps: Storage, Pub/Sub, Firestore, BigQuery emulator.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cloudbox)
 

@@ -1,6 +1,6 @@
 # Deploy Azurite on Railway
 
-A lightweight Azure Storage emulator for Blob, Queue, and Table services.
+Test Azure apps locally: Blob, Queue, and Table emulator.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/azurite)
 

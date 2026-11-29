@@ -42,6 +42,7 @@ This is a work in progress, we'll improve it over time. Including this documenta
 
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Starters

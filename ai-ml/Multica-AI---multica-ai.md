@@ -1,6 +1,6 @@
 # Deploy Multica AI on Railway
 
-Manage AI coding agents like teammates. Assign work, track progress & ship.
+Manage AI coding agents like teammates: assign, track, ship.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/multica-ai)
 

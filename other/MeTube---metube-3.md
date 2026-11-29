@@ -1,6 +1,6 @@
 # Deploy MeTube on Railway
 
-A self-hosted video downloader powered by yt-dlp.
+Download any video with your own private web app.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/metube-3)
 

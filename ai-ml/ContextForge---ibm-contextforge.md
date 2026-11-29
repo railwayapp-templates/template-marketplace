@@ -1,6 +1,6 @@
 # Deploy ContextForge on Railway
 
-IBM ContextForge MCP gateway and registry with Postgres and Redis.
+IBM's MCP gateway and registry: one endpoint for all MCP servers.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ibm-contextforge)
 

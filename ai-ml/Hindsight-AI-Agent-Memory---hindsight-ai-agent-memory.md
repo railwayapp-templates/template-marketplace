@@ -1,6 +1,6 @@
 # Deploy Hindsight — AI Agent Memory on Railway
 
-Memory for AI agents that learns, recalls, and evolves over time.
+Give AI agents memory that learns and recalls over time.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hindsight-ai-agent-memory)
 

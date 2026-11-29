@@ -1,6 +1,6 @@
-# Deploy Next.js 16.4 on Railway
+# Deploy Next.js 16 on Railway
 
-Next.js 16.4 starter with Tailwind CSS 4 and shadcn/ui
+Next.js 16 App Router starter: React 19, TypeScript, Tailwind CSS 4, shadcn/ui
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-16)
 
@@ -14,7 +14,12 @@ Next.js runs on Railway as a single Node.js service. Railway builds it with Rail
 
 | Service | Source | Type |
 |---------|--------|------|
-| nextjs-approuter-shadcn | [codyde/nextjs-approuter-shadcn](https://github.com/codyde/nextjs-approuter-shadcn) | Worker |
+| nextjs-approuter-shadcn | [codyde/nextjs-approuter-shadcn](https://github.com/codyde/nextjs-approuter-shadcn) | Web service |
+
+## Configuration
+
+- **Healthcheck:** `/api/health`
+- **Networking:** Public domain with automatic HTTPS
 
 **Category:** Starters · **Languages:** TypeScript, CSS, JavaScript
 

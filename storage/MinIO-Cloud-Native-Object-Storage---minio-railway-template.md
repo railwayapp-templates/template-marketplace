@@ -1,6 +1,6 @@
 # Deploy MinIO — Cloud Native Object Storage on Railway
 
-S3-compatible object storage with Console, isolated services and auto-init
+S3-compatible storage with a built-in web console.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minio-railway-template)
 

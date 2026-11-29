@@ -1,6 +1,6 @@
 # Deploy Vyomi on Railway
 
-A multi-cloud simulator for AWS, Azure, and GCP with native cloud consoles.
+Simulate AWS, Azure, and GCP with native cloud consoles.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/vyomi)
 

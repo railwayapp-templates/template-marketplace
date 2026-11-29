@@ -1,6 +1,6 @@
 # Deploy Floci — Azure Emulator on Railway
 
-A fast, open-source Azure emulator for development and testing.
+Emulate Azure APIs in seconds for development and testing.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/floci-az)
 

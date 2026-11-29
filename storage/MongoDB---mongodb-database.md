@@ -1,6 +1,6 @@
 # Deploy MongoDB on Railway
 
-Self-hosted NoSQL database for apps, APIs, and backend services.
+Self-hosted NoSQL database for apps, APIs, and backends.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mongodb-database)
 

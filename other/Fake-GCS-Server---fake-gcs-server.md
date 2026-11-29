@@ -1,6 +1,6 @@
 # Deploy Fake GCS Server on Railway
 
-A lightweight Google Cloud Storage emulator for development and testing.
+Test Google Cloud Storage apps without a GCP bill.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/fake-gcs-server)
 

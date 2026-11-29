@@ -1,6 +1,6 @@
 # Deploy LocalStack — AWS Emulator on Railway
 
-An AWS cloud emulator for development, testing, and CI workflows.
+Test AWS apps without AWS: full emulator for dev and CI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/localstack-aws-emulator)
 

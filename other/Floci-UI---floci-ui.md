@@ -1,6 +1,6 @@
 # Deploy Floci UI on Railway
 
-A visual console for managing Floci AWS, Azure, and GCP emulators.
+One console to manage all your Floci cloud emulators.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/floci-ui)
 

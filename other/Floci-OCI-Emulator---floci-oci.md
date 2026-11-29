@@ -1,6 +1,6 @@
 # Deploy Floci — OCI Emulator on Railway
 
-A fast Oracle Cloud emulator for development, testing, and CI.
+Emulate Oracle Cloud APIs in seconds for dev and CI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/floci-oci)
 

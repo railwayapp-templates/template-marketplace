@@ -21,11 +21,11 @@ The template deploys two services: the API, built from source with a Dockerfile,
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `POSTGRES_DB` | pgvector | - | Name of the database created on first start. |
+| `POSTGRES_DB` | pgvector | railway | Name of the database created on first start. |
 | `DATABASE_URL` | pgvector | - | Private connection URL used by the API service. |
 | `POSTGRES_USER` | pgvector | (secret) | Database user created on first start. |
 | `PGHOST_PRIVATE` | pgvector | - | Database host on Railway’s private network. |
-| `PGPORT_PRIVATE` | pgvector | - | Database port on the private network. |
+| `PGPORT_PRIVATE` | pgvector | 5432 | Database port on the private network. |
 | `POSTGRES_PASSWORD` | pgvector | (secret) | Database password, generated for you. |
 | `DATABASE_URL_PRIVATE` | pgvector | - | Private connection URL used by the API service. |
 | `AI_CHAT` | API | none | Set to “openai” to turn on written answers with citations (also set OPENAI_API_KEY). “none” = search only, no AI key needed. |

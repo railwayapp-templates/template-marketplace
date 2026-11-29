@@ -1,6 +1,6 @@
 # Deploy TiDB Cluster on Railway
 
-A MySQL-compatible distributed SQL database, deploy in 1-click 🚀
+MySQL-compatible distributed SQL that scales horizontally.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/tidb-cluster)
 

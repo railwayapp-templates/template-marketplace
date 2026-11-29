@@ -1,6 +1,6 @@
 # Deploy PinchTab on Railway
 
-Browser control for AI agents with a fast HTTP API, ready in seconds.
+Give AI agents browser control through a fast HTTP API.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pinchtab)
 

@@ -1,6 +1,6 @@
 # Deploy Aegra on Railway
 
-A self-hosted backend for building and running LangGraph AI agents.
+Build and run LangGraph AI agents with a visual backend.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/aegra)
 

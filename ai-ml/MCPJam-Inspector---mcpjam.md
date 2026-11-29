@@ -1,6 +1,6 @@
 # Deploy MCPJam Inspector on Railway
 
-Inspect, debug, and evaluate MCP servers with MCPJam on Railway.
+Inspect, debug, and evaluate MCP servers in your browser.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mcpjam)
 

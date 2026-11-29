@@ -1,6 +1,6 @@
 # Deploy Mastra on Railway
 
-A TypeScript AI agent platform with Studio, workflows & persistent memory.
+Build TypeScript AI agents with Studio, workflows, and memory.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mastra)
 

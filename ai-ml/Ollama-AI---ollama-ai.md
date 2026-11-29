@@ -1,6 +1,6 @@
 # Deploy Ollama AI on Railway
 
-Run your private AI models with a clean web interface, ready in 1 click.
+Run private AI models with a clean web interface.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ollama-ai)
 

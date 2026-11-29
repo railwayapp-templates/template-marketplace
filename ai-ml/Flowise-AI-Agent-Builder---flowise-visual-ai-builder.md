@@ -1,6 +1,6 @@
 # Deploy Flowise — AI Agent Builder on Railway
 
-Build AI agents visually with a powerful low-code workflow platform.
+Build AI agents visually: drag, drop, deploy.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/flowise-visual-ai-builder)
 

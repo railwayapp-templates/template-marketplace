@@ -1,6 +1,6 @@
 # Deploy Vaultwarden on Railway
 
-A secure, self-hosted password manager for storing and syncing passwords.
+Secure password manager for storing and syncing credentials.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/vaultwarden-railway-template)
 

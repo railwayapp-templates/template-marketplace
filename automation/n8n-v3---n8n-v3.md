@@ -1,6 +1,6 @@
 # Deploy n8n v3 on Railway
 
-A scalable n8n 3.0 setup with dedicated workers, runners, and webhooks.
+Scale n8n 3.0 with dedicated workers, runners, and webhooks.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-v3)
 

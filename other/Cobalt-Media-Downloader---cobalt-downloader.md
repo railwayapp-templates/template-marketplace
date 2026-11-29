@@ -1,6 +1,6 @@
 # Deploy Cobalt Media Downloader on Railway
 
-Download media from popular platforms with your own private web app.
+Download media from any platform with your private web app.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cobalt-downloader)
 

@@ -1,6 +1,6 @@
 # Deploy Jaeger Tracing on Railway
 
-Distributed tracing and observability, ready to deploy in just 1 click.
+Trace distributed requests across services with Jaeger.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/jaeger-tracing)
 

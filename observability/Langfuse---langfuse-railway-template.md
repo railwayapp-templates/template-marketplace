@@ -1,6 +1,6 @@
 # Deploy Langfuse on Railway
 
-A platform for LLM observability, tracing, evaluation, & prompt management.
+Debug LLM apps: traces, evaluations, and prompt management.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/langfuse-railway-template)
 

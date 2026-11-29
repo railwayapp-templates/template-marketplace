@@ -1,6 +1,6 @@
 # Deploy ReClip on Railway
 
-A self-hosted, open-source video and audio downloader with a clean web UI.
+Download video and audio with your own private web app.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/reclip)
 

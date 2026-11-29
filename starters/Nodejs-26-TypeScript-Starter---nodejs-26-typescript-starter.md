@@ -1,6 +1,6 @@
 # Deploy Node.js 26 TypeScript Starter on Railway
 
-Minimal Node.js 26 LTS + TypeScript service, ready to deploy
+One-click deploy. Minimal Node app, latest 26 LTS, fast.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nodejs-26-typescript-starter)
 

@@ -1,6 +1,6 @@
 # Deploy 9Router on Railway
 
-Self-hosted AI router for Claude Code, Cursor, Copilot & 60+ AI providers
+Route Claude Code, Cursor, and 60+ AI providers through one gateway.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9router-railway-template)
 

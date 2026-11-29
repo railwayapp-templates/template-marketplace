@@ -1,6 +1,6 @@
 # Deploy Trino on Railway
 
-Distributed SQL query engine for databases, data lakes, and analytics.
+Query data lakes and databases with one distributed SQL engine.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/trino)
 

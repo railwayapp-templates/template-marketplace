@@ -1,6 +1,6 @@
 # Deploy Baserow on Railway
 
-A minimal no-code database and app builder with everything included.
+Build apps without code: database, views, and API in one tool.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/baserow-railway-template)
 

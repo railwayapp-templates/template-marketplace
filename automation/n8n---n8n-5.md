@@ -8,7 +8,7 @@ n8n [Nov '26]: (w/ postgres) [stable version]
 
 **This variant: n8n with Postgres.** One n8n instance on a volume, backed by Railway's managed Postgres. n8n is an open-source workflow automation platform with 400+ integrations, AI agent nodes and a visual editor: a self-hosted alternative to Zapier and Make with no per-execution fees.
 
-This template deploys two services: `n8n` (the editor, API, triggers and executions in one process) and `Postgres` (workflows, credentials and execution history). n8n is pinned to 2.40.7.
+This template deploys two services: `n8n` (the editor, API, triggers and executions in one process) and `Postgres` (workflows, credentials and execution history). n8n is pinned to 2.46.6.
 
 The first boot runs n8n's database migrations, which takes about a minute before the healthcheck on `/healthz/readiness` turns green. Then open the public URL and **create the owner account right away**: the first visitor to an unclaimed instance becomes its owner.
 

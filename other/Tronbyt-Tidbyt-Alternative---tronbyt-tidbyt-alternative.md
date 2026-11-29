@@ -1,6 +1,6 @@
 # Deploy Tronbyt — Tidbyt Alternative on Railway
 
-Self-hosted Tidbyt alternative for managing smart display apps.
+Self-host smart display apps for your Tidbyt or pixel screen.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/tronbyt-tidbyt-alternative)
 

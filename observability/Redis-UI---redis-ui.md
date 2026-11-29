@@ -1,6 +1,6 @@
 # Deploy Redis UI on Railway
 
-Manage and explore Redis visually with a powerful web UI, ready in 1 click.
+Manage and explore Redis visually with a powerful web UI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/redis-ui)
 

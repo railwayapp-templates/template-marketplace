@@ -1,6 +1,6 @@
 # Deploy Lightpanda Browser on Railway
 
-Ultra-fast headless browser for AI agents, scraping, and automation. 🐼
+Ultra-fast headless browser for AI agents and scraping.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/lightpanda-browser)
 

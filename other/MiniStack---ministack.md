@@ -1,6 +1,6 @@
 # Deploy MiniStack on Railway
 
-A free AWS emulator with 60+ services for development and testing.
+Emulate 60+ AWS services for development and testing.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ministack)
 

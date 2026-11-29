@@ -1,6 +1,6 @@
 # Deploy Mockoon on Railway
 
-A powerful mock API platform for testing, prototyping, and development.
+Mock any API before you build it: prototype in seconds.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mockoon)
 

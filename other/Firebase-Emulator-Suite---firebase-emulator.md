@@ -1,6 +1,6 @@
 # Deploy Firebase Emulator Suite on Railway
 
-A self-hosted Firebase emulator suite with core services and web UI.
+Test Firebase apps locally: Auth, Firestore, and Realtime DB.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/firebase-emulator)
 

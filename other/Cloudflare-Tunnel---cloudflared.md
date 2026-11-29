@@ -1,6 +1,6 @@
 # Deploy Cloudflare Tunnel on Railway
 
-A secure service exposure solution on Railway with Cloudflared
+Expose local services securely through a Cloudflare tunnel.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cloudflared)
 

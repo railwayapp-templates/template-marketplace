@@ -1,6 +1,6 @@
 # Deploy TimescaleDB on Railway
 
-A PostgreSQL-based time-series database for analytics on Railway.
+Time-series analytics on PostgreSQL: fast, familiar, scalable.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/timescaledb-railway-template)
 

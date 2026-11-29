@@ -16,7 +16,7 @@ This template runs Plane's all-in-one community image (web, API, background work
 |---------|--------|------|
 | redis | `redis:8.2.1-alpine` | Database |
 | postgres | `postgres:16.4-alpine` | Database |
-| plane | `ghcr.io/bon5co/plane-railway:1.5.0` | Web service |
+| plane | `ghcr.io/bon5co/plane-railway:1.5.1` | Web service |
 | minio | `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` | Web service |
 | rabbitmq | `rabbitmq:4.1-alpine` | Database |
 

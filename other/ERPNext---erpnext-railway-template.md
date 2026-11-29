@@ -1,6 +1,6 @@
 # Deploy ERPNext on Railway
 
-A complete open-source ERP platform for managing modern businesses.
+Run your entire business: ERP, CRM, and accounting in one app.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/erpnext-railway-template)
 

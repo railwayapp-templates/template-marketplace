@@ -1,6 +1,6 @@
 # Deploy CloudDev on Railway
 
-A free open-source AWS cloud emulator with 43 services & web dashboard.
+Emulate 43 AWS services locally for development and testing.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/clouddev)
 

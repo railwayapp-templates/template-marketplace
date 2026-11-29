@@ -39,9 +39,10 @@ Hermes Agent is a fully autonomous AI agent by Nous Research that lives on your 
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** Python, HTML, Dockerfile, Shell
+**Category:** AI/ML · **Languages:** Python, HTML, Dockerfile, JavaScript, Shell
 
 [View on Railway →](https://railway.com/deploy/hermes-agent-ai)

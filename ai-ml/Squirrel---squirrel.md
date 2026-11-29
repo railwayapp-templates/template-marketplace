@@ -1,6 +1,6 @@
 # Deploy Squirrel on Railway
 
-Unified LLM API gateway with smart routing and failover.
+Unified LLM gateway with smart routing and failover.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/squirrel)
 

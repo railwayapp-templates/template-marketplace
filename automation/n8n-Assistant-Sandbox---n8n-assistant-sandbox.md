@@ -39,7 +39,7 @@ N8N_INSTANCE_AI_SEARXNG_URL=http://${{SearXNG.RAILWAY_PRIVATE_DOMAIN}}:8080
 | Service | Source | Type |
 |---------|--------|------|
 | Sandbox | `ghcr.io/mikedepo/n8n-assistant-sandbox:0.1.0` | Worker |
-| SearXNG | `ghcr.io/searxng/searxng:2026.10.29-cff884f98` | Worker |
+| SearXNG | `ghcr.io/searxng/searxng:2026.11.28-b98615a25` | Worker |
 
 ## Environment variables
 
@@ -51,7 +51,7 @@ N8N_INSTANCE_AI_SEARXNG_URL=http://${{SearXNG.RAILWAY_PRIVATE_DOMAIN}}:8080
 ## Configuration
 
 - **Healthcheck:** `/healthz`
-- **Start command:** `sh -c "mkdir -p /etc/searxng && echo dXNlX2RlZmF1bHRfc2V0dGluZ3M6IHRydWUKc2VhcmNoOgogIGZvcm1hdHM6CiAgICAtIGh0bWwKICAgIC0ganNvbgo= | base64 -d > /etc/searxng/settings.yml && exec /usr/local/searxng/entrypoint.sh"`
+- **Start command:** `sh -c "mkdir -p /etc/searxng && echo dXNlX2RlZmF1bHRfc2V0dGluZ3M6CiAgZW5naW5lczoKICAgIHJlbW92ZTogW2FobWlhLCB0b3JjaCwgZHVja2R1Y2tnbywgd2lraXBlZGlhLCB3aWtpZGF0YSwgb3BlbnN0cmVldG1hcF0Kc2VydmVyOgogIGxpbWl0ZXI6IGZhbHNlCiAgaW1hZ2VfcHJveHk6IGZhbHNlCiAgcHVibGljX2luc3RhbmNlOiBmYWxzZQpzZWFyY2g6CiAgZm9ybWF0czogW2h0bWwsIGpzb25dCmVuZ2luZXM6CiAgLSBuYW1lOiBiaW5nCiAgICBkaXNhYmxlZDogZmFsc2UK | base64 -d > /etc/searxng/settings.yml && : > /etc/searxng/limiter.toml && exec /usr/local/searxng/entrypoint.sh"`
 
 **Category:** Automation
 

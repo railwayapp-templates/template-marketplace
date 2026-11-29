@@ -1,6 +1,6 @@
 # Deploy DuckDB on Railway
 
-Analyze data fast with DuckDB and a modern Web UI. Deploy in 1-click 🚀
+Query data fast with DuckDB and a modern web UI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/duckdb)
 

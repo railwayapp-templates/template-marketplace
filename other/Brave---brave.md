@@ -1,6 +1,6 @@
 # Deploy Brave on Railway
 
-A private Brave cloud browser with remote desktop access
+Browse the web from any device with a private cloud browser.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/brave)
 

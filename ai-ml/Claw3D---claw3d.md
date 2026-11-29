@@ -1,6 +1,6 @@
 # Deploy Claw3D on Railway
 
-A 3D virtual office for OpenClaw, Hermes, and custom AI agent runtimes.
+A 3D virtual office where your AI agents work together.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/claw3d)
 

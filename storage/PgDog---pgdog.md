@@ -1,6 +1,6 @@
 # Deploy PgDog on Railway
 
-Fast PostgreSQL proxy with connection pooling and query routing.
+Fast PostgreSQL proxy: pooling, routing, and query splitting.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgdog)
 

@@ -1,6 +1,6 @@
 # Deploy Redis by Bitnami on Railway
 
-Secure, persistent Redis powered by Bitnami. Deploy in 1-click 🚀
+Secure, persistent Redis powered by Bitnami.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/redis-by-bitnami)
 

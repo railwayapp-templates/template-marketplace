@@ -1,6 +1,6 @@
 # Deploy Steel Browser on Railway
 
-Self-host browser automation for AI agents, scraping, and testing.
+Self-host browser automation for AI agents and scraping.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/steel)
 

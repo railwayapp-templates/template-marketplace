@@ -1,6 +1,6 @@
 # Deploy n8n Fullpack on Railway
 
-A production-ready n8n setup built to make life easier.
+Production-ready n8n: everything pre-wired for reliability.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-fullpack)
 

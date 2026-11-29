@@ -1,6 +1,6 @@
 # Deploy Opera on Railway
 
-A private Opera cloud browser with remote desktop access
+A private Opera browser in the cloud, from any device.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/opera)
 

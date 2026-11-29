@@ -1,6 +1,6 @@
 # Deploy CockroachDB on Railway
 
-Always-on distributed SQL for resilient, scalable applications.
+Survive zone failures: distributed SQL that never goes down.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cockroachdb)
 

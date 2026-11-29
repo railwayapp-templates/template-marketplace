@@ -1,6 +1,6 @@
 # Deploy StarRocks on Railway
 
-Analyze data fast with real-time OLAP and MySQL-compatible SQL.
+Real-time OLAP analytics with MySQL-compatible SQL.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/starrocks)
 

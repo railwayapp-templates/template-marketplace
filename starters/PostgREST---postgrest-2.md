@@ -1,6 +1,6 @@
 # Deploy PostgREST on Railway
 
-Instant REST API from your Postgres schema with OpenAPI docs
+Turn any Postgres schema into an instant REST API.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postgrest-2)
 

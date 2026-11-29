@@ -1,6 +1,6 @@
 # Deploy Wordpress on Railway
 
-Spin up your own website in one click — zero configuration needed
+Spin up a website in one click: WordPress with zero config.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-railway-template)
 

@@ -1,6 +1,6 @@
 # Deploy Pydantic AI on Railway
 
-A typed AI agent runtime with web chat and persistent memory.
+Typed AI agents with web chat and persistent memory.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pydantic-ai)
 

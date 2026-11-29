@@ -1,6 +1,6 @@
 # Deploy SQL Server on Railway
 
-Reliable relational database for APIs, backend services, and business apps.
+Reliable relational database for APIs and business apps.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/sql-server)
 

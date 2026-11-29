@@ -1,6 +1,6 @@
 # Deploy Open WebUI on Railway
 
-Your self-hosted interface for local and cloud AI models.
+Chat with local and cloud AI models from one interface.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/open-webui-ai-platform)
 

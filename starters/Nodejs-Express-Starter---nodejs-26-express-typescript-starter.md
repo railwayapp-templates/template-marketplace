@@ -1,6 +1,6 @@
-# Deploy Node.js 26 Express TypeScript Starter on Railway
+# Deploy Node.js + Express Starter on Railway
 
-Minimal Node.js 26 LTS + Express + TypeScript API, ready to deploy
+Node.js 26 LTS + Express + TypeScript API, ready to deploy
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nodejs-26-express-typescript-starter)
 
@@ -14,13 +14,13 @@ Hosting is a single Railway service named app, built from the public GitHub repo
 
 | Service | Source | Type |
 |---------|--------|------|
-| app | [AdeelAhmedKhan/nodejs-26-express-typescript-starter-railway](https://github.com/AdeelAhmedKhan/nodejs-26-express-typescript-starter-railway) | Web service |
+| app | `ghcr.io/ninja-templates/nodejs-26-express-typescript-starter:26.13.1@sha256:1b5e1c153e045e5730d999db5d79458d2b4d479e976088f95dcf17a4db58348c` | Web service |
 
 ## Configuration
 
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Starters · **Languages:** TypeScript
+**Category:** Starters
 
 [View on Railway →](https://railway.com/deploy/nodejs-26-express-typescript-starter)

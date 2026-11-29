@@ -1,6 +1,6 @@
 # Deploy Portkey on Railway
 
-A powerful AI gateway for routing, guardrails, fallbacks, and 200+ LLMs.
+AI gateway with routing, guardrails, and 200+ LLMs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/portkey)
 

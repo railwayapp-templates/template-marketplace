@@ -1,6 +1,6 @@
 # Deploy Citus on Railway
 
-Distributed PostgreSQL for scalable apps, sharding, and parallel queries.
+Scale PostgreSQL horizontally: sharding and parallel queries.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/citus)
 

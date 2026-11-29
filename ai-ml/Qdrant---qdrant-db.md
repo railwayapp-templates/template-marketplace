@@ -1,6 +1,6 @@
 # Deploy Qdrant on Railway
 
-Vector database for AI search, embeddings, RAG, and semantic retrieval.
+Vector database for AI search, embeddings, and RAG.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/qdrant-db)
 

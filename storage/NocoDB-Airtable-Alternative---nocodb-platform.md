@@ -1,6 +1,6 @@
 # Deploy NocoDB — Airtable Alternative on Railway
 
-No-code database platform with collaborative views and instant APIs.
+Turn any database into a collaborative app with instant APIs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nocodb-platform)
 

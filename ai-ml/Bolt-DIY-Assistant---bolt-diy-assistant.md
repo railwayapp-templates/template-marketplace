@@ -1,6 +1,6 @@
 # Deploy Bolt DIY Assistant on Railway
 
-Bolt.diy, open-source AI app builder with preview & multi-model support.
+Bolt.diy: build AI apps with live preview and multi-model chat.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/bolt-diy-assistant)
 

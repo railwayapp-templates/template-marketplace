@@ -1,6 +1,6 @@
 # Deploy Weaviate on Railway
 
-Open-source vector database for semantic search, RAG, and AI apps.
+Vector database for semantic search, RAG, and AI apps.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/weaviate-db-1)
 

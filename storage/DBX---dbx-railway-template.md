@@ -1,6 +1,6 @@
 # Deploy DBX on Railway
 
-A lightweight web database client for managing 100+ databases.
+One web client for 100+ databases. No desktop install.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/dbx-railway-template)
 

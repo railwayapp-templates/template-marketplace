@@ -1,6 +1,6 @@
 # Deploy AI Proxy on Railway
 
-A high-performance AI gateway for OpenAI, Claude, Gemini & more.
+Proxy any AI model: OpenAI, Claude, Gemini through one endpoint.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ai-proxy)
 

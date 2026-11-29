@@ -1,6 +1,6 @@
 # Deploy OpenClawfice on Railway
 
-Turn your OpenClaw agents into pixel-art NPCs and watch them work live.
+Watch your OpenClaw agents work as pixel-art NPCs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclawfice)
 

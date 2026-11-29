@@ -1,6 +1,6 @@
 # Deploy Uptime Kuma on Railway
 
-Self-hosted uptime monitoring with alerts and beautiful status pages.
+Monitor uptime with alerts and beautiful status pages.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kuma)
 

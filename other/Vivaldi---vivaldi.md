@@ -1,6 +1,6 @@
 # Deploy Vivaldi on Railway
 
-A private Vivaldi cloud browser with remote desktop access
+A private Vivaldi browser in the cloud, from any device.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/vivaldi)
 

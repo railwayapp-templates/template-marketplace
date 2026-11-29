@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-A minimal n8n setup to save on costs, build workflows, and automate tasks.
+Automate workflows without the overhead: lean n8n setup.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-basic)
 

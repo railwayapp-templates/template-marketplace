@@ -1,6 +1,6 @@
 # Deploy Moto Server on Railway
 
-A local in-memory AWS instance for use with any AWS client.
+Test AWS code in memory without deploying anything.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/moto-server)
 

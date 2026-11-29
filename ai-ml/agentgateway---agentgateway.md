@@ -1,6 +1,6 @@
 # Deploy agentgateway on Railway
 
-LLM, MCP, and A2A gateway with Postgres analytics and a built-in UI.
+One gateway for your AI agents: LLM, MCP, and A2A traffic.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agentgateway)
 

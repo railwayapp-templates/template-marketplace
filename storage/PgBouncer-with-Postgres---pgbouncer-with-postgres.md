@@ -1,6 +1,6 @@
 # Deploy PgBouncer with Postgres on Railway
 
-A PostgreSQL database with lightweight connection pooling via PgBouncer.
+PostgreSQL with connection pooling built in: handle more clients.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgbouncer-with-postgres)
 

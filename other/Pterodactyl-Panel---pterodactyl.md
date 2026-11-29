@@ -1,6 +1,6 @@
 # Deploy Pterodactyl Panel on Railway
 
-A free control panel for managing game servers across users and networks.
+Manage game servers with a free, powerful control panel.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pterodactyl)
 

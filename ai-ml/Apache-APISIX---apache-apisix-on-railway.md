@@ -1,6 +1,6 @@
 # Deploy Apache APISIX on Railway
 
-One-service Apache APISIX: API and AI gateway, config as code, no etcd.
+Apache APISIX: one-service API and AI gateway, config as code.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/apache-apisix-on-railway)
 

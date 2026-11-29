@@ -1,6 +1,6 @@
 # Deploy pgvector on Railway
 
-Vector search for PostgreSQL, built for embeddings and AI workloads
+Vector search for PostgreSQL: embeddings and AI workloads.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgvector-postgresql)
 

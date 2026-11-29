@@ -1,6 +1,6 @@
 # Deploy Buzz Relay on Railway
 
-Your own Buzz Relay for humans and agents. Zero config. Just works.
+Your own relay for humans and agents. Zero config. Just works.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/buzz-2)
 

@@ -1,6 +1,6 @@
 # Deploy ElasticMQ on Railway
 
-A lightweight Amazon SQS-compatible message queue with a web UI.
+Test SQS apps without AWS: lightweight message queue with UI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/elasticmq)
 

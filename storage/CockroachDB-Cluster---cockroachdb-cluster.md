@@ -1,6 +1,6 @@
 # Deploy CockroachDB Cluster on Railway
 
-Always-on distributed SQL with 3-node replication and automatic failover.
+3-node distributed SQL with replication and auto-failover.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cockroachdb-cluster)
 

@@ -1,6 +1,6 @@
 # Deploy pgAdmin on Railway
 
-A powerful web interface for managing PostgreSQL databases.
+Manage PostgreSQL from a powerful web interface.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgadmin-railway-template)
 

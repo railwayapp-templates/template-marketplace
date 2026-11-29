@@ -1,6 +1,6 @@
 # Deploy PostgreSQL 19 on Railway
 
-Enjoy the new PostgreSQL generation: 19, live on Railway in one click.
+The new PostgreSQL generation: 19, live on Railway.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postgres-19)
 

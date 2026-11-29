@@ -1,6 +1,6 @@
 # Deploy n8n — Workflow Automation on Railway
 
-Deploy and automate workflows in 1-click. Zero-config n8n, it just works 🚀
+Zero-config n8n: build workflows that just work.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-platform)
 

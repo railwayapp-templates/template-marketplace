@@ -1,6 +1,6 @@
 # Deploy Cloudreve on Railway
 
-A powerful self-hosted file manager for multi-cloud storage and sharing.
+Self-hosted file manager for multi-cloud storage and sharing.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cloudreve-2)
 

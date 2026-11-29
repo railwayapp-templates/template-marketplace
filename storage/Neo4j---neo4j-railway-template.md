@@ -1,6 +1,6 @@
 # Deploy Neo4j on Railway
 
-A graph database built for connected data and relationship-driven apps.
+Query connected data: graph database for relationships.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/neo4j-railway-template)
 

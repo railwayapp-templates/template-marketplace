@@ -1,6 +1,6 @@
 # Deploy Kanboard on Railway
 
-A lightweight self-hosted Kanban project management platform.
+Visualize your team's work on a Kanban board.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kanboard-railway-template)
 

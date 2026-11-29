@@ -1,6 +1,6 @@
 # Deploy Floci — GCP Emulator on Railway
 
-A fast, open-source GCP emulator for development and testing.
+Emulate GCP APIs in seconds for development and testing.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/floci-gcp)
 

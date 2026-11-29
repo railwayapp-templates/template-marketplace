@@ -160,7 +160,7 @@ deleted afterwards.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `ghcr.io/adeelahmedkhan/postgres-19-pgvector:19.0@sha256:b88e68bfa65fc967e38a68edaa446f79f91303a6b585006146e814fb017f168f` | Database |
+| Postgres | `ghcr.io/ninja-templates/postgres-19-pgvector:19.0@sha256:20493d4e7a1d6074c36cf129060c6b0e48be5d7a69d4c57748124c1207217d7b` | Database |
 
 ## Environment variables
 

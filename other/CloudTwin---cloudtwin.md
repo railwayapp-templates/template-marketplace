@@ -1,6 +1,6 @@
 # Deploy CloudTwin on Railway
 
-A multi-cloud emulator for AWS, Azure, and GCP with a dashboard.
+One dashboard to emulate AWS, Azure, and GCP together.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cloudtwin)
 

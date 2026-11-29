@@ -1,6 +1,6 @@
 # Deploy OmniRoute — AI Gateway on Railway
 
-Unified AI proxy. Route any LLM through one endpoint.
+Unified AI proxy: route any LLM through one endpoint.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/omniroute-2)
 

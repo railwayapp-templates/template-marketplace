@@ -1,6 +1,6 @@
 # Deploy OpenCode on Railway
 
-Self-hosted lightweight open-source AI coding agent with web UI
+Self-hosted AI coding agent with a web UI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/opencode-railway-template)
 

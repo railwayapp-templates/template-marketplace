@@ -1,6 +1,6 @@
 # Deploy NextChat on Railway
 
-Self-hosted AI chat for multiple LLM providers
+Chat with any AI model from one self-hosted interface.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextchat-ai)
 

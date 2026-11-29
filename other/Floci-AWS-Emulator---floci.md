@@ -1,6 +1,6 @@
 # Deploy Floci — AWS Emulator on Railway
 
-A fast, free AWS emulator for development, testing, and CI.
+Emulate AWS APIs in seconds: free, fast, and CI-friendly.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/floci)
 

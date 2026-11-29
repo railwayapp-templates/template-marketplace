@@ -1,6 +1,6 @@
 # Deploy Bitwarden Lite on Railway
 
-A secure password manager for storing and syncing credentials.
+Your passwords, your server: secure sync across devices.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/bitwarden-lite)
 

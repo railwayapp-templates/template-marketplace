@@ -1,6 +1,6 @@
 # Deploy Calibre on Railway
 
-Your personal ebook library, self-hosted and accessible anywhere.
+Your entire ebook library, self-hosted and reachable anywhere.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/calibre)
 

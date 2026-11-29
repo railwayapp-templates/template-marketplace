@@ -1,6 +1,6 @@
 # Deploy Elasticsearch on Railway
 
-Advanced search and analytics with Elasticsearch and persistent storage.
+Full-text search and analytics with persistent storage.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/elasticsearch-1)
 

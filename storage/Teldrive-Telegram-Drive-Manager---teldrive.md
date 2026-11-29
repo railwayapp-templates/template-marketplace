@@ -1,6 +1,6 @@
 # Deploy Teldrive — Telegram Drive Manager on Railway
 
-A self-hosted Telegram-powered cloud storage and file manager.
+Telegram-powered cloud storage: unlimited files via your account.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/teldrive)
 

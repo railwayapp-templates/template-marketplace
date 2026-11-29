@@ -1,6 +1,6 @@
 # Deploy Chroma on Railway
 
-Persistent vector database for RAG and AI memory with protected access.
+Vector database for RAG and AI memory, with access control.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/chroma-db)
 

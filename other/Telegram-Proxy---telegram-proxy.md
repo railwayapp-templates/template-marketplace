@@ -1,6 +1,6 @@
 # Deploy Telegram Proxy on Railway
 
-Zero-config Telegram MTProto Proxy Server. Secure, fast, and reliable.
+Zero-config Telegram proxy: secure, fast, and reliable.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/telegram-proxy)
 

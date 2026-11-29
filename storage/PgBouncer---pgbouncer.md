@@ -1,6 +1,6 @@
 # Deploy PgBouncer on Railway
 
-A simple PostgreSQL pooler to reduce database connection overhead.
+Cut database connection overhead with lightweight pooling.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgbouncer)
 
