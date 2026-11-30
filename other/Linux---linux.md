@@ -1,6 +1,6 @@
 # Deploy Linux on Railway
 
-Linux server: SSH, web terminal, apps that stay up, installs that persist.
+Linux server: web terminal, apps that stay up, installs that persist.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/linux)
 
@@ -14,9 +14,9 @@ One service, one volume at `/data`. You reach the box in three ways:
 
 - **The Railway domain** serves your app on port 8080, or a welcome page until something listens there.
 - **`/terminal/`** on the same domain is a password-protected web terminal.
-- **SSH** goes through Railway's TCP proxy.
+- **`railway ssh`** from your own terminal opens a shell in the box.
 
-The terminal and SSH both land in the same `tmux` session.
+The web terminal is a `tmux` session named `main`, and `tmux attach -t main` joins it from `railway ssh`.
 
 What persists:
 
@@ -29,7 +29,7 @@ What persists:
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux | `ghcr.io/two-workspaces/linux:47b1db8` | TCP service |
+| linux | `ghcr.io/two-workspaces/linux:930f607` | Web service |
 
 ## Environment variables
 
@@ -40,14 +40,11 @@ What persists:
 | `APP_PORT` | 8080 | Port your app listens on inside the server. Whatever runs there is served at this service's Railway domain. |
 | `WEB_USER` | (secret) | Username for the web terminal at /terminal/. |
 | `WEB_PASSWORD` | (secret) | Password for the web terminal at /terminal/. This gates root access to the server - keep it strong. |
-| `ROOT_PASSWORD` | (secret) | Password for `ssh root@<tcp-proxy-host> -p <port>`. Clear it to allow key-only SSH login. |
-| `AUTHORIZED_KEYS` | - | SSH public key(s), one per line, for key-based root login. |
 
 ## Configuration
 
 - **Healthcheck:** `/healthcheck`
 - **Networking:** Public domain with automatic HTTPS
-- **TCP Proxies:** 22
 - **Volume:** `/data`
 
 **Category:** Other

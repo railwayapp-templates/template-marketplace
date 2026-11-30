@@ -21,7 +21,7 @@ The stack is two services: ClassicPress (Apache and PHP 8.3) and a private Maria
 | Service | Source | Type |
 |---------|--------|------|
 | ClassicPress | [two-workspaces/classicpress](https://github.com/two-workspaces/classicpress) (root: /) | Web service |
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 
 ## Environment variables
 

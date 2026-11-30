@@ -1,6 +1,6 @@
-# Deploy Node.js 26 TypeScript Starter on Railway
+# Deploy Node.js [26 LTS] on Railway
 
-One-click deploy. Minimal Node app, latest 26 LTS, fast.
+[Nov'26] Minimal Node.js web app, fast & one-click deploy.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nodejs-26-typescript-starter)
 
@@ -16,13 +16,13 @@ Verified locally on 2026-11-06 with Node 26.13.0: npm install was clean, npx tsc
 
 | Service | Source | Type |
 |---------|--------|------|
-| app | [AdeelAhmedKhan/nodejs-26-typescript-starter-railway](https://github.com/AdeelAhmedKhan/nodejs-26-typescript-starter-railway) | Web service |
+| app | [ninja-templates/nodejs-26-typescript-starter-railway](https://github.com/ninja-templates/nodejs-26-typescript-starter-railway) | Web service |
 
 ## Configuration
 
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Starters · **Languages:** TypeScript
+**Category:** Starters · **Languages:** TypeScript, HTML, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/nodejs-26-typescript-starter)

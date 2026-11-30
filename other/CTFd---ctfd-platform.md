@@ -22,7 +22,7 @@ Everything survives redeploys. A bare CTFd container with its default SQLite dat
 
 | Service | Source | Type |
 |---------|--------|------|
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 | CTFd | `ghcr.io/two-workspaces/ctfd:0a35f6b` | Web service |
 | Redis | `redis:8.12.0-alpine` | Database |
 

@@ -63,8 +63,14 @@ Self-hosted Cloudinary alternative. Image & video transforms via URL.
 
 | Service | Source | Type |
 |---------|--------|------|
-| openinary-railway-template | [TheAlexRamirez/openinary-railway-template](https://github.com/TheAlexRamirez/openinary-railway-template) | Worker |
+| openinary-railway-template | [TheAlexRamirez/openinary-railway-template](https://github.com/TheAlexRamirez/openinary-railway-template) | Web service |
 
-**Category:** CMS
+## Configuration
+
+- **Healthcheck:** `/health`
+- **Networking:** Public domain with automatic HTTPS
+- **Volume:** `/app/data`
+
+**Category:** CMS · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/openinary)

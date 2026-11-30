@@ -21,7 +21,7 @@ Two services: the store (WordPress 7.1, PHP 8.3 and Apache, with WooCommerce 11.
 
 | Service | Source | Type |
 |---------|--------|------|
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 | WooCommerce | `ghcr.io/two-workspaces/woocommerce:8ede645` | Web service |
 
 ## Environment variables

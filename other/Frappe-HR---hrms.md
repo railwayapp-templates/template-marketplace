@@ -21,7 +21,7 @@ The stack is three pieces: Frappe HR, a private MariaDB, and a Railway bucket fo
 
 | Service | Source | Type |
 |---------|--------|------|
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 | Frappe HR | [two-workspaces/erpnext](https://github.com/two-workspaces/erpnext) (root: /) | Web service |
 
 ## Environment variables

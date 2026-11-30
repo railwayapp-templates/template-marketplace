@@ -1,6 +1,6 @@
 # Deploy Apache Guacamole on Railway
 
-Remote desktop in a browser: RDP, VNC and SSH. guacd + Postgres, no client
+Remote desktop in a browser: RDP and VNC. guacd + Postgres, no client
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/guacamole)
 

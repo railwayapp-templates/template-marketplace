@@ -21,7 +21,7 @@ The stack is two services: Seo Panel and a private MariaDB.
 
 | Service | Source | Type |
 |---------|--------|------|
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 | Seo Panel | [two-workspaces/seopanel](https://github.com/two-workspaces/seopanel) (root: /) | Web service |
 
 ## Environment variables

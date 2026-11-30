@@ -21,7 +21,7 @@ One service, no database or volume. The checkpoints ship inside the image.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Laya | `ghcr.io/two-workspaces/laya:afd051d` | Web service |
+| Laya | `ghcr.io/two-workspaces/laya:1be1e3e` | Web service |
 
 ## Environment variables
 

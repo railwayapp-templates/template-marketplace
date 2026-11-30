@@ -21,7 +21,7 @@ Two services: Open Web Analytics (Apache + PHP) and a private MariaDB with its o
 
 | Service | Source | Type |
 |---------|--------|------|
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 | Open Web Analytics | [two-workspaces/open-web-analytics](https://github.com/two-workspaces/open-web-analytics) (root: /) | Web service |
 
 ## Environment variables

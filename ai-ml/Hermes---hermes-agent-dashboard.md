@@ -16,7 +16,7 @@ One service, one volume at `/opt/data`. The official `nousresearch/hermes-agent`
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hermes Agent | `nousresearch/hermes-agent:v0.23.4` | Web service |
+| Hermes Agent | `nousresearch/hermes-agent:v0.23.5` | Web service |
 
 ## Environment variables
 

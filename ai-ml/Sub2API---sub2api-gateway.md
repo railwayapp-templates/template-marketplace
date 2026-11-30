@@ -18,8 +18,8 @@ Sub2API normally starts with a setup wizard that anyone who finds the URL can co
 
 | Service | Source | Type |
 |---------|--------|------|
-| Sub2API | `weishaw/sub2api:0.2.19` | Web service |
-| Redis | `redis:8.10.2-alpine` | Database |
+| Sub2API | `weishaw/sub2api:0.2.26` | Web service |
+| Redis | `redis:8.10.3-alpine` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

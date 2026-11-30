@@ -24,15 +24,15 @@ The deployment supports configurable authentication, desktop hardening, and shar
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `TZ` | Asia/Jakarta | Timezone |
+| `TZ` | UTC | Timezone |
 | `PGID` | 1000 | Application Group ID |
 | `PORT` | 3000 | Railway HTTP Port |
 | `PUID` | 1000 | Application User ID |
 | `PASSWORD` | (secret) | Auto-generated Login Password |
 | `CUSTOM_PORT` | 3000 | LinuxServer Web Interface Port |
 | `CUSTOM_USER` | (secret) | Web Login Username |
-| `HARDEN_DESKTOP` | true | Restrict Desktop Features |
-| `SELKIES_ENABLE_SHARING` | false | Disable Desktop Session Sharing |
+| `HARDEN_DESKTOP` | false | Disable hardening → more features |
+| `SELKIES_ENABLE_SHARING` | true | Enable Desktop Session Sharing |
 
 ## Configuration
 

@@ -25,7 +25,7 @@ The panel trusts Railway's proxy, so it sees HTTPS and real client addresses, an
 | Service | Source | Type |
 |---------|--------|------|
 | Redis | `redis:8.12.0-alpine` | Database |
-| MariaDB | `mariadb:11.8.9` | Database |
+| MariaDB | `mariadb:11.8.10` | Database |
 | Panel | `ghcr.io/two-workspaces/pterodactyl:96856a6` | Web service |
 
 ## Environment variables

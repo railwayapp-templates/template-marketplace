@@ -31,8 +31,8 @@ The deployment supports configurable authentication, shared memory allocation, a
 | `PASSWORD` | (secret) | Auto-generated Login Password |
 | `CUSTOM_PORT` | 3000 | LinuxServer HTTP Port |
 | `CUSTOM_USER` | (secret) | Web Login Username |
-| `HARDEN_DESKTOP` | true | Restrict Desktop Features |
-| `SELKIES_ENABLE_SHARING` | false | Disable Desktop Session Sharing |
+| `HARDEN_DESKTOP` | false | Disable hardening → more features |
+| `SELKIES_ENABLE_SHARING` | true | Enable Desktop Session Sharing |
 
 ## Configuration
 

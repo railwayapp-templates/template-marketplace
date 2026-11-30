@@ -2,7 +2,7 @@
 
 AgentRun, an open-source platform for running agents, on Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agentrun)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agentrun-2)
 
 ## About
 
@@ -30,14 +30,15 @@ the console. You don't need a model key to deploy.
 | Variable | Default |
 | --------- | ------- |
 | `AGENTRUN_TOKEN` | (secret) |
+| `AGENTRUN_RUN_USER` | (secret) |
 
 ## Configuration
 
-- **Start command:** `/bin/sh -c "chown 1000:1000 /data && chmod 700 /data && { [ ! -d /data/lost+found ] || chown -h 1000:1000 /data/lost+found; } && exec setpriv --reuid=1000 --regid=1000 --init-groups env HOME=/home/node /opt/agentrun/packages/serve/launcher/agentrun-serve -- /usr/bin/tini -- node /opt/agentrun/packages/serve/dist/cli.js --data /data --listen 0.0.0.0 --port 7340 --drain-timeout 6s"`
+- **Start command:** `/bin/sh -c "chown 1000:1000 /data && chmod 711 /data &&{ [ ! -d /data/lost+found ] || chown -h 1000:1000 /data/lost+found; } && exec setpriv --reuid=1000 --regid=1000 --init-groups env HOME=/home/node /opt/agentrun/packages/serve/launcher/agentrun-serve -- /usr/bin/tini -- /bin/sh /opt/agentrun/packages/serve/docker/start.sh server-and-runner --data /data --listen 0.0.0.0 --port 7340 --drain-timeout 6s"`
 - **Healthcheck:** `/v2/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
 **Category:** AI/ML
 
-[View on Railway →](https://railway.com/deploy/agentrun)
+[View on Railway →](https://railway.com/deploy/agentrun-2)
