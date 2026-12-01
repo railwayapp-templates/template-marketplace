@@ -8,13 +8,13 @@ Protected Pingvin file sharing with durable uploads and accounts.
 
 Run a private file-sharing service with expiring links, user accounts, share passwords and durable uploads. A generated gateway credential protects the whole site, including first-administrator setup, and Pingvin's own accounts and share controls work behind it.
 
-This template runs Pingvin Share X 2.1.1 on Railway's private network with a 5,000 MB data volume. A Caddy gateway is the only public service: every page, API call and download needs the generated Basic Auth credentials, so people you share files with need them too. Caddy runs without root and checks Pingvin's database-aware health endpoint.
+This template runs Pingvin Share X 2.2.0 on Railway's private network with a 5,000 MB data volume. A Caddy gateway is the only public service: every page, API call and download needs the generated Basic Auth credentials, so people you share files with need them too. Caddy runs without root and checks Pingvin's database-aware health endpoint.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Pingvin Share X | `smp46/pingvin-share-x:v2.1.1@sha256:7b3a70a6f016eb63dab0b7bda8431373fc8b0c5120a58d9572cb5ffdae241739` | Database |
+| Pingvin Share X | `smp46/pingvin-share-x:v2.2.0@sha256:2daf5bc4ea85e29d9480d5e3d25412d66d9e195a5002740b6f766f0aa46ccf5a` | Database |
 | Pingvin Gateway | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |
 
 ## Environment variables

@@ -28,11 +28,12 @@ Hosting Clipline Cloud on Railway runs the web server from the published Docker 
 | `CLIPLINE_PUBLIC_MEDIA_MODE` | dain98/clipline-cloud:latest | presigned | - |
 | `CLIPLINE_VIDEO_OPTIMIZATION` | dain98/clipline-cloud:latest | off | - |
 | `CLIPLINE_S3_FORCE_PATH_STYLE` | dain98/clipline-cloud:latest | false | - |
+| `CLIPLINE_STEAMGRIDDB_API_KEY` | dain98/clipline-cloud:latest | (secret) | Optional. SteamGridDB API key for automatic game artwork (steamgriddb.com → Preferences → API). Leave blank to skip; you can add it later. |
 | `CLIPLINE_S3_SECRET_ACCESS_KEY` | dain98/clipline-cloud:latest | (secret) | - |
 | `CLIPLINE_SINGLE_PUT_MAX_BYTES` | dain98/clipline-cloud:latest | 67108864 | - |
 | `CLIPLINE_MAX_UPLOAD_SIZE_BYTES` | dain98/clipline-cloud:latest | 5368709120 | - |
 | `CLIPLINE_UPLOAD_PART_SIZE_BYTES` | dain98/clipline-cloud:latest | 8388608 | - |
-| `CLIPLINE_BOOTSTRAP_ADMIN_PASSWORD` | dain98/clipline-cloud:latest | (secret) | Initial owner/admin password for first login |
+| `CLIPLINE_BOOTSTRAP_ADMIN_PASSWORD` | dain98/clipline-cloud:latest | (secret) | Initial owner/admin password for first login (at least 8 characters) |
 | `CLIPLINE_BOOTSTRAP_ADMIN_USERNAME` | dain98/clipline-cloud:latest | (secret) | - |
 | `CLIPLINE_UPLOAD_SESSION_TTL_SECONDS` | dain98/clipline-cloud:latest | 86400 | - |
 | `CLIPLINE_PUBLIC_READ_URL_TTL_SECONDS` | dain98/clipline-cloud:latest | 300 | - |

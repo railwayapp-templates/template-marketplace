@@ -8,15 +8,15 @@ Huginn web, delayed-job worker and PostgreSQL for self-hosted agents
 
 Huginn lets you build agents that watch websites, RSS feeds, APIs and webhooks, then filter, combine and act on what they find: send digests, post to other services, or trigger other agents. This template runs the Rails web app, a separate background worker and PostgreSQL, with a generated administrator and sign-up invitation code.
 
-The template deploys the official Huginn `v2026.11.19` image as two services: the public web app, which migrates the database and creates the first administrator, and a private worker that runs the scheduler and delayed-job queue where agents actually execute. PostgreSQL 18 stores users, agents, events and jobs on a 5,000 MB volume. Rails forces HTTPS, and every agent HTTP request goes through Huginn's bundled Smokescreen egress proxy, so agents can reach the internet but not services on the Railway private network.
+The template deploys the official Huginn `v2026.11.30` image as two services: the public web app, which migrates the database and creates the first administrator, and a private worker that runs the scheduler and delayed-job queue where agents actually execute. PostgreSQL 18 stores users, agents, events and jobs on a 5,000 MB volume. Rails forces HTTPS, and every agent HTTP request goes through Huginn's bundled Smokescreen egress proxy, so agents can reach the internet but not services on the Railway private network.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | PostgreSQL | `postgres:18.7-alpine@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff` | Database |
-| Huginn | `ghcr.io/huginn/huginn-single-process:v2026.11.19@sha256:11aa6a67d1e89eda706c9224f6e307113665dac5b4381076dec9d0c9ed4a075d` | Web service |
-| Huginn Worker | `ghcr.io/huginn/huginn-single-process:v2026.11.19@sha256:11aa6a67d1e89eda706c9224f6e307113665dac5b4381076dec9d0c9ed4a075d` | Worker |
+| Huginn | `ghcr.io/huginn/huginn-single-process:v2026.11.30@sha256:3b338d30276d5a35f9ac94fe0ee3f65d24f045bf8b74a96ac1f4d5a06c55cd8d` | Web service |
+| Huginn Worker | `ghcr.io/huginn/huginn-single-process:v2026.11.30@sha256:3b338d30276d5a35f9ac94fe0ee3f65d24f045bf8b74a96ac1f4d5a06c55cd8d` | Worker |
 
 ## Environment variables
 

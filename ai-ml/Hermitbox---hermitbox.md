@@ -10,13 +10,13 @@ Hermitbox runs sandboxes for AI agents on hardware you own.
 
 This template deploys it as one service with one state volume: control, edge, node daemon, embedded Postgres and an object store in a single image. Once it answers /healthz, take the API key from the service's Variables, point the Hermitbox CLI at the service's address, and run `hermitbox run -- echo hello`.
 
-Docs: https://docs.hermitbox.dev/v0.2.1/hosting/railway/
+Docs: https://docs.hermitbox.dev/hosting/railway/
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| hermitbox | `ghcr.io/hermitbox/hermitbox:0.2.1` | Web service |
+| hermitbox | `ghcr.io/hermitbox/hermitbox:0.2.5` | Web service |
 
 ## Environment variables
 

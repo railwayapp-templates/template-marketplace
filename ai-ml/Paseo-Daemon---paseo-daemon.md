@@ -1,6 +1,6 @@
 # Deploy Paseo Daemon on Railway
 
-Paseo Daemon [Nov '26] (Claude Code/Codex/OpenCode/Pi Agents) Self Host
+Paseo Daemon [Dec '26] (Claude Code/Codex/OpenCode/Pi Agents) Self Host
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paseo-daemon)
 

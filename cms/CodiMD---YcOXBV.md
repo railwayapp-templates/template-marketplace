@@ -20,7 +20,7 @@ Overall, CodiMD is a versatile and powerful tool for collaborative markdown edit
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | railwayapp-codimd | [vergissberlin/railwayapp-codimd](https://github.com/vergissberlin/railwayapp-codimd) (branch: main) | Web service |
 
 ## Environment variables

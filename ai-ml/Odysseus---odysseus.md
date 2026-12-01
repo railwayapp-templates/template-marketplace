@@ -1,6 +1,6 @@
-# Deploy Odysseus (PewDiePie) on Railway
+# Deploy Odysseus on Railway
 
-Odysseus AI workspace by PewDiePie: chat, agents, RAG. Odyseus.
+Odysseus AI workspace by PewDiePie chat, agents, RAG
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/odysseus)
 

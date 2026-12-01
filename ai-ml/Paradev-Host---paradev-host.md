@@ -1,6 +1,6 @@
 # Deploy Paradev Host on Railway
 
-Paradev Host [Nov '26] (Claude Code/Codex/Parallel AI Agents) Self Host
+Paradev Host [Dec '26] (Claude Code/Codex/Parallel AI Agents) Self Host
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paradev-host)
 

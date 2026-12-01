@@ -1,6 +1,6 @@
 # Deploy Agentes Chat on Railway
 
-agentes.chat + Computer [Nov '26] (AI Agents/Team Chat/Approvals) Self Host
+agentes.chat + Computer [Dec '26] (AI Agents/Team Chat/Approvals) Self Host
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agentes-chat)
 
