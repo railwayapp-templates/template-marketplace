@@ -1,12 +1,12 @@
 # Deploy PostgreSQL on Railway
 
-PostgreSQL 19 with pgvector and TLS
+PostgreSQL 19 [Nov '26] | Enjoy Postgres w/ pgvector
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postgresql-19-pgvector)
 
 ## About
 
-Deploy PostgreSQL 19.0 with pgvector 0.8.7 preinstalled on Railway. One service, the database alone, zero input at deploy. The database runs a prebuilt image (ghcr.io/ninja-templates/postgres-19-pgvector:19.0) built from the official postgres:19.0 image plus pgvector 0.8.7 from PGDG, with the vector extension already created in your application database.
+Deploy PostgreSQL 19.0 (Postgre) with pgvector 0.8.7 preinstalled on Railway. One service, the database alone, zero input at deploy. The database runs a prebuilt image (ghcr.io/ninja-templates/postgres-19-pgvector:19.0) built from the official postgres:19.0 image plus pgvector 0.8.7 from PGDG, with the vector extension already created in your application database.
 
 The database runs as a single Railway service with a persistent volume at /var/lib/postgresql. TLS is on by default: the server generates a self-signed certificate on first start, kept on the volume and valid for 3,650 days. Connect from another service in the same project with DATABASE_URL (also exposed as PGURL), or from outside Railway with DATABASE_PUBLIC_URL through the TCP proxy on port 5432. Set PG_SSL=off to disable TLS.
 

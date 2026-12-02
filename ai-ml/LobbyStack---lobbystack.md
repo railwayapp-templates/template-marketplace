@@ -23,9 +23,9 @@ Phone calls reach GPT-Live through a Twilio Elastic SIP trunk. Create the trunk 
 
 | Service | Source | Type |
 |---------|--------|------|
-| worker | `morencyr/lobbystack-worker:latest` | Worker |
-| admin | `morencyr/lobbystack-admin:latest` | Web service |
-| migrate | `morencyr/lobbystack-migrator:latest` | Worker |
+| worker | `ghcr.io/lobbystack/lobbystack-worker:latest` | Worker |
+| admin | `ghcr.io/lobbystack/lobbystack-admin:latest` | Web service |
+| migrate | `ghcr.io/lobbystack/lobbystack-migrator:latest` | Worker |
 | Redis | `redis:7-alpine` | Database |
 | Postgres | `pgvector/pgvector:pg16` | Database |
 

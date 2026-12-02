@@ -1,6 +1,6 @@
 # Deploy Instance on Railway
 
-Self-hosted Instagram automation and sales CRM platform.
+Self-hosted light version Instagram automation and sales CRM platform.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/instance-open-source-sales-crm-and-insta)
 

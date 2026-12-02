@@ -1,6 +1,6 @@
 # Deploy TofsDevOps on Railway
 
-Site monitoring in Telegram: speaks only when something breaks.
+Website monitoring in Telegram that explains what to do in plain words
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/tofsdevops)
 
@@ -31,6 +31,6 @@ The template deploys one service built from the open-source repository, with a v
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** Bots · **Languages:** Python, JavaScript, CSS, Shell, HTML, Dockerfile
+**Category:** Bots · **Languages:** Python, JavaScript, Shell, CSS, HTML, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/tofsdevops)

@@ -47,6 +47,6 @@ The app is built from the root of the [alphasecio/langchain-examples](https://gi
 - **Healthcheck:** `/_stcore/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** AI/ML · **Languages:** Python, Jupyter Notebook
+**Category:** AI/ML · **Languages:** Python
 
 [View on Railway →](https://railway.com/deploy/oE8sWo)
