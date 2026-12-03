@@ -18,6 +18,12 @@ Deploying **F1ReplayTiming** on Railway is simple since the application runs as 
 |---------|--------|------|
 | F1ReplayTiming | `ghcr.io/adn8naiagent/f1replaytiming:latest` | Web service |
 
+## Environment variables
+
+| Variable | Default |
+| --------- | ------- |
+| `PORT` | 8080 |
+
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS

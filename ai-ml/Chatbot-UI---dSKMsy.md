@@ -8,7 +8,9 @@ An open-source ChatGPT UI alternative.
 
 Chatbot UI is an open-source AI chat interface built with Next.js, TypeScript, and Tailwind CSS. It supports multiple AI model providers — including OpenAI, Anthropic, Google, and Ollama — and offers a polished chat experience with folders, prompt templates, conversation history, and more.
 
-Chatbot UI v2.0 is a Next.js application that requires a [Supabase](https://supabase.com/) project as its backend for authentication, conversation storage, and user settings. You must create a Supabase project and obtain its credentials before deploying — Railway provides the hosting for the Next.js frontend, while Supabase handles the database and auth layer. Once the three required Supabase environment variables are set, Railway builds and deploys the app automatically from the GitHub source.
+Chatbot UI v2.0 is a Next.js application that uses a [Supabase](https://supabase.com/) project for authentication, conversation storage and user settings. Railway hosts the Next.js app; Supabase provides the database and auth. The app won't work until the Chatbot UI database schema has been pushed to your Supabase project, so do the setup below before or right after deploying.
+
+Upstream Chatbot UI is no longer actively maintained: the last commit to its main branch was on 22 June 2024.
 
 ## What gets deployed
 

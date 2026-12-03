@@ -8,7 +8,7 @@ Remote Orca server: an agent development environment you pair devices to
 
 [Orca](https://github.com/stablyai/orca) is an agent development environment: worktrees, terminals
 and long-running coding-agent sessions in one workspace. This template deploys a **Remote Orca
-Server** — Orca 1.4.261 running headless on Railway — so that workspace lives on a machine that
+Server** — Orca 1.4.287 running headless on Railway — so that workspace lives on a machine that
 stays awake, and you pair your desktop, browser or phone to it.
 
 Orca is an Electron desktop application, and upstream ships desktop packages rather than a container

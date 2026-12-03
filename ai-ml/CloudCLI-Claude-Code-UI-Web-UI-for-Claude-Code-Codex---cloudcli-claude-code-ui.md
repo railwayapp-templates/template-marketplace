@@ -8,6 +8,8 @@ Claude Code, Codex and OpenCode in your browser with automatic updates.
 
 CloudCLI is a web interface for Claude Code and Codex. You get chat, a file browser, a code editor, git and a terminal in the browser, so you can run a coding agent from any device, including your phone.
 
+![CloudCLI: Claude Code chat, sessions and tools in the browser](https://raw.githubusercontent.com/siteboon/claudecodeui/64d2c973ebef9f7061b2d9ff6ab96f04e6f02ac6/public/screenshots/desktop-main.png)
+
 This template runs CloudCLI on a Railway service with Claude Code, OpenAI Codex and OpenCode already installed. A volume at `/data` keeps your projects, chat history and agent logins across redeploys.
 
 Out of the box, CloudCLI lets the first visitor to a new install create the only account. That's fine on localhost, but on a public URL a stranger could get there first. This template creates your account from the `CLOUDCLI_USERNAME` and `CLOUDCLI_PASSWORD` variables before the site goes live.

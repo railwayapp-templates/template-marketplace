@@ -14,7 +14,7 @@ NextChat is a stateless Next.js application — it proxies API requests to your 
 
 | Service | Source | Type |
 |---------|--------|------|
-| NextChat | [Yidadaa/ChatGPT-Next-Web](https://github.com/Yidadaa/ChatGPT-Next-Web) | Web service |
+| NextChat | `yidadaa/chatgpt-next-web:latest` | Web service |
 
 ## Environment variables
 
@@ -28,6 +28,6 @@ NextChat is a stateless Next.js application — it proxies API requests to your 
 - **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** AI/ML · **Languages:** TypeScript, SCSS, JavaScript, Rust, Shell, Dockerfile
+**Category:** AI/ML
 
 [View on Railway →](https://railway.com/deploy/Mvjjpn)

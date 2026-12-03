@@ -14,7 +14,7 @@ Hosting WeKnora on Railway means five services wired over the private network wi
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `paradedb/paradedb:v0.22.2-pg17` | Database |
+| Postgres | `paradedb/paradedb:v0.25.11-pg17` | Database |
 | Redis | `redis:8.2` | Database |
 | frontend | [RockinPaul/weknora_railway_template](https://github.com/RockinPaul/weknora_railway_template) | Web service |
 | app | [RockinPaul/weknora_railway_template](https://github.com/RockinPaul/weknora_railway_template) | Database |

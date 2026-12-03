@@ -10,7 +10,7 @@ OpenSEO is an open-source Semrush and Ahrefs alternative: keywords, rankings, ba
 
 ![OpenSEO: your team searches, tracks rankings and keeps its data in Storage](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@28e1951/open-seo/banner.png)
 
-OpenSEO 0.1.27 keeps its database and files in Storage (RustFS). Sign in at your OpenSEO URL with the deploy form's email and password; site audits work at once. SEO data needs a DataForSEO key (pay as you go), the AI assistant an OpenRouter key: add them on the form or later.
+OpenSEO 0.1.33 keeps its database and files in Storage (RustFS). Sign in at your OpenSEO URL with the deploy form's email and password; site audits work at once. SEO data needs a DataForSEO key (pay as you go), the AI assistant an OpenRouter key: add them on the form or later.
 
 ![OpenSEO keyword research](https://github.com/user-attachments/assets/8ebdc439-3e72-41ab-8bde-8cda771ef2e8)
 
@@ -19,7 +19,7 @@ OpenSEO 0.1.27 keeps its database and files in Storage (RustFS). Sign in at your
 | Service | Source | Type |
 |---------|--------|------|
 | Storage | `rustfs/rustfs:1.0.3` | Database |
-| OpenSEO | `ghcr.io/every-app/open-seo-standalone:0.1.27` | Web service |
+| OpenSEO | `ghcr.io/every-app/open-seo-standalone:0.1.33` | Web service |
 
 ## Environment variables
 

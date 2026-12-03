@@ -10,13 +10,13 @@ AstrBot is an open-source AI chatbot for Telegram, Discord, Slack and more, with
 
 ![AstrBot: AI chatbot for Telegram, Discord, Slack and more](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@1ca1b5e55b424ee7749f0a3418823e8926a70329/astrbot/banner.png)
 
-You get AstrBot 4.29.4 (official image) with its public URL set for webhooks, UTC time, plugins from pypi.org and usage statistics off. Choose a password on the deploy form, then sign in at the URL as `astrbot`; AstrBot then asks for your own username and password. Add a model under Providers and a bot under Platforms.
+You get AstrBot 4.30.0 (official image) with its public URL set for webhooks, UTC time, plugins from pypi.org and usage statistics off. Choose a password on the deploy form, then sign in at the URL as `astrbot`; AstrBot then asks for your own username and password. Add a model under Providers and a bot under Platforms.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| AstrBot | `soulter/astrbot:v4.29.4` | Web service |
+| AstrBot | `soulter/astrbot:v4.30.0` | Web service |
 
 ## Environment variables
 

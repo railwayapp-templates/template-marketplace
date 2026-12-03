@@ -10,13 +10,13 @@ Uptime Kuma checks your websites and services around the clock and alerts you wh
 
 ![Uptime Kuma watches your sites and alerts you when one goes down](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@005f76c/uptime-kuma/banner.png)
 
-It runs Uptime Kuma 2.5.11 with its database on a volume and alert links set to your URL. Ping monitors work, which the image alone can't do on Railway. Deploy, then sign in with the username and password from the deploy form.
+It runs Uptime Kuma 2.5.13 with its database on a volume and alert links set to your URL. Ping monitors work, which the image alone can't do on Railway. Deploy, then sign in with the username and password from the deploy form.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Uptime Kuma | `louislam/uptime-kuma:2.5.11` | Web service |
+| Uptime Kuma | `louislam/uptime-kuma:2.5.13` | Web service |
 
 ## Environment variables
 

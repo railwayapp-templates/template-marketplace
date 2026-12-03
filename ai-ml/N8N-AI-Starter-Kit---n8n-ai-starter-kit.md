@@ -6,93 +6,99 @@ A powerful workflow automation tool for technical people
 
 ## About
 
-This template extends the N8N (w/ workers) template by adding compatible AI products and components. This starter kit is designed to help you get started with self-hosted AI workflows.
+Build AI workflows with n8n, run self-hosted models with Ollama, and search document embeddings with Qdrant. This template extends [n8n (w/ workers)](https://railway.app/template/r2SNX_?referralCode=fKo7dw) with three AI services, including Open WebUI for chatting with models and testing prompts before adding them to a workflow.
 
-Hosting the n8n (AI Starter Kit) means running multiple AI-focused services including n8n workflow automation, Ollama for local language models, and Qdrant for vector storage. The system coordinates between workflow execution, AI model inference, and vector database operations while maintaining local data processing. Production deployment requires managing service interconnections, configuring AI model access, handling vector storage scaling, and coordinating workflow scheduling across AI components. Railway simplifies this multi-service deployment by providing container orchestration for all AI services, managing internal networking between components, and handling environment variable configuration for service discovery.
+![Example AI workflow in n8n](https://raw.githubusercontent.com/n8n-io/self-hosted-ai-starter-kit/main/assets/n8n-demo.gif)
 
-![n8n - Banner image](https://raw.githubusercontent.com/n8n-io/self-hosted-ai-starter-kit/main/assets/n8n-demo.gif)
+Primary hosts the n8n editor and sends workflow executions to a Redis queue. Worker picks up each execution and calls Ollama for tasks such as summarization, classification, and extraction. For document search, a workflow can generate embeddings, store them in Qdrant, and retrieve relevant passages to include in a model’s prompt. JavaScript and native Python Code nodes run in a separate Runner.
+
+Open WebUI connects to the same Ollama service, so a model you pull once can be used in both chat and n8n workflows. WebUI also uses Qdrant for its own knowledge collections. In n8n, you choose which collection each workflow reads or writes.
+
+### Getting started
+
+1. Open **Open WebUI** and create your admin account. Pull a model that fits the Ollama service’s available memory, then send it a chat message to confirm it works.
+2. Open **Primary’s** public URL and create your n8n owner account.
+3. Create an **Ollama** credential in n8n with `http://ollama.railway.internal:11434` as the base URL. Add an **Ollama Chat Model** node and select the model you pulled.
+4. For vector search, create a **Qdrant** credential with `http://qdrant.railway.internal:6333` as the URL and the value of `QDRANT__SERVICE__API_KEY` from the Qdrant service as the API key. Use the same embedding model when indexing documents and searching them.
+
+These URLs assume the services are named `Ollama` and `Qdrant`. If you rename either service, use the private hostname shown in its Railway settings.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Worker | `n8nio/n8n` | Worker |
-| Redis | `railwayapp/redis` | Database |
-| Primary | `n8nio/n8n` | Web service |
+| Worker | `n8nio/n8n:3.4.2` | Worker |
+| Primary | `n8nio/n8n:3.4.2` | Web service |
+| Runner | `n8nio/runners:3.4.2` | Worker |
 | Ollama | `ollama/ollama` | Database |
-| Qdrant | `qdrant/qdrant` | Database |
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
+| Qdrant | `qdrant/qdrant:v1.20.3` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
+| Redis | `redis:8.2` | Database |
 | Open WebUI | `ghcr.io/open-webui/open-webui` | Web service |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | Worker | 5678 | The HTTP port the application responds to |
-| `DB_TYPE` | Worker | postgresdb | Database type |
-| `NODE_OPTIONS` | Worker | --max_old_space_size=8192 | The memory limit for the task runner Node.js process |
-| `EXECUTIONS_MODE` | Worker | queue | Whether executions should run directly or using queue |
-| `N8N_WEBHOOK_URL` | Worker | - | Used to manually provide the Webhook URL when running n8n behind a reverse proxy |
-| `DB_POSTGRESDB_HOST` | Worker | - | Database host |
-| `DB_POSTGRESDB_PORT` | Worker | - | Database port |
-| `DB_POSTGRESDB_USER` | Worker | (secret) | Database user |
-| `N8N_ENCRYPTION_KEY` | Worker | - | Generates a secure random 32-character string |
-| `N8N_LISTEN_ADDRESS` | Worker | :: | The IP address n8n should listen on |
-| `QUEUE_BULL_REDIS_HOST` | Worker | - | Redis host |
-| `QUEUE_BULL_REDIS_PORT` | Worker | - | Redis port |
-| `DB_POSTGRESDB_DATABASE` | Worker | - | Database name |
-| `DB_POSTGRESDB_PASSWORD` | Worker | (secret) | Database password |
-| `QUEUE_BULL_REDIS_PASSWORD` | Worker | (secret) | Redis password |
-| `QUEUE_BULL_REDIS_USERNAME` | Worker | (secret) | Redis user |
-| `QUEUE_BULL_REDIS_DUALSTACK` | Worker | true | Enable dual-stack support (IPv4 and IPv6) on Redis connections |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | Worker | true | Enable alpine private networking |
-| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | Worker | true | - |
-| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | Worker | true | - |
-| `REDISPORT` | Redis | 6379 | - |
-| `REDISUSER` | Redis | default | - |
-| `REDISPASSWORD` | Redis | (secret) | - |
-| `REDIS_PASSWORD` | Redis | (secret) | - |
-| `PORT` | Primary | 5678 | The HTTP port the application responds to |
-| `DB_TYPE` | Primary | postgresdb | Database type |
-| `NODE_OPTIONS` | Primary | --max_old_space_size=8192 | The memory limit for the task runner Node.js process |
-| `EXECUTIONS_MODE` | Primary | queue | Whether executions should run directly or using queue |
-| `N8N_TRUST_PROXY` | Primary | true | - |
-| `N8N_WEBHOOK_URL` | Primary | - | Used to manually provide the Webhook URL when running n8n behind a reverse proxy |
-| `DB_POSTGRESDB_HOST` | Primary | - | Database host |
-| `DB_POSTGRESDB_PORT` | Primary | - | Database port |
-| `DB_POSTGRESDB_USER` | Primary | (secret) | Database user |
-| `N8N_ENCRYPTION_KEY` | Primary | - | Generates a secure random 32-character string |
-| `N8N_LISTEN_ADDRESS` | Primary | :: | The IP address n8n should listen on |
-| `N8N_EDITOR_BASE_URL` | Primary | - | Public URL where users can access the editor |
-| `QUEUE_BULL_REDIS_HOST` | Primary | - | Redis host |
-| `QUEUE_BULL_REDIS_PORT` | Primary | - | Redis port |
-| `DB_POSTGRESDB_DATABASE` | Primary | - | Database name |
-| `DB_POSTGRESDB_PASSWORD` | Primary | (secret) | Database password |
-| `QUEUE_BULL_REDIS_PASSWORD` | Primary | (secret) | Redis password |
-| `QUEUE_BULL_REDIS_USERNAME` | Primary | (secret) | Redis user |
-| `QUEUE_BULL_REDIS_DUALSTACK` | Primary | true | Enable dual-stack support (IPv4 and IPv6) on Redis connections |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | Primary | true | Enable alpine private networking |
-| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | Primary | true | - |
-| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | Primary | true | - |
-| `OLLAMA_HOST` | Ollama | :: | - |
+| `PORT` | Worker | 5678 | - |
+| `DB_TYPE` | Worker | postgresdb | - |
+| `EXECUTIONS_MODE` | Worker | queue | - |
+| `N8N_RUNNERS_MODE` | Worker | external | - |
+| `DB_POSTGRESDB_USER` | Worker | (secret) | - |
+| `N8N_LISTEN_ADDRESS` | Worker | :: | - |
+| `DB_POSTGRESDB_PASSWORD` | Worker | (secret) | - |
+| `N8N_RUNNERS_AUTH_TOKEN` | Worker | (secret) | - |
+| `N8N_RUNNERS_BROKER_PORT` | Worker | 5679 | - |
+| `QUEUE_BULL_REDIS_PASSWORD` | Worker | (secret) | - |
+| `QUEUE_BULL_REDIS_USERNAME` | Worker | (secret) | - |
+| `QUEUE_HEALTH_CHECK_ACTIVE` | Worker | true | - |
+| `QUEUE_BULL_REDIS_DUALSTACK` | Worker | true | - |
+| `N8N_DEFAULT_BINARY_DATA_MODE` | Worker | database | - |
+| `N8N_RUNNERS_BROKER_LISTEN_ADDRESS` | Worker | :: | - |
+| `PORT` | Primary | 5678 | - |
+| `DB_TYPE` | Primary | postgresdb | - |
+| `N8N_PROXY_HOPS` | Primary | 1 | - |
+| `EXECUTIONS_MODE` | Primary | queue | - |
+| `DB_POSTGRESDB_USER` | Primary | (secret) | - |
+| `N8N_LISTEN_ADDRESS` | Primary | :: | - |
+| `DB_POSTGRESDB_PASSWORD` | Primary | (secret) | - |
+| `QUEUE_BULL_REDIS_PASSWORD` | Primary | (secret) | - |
+| `QUEUE_BULL_REDIS_USERNAME` | Primary | (secret) | - |
+| `QUEUE_BULL_REDIS_DUALSTACK` | Primary | true | - |
+| `N8N_DEFAULT_BINARY_DATA_MODE` | Primary | database | - |
+| `N8N_RUNNERS_AUTH_TOKEN` | Runner | (secret) | - |
+| `PORT` | Ollama | 11434 | - |
+| `OLLAMA_HOST` | Ollama | [::]:11434 | - |
+| `PORT` | Qdrant | 6333 | - |
 | `QDRANT__SERVICE__HOST` | Qdrant | :: | - |
+| `QDRANT__SERVICE__API_KEY` | Qdrant | (secret) | - |
 | `POSTGRES_DB` | Postgres | railway | - |
 | `POSTGRES_USER` | Postgres | (secret) | - |
 | `POSTGRES_PASSWORD` | Postgres | (secret) | - |
+| `REDISHOST` | Redis | - | Private network hostname of the Redis service, only resolvable from services in the same environment |
+| `REDISPORT` | Redis | 6379 | Port that Redis listens on |
+| `REDISUSER` | Redis | default | Username for authenticating with Redis |
+| `REDIS_URL` | Redis | - | Connection string for connecting to Redis using the private network |
+| `REDISPASSWORD` | Redis | (secret) | Alias of REDIS_PASSWORD for clients that expect the unseparated name |
+| `REDIS_PASSWORD` | Redis | (secret) | Randomly generated password for authenticating with Redis |
+| `PORT` | Open WebUI | 8080 | - |
+| `VECTOR_DB` | Open WebUI | qdrant | - |
+| `QDRANT_API_KEY` | Open WebUI | (secret) | - |
+| `WEBUI_SECRET_KEY` | Open WebUI | (secret) | - |
 
 ## Configuration
 
-- **Start command:** `n8n worker`
-- **TCP Proxies:** 6379
-- **Volume:** `/bitnami`
-- **Start command:** `n8n start`
-- **Healthcheck:** `/healthz`
+- **Start command:** `tini -- /docker-entrypoint.sh worker`
+- **Healthcheck:** `/healthz/readiness`
 - **Networking:** Public domain with automatic HTTPS
+- **Healthcheck:** `/api/tags`
 - **Volume:** `/root/.ollama`
+- **Healthcheck:** `/readyz`
 - **Volume:** `/qdrant/storage`
-- **Start command:** `/bin/sh -c "unset PGPORT; docker-entrypoint.sh postgres --port=5432"`
-- **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
+- **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
+- **Volume:** `/data`
+- **Healthcheck:** `/health`
 - **Volume:** `/app/backend/data`
 
 **Category:** AI/ML

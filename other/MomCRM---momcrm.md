@@ -14,10 +14,10 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 
 | Service | Source | Type |
 |---------|--------|------|
-| MomCRM | [momcrm/momcrm](https://github.com/momcrm/momcrm) | Web service |
-| Worker | [momcrm/momcrm](https://github.com/momcrm/momcrm) | Worker |
+| MomCRM | `ghcr.io/momcrm/momcrm:0.3.0` | Web service |
+| Worker | `ghcr.io/momcrm/momcrm:0.3.0` | Worker |
 | MySQL | `mysql:8` | Database |
-| Scheduler | [momcrm/momcrm](https://github.com/momcrm/momcrm) | Worker |
+| Scheduler | `ghcr.io/momcrm/momcrm:0.3.0` | Worker |
 
 ## Environment variables
 
@@ -50,8 +50,6 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `MAIL_FROM_ADDRESS` | MomCRM | - | Address emails are sent from. |
 | `AWS_DEFAULT_REGION` | MomCRM | - | Region of the bucket. |
 | `AWS_SECRET_ACCESS_KEY` | MomCRM | (secret) | Secret key of the bucket. |
-| `RAILPACK_PHP_EXTENSIONS` | MomCRM | gd,pcntl,zip | Extra PHP extensions the build installs. |
-| `RAILPACK_SKIP_MIGRATIONS` | MomCRM | true | The pre-deploy command already updates the database, so the start script skips it. |
 | `APP_KEY` | Worker | - | Same key as the MomCRM service. |
 | `APP_URL` | Worker | - | Address of the MomCRM service, used for links in emails. |
 | `DB_HOST` | Worker | - | Host of the MySQL service, on the private network. |
@@ -73,7 +71,6 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `MAIL_FROM_ADDRESS` | Worker | - | Same sender address as the MomCRM service. |
 | `AWS_DEFAULT_REGION` | Worker | - | Region of the bucket. |
 | `AWS_SECRET_ACCESS_KEY` | Worker | (secret) | Secret key of the bucket. |
-| `RAILPACK_PHP_EXTENSIONS` | Worker | gd,pcntl,zip | Extra PHP extensions the build installs. |
 | `MYSQLHOST` | MySQL | - | Railway Private Domain Name. |
 | `MYSQLPORT` | MySQL | 3306 | MySQL port. |
 | `MYSQLUSER` | MySQL | root | MySQL user, used for the Data panel. |
@@ -103,17 +100,16 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `MAIL_FROM_ADDRESS` | Scheduler | - | Same sender address as the MomCRM service. |
 | `AWS_DEFAULT_REGION` | Scheduler | - | Region of the bucket. |
 | `AWS_SECRET_ACCESS_KEY` | Scheduler | (secret) | Secret key of the bucket. |
-| `RAILPACK_PHP_EXTENSIONS` | Scheduler | gd,pcntl,zip | Extra PHP extensions the build installs. |
 
 ## Configuration
 
 - **Healthcheck:** `/up`
 - **Networking:** Public domain with automatic HTTPS
-- **Start command:** `php artisan config:cache && php artisan queue:work`
+- **Start command:** `start-momcrm worker`
 - **Start command:** `docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0 --innodb-buffer-pool-size=1G`
 - **Volume:** `/var/lib/mysql`
-- **Start command:** `php artisan config:cache && php artisan schedule:work`
+- **Start command:** `start-momcrm scheduler`
 
-**Category:** Other · **Languages:** PHP, TypeScript, Blade, CSS, JavaScript
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/momcrm)

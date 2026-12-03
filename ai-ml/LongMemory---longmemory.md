@@ -33,10 +33,11 @@ the server and recall becomes semantic; until you do, every boot logs a warning 
 
 ## Environment variables
 
-| Variable | Service | Default |
-| --------- | ------- | ------- |
-| `LONGMEMORY_API_KEY` | dashboard | (secret) |
-| `LONGMEMORY_API_KEY` | longmemory | (secret) |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `DASHBOARD_PASSWORD` | dashboard | (secret) | Password for the dashboard (user admin). Generated; read it here to sign in. |
+| `LONGMEMORY_API_KEY` | dashboard | (secret) | - |
+| `LONGMEMORY_API_KEY` | longmemory | (secret) | - |
 
 ## Configuration
 

@@ -22,7 +22,7 @@ The catalog lives entirely in Postgres — assets, lineage, glossary, teams, use
 volume attached to the service holds only Marmot's plugin cache, which is rebuildable.
 
 Two things are worth knowing before the first deploy. Marmot installs its connector plugins from a
-container registry when it starts — 71 in 0.13.0, measured at about 1.7 GiB — and there is no setting to
+container registry when it starts — 71 in 0.14.0, measured at about 1.7 GiB — and there is no setting to
 narrow that list, so the first boot takes a few minutes and the volume exists to make sure you only
 pay for it once.
 And Marmot's built-in account is `admin:admin` until it is changed, which this template does on your

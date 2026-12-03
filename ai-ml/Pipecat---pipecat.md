@@ -6,7 +6,7 @@ Browser voice AI with OpenAI, Gemini, Grok, OpenRouter, or Ollama.
 
 ## About
 
-Pipecat is an open-source Python framework for building voice and multimodal AI agents. This template packages Pipecat 1.16.0 as a password-protected voice app you can use in your browser, with a choice of OpenAI, Gemini, Grok, OpenRouter, or Ollama. It deploys one Railway service containing the bot, session API, and web client, with Daily handling the WebRTC audio connection.
+Pipecat is an open-source Python framework for building voice and multimodal AI agents. This template packages Pipecat 1.17.0 as a password-protected voice app you can use in your browser, with a choice of OpenAI, Gemini, Grok, OpenRouter, or Ollama. It deploys one Railway service containing the bot, session API, and web client, with Daily handling the WebRTC audio connection.
 
 Hosting this template on Railway means one Docker-based service and no database or persistent volume. Your browser joins a private Daily room using a short-lived token, and a dedicated bot process joins the same room to listen and respond. The browser interface includes microphone controls, connection status, a session timer, and a password prompt; provider API keys stay on the server.
 

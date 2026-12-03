@@ -6,7 +6,7 @@ Private AI vector design workspace with password protection and storage.
 
 ## About
 
-OpenPencil is an open-source AI-assisted vector design tool. This template gives you a private browser workspace for editing designs and working with supported API-key AI agents. It packages the Rust web host from **OpenPencil v0.8.4, an upstream prerelease**.
+OpenPencil is an open-source AI-assisted vector design tool. This template gives you a private browser workspace for editing designs and working with supported API-key AI agents. It packages the Rust web host from **OpenPencil v0.8.6, an upstream prerelease**.
 
 The template deploys two services: a password-protected public gateway and a private OpenPencil application with a persistent volume. No database or GPU is required. Railway generates the access password and wires the private upstream address and public origin.
 

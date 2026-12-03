@@ -12,7 +12,7 @@ Not affiliated with or endorsed by Caveman.
 
 ![Caveman proxy on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@b6233a1/caveman/banner.png)
 
-Official image pinned to bin-v4.2.0, with a volume and health check. Nothing to sign in to: the URL shows `cave_unauthorized` by design; `/health/ready` shows it's up. Only non-streaming requests get compressed, so Claude Code and Codex pass through unchanged.
+Official image pinned to bin-v5.1.0, with a volume and health check. Nothing to sign in to: the URL shows `cave_unauthorized` by design; `/health/ready` shows it's up. Only non-streaming requests get compressed, so Claude Code and Codex pass through unchanged.
 
 ### Call it from your code
 
@@ -36,7 +36,7 @@ client = Anthropic(
 
 | Service | Source | Type |
 |---------|--------|------|
-| caveman-proxy | `ghcr.io/juliusbrussee/caveman-proxy:bin-v4.2.0` | Web service |
+| caveman-proxy | `ghcr.io/juliusbrussee/caveman-proxy:bin-v5.1.0` | Web service |
 
 ## Environment variables
 

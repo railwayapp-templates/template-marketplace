@@ -6,15 +6,18 @@ A powerful and user-friendly platform for running LLMs
 
 ## About
 
-Ollama is a platform designed for deploying and managing AI models. It provides a user-friendly interface for integrating AI into applications, offering tools to streamline the deployment process. Ollama supports various model types and allows customization to fit specific needs. Its flexible architecture ensures scalability and efficiency, making it suitable for both small projects and large-scale implementations.
+Run self-hosted language models with Ollama and chat with them through Open WebUI. This template deploys two services: a private Ollama server for model inference and a public Open WebUI instance for managing models and conversations.
 
-![Ollama - Banner image](https://ollama.com/public/blog/openai.png)
+Ollama downloads and runs the models you choose from the [Ollama model library](https://ollama.com/library). Open WebUI connects to Ollama over Railway’s private network. When you send a message, Ollama generates the response and Open WebUI streams it back to your browser.
 
-Hosting Ollama means running an AI model deployment platform that manages model downloads, inference serving, and API endpoints for AI model access. The platform handles model storage, memory management for large language models, and API request processing while maintaining model availability for applications. Production deployment requires managing disk space for model storage, configuring memory allocation for model inference, handling concurrent API requests, and maintaining model version management. Railway simplifies Ollama deployment by providing persistent storage for models, managing container resources for inference workloads, handling API routing, and offering optional web interface integration for user-friendly model configuration.
+### Getting started
 
-![Ollama - Banner image](https://github.com/jmorganca/ollama/assets/3325447/4b63b9ee-f9c9-4aa1-8e2f-3b9e3df13295)
+1. Open the **Open WebUI** service’s public URL and create your admin account.
+2. In the admin settings, go to **Settings → Connections** and select **Manage** on the preconfigured Ollama connection.
+3. Pull a model. [`llama3.2:1b`](https://ollama.com/library/llama3.2:1b) is a small model you can use to verify the deployment before trying a larger one.
+4. Start a new chat, select the downloaded model, and send a message.
 
-ℹ️ **Optional Feature**: This template also includes an optional user-friendly web interface to configure Ollama, visit their [repository](https://github.com/open-webui/open-webui) for related assistance.
+A fresh deployment starts with an empty model library. Once downloaded, models stay on Ollama’s persistent volume across redeploys.
 
 ## What gets deployed
 
@@ -25,13 +28,18 @@ Hosting Ollama means running an AI model deployment platform that manages model 
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `OLLAMA_HOST` | :: |
+| Variable | Service | Default |
+| --------- | ------- | ------- |
+| `PORT` | Ollama | 11434 |
+| `OLLAMA_HOST` | Ollama | [::]:11434 |
+| `PORT` | Open WebUI | 8080 |
+| `WEBUI_SECRET_KEY` | Open WebUI | (secret) |
 
 ## Configuration
 
+- **Healthcheck:** `/api/tags`
 - **Volume:** `/root/.ollama`
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/backend/data`
 

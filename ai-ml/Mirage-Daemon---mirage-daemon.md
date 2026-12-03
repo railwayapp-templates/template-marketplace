@@ -9,7 +9,7 @@ Mirage daemon — a virtual filesystem and shell for AI agents
 [Mirage](https://github.com/strukto-ai/mirage) is a virtual terminal for AI agents: a bash-like
 shell over a virtual filesystem that mounts object storage, databases, message platforms and
 documents as directories, with workspace snapshots and persistent session state. This template runs the
-Mirage daemon (0.0.8) as a token-protected service, so agents anywhere — your laptop, a CI job,
+Mirage daemon (0.1.0) as a token-protected service, so agents anywhere — your laptop, a CI job,
 another Railway service — share one always-on workspace host.
 
 The daemon is a Python HTTP service, and upstream documents running it as a shared daemon with

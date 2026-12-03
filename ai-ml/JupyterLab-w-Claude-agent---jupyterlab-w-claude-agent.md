@@ -16,7 +16,7 @@ Choose a password and paste your Anthropic API key on the deploy form. The first
 
 | Service | Source | Type |
 |---------|--------|------|
-| JupyterLab | `quay.io/jupyter/scipy-notebook:2026-10-28` | Web service |
+| JupyterLab | `quay.io/jupyter/scipy-notebook:2026-11-30` | Web service |
 
 ## Environment variables
 

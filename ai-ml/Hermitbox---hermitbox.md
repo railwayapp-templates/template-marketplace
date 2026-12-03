@@ -16,7 +16,7 @@ Docs: https://docs.hermitbox.dev/hosting/railway/
 
 | Service | Source | Type |
 |---------|--------|------|
-| hermitbox | `ghcr.io/hermitbox/hermitbox:0.2.5` | Web service |
+| hermitbox | `ghcr.io/hermitbox/hermitbox:0.2.8` | Web service |
 
 ## Environment variables
 

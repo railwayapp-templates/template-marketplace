@@ -24,7 +24,7 @@ nothing else.
 The volume mounts at `/home/claude/.claude`, the application's own state directory, because
 upstream refuses to start when that path is a symlink and a mount over `/home/claude` would hide
 the Claude Code binary the image installs. Your projects live at `/workspace`, which is symlinked
-into that volume. The account database, and with it the signing secret for your session, sits on
+into that volume. The account database, and with it your sign-in sessions, sits on
 the volume too — so a redeploy does not sign you out.
 
 Registration is the part that needed the most care. CloudCLI is single-user: the first request to

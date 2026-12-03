@@ -24,7 +24,7 @@ Sources and chat fail with "No model configured" until you do this once.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Open Notebook | `lfnovo/open_notebook:1.15.1` | Web service |
+| Open Notebook | `lfnovo/open_notebook:1.16.0` | Web service |
 | SurrealDB | `surrealdb/surrealdb:v2.7.0` | Database |
 
 ## Environment variables
