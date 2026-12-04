@@ -19,7 +19,7 @@ T3 code hosted on railway with a simple setup
 
 | Service | Source | Type |
 |---------|--------|------|
-| T3 Code | [tpkowastaken/railway-t3-code](https://github.com/tpkowastaken/railway-t3-code) | Web service |
+| T3 Code | [tpkowastaken/railway-t3-code](https://github.com/tpkowastaken/railway-t3-code) | TCP service |
 
 ## Environment variables
 
@@ -31,11 +31,13 @@ T3 code hosted on railway with a simple setup
 | `OPENAI_API_KEY` | (secret) | OpenAI API key that logs Codex in on first boot (billed per use). Create one at https://platform.openai.com/api-keys. Leave empty if you'd rather sign in with your ChatGPT subscription in T3. |
 | `ANTHROPIC_API_KEY` | (secret) | Anthropic API key for Claude Code (billed per use). Create one at https://console.anthropic.com/settings/keys. Leave empty if you use a Claude subscription. |
 | `T3_SETUP_PASSWORD` | (secret) | Password for device pairing for /railway-pair |
+| `SSH_AUTHORIZED_KEYS` | - | Your public ssh key. For several keys, put one per line |
 | `CLAUDE_CODE_OAUTH_TOKEN` | (secret) | Long-lived token that uses your Claude Pro or Max subscription. On any computer with Claude Code installed, run "claude setup-token", sign in, and paste the token it prints here. Leave empty if you'd rather run "claude auth login" in the T3 terminal or use the api key. |
 
 ## Configuration
 
 - **Networking:** Public domain with automatic HTTPS
+- **TCP Proxies:** 2222
 - **Volume:** `/data`
 
 **Category:** AI/ML · **Languages:** Shell, JavaScript, Dockerfile, Python

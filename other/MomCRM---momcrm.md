@@ -14,10 +14,10 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 
 | Service | Source | Type |
 |---------|--------|------|
-| MomCRM | `ghcr.io/momcrm/momcrm:0.3.0` | Web service |
-| Worker | `ghcr.io/momcrm/momcrm:0.3.0` | Worker |
+| MomCRM | `ghcr.io/momcrm/momcrm:0.5.0` | Web service |
+| Worker | `ghcr.io/momcrm/momcrm:0.5.0` | Worker |
 | MySQL | `mysql:8` | Database |
-| Scheduler | `ghcr.io/momcrm/momcrm:0.3.0` | Worker |
+| Scheduler | `ghcr.io/momcrm/momcrm:0.5.0` | Worker |
 
 ## Environment variables
 

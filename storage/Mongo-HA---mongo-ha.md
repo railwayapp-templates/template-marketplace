@@ -38,12 +38,15 @@ Hosting Mongo HA gives you a MongoDB replica set whose elections run inside Mong
 | `RS_ENABLED` | MongoDB-1 | true |
 | `HEALTH_PORT` | MongoDB-1 | 8080 |
 | `MONGOPASSWORD` | MongoDB-1 | (secret) |
+| `HEALTH_API_PASSWORD` | MongoDB-1 | (secret) |
 | `MONGO_INITDB_ROOT_PASSWORD` | MongoDB-1 | (secret) |
 | `MONGO_INITDB_ROOT_USERNAME` | MongoDB-1 | (secret) |
 | `MONGOPASSWORD` | MongoDB-2 | (secret) |
+| `HEALTH_API_PASSWORD` | MongoDB-2 | (secret) |
 | `MONGO_INITDB_ROOT_PASSWORD` | MongoDB-2 | (secret) |
 | `MONGO_INITDB_ROOT_USERNAME` | MongoDB-2 | (secret) |
 | `MONGOPASSWORD` | MongoDB-3 | (secret) |
+| `HEALTH_API_PASSWORD` | MongoDB-3 | (secret) |
 | `MONGO_INITDB_ROOT_PASSWORD` | MongoDB-3 | (secret) |
 | `MONGO_INITDB_ROOT_USERNAME` | MongoDB-3 | (secret) |
 

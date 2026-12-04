@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-n8n [Nov '26]: (w/ postgres) [stable version]
+n8n [Dec '26]: (w/ postgres) [stable version]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-5)
 
@@ -8,7 +8,7 @@ n8n [Nov '26]: (w/ postgres) [stable version]
 
 **This variant: n8n with Postgres.** One n8n instance on a volume, backed by Railway's managed Postgres. n8n is an open-source workflow automation platform with 400+ integrations, AI agent nodes and a visual editor: a self-hosted alternative to Zapier and Make with no per-execution fees.
 
-This template deploys two services: `n8n` (the editor, API, triggers and executions in one process) and `Postgres` (workflows, credentials and execution history). n8n is pinned to 2.46.6.
+This template deploys two services: `n8n` (the editor, API, triggers and executions in one process) and `Postgres` (workflows, credentials and execution history). n8n is pinned to 3.4.3.
 
 The first boot runs n8n's database migrations, which takes about a minute before the healthcheck on `/healthz/readiness` turns green. Then open the public URL and **create the owner account right away**: the first visitor to an unclaimed instance becomes its owner.
 
@@ -19,7 +19,7 @@ The `n8n` service keeps a volume at `/home/node/.n8n` for binary files from exec
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| n8n | `n8nio/n8n:2.46.6` | Web service |
+| n8n | `n8nio/n8n:3.4.3` | Web service |
 
 ## Environment variables
 

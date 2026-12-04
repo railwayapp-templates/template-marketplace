@@ -14,7 +14,7 @@ Open Ship is one Node.js process with a SQLite database on a volume at `/data`. 
 
 | Service | Source | Type |
 |---------|--------|------|
-| open-ship | `ghcr.io/kstulgys/open-ship:0.3.5` | Web service |
+| open-ship | `ghcr.io/kstulgys/open-ship:0.3.14` | Web service |
 
 ## Environment variables
 

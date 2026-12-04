@@ -1,6 +1,6 @@
 # Deploy Ollama on Railway
 
-A powerful and user-friendly platform for running LLMs
+A software platform for downloading, running, and managing LLMs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/T9CQ5w)
 

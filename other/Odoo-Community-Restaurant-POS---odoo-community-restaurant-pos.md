@@ -30,7 +30,7 @@ Back up both the database and its matching filestore. Rehearse a restore to an i
 
 | Service | Source | Type |
 |---------|--------|------|
-| Odoo | `odoo:19.0-20261123@sha256:c30b26d599d06c2fe9ce5c215725f034ad7636326b4f9ce2469eabb5e59ea1a3` | Web service |
+| Odoo | `odoo:19.0-20261203@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0` | Web service |
 | Postgres | `postgres:16-alpine@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e` | Database |
 
 ## Environment variables

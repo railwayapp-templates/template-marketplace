@@ -10,7 +10,7 @@ Build and run AI agent workflows visually. App, realtime, cron, pgvector.
 
 [Sim](https://sim.ai) is an open-source platform for building and running AI agent workflows. You lay out agents, tools, conditions, loops and code on a canvas, connect any model provider and hundreds of integrations (Slack, Gmail, GitHub, Notion, databases and more), then run each workflow on a schedule, from a webhook, as an API, or as a chat. It is Apache-2.0 licensed and one of the most-starred agent builders on GitHub.
 
-This template runs the full Sim stack, version 0.9.62, as six Railway services from Sim's official images:
+This template runs the full Sim stack, version 0.9.73, as six Railway services from Sim's official images:
 
 | Service | What it does |
 |---|---|
@@ -25,16 +25,16 @@ What's set up for you:
 
 - **Only you can sign up.** Sim's default lets anyone with the URL create an account. Here, only the email you enter at deploy time (`SIM_ADMIN_EMAIL`) can sign up or sign in. Everyone else gets "Access restricted".
 - **All secrets are generated.** That covers session signing, credential encryption, API-key encryption, the internal service secret and the cron secret. The services that need a secret reference it from Sim, so nothing has to be copied by hand.
-- **Pinned versions.** All four Sim images are pinned to `v0.9.70`, so a redeploy never upgrades one service ahead of the others.
+- **Pinned versions.** All four Sim images are pinned to `v0.9.73`, so a redeploy never upgrades one service ahead of the others.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Realtime | `ghcr.io/simstudioai/realtime:v0.9.70` | Web service |
-| Migrations | `ghcr.io/simstudioai/migrations:v0.9.70` | Worker |
-| Sim | `ghcr.io/simstudioai/simstudio:v0.9.70` | Web service |
-| Cron | `ghcr.io/simstudioai/cron:v0.9.70` | Worker |
+| Realtime | `ghcr.io/simstudioai/realtime:v0.9.73` | Web service |
+| Migrations | `ghcr.io/simstudioai/migrations:v0.9.73` | Worker |
+| Sim | `ghcr.io/simstudioai/simstudio:v0.9.73` | Web service |
+| Cron | `ghcr.io/simstudioai/cron:v0.9.73` | Worker |
 | Redis | `redis:7-alpine` | Database |
 | Postgres | `pgvector/pgvector:pg17` | Database |
 

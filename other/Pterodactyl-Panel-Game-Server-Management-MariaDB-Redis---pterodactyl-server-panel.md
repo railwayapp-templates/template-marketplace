@@ -14,7 +14,7 @@ Pterodactyl has two parts. The **Panel** (this template) is the web app and API.
 
 Three services:
 
-- **Panel**: the official `ghcr.io/pterodactyl/panel` image (1.15.2). On every boot it waits for the database and runs migrations; on the first boot it also creates the admin from `ADMIN_EMAIL`, `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Its volume keeps the generated settings.
+- **Panel**: the official `ghcr.io/pterodactyl/panel` image (1.15.3). On every boot it waits for the database and runs migrations; on the first boot it also creates the admin from `ADMIN_EMAIL`, `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Its volume keeps the generated settings.
 - **MariaDB**: users, servers, nodes and eggs, on a volume.
 - **Redis**: cache, sessions and the job queue.
 
@@ -26,7 +26,7 @@ The panel trusts Railway's proxy, so it sees HTTPS and real client addresses, an
 |---------|--------|------|
 | Redis | `redis:8.12.0-alpine` | Database |
 | MariaDB | `mariadb:11.8.10` | Database |
-| Panel | `ghcr.io/two-workspaces/pterodactyl:96856a6` | Web service |
+| Panel | `ghcr.io/two-workspaces/pterodactyl:0dc7625` | Web service |
 
 ## Environment variables
 

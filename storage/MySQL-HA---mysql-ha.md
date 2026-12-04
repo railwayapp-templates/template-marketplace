@@ -62,14 +62,17 @@ Do not connect directly to individual MySQL nodes.
 | `HEALTH_PORT` | MySQL-1 | 8080 |
 | `MYSQLPASSWORD` | MySQL-1 | (secret) |
 | `MYSQL_DATABASE` | MySQL-1 | railway |
+| `HEALTH_API_PASSWORD` | MySQL-1 | (secret) |
 | `MYSQL_ROOT_PASSWORD` | MySQL-1 | (secret) |
 | `GR_REPLICATION_PASSWORD` | MySQL-1 | (secret) |
 | `MYSQLUSER` | MySQL-2 | root |
 | `MYSQLPASSWORD` | MySQL-2 | (secret) |
+| `HEALTH_API_PASSWORD` | MySQL-2 | (secret) |
 | `MYSQL_ROOT_PASSWORD` | MySQL-2 | (secret) |
 | `GR_REPLICATION_PASSWORD` | MySQL-2 | (secret) |
 | `MYSQLUSER` | MySQL-3 | root |
 | `MYSQLPASSWORD` | MySQL-3 | (secret) |
+| `HEALTH_API_PASSWORD` | MySQL-3 | (secret) |
 | `MYSQL_ROOT_PASSWORD` | MySQL-3 | (secret) |
 | `GR_REPLICATION_PASSWORD` | MySQL-3 | (secret) |
 

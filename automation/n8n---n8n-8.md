@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-n8n [Nov '26]: (/w external task runners) [stable version]
+n8n [Dec '26]: (/w external task runners) [stable version]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-8)
 
@@ -14,15 +14,15 @@ Since n8n 2.0, the Python Code node only runs on task runners in external mode, 
 - `n8n-runners`: the `n8nio/runners` image. Its launcher connects to the broker and starts JavaScript and Python runners on demand.
 - `Postgres`: workflows, credentials and execution history.
 
-Both n8n images are pinned to 2.40.7. The first boot runs n8n's database migrations, which takes about a minute. Then open the public URL and **create the owner account right away**: the first visitor to an unclaimed instance becomes its owner.
+Both n8n images are pinned to 3.4.3. The first boot runs n8n's database migrations, which takes about a minute. Then open the public URL and **create the owner account right away**: the first visitor to an unclaimed instance becomes its owner.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| n8n | `n8nio/n8n:2.46.6` | Web service |
-| n8n-runners | `n8nio/runners:2.46.6` | Worker |
+| n8n | `n8nio/n8n:3.4.3` | Web service |
+| n8n-runners | `n8nio/runners:3.4.3` | Worker |
 
 ## Environment variables
 

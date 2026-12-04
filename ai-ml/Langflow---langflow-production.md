@@ -10,18 +10,18 @@ Build AI agents, RAG and MCP servers visually. Login on, pinned, Postgres.
 
 [Langflow](https://www.langflow.org) is a visual builder for AI agents, RAG pipelines and MCP servers. You drag components onto a canvas (models from any provider, prompts, vector stores, tools, other agents), connect them, test them in the playground, and every flow becomes an API endpoint and an MCP tool. It is open source (MIT) and written in Python, so you can drop into code for any component.
 
-This template runs Langflow 1.13.4 with PostgreSQL on Railway, set up the way you'd run it for a team rather than on a laptop.
+This template runs Langflow 1.13.5 with PostgreSQL on Railway, set up the way you'd run it for a team rather than on a laptop.
 
 - **The login is on.** Langflow's own default is auto-login, which means no password: anyone who finds the URL is admin. Here auto-login is off, an `admin` account with a generated password is created on first boot, and public sign-up is closed.
 - **Encryption that works.** The API keys and global variables you store in Langflow are encrypted with `LANGFLOW_SECRET_KEY`, generated in the 43-character format Langflow's encryption needs. Get that format wrong and storing a key fails with "Fernet key must be 32 url-safe base64-encoded bytes".
-- **Pinned version.** The image is `langflowai/langflow:1.13.4`, not `latest`, so a redeploy never upgrades you by surprise. Upgrade by changing the tag (see below).
+- **Pinned version.** The image is `langflowai/langflow:1.13.5`, not `latest`, so a redeploy never upgrades you by surprise. Upgrade by changing the tag (see below).
 - **Nothing lost on redeploy.** Flows, users, messages and run history are in Postgres. Uploaded files and knowledge bases are on a Railway volume.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Langflow | `langflowai/langflow:1.13.4` | Web service |
+| Langflow | `langflowai/langflow:1.13.5` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables

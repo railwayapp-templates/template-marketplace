@@ -8,23 +8,25 @@ Cognee 1.6.11 API, MCP over Streamable HTTP, and Postgres + pgvector
 
 Cognee AI Memory Platform with MCP combines a Cognee backend, durable Postgres + pgvector storage,
 and an MCP service so AI tools can store, structure, and retrieve memory across sessions. The template
-runs API 1.6.11 with MCP `main-c78a56f`, OpenRouter-backed models and Streamable HTTP. Its default
-single-user MCP endpoint is public and unauthenticated: anyone who reaches it can read/write memory.
-Keep MCP private or protect it with an authenticated gateway before storing sensitive content.
-Backend API authentication and an MCP backend key do not authenticate MCP callers.
+runs API 1.6.11 with MCP `main-c78a56f`, OpenRouter-backed models and Streamable HTTP. The MCP
+endpoint is the only public URL, and every MCP request must carry the header
+`Authorization: Bearer YOUR-MCP-TOKEN`; the token is `MCP_AUTH_TOKEN`, generated for each deployment
+on the `cognee-mcp` service. The backend API has no public domain and is reached only over Railway's
+private network.
 
 Hosting this template deploys three connected services: `cognee-api` as the backend, `cognee-mcp`
-as the MCP layer, and PostgreSQL as the shared relational, graph, and vector store. The MCP service
-reaches the backend over private networking. Public exposure still needs the access boundary
-described above. The single-user stack supports ingestion, Cognify, search and MCP access; supply
-an OpenRouter API key, which embeddings reuse unless `EMBEDDING_API_KEY` is set separately.
+as the MCP layer, and PostgreSQL as the shared relational, graph, and vector store. Inside the MCP
+container, Caddy is the only public listener and rejects any request without the bearer token with
+401; the MCP server itself listens on loopback. The MCP service reaches the backend over private
+networking. The single-user stack supports ingestion, Cognify, search and MCP access; supply an
+OpenRouter API key, which embeddings reuse unless `EMBEDDING_API_KEY` is set separately.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | cognee-mcp | [RockinPaul/cognee_railway_template](https://github.com/RockinPaul/cognee_railway_template) (branch: main) | Web service |
-| cognee-api | [RockinPaul/cognee_railway_template](https://github.com/RockinPaul/cognee_railway_template) | Web service |
+| cognee-api | [RockinPaul/cognee_railway_template](https://github.com/RockinPaul/cognee_railway_template) | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
@@ -33,6 +35,7 @@ an OpenRouter API key, which embeddings reuse unless `EMBEDDING_API_KEY` is set 
 | --------- | ------- | ------- | ----------- |
 | `PORT` | cognee-mcp | 8080 | Port the MCP server listens on. Must match the public networking target port (8080). |
 | `API_URL` | cognee-mcp | - | Internal Cognee backend URL used by the MCP service in API mode |
+| `MCP_AUTH_TOKEN` | cognee-mcp | (secret) | Bearer token every MCP client must send as the header 'Authorization: Bearer TOKEN'. Generated per deployment; the MCP server refuses to start if it is empty or shorter than 32 characters (A-Z, a-z, 0-9, _ and - only). |
 | `TRANSPORT_MODE` | cognee-mcp | http | Cognee MCP transport for remote clients. In production API mode, exposes the server at /mcp. |
 | `MCP_DISABLE_DNS_REBINDING_PROTECTION` | cognee-mcp | true | Required on Railway, whose healthcheck probes from an internal address. |
 | `ENV` | cognee-api | prod | Application environment label used by the backend service |

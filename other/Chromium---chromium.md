@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Chromium over WebSockets with the linuxse
 
 | Service | Source | Type |
 |---------|--------|------|
-| chromium | `ghcr.io/two-workspaces/chromium:6881f32` | Web service |
+| chromium | `ghcr.io/two-workspaces/chromium:4320a85` | Web service |
 
 ## Environment variables
 

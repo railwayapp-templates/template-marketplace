@@ -1,6 +1,6 @@
-# Deploy N8N (AI Starter Kit) on Railway
+# Deploy n8n (AI starter kit) on Railway
 
-A powerful workflow automation tool for technical people
+Fair-code workflow automation platform with native AI capabilities.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-ai-starter-kit)
 
@@ -54,6 +54,7 @@ These URLs assume the services are named `Ollama` and `Qdrant`. If you rename ei
 | `QUEUE_HEALTH_CHECK_ACTIVE` | Worker | true | - |
 | `QUEUE_BULL_REDIS_DUALSTACK` | Worker | true | - |
 | `N8N_DEFAULT_BINARY_DATA_MODE` | Worker | database | - |
+| `N8N_GRACEFUL_SHUTDOWN_TIMEOUT` | Worker | 45 | - |
 | `N8N_RUNNERS_BROKER_LISTEN_ADDRESS` | Worker | :: | - |
 | `PORT` | Primary | 5678 | - |
 | `DB_TYPE` | Primary | postgresdb | - |
@@ -66,6 +67,7 @@ These URLs assume the services are named `Ollama` and `Qdrant`. If you rename ei
 | `QUEUE_BULL_REDIS_USERNAME` | Primary | (secret) | - |
 | `QUEUE_BULL_REDIS_DUALSTACK` | Primary | true | - |
 | `N8N_DEFAULT_BINARY_DATA_MODE` | Primary | database | - |
+| `N8N_GRACEFUL_SHUTDOWN_TIMEOUT` | Primary | 45 | - |
 | `N8N_RUNNERS_AUTH_TOKEN` | Runner | (secret) | - |
 | `PORT` | Ollama | 11434 | - |
 | `OLLAMA_HOST` | Ollama | [::]:11434 | - |

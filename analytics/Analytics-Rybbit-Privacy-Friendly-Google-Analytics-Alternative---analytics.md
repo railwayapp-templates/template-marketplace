@@ -1,6 +1,6 @@
 # Deploy Analytics | Rybbit, Privacy-Friendly Google Analytics Alternative on Railway
 
-Rybbit v2.9: cookieless web analytics, funnels, replays on ClickHouse
+Rybbit v2.10: cookieless web analytics, funnels, replays on ClickHouse
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/analytics)
 
@@ -29,9 +29,9 @@ What the template adds:
 | Rybbit | [two-workspaces/rybbit](https://github.com/two-workspaces/rybbit) (root: /router) | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | ClickHouse | [two-workspaces/rybbit](https://github.com/two-workspaces/rybbit) (root: /clickhouse) | Database |
-| Client | `ghcr.io/rybbit-io/rybbit-client:v2.9.3` | Worker |
+| Client | `ghcr.io/rybbit-io/rybbit-client:v2.10.0` | Worker |
 | Redis | `redis:8.12.0-alpine` | Database |
-| Backend | `ghcr.io/rybbit-io/rybbit-backend:v2.9.3` | Worker |
+| Backend | `ghcr.io/rybbit-io/rybbit-backend:v2.10.0` | Worker |
 
 ## Environment variables
 

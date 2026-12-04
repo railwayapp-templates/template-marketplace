@@ -16,7 +16,7 @@ One service, one volume. The image ships `claude`, `git`, `gh`, Node 22, Python 
 
 | Service | Source | Type |
 |---------|--------|------|
-| claude-code | `ghcr.io/two-workspaces/claude-code:fe79bc8` | Web service |
+| claude-code | `ghcr.io/two-workspaces/claude-code:138f1ab` | Web service |
 
 ## Environment variables
 

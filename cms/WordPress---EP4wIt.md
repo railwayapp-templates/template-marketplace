@@ -1,6 +1,6 @@
 # Deploy WordPress on Railway
 
-A content management system (CMS) written in PHP
+Build and manage websites with an open-source publishing platform.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/EP4wIt)
 

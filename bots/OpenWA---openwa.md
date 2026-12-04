@@ -8,7 +8,7 @@ Self-hosted WhatsApp API gateway with dashboard, webhooks and API keys.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openwa?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=openwa)
 
-OpenWA is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.32.1 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
+OpenWA is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.35.0 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
 
 This is a community template, not made or supported by the OpenWA project. OpenWA is not affiliated with WhatsApp or Meta.
 
@@ -21,7 +21,7 @@ The API and the dashboard run in the same container, on the same domain. Nothing
 **Pick the engine for your plan:** `ENGINE_TYPE` decides how sessions connect.
 
 - `baileys` (default) speaks the WhatsApp protocol directly with no browser. The whole service stayed near 200 MB with one session, so it fits a 0.5 GB plan, but WhatsApp detects it more easily.
-- `whatsapp-web.js` drives a real headless Chromium, which looks like normal WhatsApp Web traffic. One session brought the service to about 600 MB in our test, so it needs a plan with 1 GB or more, and roughly 400 MB for each extra session. **In OpenWA 0.32 it never reaches a QR code**: WhatsApp Web changed its login page and the engine times out ([upstream #2161](https://github.com/rmyndharis/OpenWA/issues/2161)). Use it only once a release fixes that.
+- `whatsapp-web.js` drives a real headless Chromium, which looks like normal WhatsApp Web traffic. One session brought the service to about 600 MB in our test, so it needs a plan with 1 GB or more, and roughly 400 MB for each extra session. OpenWA 0.32 never reached a QR code on this engine after WhatsApp Web changed its login page ([upstream #2161](https://github.com/rmyndharis/OpenWA/issues/2161)); 0.33 fixed it, and a new session on 0.35 reaches the QR code again in our test.
 
 **Know the risk:** OpenWA uses reverse-engineered WhatsApp clients, not Meta's official Cloud API. WhatsApp can restrict or ban numbers that use them, more readily from datacenter addresses like Railway's and when messaging people who never wrote to you. Use a number you can afford to lose, message people who expect it, and read the [risk guide](https://github.com/rmyndharis/OpenWA/blob/main/docs/16-risk-management.md) first.
 

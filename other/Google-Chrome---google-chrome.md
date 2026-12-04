@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Google Chrome over WebSockets with the li
 
 | Service | Source | Type |
 |---------|--------|------|
-| chrome | `ghcr.io/two-workspaces/chrome:541ca6d` | Web service |
+| chrome | `ghcr.io/two-workspaces/chrome:d62e5af` | Web service |
 
 ## Environment variables
 

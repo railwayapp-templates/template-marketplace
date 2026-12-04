@@ -15,30 +15,34 @@ Deploying the template on Railway creates two services: the Next.js app and a Po
 | Service | Source | Type |
 |---------|--------|------|
 | Next.js | [laguillo/nextjs-better-auth-prisma-template](https://github.com/laguillo/nextjs-better-auth-prisma-template) | Web service |
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `NODE_ENV` | Next.js | production | Application environment (development, production, etc.) |
-| `DATABASE_URL` | Next.js | - | PostgreSQL database connection string |
-| `RESEND_API_KEY` | Next.js | (secret) | Resend API key for sending emails |
-| `GOOGLE_CLIENT_ID` | Next.js | your-client-id | Google OAuth client credentials |
-| `EMAIL_SENDER_NAME` | Next.js | SaaS Template | Email sender information for transactional emails |
-| `BETTER_AUTH_SECRET` | Next.js | (secret) | Resend API key for sending emails |
-| `EMAIL_SENDER_ADDRESS` | Next.js | no-reply@yourdomain.com | Email sender information for transactional emails |
+| `NODE_ENV` | Next.js | production | Runtime environment. Keep as production for deployed instances. |
+| `DATABASE_URL` | Next.js | - | PostgreSQL connection string used by Prisma. Reference the bundled Postgres service; do not change unless you use an external database. |
+| `RESEND_API_KEY` | Next.js | (secret) | API key from Resend (resend.com). Required to send transactional emails such as invitations and password resets. |
+| `BETTER_AUTH_URL` | Next.js | - |  Public base URL of the app, used by Better Auth to build callback and redirect links. Defaults to the Railway public domain. |
+| `GOOGLE_CLIENT_ID` | Next.js | your-client-id | Optional. Google OAuth client ID, used for "Sign in with Google". Leave empty to disable Google login. |
+| `EMAIL_SENDER_NAME` | Next.js | SaaS Template | Display name used as the sender of outgoing emails. |
+| `BETTER_AUTH_SECRET` | Next.js | (secret) | Secret used by Better Auth to sign sessions and tokens. Generated automatically; keep it private and never reuse it across deployments. |
+| `EMAIL_SENDER_ADDRESS` | Next.js | no-reply@yourdomain.com | Sender email address. Must be a domain verified in your Resend account. |
 | `GOOGLE_CLIENT_SECRET` | Next.js | (secret) | Google OAuth client credentials |
-| `NEXT_PUBLIC_BASE_URL` | Next.js | - | Public domain |
-| `POSTGRES_DB` | Postgres | railway | - |
-| `POSTGRES_USER` | Postgres | (secret) | - |
-| `POSTGRES_PASSWORD` | Postgres | (secret) | - |
+| `NEXT_PUBLIC_BASE_URL` | Next.js | - | Public URL of the application. Defaults to the Railway public domain. |
+| `POSTGRES_DB` | Postgres | railway | Name of the database created on first start. Leave empty to use the image default. |
+| `DATABASE_URL` | Postgres | - | Full private connection string for the app, built from the variables above. The app's DATABASE_URL references this one. |
+| `POSTGRES_USER` | Postgres | (secret) | Superuser name created on first start. Leave empty to use the image default. |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Superuser password, generated automatically as a random 32-character string. Keep it private. |
+| `DATABASE_PUBLIC_URL` | Postgres | - | Connection string through Railway's public TCP proxy, for connecting from outside Railway (for example with a database client). Not used by the app. |
 
 ## Configuration
 
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Starters · **Languages:** TypeScript, CSS, JavaScript
+**Category:** Starters · **Languages:** TypeScript, CSS
 
 [View on Railway →](https://railway.com/deploy/nextjs-better-auth-prisma-template)

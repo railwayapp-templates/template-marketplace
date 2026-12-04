@@ -18,7 +18,7 @@ SillyTavern opened to the internet without protection is an open door to your AP
 
 | Service | Source | Type |
 |---------|--------|------|
-| SillyTavern | `ghcr.io/sillytavern/sillytavern:1.19.0` | Web service |
+| SillyTavern | `ghcr.io/sillytavern/sillytavern:1.19.1` | Web service |
 
 ## Environment variables
 

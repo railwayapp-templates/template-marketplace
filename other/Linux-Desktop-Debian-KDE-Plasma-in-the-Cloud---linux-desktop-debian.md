@@ -16,7 +16,7 @@ The service streams a GPU-less KDE Plasma desktop over WebSockets with the linux
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-debian | `ghcr.io/two-workspaces/webtop-debian:a5732ba` | Web service |
+| linux-desktop-debian | `ghcr.io/two-workspaces/webtop-debian:edf9798` | Web service |
 
 ## Environment variables
 

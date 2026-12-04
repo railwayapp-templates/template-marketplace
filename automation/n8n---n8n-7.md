@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-n8n [Nov '26]: (w/ sqlite) [stable version]
+n8n [Dec '26]: (w/ sqlite) [stable version]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-7)
 
@@ -8,7 +8,7 @@ n8n [Nov '26]: (w/ sqlite) [stable version]
 
 **This variant: n8n Lite, a single service on SQLite.** The cheapest way to run n8n: one container and one volume, no database service to pay for. n8n is an open-source workflow automation platform with 400+ integrations, AI agent nodes and a visual editor: a self-hosted alternative to Zapier and Make with no per-execution fees.
 
-This template deploys one service, `n8n`, with a volume at `/home/node/.n8n`. Workflows, credentials and execution history live in a SQLite database on that volume, next to binary files and any community nodes you install. n8n is pinned to 2.40.7.
+This template deploys one service, `n8n`, with a volume at `/home/node/.n8n`. Workflows, credentials and execution history live in a SQLite database on that volume, next to binary files and any community nodes you install. n8n is pinned to 3.4.3.
 
 The first boot creates the database, which takes under a minute before the healthcheck on `/healthz/readiness` turns green. Then open the public URL and **create the owner account right away**: the first visitor to an unclaimed instance becomes its owner.
 
@@ -16,7 +16,7 @@ The first boot creates the database, which takes under a minute before the healt
 
 | Service | Source | Type |
 |---------|--------|------|
-| n8n | `n8nio/n8n:2.46.6` | Web service |
+| n8n | `n8nio/n8n:3.4.3` | Web service |
 
 ## Environment variables
 

@@ -65,16 +65,19 @@ Do not connect directly to individual Redis nodes.
 | `SENTINEL_QUORUM` | Redis-1 | 2 |
 | `SENTINEL_ENABLED` | Redis-1 | true |
 | `REDIS_MASTER_NAME` | Redis-1 | mymaster |
+| `HEALTH_API_PASSWORD` | Redis-1 | (secret) |
 | `SENTINEL_DOWN_AFTER_MS` | Redis-1 | 5000 |
 | `SENTINEL_FAILOVER_TIMEOUT_MS` | Redis-1 | 30000 |
 | `REDISPASSWORD` | Redis-2 | (secret) |
 | `SENTINEL_PORT` | Redis-2 | 26379 |
 | `REDIS_PASSWORD` | Redis-2 | (secret) |
 | `SENTINEL_ENABLED` | Redis-2 | true |
+| `HEALTH_API_PASSWORD` | Redis-2 | (secret) |
 | `REDISPASSWORD` | Redis-3 | (secret) |
 | `SENTINEL_PORT` | Redis-3 | 26379 |
 | `REDIS_PASSWORD` | Redis-3 | (secret) |
 | `SENTINEL_ENABLED` | Redis-3 | true |
+| `HEALTH_API_PASSWORD` | Redis-3 | (secret) |
 
 ## Configuration
 

@@ -10,7 +10,7 @@ Personal AI agent on your own server: Control UI, Telegram, Discord, more
 
 [OpenClaw](https://github.com/openclaw/openclaw) is a personal AI agent you run yourself. It talks to you on Telegram, Discord, WhatsApp, Slack and other chat apps, remembers context, runs scheduled jobs and uses tools: shell, browser, files and GitHub. This template runs the official image with the gateway and its web **Control UI** behind a generated access token. Config, credentials, sessions and the agent workspace are stored on a volume.
 
-One service, one volume at `/data`. The official `ghcr.io/openclaw/openclaw` image runs pinned to a release. On boot, `openclaw doctor --fix` checks and repairs the state. The gateway then starts on port 8080, bound to the Railway network and protected by `OPENCLAW_GATEWAY_TOKEN`.
+One service, one volume at `/data`. The official `ghcr.io/openclaw/openclaw` image runs pinned to a release. On boot the gateway migrates its state in place and starts on port 8080, bound to the Railway network and protected by `OPENCLAW_GATEWAY_TOKEN`.
 
 Before the gateway starts, the start command merges `OPENCLAW_RAILWAY_GATEWAY` into `openclaw.json`. That variable holds three settings:
 
@@ -22,7 +22,7 @@ Before the gateway starts, the start command merges `OPENCLAW_RAILWAY_GATEWAY` i
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenClaw | `ghcr.io/openclaw/openclaw:2026.11.9` | Web service |
+| OpenClaw | `ghcr.io/openclaw/openclaw:2026.12.2` | Web service |
 
 ## Environment variables
 

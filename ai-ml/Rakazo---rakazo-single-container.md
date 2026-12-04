@@ -1,6 +1,6 @@
-# Deploy Rakazo (Single Container) on Railway
+# Deploy Rakazo on Railway
 
-Persistent AI teammates with memory and routines. BYO model key
+Grok Bot alternative: persistent AI teammates with memory and routines
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/rakazo-single-container)
 
@@ -28,7 +28,7 @@ signing, at-rest encryption, screen proxy) is generated for you at deploy time.
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Rakazo | `ghcr.io/hmseeb/rakazo-railway/app:v0.16.0-r1` | Web service |
+| Rakazo | `ghcr.io/hmseeb/rakazo-railway/app:v0.19.0-r1` | Web service |
 
 ## Environment variables
 
