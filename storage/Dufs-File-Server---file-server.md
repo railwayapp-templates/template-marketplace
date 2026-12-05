@@ -8,7 +8,7 @@ Dufs: self-hosted file server with WebDAV, uploads, search and login
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/file-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=file-server)
 
-Dufs is a small, fast file server written in Rust. Open it in a browser to upload files and whole folders by drag and drop, download any folder as a zip, search, create and edit text files, and move or delete things. It also speaks WebDAV, so you can mount it as a network drive on Windows, macOS, Linux, iOS and Android, and it works from `curl` with plain HTTP. This template runs dufs 0.47.0 on Railway with a persistent volume and a login, so your files survive redeploys and nobody else can change them.
+[Dufs](https://github.com/sigoden/dufs) is a small, fast file server written in Rust. Open it in a browser to upload files and whole folders by drag and drop, download any folder as a zip, search, create and edit text files, and move or delete things. It also speaks WebDAV, so you can mount it as a network drive on Windows, macOS, Linux, iOS and Android, and it works from `curl` with plain HTTP. This template runs dufs 0.47.0 on Railway with a persistent volume and a login, so your files survive redeploys and nobody else can change them.
 
 Deploy, wait for the green check, and open the Railway domain. Log in with `USERNAME` (default `admin`) and the generated `PASSWORD`, both on the service's Variables tab.
 

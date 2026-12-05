@@ -8,7 +8,7 @@ Self-hosted AI gateway: one API for 40+ model providers, with fallback
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/9router-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=9router)
 
-9Router is a self-hosted AI gateway. It gives Claude Code, Codex, Cursor, Cline, OpenClaw and any other OpenAI- or Anthropic-compatible tool one endpoint, and routes each request to the provider accounts and API keys you connect, falling back to the next one when a quota or rate limit is hit. It also tracks usage and quota, and can shorten tool output to save tokens. This template runs the official 9Router image (0.5.123) on Railway as one service with its data on a volume, a generated dashboard password, and a start script that brings the server back when it is shut down from the dashboard.
+[9Router](https://github.com/decolua/9router) is a self-hosted AI gateway. It gives Claude Code, Codex, Cursor, Cline, OpenClaw and any other OpenAI- or Anthropic-compatible tool one endpoint, and routes each request to the provider accounts and API keys you connect, falling back to the next one when a quota or rate limit is hit. It also tracks usage and quota, and can shorten tool output to save tokens. This template runs the official 9Router image (0.5.123) on Railway as one service with its data on a volume, a generated dashboard password, and a start script that brings the server back when it is shut down from the dashboard.
 
 This is a community template, not made or supported by the 9Router authors.
 

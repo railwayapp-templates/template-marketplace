@@ -8,7 +8,7 @@ JavaScript Discord bot starter (discord.js v14): slash commands, AI chat
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/discord-js-bot?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=discord-js-bot)
 
-A Discord bot in JavaScript that is running a minute after you paste its token: slash commands, buttons, answers to mentions and direct messages, an allowlist, and optional AI chat through any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, a self-hosted model). It's one short file built on [discord.js](https://discord.js.org) v14, meant to be ejected and made your own.
+A [Discord bot in JavaScript](https://github.com/two-workspaces/discord-js-bot) that is running a minute after you paste its token: slash commands, buttons, answers to mentions and direct messages, an allowlist, and optional AI chat through any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, a self-hosted model). It's one short file built on [discord.js](https://discord.js.org) v14, meant to be ejected and made your own.
 
 The bot keeps one outgoing connection to Discord's gateway, so it needs no public domain, webhook or certificate. One small Node.js service, no database.
 

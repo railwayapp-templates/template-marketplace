@@ -8,7 +8,7 @@ Remote desktop in a browser: RDP and VNC. guacd + Postgres, no client
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/guacamole?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=guacamole)
 
-Apache Guacamole is a clientless remote desktop gateway: it puts your RDP, VNC, SSH and Telnet machines in a browser tab, with nothing to install on the computer you connect from. This template runs it on Railway as its three parts, the Guacamole web app, the guacd proxy that speaks the remote protocols, and PostgreSQL for users and connections, with the admin login set from variables.
+[Apache Guacamole](https://github.com/apache/guacamole-client) is a clientless remote desktop gateway: it puts your RDP, VNC, SSH and Telnet machines in a browser tab, with nothing to install on the computer you connect from. This template runs it on Railway as its three parts, the Guacamole web app, the guacd proxy that speaks the remote protocols, and PostgreSQL for users and connections, with the admin login set from variables.
 
 This is a community template, not made or supported by the Apache Software Foundation.
 

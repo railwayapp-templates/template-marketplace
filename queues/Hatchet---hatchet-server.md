@@ -8,7 +8,7 @@ Durable task queue and workflow engine: workers, retries, cron, dashboard
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hatchet-server)
 
-Hatchet is an open-source task queue and workflow engine: you write tasks in Python, TypeScript, Go or Ruby, run them on your own workers, and Hatchet queues, retries, schedules and records every run, with DAG workflows, durable tasks, cron, rate limits, concurrency control and a dashboard for runs, workers and logs. It is licensed MIT. This template runs Hatchet v0.121.5 on Railway: the dashboard and API, the engine, and Postgres as both the database and the queue, with the first admin ready on the first boot.
+[Hatchet](https://github.com/hatchet-dev/hatchet) is an open-source task queue and workflow engine: you write tasks in Python, TypeScript, Go or Ruby, run them on your own workers, and Hatchet queues, retries, schedules and records every run, with DAG workflows, durable tasks, cron, rate limits, concurrency control and a dashboard for runs, workers and logs. It is licensed MIT. This template runs Hatchet v0.121.5 on Railway: the dashboard and API, the engine, and Postgres as both the database and the queue, with the first admin ready on the first boot.
 
 This is a community template, not made or supported by the Hatchet authors.
 

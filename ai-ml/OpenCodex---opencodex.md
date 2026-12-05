@@ -8,7 +8,7 @@ Use Codex CLI and Claude Code with any LLM through one keyed proxy hub
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/opencodex?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=opencodex)
 
-OpenCodex is a universal provider proxy for OpenAI Codex and Claude Code. It lets Codex CLI, the Codex app and SDK, Claude Code and other OpenAI- or Anthropic-compatible clients use any LLM: Claude, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, OpenRouter, Ollama and any OpenAI-compatible gateway, translating between the Responses, Chat Completions and Anthropic Messages APIs. This template runs OpenCodex 2.100.4 on Railway as a **hub**: provider keys, model routing and usage live on one always-on service, and every machine you code on reaches it over HTTPS with an API key.
+[OpenCodex](https://github.com/lidge-jun/opencodex) is a universal provider proxy for OpenAI Codex and Claude Code. It lets Codex CLI, the Codex app and SDK, Claude Code and other OpenAI- or Anthropic-compatible clients use any LLM: Claude, Gemini, Grok, DeepSeek, Kimi, Qwen, GLM, OpenRouter, Ollama and any OpenAI-compatible gateway, translating between the Responses, Chat Completions and Anthropic Messages APIs. This template runs OpenCodex 2.100.4 on Railway as a **hub**: provider keys, model routing and usage live on one always-on service, and every machine you code on reaches it over HTTPS with an API key.
 
 This is a community template, not made or supported by the OpenCodex authors.
 

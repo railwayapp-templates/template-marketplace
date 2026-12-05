@@ -8,7 +8,7 @@ Windows 11 desktop in the browser or over RDP, kept on a volume. Needs Pro.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/windows?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=windows)
 
-This template runs a Windows desktop on Railway and streams it to your browser. It needs a Railway Pro plan (see below). By default it's Windows 11 Pro. On first boot it downloads the installer from Microsoft and installs Windows unattended. After that you log in from any device and get a normal Windows 11 desktop with Edge, PowerShell and everything you install, kept on a volume.
+This template runs a [Windows desktop](https://github.com/dockur/windows) on Railway and streams it to your browser. It needs a Railway Pro plan (see below). By default it's Windows 11 Pro. On first boot it downloads the installer from Microsoft and installs Windows unattended. After that you log in from any device and get a normal Windows 11 desktop with Edge, PowerShell and everything you install, kept on a volume.
 
 Windows runs in a QEMU virtual machine, packaged by the open source [dockur/windows](https://github.com/dockur/windows) project. Railway offers no hardware virtualization (KVM), so QEMU emulates the CPU. It works, but it's several times slower than a Windows VPS: fine for running a Windows-only tool, testing a site in Edge, or a scheduled job, and not for gaming or heavy apps.
 

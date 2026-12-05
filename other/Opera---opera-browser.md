@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Opera over WebSockets with the linuxserve
 
 | Service | Source | Type |
 |---------|--------|------|
-| opera | `ghcr.io/two-workspaces/opera:f14fbb3` | Web service |
+| opera | `ghcr.io/two-workspaces/opera:bc9d06b` | Web service |
 
 ## Environment variables
 

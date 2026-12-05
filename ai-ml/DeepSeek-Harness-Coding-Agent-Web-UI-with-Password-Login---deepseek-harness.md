@@ -8,7 +8,7 @@ DeepSeek's coding agent in your browser, behind a login, with saved work.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/deepseek-harness?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=deepseek-harness)
 
-DeepSeek Harness is DeepSeek's open-source coding agent. It reads and edits code, runs commands and works through tasks with you from a browser. This template runs its web UI as a Railway service behind a password, with sessions and repos kept on a volume.
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) is DeepSeek's open-source coding agent. It reads and edits code, runs commands and works through tasks with you from a browser. This template runs its web UI as a Railway service behind a password, with sessions and repos kept on a volume.
 
 This is a community template, not made or supported by DeepSeek.
 

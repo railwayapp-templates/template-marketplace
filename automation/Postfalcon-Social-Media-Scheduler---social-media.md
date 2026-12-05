@@ -8,7 +8,7 @@ Schedule and cross-post to Mastodon, Bluesky, Instagram, TikTok and more
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/social-media?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=postfalcon)
 
-Postfalcon is an open-source social media scheduler. You write a post once, place it on a calendar, and Postfalcon publishes it on time to Mastodon, Bluesky, Telegram, Facebook, Instagram, Threads, YouTube, TikTok, Pinterest and LinkedIn (X too, on a paid X API plan). It has drag-to-reschedule, drafts, recurring posts, per-platform options, analytics pulled back from the platforms, a REST API, an MCP server for AI agents, and outbound webhooks. This template runs Postfalcon 1.0.0 on Railway with Postgres, media and backups on a volume, and the admin account ready on first boot.
+[Postfalcon](https://github.com/postfalcon/postfalcon) is an open-source social media scheduler. You write a post once, place it on a calendar, and Postfalcon publishes it on time to Mastodon, Bluesky, Telegram, Facebook, Instagram, Threads, YouTube, TikTok, Pinterest and LinkedIn (X too, on a paid X API plan). It has drag-to-reschedule, drafts, recurring posts, per-platform options, analytics pulled back from the platforms, a REST API, an MCP server for AI agents, and outbound webhooks. This template runs Postfalcon 1.0.0 on Railway with Postgres, media and backups on a volume, and the admin account ready on first boot.
 
 This is a community template, not made or supported by the Postfalcon authors.
 

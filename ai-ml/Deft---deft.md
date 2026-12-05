@@ -6,7 +6,7 @@ Workspace where people and AI agents share chat, tasks and docs
 
 ## About
 
-Deft is a self-hosted workspace where people and AI agents work side by side: team chat in spaces and threads, tasks and projects, a knowledge base of pages, approvals for what agents want to do, and MCP connections so your agents (and Claude, Codex or Cursor) can read and act on the workspace. It is licensed AGPL-3.0. This template runs Deft 0.3.0-preview.163 on Railway with Postgres and pgvector, the owner account ready on the first boot.
+[Deft](https://github.com/Maneek21/Deft) is a self-hosted workspace where people and AI agents work side by side: team chat in spaces and threads, tasks and projects, a knowledge base of pages, approvals for what agents want to do, and MCP connections so your agents (and Claude, Codex or Cursor) can read and act on the workspace. It is licensed AGPL-3.0. This template runs Deft 0.3.0-preview.163 on Railway with Postgres and pgvector, the owner account ready on the first boot.
 
 This is a community template, not made or supported by the Deft authors. Deft is still in preview, with frequent releases.
 

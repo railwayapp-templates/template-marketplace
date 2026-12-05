@@ -8,7 +8,7 @@ SQL Server 2025 Express (MSSQL) on a volume, fixed to run on Railway disks
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/microsoft?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=microsoft)
 
-Microsoft SQL Server (MSSQL) is Microsoft's relational database, the usual backend for .NET, Entity Framework and many business apps. This template runs SQL Server 2025 on Railway with a persistent volume, a first database, and a TCP proxy for SSMS, Azure Data Studio and sqlcmd.
+[Microsoft SQL Server](https://www.microsoft.com/sql-server) (MSSQL) is Microsoft's relational database, the usual backend for .NET, Entity Framework and many business apps. This template runs SQL Server 2025 on Railway with a persistent volume, a first database, and a TCP proxy for SSMS, Azure Data Studio and sqlcmd.
 
 This is a community template, not made or supported by Microsoft.
 

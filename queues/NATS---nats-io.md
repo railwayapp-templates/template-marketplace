@@ -8,7 +8,7 @@ NATS messaging server with JetStream streams, key-value and WebSockets
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/nats-io?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=nats)
 
-NATS is a fast, lightweight messaging system for connecting services, devices and AI agents. It handles publish/subscribe, request/reply and queue groups with sub-millisecond latency, and its built-in JetStream engine adds persistent streams with replay and acknowledgements, a key-value store and an object store. Clients exist for Go, JavaScript and TypeScript, Python, Rust, Java, .NET, C and more. This template runs the official NATS server 2.15.3 on Railway with JetStream on a persistent volume, token authentication, a private-network address, a TCP proxy, and WebSockets on the HTTPS domain.
+[NATS](https://github.com/nats-io/nats-server) is a fast, lightweight messaging system for connecting services, devices and AI agents. It handles publish/subscribe, request/reply and queue groups with sub-millisecond latency, and its built-in JetStream engine adds persistent streams with replay and acknowledgements, a key-value store and an object store. Clients exist for Go, JavaScript and TypeScript, Python, Rust, Java, .NET, C and more. This template runs the official NATS server 2.15.3 on Railway with JetStream on a persistent volume, token authentication, a private-network address, a TCP proxy, and WebSockets on the HTTPS domain.
 
 Deploy and wait for the green check. The service's Variables tab then holds three ready-made connection URLs, each with the generated `NATS_TOKEN` inside:
 

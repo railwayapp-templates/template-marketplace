@@ -8,7 +8,7 @@ Web file browser with uploads, share links, previews and WebDAV
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/filebrowser?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=filebrowser)
 
-FileBrowser Quantum is a self-hosted web file manager: upload, download, move and rename files and folders from any browser, search them instantly, preview images, videos, PDFs and documents, edit text files in place, and share files or folders through links with an optional password and expiry. It adds multiple users with per-folder permissions, WebDAV for desktop and phone clients, API tokens, and optional single sign-on. It is the actively maintained successor to the original File Browser project. This template runs FileBrowser Quantum 2.1.0 on Railway with a persistent volume and an admin account set up from your variables.
+[FileBrowser Quantum](https://github.com/gtsteffaniak/filebrowser) is a self-hosted web file manager: upload, download, move and rename files and folders from any browser, search them instantly, preview images, videos, PDFs and documents, edit text files in place, and share files or folders through links with an optional password and expiry. It adds multiple users with per-folder permissions, WebDAV for desktop and phone clients, API tokens, and optional single sign-on. It is the actively maintained successor to the original File Browser project. This template runs FileBrowser Quantum 2.1.0 on Railway with a persistent volume and an admin account set up from your variables.
 
 Deploy, wait for the green check, and open the Railway domain. Sign in as `admin` with the generated `FILEBROWSER_ADMIN_PASSWORD`, which is on the service's Variables tab.
 

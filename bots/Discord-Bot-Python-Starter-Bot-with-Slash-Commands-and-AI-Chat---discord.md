@@ -8,7 +8,7 @@ Python Discord bot starter (discord.py): slash commands, optional AI chat
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/discord?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=discord)
 
-A Python Discord bot that is running a minute after you paste its token: slash commands, buttons, answers to mentions and direct messages, an allowlist, and optional AI chat through any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, a self-hosted model). It's one short file built on [discord.py](https://discordpy.readthedocs.io), meant to be ejected and made your own.
+A [Python Discord bot](https://github.com/two-workspaces/discord-bot) that is running a minute after you paste its token: slash commands, buttons, answers to mentions and direct messages, an allowlist, and optional AI chat through any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, a self-hosted model). It's one short file built on [discord.py](https://discordpy.readthedocs.io), meant to be ejected and made your own.
 
 The bot keeps one outgoing connection to Discord's gateway, so it needs no public domain, webhook or certificate. One small service, no database.
 

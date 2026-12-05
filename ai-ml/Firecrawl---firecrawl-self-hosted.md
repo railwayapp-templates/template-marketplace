@@ -15,7 +15,7 @@ This template runs Firecrawl's official images at pinned versions, with an API k
 | Service | What it does |
 |---|---|
 | **Firecrawl** | The public endpoint. A small Caddy gateway that checks your API key and passes requests on. |
-| **API** | Firecrawl 2.11.538: the API plus its scrape, crawl and extract workers, in one container. |
+| **API** | Firecrawl 2.11.894: the API plus its scrape, crawl and extract workers, in one container. |
 | **Playwright** | Firecrawl's headless Chromium service for pages that need JavaScript. |
 | **Postgres** | Firecrawl's job queue (NuQ), PostgreSQL 17 with pg_cron, on a volume. |
 | **Redis** | Crawl state and rate limits, on a volume. |
@@ -32,12 +32,12 @@ What it adds over the plain Docker Compose setup:
 
 | Service | Source | Type |
 |---------|--------|------|
-| API | `ghcr.io/firecrawl/firecrawl:2.11.538` | Worker |
+| API | `ghcr.io/firecrawl/firecrawl:2.11.894` | Worker |
 | Redis | `redis:8.10.2-alpine` | Database |
 | Postgres | `ghcr.io/firecrawl/nuq-postgres@sha256:9b638af78d99873bc0ba2b57c9cbcd01df6ce96efeaa72d36cfbe0f76521e8fc` | Database |
 | Firecrawl | [two-workspaces/firecrawl](https://github.com/two-workspaces/firecrawl) | Web service |
-| RabbitMQ | `rabbitmq:4.1.8-alpine` | Database |
-| Playwright | `ghcr.io/firecrawl/playwright-service@sha256:717699bf8a61d94451926c810d19ca1d36278192907e307bf5229a558b08fcc6` | Worker |
+| RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |
+| Playwright | `ghcr.io/firecrawl/playwright-service@sha256:227ce3d8059173925a5a0697c63a1e947662cca934a609151651f578774edd5d` | Worker |
 
 ## Environment variables
 
@@ -65,6 +65,7 @@ What it adds over the plain Docker Compose setup:
 | `POSTGRES_PASSWORD` | API | (secret) | Job queue database password. |
 | `REDIS_RATE_LIMIT_URL` | API | - | Redis for rate limits. |
 | `USE_DB_AUTHENTICATION` | API | false | Self-hosted mode: no Supabase. The Firecrawl gateway checks the API key instead. |
+| `BULL_AUTH_KEY_PATH_ROUTES` | API | (secret) | Keeps the queue dashboard at /admin/<BULL_AUTH_KEY>/queues. Firecrawl turned that URL off by default in November 2026. |
 | `PLAYWRIGHT_MICROSERVICE_URL` | API | - | Headless browser service for JavaScript-heavy pages. |
 | `REDIS_PASSWORD` | Redis | (secret) | Auto-generated Redis password |
 | `POSTGRES_DB` | Postgres | postgres | Must stay postgres: pg_cron runs the queue's cleanup jobs in this database. |
@@ -86,7 +87,7 @@ What it adds over the plain Docker Compose setup:
 ## Configuration
 
 - **Start command:** `/bin/sh -c 'node -e "const n=require(\"net\");const w=a=>new Promise(r=>{const t=()=>{const i=a.lastIndexOf(\":\");const s=n.connect(+a.slice(i+1),a.slice(0,i));s.on(\"connect\",()=>{s.end();r()});s.on(\"error\",()=>{s.destroy();setTimeout(t,2000)})};t()});Promise.all(process.env.WAIT_FOR.split(\" \").map(w)).then(()=>process.exit(0))" && exec node dist/src/harness.js --start-docker'`
-- **Healthcheck:** `/v0/health/liveness`
+- **Healthcheck:** `/health/liveness`
 - **Start command:** `/bin/sh -c "rm -rf /data/lost+found && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --maxmemory-policy noeviction --appendonly yes --dir /data"`
 - **Volume:** `/data`
 - **Volume:** `/var/lib/postgresql/data`

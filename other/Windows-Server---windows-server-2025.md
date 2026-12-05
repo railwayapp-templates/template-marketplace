@@ -8,7 +8,7 @@ Windows Server 2025 with IIS on your domain, RDP, web console. Needs Pro.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/windows-server-2025?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=windows-server)
 
-This template runs Windows Server 2025 on Railway as a server you host things on. IIS serves your website on your Railway domain. You manage the server over Remote Desktop or a web console in your browser. On first boot it downloads the installer from Microsoft, installs Windows unattended and sets up IIS, with nothing to click through. It needs a Railway Pro plan (see below).
+This template runs [Windows Server 2025](https://github.com/dockur/windows) on Railway as a server you host things on. IIS serves your website on your Railway domain. You manage the server over Remote Desktop or a web console in your browser. On first boot it downloads the installer from Microsoft, installs Windows unattended and sets up IIS, with nothing to click through. It needs a Railway Pro plan (see below).
 
 Windows runs in a QEMU virtual machine, packaged by the open source [dockur/windows](https://github.com/dockur/windows) project. Railway offers no hardware virtualization (KVM), so QEMU emulates the CPU. It's several times slower than a Windows VPS, which suits a small IIS site, an internal tool, a Windows-only service or a scheduled job. It doesn't suit heavy traffic.
 

@@ -8,7 +8,7 @@ Bitwarden-compatible password vault you host. Sign-ups closed by default.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/vaultwarden-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=vaultwarden-server)
 
-Vaultwarden is a lightweight server for the Bitwarden password manager. It works with the official Bitwarden apps, browser extensions and CLI, and serves its own web vault. This template runs Vaultwarden 1.37.5 on Railway with sign-ups closed, a hashed admin password, and a volume that keeps your vault across redeploys.
+[Vaultwarden](https://github.com/dani-garcia/vaultwarden) is a lightweight server for the Bitwarden password manager. It works with the official Bitwarden apps, browser extensions and CLI, and serves its own web vault. This template runs Vaultwarden 1.37.5 on Railway with sign-ups closed, a hashed admin password, and a volume that keeps your vault across redeploys.
 
 This is a community template, not made or supported by the Vaultwarden or Bitwarden projects.
 

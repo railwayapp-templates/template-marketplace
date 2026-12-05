@@ -8,7 +8,7 @@ Web database client for Postgres, MySQL, Redis, MongoDB and 100+ more
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/database-client?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=database-client)
 
-DBX is a lightweight open-source database client for more than 100 databases: PostgreSQL, MySQL, MariaDB, SQLite, Redis, MongoDB, ClickHouse, SQL Server, Oracle, Elasticsearch, DuckDB, CockroachDB and many more. It has a SQL editor with autocomplete, an editable data grid, schema and ER diagrams, import and export, data transfer between databases, scheduled backups, an AI SQL assistant and a built-in MCP server. This template runs the official DBX Web image (0.6.71) on Railway as one small service, locked with a generated password and with its data kept on a volume.
+[DBX](https://github.com/t8y2/dbx) is a lightweight open-source database client for more than 100 databases: PostgreSQL, MySQL, MariaDB, SQLite, Redis, MongoDB, ClickHouse, SQL Server, Oracle, Elasticsearch, DuckDB, CockroachDB and many more. It has a SQL editor with autocomplete, an editable data grid, schema and ER diagrams, import and export, data transfer between databases, scheduled backups, an AI SQL assistant and a built-in MCP server. This template runs the official DBX Web image (0.6.71) on Railway as one small service, locked with a generated password and with its data kept on a volume.
 
 This is a community template, not made or supported by the DBX authors.
 

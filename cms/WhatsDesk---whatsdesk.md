@@ -6,6 +6,8 @@
 
 ## About
 
+[![Deploy on Appdonia](https://appdonia.com/images/badges/deploy-on-appdonia.svg)](https://appdonia.com/self-host/whatsbox)
+
 WhatsDesk is an open-source WhatsApp inbox and customer support desk that helps teams manage conversations, contacts, and messages from a single dashboard. It is designed for businesses that want full control over their WhatsApp communication without relying on expensive third-party platforms.
 
 MySQL Image

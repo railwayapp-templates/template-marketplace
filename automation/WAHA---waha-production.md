@@ -21,7 +21,7 @@ It's one service and a Railway volume.
 
 | Service | Source | Type |
 |---------|--------|------|
-| WAHA | `devlikeapro/waha:gows-2026.10.1` | Web service |
+| WAHA | `devlikeapro/waha:gows-2026.11.1` | Web service |
 
 ## Environment variables
 

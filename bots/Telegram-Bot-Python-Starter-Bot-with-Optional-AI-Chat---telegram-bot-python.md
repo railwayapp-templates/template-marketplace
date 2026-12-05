@@ -8,7 +8,7 @@ Python Telegram bot starter: commands, buttons, optional AI replies
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/telegram-bot-python?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=telegram-bot-python)
 
-A Python Telegram bot that is running a minute after you paste its token: commands, inline buttons, a user allowlist, and optional AI chat through any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, a self-hosted model). It's one short file built on [python-telegram-bot](https://python-telegram-bot.org), meant to be ejected and made your own.
+A [Python Telegram bot](https://github.com/two-workspaces/telegram-bot) that is running a minute after you paste its token: commands, inline buttons, a user allowlist, and optional AI chat through any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, a self-hosted model). It's one short file built on [python-telegram-bot](https://python-telegram-bot.org), meant to be ejected and made your own.
 
 The bot uses long polling: it asks Telegram for new messages, so it needs no public domain, webhook or certificate. One small service, no database.
 

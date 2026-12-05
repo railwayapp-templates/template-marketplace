@@ -8,7 +8,7 @@ Chat with your documents using any LLM. Password-protected, data kept.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/anythingllm-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=anythingllm-server)
 
-AnythingLLM is an all-in-one AI app: upload documents, pick any LLM, and chat with your files in workspaces, with agents, a built-in vector database and a developer API. This template runs AnythingLLM 1.19.0 on Railway, password-protected from the first boot, with your settings and data on a volume.
+[AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) is an all-in-one AI app: upload documents, pick any LLM, and chat with your files in workspaces, with agents, a built-in vector database and a developer API. This template runs AnythingLLM 1.19.0 on Railway, password-protected from the first boot, with your settings and data on a volume.
 
 This is a community template, not made or supported by Mintplex Labs or the AnythingLLM project.
 

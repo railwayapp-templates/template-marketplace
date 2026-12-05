@@ -8,7 +8,7 @@ Low-code platform for internal tools, apps, forms and workflows
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/low-code?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=budibase)
 
-Budibase is an open-source low-code platform for building internal tools: admin panels, approval flows, forms, portals and dashboards on top of your own data. It connects to PostgreSQL, MySQL, SQL Server, MongoDB, REST APIs, Google Sheets and more, or stores data in its own built-in database, and adds automations, role-based access and AI agents. This template runs Budibase 4.1.0 on Railway as upstream's single image, with data on a volume and the admin account ready on first boot.
+[Budibase](https://github.com/Budibase/budibase) is an open-source low-code platform for building internal tools: admin panels, approval flows, forms, portals and dashboards on top of your own data. It connects to PostgreSQL, MySQL, SQL Server, MongoDB, REST APIs, Google Sheets and more, or stores data in its own built-in database, and adds automations, role-based access and AI agents. This template runs Budibase 4.1.0 on Railway as upstream's single image, with data on a volume and the admin account ready on first boot.
 
 This is a community template, not made or supported by the Budibase authors.
 

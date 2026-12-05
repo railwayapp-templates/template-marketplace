@@ -8,7 +8,7 @@ Browser shell inside your Railway project's private network.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/terminal?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=terminal)
 
-Terminal is a browser shell that runs inside your Railway project's private network. Add it to a project that already has Postgres, MySQL, Redis or MongoDB, open its domain, and you have `psql`, `mysql`, `redis-cli`, `mongosh`, the dump tools and the Railway CLI right next to your data. Nothing gets a public TCP proxy, and traffic over the private network doesn't count as egress.
+[Terminal](https://github.com/two-workspaces/project-shell) is a browser shell that runs inside your Railway project's private network. Add it to a project that already has Postgres, MySQL, Redis or MongoDB, open its domain, and you have `psql`, `mysql`, `redis-cli`, `mongosh`, the dump tools and the Railway CLI right next to your data. Nothing gets a public TCP proxy, and traffic over the private network doesn't count as egress.
 
 One service and a small volume for your home directory. A `ttyd` web terminal behind basic auth drops you into a `tmux` session, so a long `pg_dump` or migration keeps running when you close the tab. The `db` command finds the databases in the project and opens the right client:
 

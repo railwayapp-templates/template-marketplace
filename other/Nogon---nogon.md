@@ -8,7 +8,7 @@ Your own private search engine for the pages you visit and files you keep
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/nogon?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=nogon)
 
-Nogon (formerly Hister) is your own private search engine. It keeps a full-text index of the web pages you visit and the files you choose to keep, so you can find something you have already seen without asking a public search engine. A browser extension for Firefox and Chrome sends each page you open to your server; you search from the web interface, the terminal, or an AI assistant connected over MCP. This template runs the official Nogon image (0.22.0) on Railway as one small service, locked with a generated access token and with its index kept on a volume.
+[Nogon](https://github.com/asciimoo/nogon) (formerly Hister) is your own private search engine. It keeps a full-text index of the web pages you visit and the files you choose to keep, so you can find something you have already seen without asking a public search engine. A browser extension for Firefox and Chrome sends each page you open to your server; you search from the web interface, the terminal, or an AI assistant connected over MCP. This template runs the official Nogon image (0.22.0) on Railway as one small service, locked with a generated access token and with its index kept on a volume.
 
 This is a community template, not made or supported by the Nogon authors.
 

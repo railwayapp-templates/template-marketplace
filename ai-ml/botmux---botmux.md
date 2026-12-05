@@ -8,7 +8,7 @@ Feishu and Lark bot running Claude Code, Codex and OpenCode in each chat
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/botmux?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=botmux)
 
-botmux connects Feishu and Lark chats to AI coding CLIs. Every direct message, group or topic thread gets its own live Claude Code, Codex or OpenCode session: you type in the chat, the agent works in a real terminal on the server, and its output streams back into the chat as cards. It adds a web dashboard, scheduled tasks, webhook and API triggers, and a browser terminal for each session. This template runs botmux 3.59.19 on Railway with Claude Code, Codex and OpenCode installed, a token-protected dashboard, and a volume that keeps bots, sessions, CLI logins and projects across redeploys.
+[botmux](https://github.com/deepcoldy/botmux) connects Feishu and Lark chats to AI coding CLIs. Every direct message, group or topic thread gets its own live Claude Code, Codex or OpenCode session: you type in the chat, the agent works in a real terminal on the server, and its output streams back into the chat as cards. It adds a web dashboard, scheduled tasks, webhook and API triggers, and a browser terminal for each session. This template runs botmux 3.59.19 on Railway with Claude Code, Codex and OpenCode installed, a token-protected dashboard, and a volume that keeps bots, sessions, CLI logins and projects across redeploys.
 
 This is a community template, not made or supported by the botmux project. It is not affiliated with ByteDance, Feishu, Lark, Anthropic or OpenAI.
 

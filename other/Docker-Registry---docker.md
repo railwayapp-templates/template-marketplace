@@ -8,7 +8,7 @@ Private Docker image registry: password login, HTTPS, delete and cleanup
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/docker?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=docker-registry)
 
-Docker Registry is the open-source server behind private image hosting: you `docker push` images to it and pull them anywhere, the same way you use Docker Hub. This template runs the official registry ([CNCF Distribution](https://distribution.github.io/distribution/)) on Railway behind HTTPS and a password, with images kept on a volume.
+[Docker Registry](https://github.com/distribution/distribution) is the open-source server behind private image hosting: you `docker push` images to it and pull them anywhere, the same way you use Docker Hub. This template runs the official registry ([CNCF Distribution](https://distribution.github.io/distribution/)) on Railway behind HTTPS and a password, with images kept on a volume.
 
 This is a community template, not made or supported by Docker, Inc.
 
@@ -33,7 +33,7 @@ The password is the service's `REGISTRY_PASSWORD` variable. To deploy an image f
 
 | Service | Source | Type |
 |---------|--------|------|
-| Docker Registry | `ghcr.io/two-workspaces/docker-registry:dd374a5` | Web service |
+| Docker Registry | `ghcr.io/two-workspaces/docker-registry:7956fc1` | Web service |
 
 ## Environment variables
 

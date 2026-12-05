@@ -8,7 +8,7 @@ Self-hosted Google Keep alternative: notes, checklists, images and tags
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/crumbs?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=crumbs)
 
-Crumbs is a self-hosted, privacy-first notes app in the spirit of Google Keep: a grid of colour-coded notes and checklists with images, tags, pins, archive and trash, full-text search and version history. It installs as an app on phones and desktops and keeps working offline, syncing when you're back. You can share notes with other users on your instance or by public link, and AI assistants can read and write your notes through its built-in MCP server. This template runs Crumbs 0.38.0 on Railway with a persistent volume and an admin account that is ready before the site goes public.
+[Crumbs](https://github.com/bretzel-app/crumbs) is a self-hosted, privacy-first notes app in the spirit of Google Keep: a grid of colour-coded notes and checklists with images, tags, pins, archive and trash, full-text search and version history. It installs as an app on phones and desktops and keeps working offline, syncing when you're back. You can share notes with other users on your instance or by public link, and AI assistants can read and write your notes through its built-in MCP server. This template runs Crumbs 0.38.0 on Railway with a persistent volume and an admin account that is ready before the site goes public.
 
 Deploy, wait for the green check, and open the Railway domain. Sign in with `ADMIN_EMAIL` and the generated `ADMIN_PASSWORD`, both on the service's Variables tab. Set `ADMIN_EMAIL` to your own address before deploying if you like; you can change both later in **Settings > Profile**.
 

@@ -30,6 +30,6 @@ Easily set up n8n with PostgreSQL for workflow storage. This template keeps your
 - **Volume:** `/var/lib/postgresql/data`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** AI/ML
+**Category:** Automation
 
 [View on Railway →](https://railway.com/deploy/vFXgsT)

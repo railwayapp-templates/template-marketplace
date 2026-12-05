@@ -8,7 +8,7 @@ Private personal finance tracker: investments, net worth, spending
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/wealthfolio-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=wealthfolio)
 
-Wealthfolio is a private, local-first personal finance tracker. It follows your investment portfolio across brokers and accounts, along with net worth, income, dividends, contributions and spending. It fetches market prices for stocks, ETFs and crypto, charts performance over time, and runs simple retirement and savings simulations. You import activity from broker CSV files or enter it by hand, and the data stays in one SQLite database that you own. This template runs the official Wealthfolio 3.13.1 web edition on Railway with a persistent volume and a password login.
+[Wealthfolio](https://github.com/wealthfolio/wealthfolio) is a private, local-first personal finance tracker. It follows your investment portfolio across brokers and accounts, along with net worth, income, dividends, contributions and spending. It fetches market prices for stocks, ETFs and crypto, charts performance over time, and runs simple retirement and savings simulations. You import activity from broker CSV files or enter it by hand, and the data stays in one SQLite database that you own. This template runs the official Wealthfolio 3.13.1 web edition on Railway with a persistent volume and a password login.
 
 Deploy, wait for the green check, and open the Railway domain. Sign in with `WF_PASSWORD`, which is generated for you on the service's Variables tab. To choose your own password, change `WF_PASSWORD` and redeploy.
 

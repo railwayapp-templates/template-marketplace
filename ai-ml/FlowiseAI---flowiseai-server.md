@@ -8,7 +8,7 @@ Build AI agents and RAG flows visually. One service, SQLite, admin preset
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/flowiseai-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=flowiseai)
 
-Flowise is an open-source visual builder for LLM apps: drag nodes together to make chatbots, AI agents and RAG pipelines over your documents, then call them through an API or embed them in a website. This template runs it on Railway as one service, with its SQLite database, credentials and uploads on a volume, and the admin account created from variables before the app goes online.
+[Flowise](https://github.com/FlowiseAI/Flowise) is an open-source visual builder for LLM apps: drag nodes together to make chatbots, AI agents and RAG pipelines over your documents, then call them through an API or embed them in a website. This template runs it on Railway as one service, with its SQLite database, credentials and uploads on a volume, and the admin account created from variables before the app goes online.
 
 This is a community template, not made or supported by FlowiseAI.
 
