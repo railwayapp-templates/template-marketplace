@@ -10,14 +10,14 @@ Heirloom is a private, self-hosted family tree app. Build your tree, attach phot
 
 This template runs Heirloom's release image from GitHub Container Registry alongside a PostgreSQL database. Photos and other media are stored on a volume mounted at `/data`, so they survive redeploys. Before deploying, create a Google OAuth web client and enter its ID and secret, plus your own Google address, which becomes the first admin. After deploying, add your Railway domain's callback URL to the Google client, sign in, and invite family from the Members page.
 
-To move to a newer release line, back up the database and the `/data` volume, then change the image tag in the service's Source settings (for example from `1.3` to `1.4`) and redeploy.
+To move to a newer release line, back up the database and the `/data` volume, then change the image tag in the service's Source settings (for example from `1.4` to `1.5`) and redeploy.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Heirloom | `ghcr.io/goombario/heirloom:1.3` | Web service |
+| Heirloom | `ghcr.io/goombario/heirloom:1.4` | Web service |
 
 ## Environment variables
 
@@ -40,6 +40,7 @@ To move to a newer release line, back up the database and the `/data` volume, th
 ## Configuration
 
 - **Volume:** `/var/lib/postgresql/data`
+- **Healthcheck:** `/api/desktop`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 

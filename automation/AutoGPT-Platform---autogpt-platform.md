@@ -14,11 +14,11 @@ Hosting AutoGPT Platform means running five coordinated pieces: a Next.js fronte
 
 | Service | Source | Type |
 |---------|--------|------|
-| frontend | `ghcr.io/hmseeb/autogpt-railway-frontend:autogpt-platform-beta-v0.12.0` | Web service |
+| frontend | `ghcr.io/hmseeb/autogpt-railway-frontend:autogpt-platform-beta-v0.12.2` | Web service |
 | rabbitmq | `rabbitmq:4.1.8` | Database |
 | postgres | `pgvector/pgvector:pg15` | Database |
 | redis | `redis:7` | Database |
-| backend | `ghcr.io/hmseeb/autogpt-railway-backend:autogpt-platform-beta-v0.12.0` | Web service |
+| backend | `ghcr.io/hmseeb/autogpt-railway-backend:autogpt-platform-beta-v0.12.2` | Web service |
 
 ## Environment variables
 
@@ -27,7 +27,8 @@ Hosting AutoGPT Platform means running five coordinated pieces: a Next.js fronte
 | `PORT` | frontend | 3000 | - |
 | `AUTH_DB_SCHEMA` | frontend | platform | - |
 | `BETTER_AUTH_SECRET` | frontend | (secret) | - |
-| `KEEP_ALIVE_TIMEOUT` | frontend | 65000 | - |
+| `KEEP_ALIVE_TIMEOUT` | frontend | 620000 | - |
+| `BETTER_AUTH_INTERNAL_URL` | frontend | http://localhost:3000 | - |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION` | frontend | false | - |
 | `RABBITMQ_DEFAULT_USER` | rabbitmq | (secret) | - |
 | `POSTGRES_DB` | postgres | postgres | - |

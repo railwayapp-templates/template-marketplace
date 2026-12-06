@@ -13,7 +13,7 @@ Sparky, its built-in AI assistant. It also ships an MCP endpoint, so AI
 assistants like Claude can read and write your fitness data with your
 permission.
 
-This template deploys SparkyFitness v1.12.1 as three services: a Postgres 18
+This template deploys SparkyFitness v1.13.2 as three services: a Postgres 18
 database, the API server, and the web app served by nginx. Only the web app
 is public. The API server and the database stay on Railway's private network,
 and the web app re-resolves the server's private address every 30 seconds,
@@ -27,8 +27,8 @@ encryption key, your owner password) are generated at deploy time.
 | Service | Source | Type |
 |---------|--------|------|
 | sparkyfitness-db | `postgres:18.7-alpine` | Database |
-| sparkyfitness | `codewithcj/sparkyfitness:v1.12.1` | Web service |
-| sparkyfitness-server | `codewithcj/sparkyfitness_server:v1.12.1` | Database |
+| sparkyfitness | `codewithcj/sparkyfitness:v1.13.2` | Web service |
+| sparkyfitness-server | `codewithcj/sparkyfitness_server:v1.13.2` | Database |
 
 ## Environment variables
 
@@ -38,7 +38,7 @@ encryption key, your owner password) are generated at deploy time.
 | `POSTGRES_USER` | sparkyfitness-db | (secret) | - |
 | `POSTGRES_PASSWORD` | sparkyfitness-db | (secret) | - |
 | `PORT` | sparkyfitness | 80 | - |
-| `NGINX_LISTEN_PORT` | sparkyfitness | 80; listen [::]:80 | - |
+| `NGINX_LISTEN_PORT` | sparkyfitness | 80 | - |
 | `SPARKY_FITNESS_SERVER_PORT` | sparkyfitness | 3010 | - |
 | `TZ` | sparkyfitness-server | Etc/UTC | - |
 | `PORT` | sparkyfitness-server | 3010 | - |

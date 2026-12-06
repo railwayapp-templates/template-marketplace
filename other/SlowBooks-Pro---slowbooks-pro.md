@@ -14,7 +14,7 @@ The app is a FastAPI backend with a single-page frontend, served by uvicorn, bac
 
 | Service | Source | Type |
 |---------|--------|------|
-| slowbooks | [hmseeb/SlowBooks-Pro-2026](https://github.com/hmseeb/SlowBooks-Pro-2026) (branch: railway-v2.31.14) | Web service |
+| slowbooks | [hmseeb/SlowBooks-Pro-2026](https://github.com/hmseeb/SlowBooks-Pro-2026) (branch: railway-v2.32.0) | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables

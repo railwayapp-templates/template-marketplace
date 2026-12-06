@@ -1,6 +1,6 @@
 # Deploy Node.js 26 on Railway
 
-Node.js [Nov '26] | Node w/ Express - Minimal Starter, LTS
+Node.js [Nov '26] | Node w/ Express - Minimal Starter Web Application, LTS
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nodejs-26-typescript-starter)
 

@@ -25,7 +25,7 @@ Patch releases of the 0.4 line install themselves at night (02:00-06:00 UTC). To
 
 | Service | Source | Type |
 |---------|--------|------|
-| homelander | `ghcr.io/igorrius/homelander-bot:0.5` | Web service |
+| homelander | `ghcr.io/igorrius/homelander-bot:0.6` | Web service |
 
 ## Environment variables
 

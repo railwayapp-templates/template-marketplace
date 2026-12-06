@@ -24,7 +24,7 @@ Every image is pinned to Switch 0.32.2, so a redeploy never pulls a surprise upg
 |---------|--------|------|
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
 | agents | `ghcr.io/hmseeb/switch-railway-agents:0.32.2-r1` | Web service |
-| mattermost | `mattermost/mattermost-team-edition:12.1.0` | Web service |
+| mattermost | `mattermost/mattermost-team-edition:12.1.1` | Web service |
 | setup | `ghcr.io/hmseeb/switch-railway-setup:0.32.2-r1` | Worker |
 | switch | `ghcr.io/sandbox-quantum/switch-core:0.32.2` | Web service |
 

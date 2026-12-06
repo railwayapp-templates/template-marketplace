@@ -33,7 +33,7 @@ wrong.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Yuvomi | `ghcr.io/ulsklyc/yuvomi:2.95.0` | Web service |
+| Yuvomi | `ghcr.io/ulsklyc/yuvomi:2.98.0` | Web service |
 
 ## Environment variables
 

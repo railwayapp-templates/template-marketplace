@@ -41,7 +41,7 @@ Elasticsearch runs on Railway only after a few things are handled for you:
 
 | Service | Source | Type |
 |---------|--------|------|
-| elasticsearch | `ghcr.io/bon5co/elasticsearch-railway@sha256:c7ee7e4eb04a78b22b2be03b46181816f712dbc9391d09125c00441b4253e358` | Web service |
+| elasticsearch | `ghcr.io/bon5co/elasticsearch-railway@sha256:39e0f057082bc72f46d36f9d694999e8641645854578f3fb85b8107e8bda023c` | Web service |
 
 ## Environment variables
 

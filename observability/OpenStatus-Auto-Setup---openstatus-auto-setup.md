@@ -18,19 +18,19 @@ Every image is pinned to one tested OpenStatus build, so a redeploy never pulls 
 
 | Service | Source | Type |
 |---------|--------|------|
-| tinybird-local | `ghcr.io/hmseeb/openstatus-railway-tinybird-local:ed30933-r1` | Database |
-| workflows | `ghcr.io/openstatushq/openstatus-workflows:ed30933` | Database |
-| status-page | `ghcr.io/openstatushq/openstatus-status-page:ed30933` | Web service |
-| probe-eu-west | `ghcr.io/openstatushq/private-location@sha256:6182df59e52289871db208970c7bb8a078250f3bdfbffd4b89c743229f3e673c` | Worker |
-| tinybird-deploy | `ghcr.io/hmseeb/openstatus-railway-tinybird-deploy:ed30933-r1` | Worker |
-| dashboard | `ghcr.io/hmseeb/openstatus-railway-dashboard:ed30933-r1` | Web service |
-| cron | `ghcr.io/hmseeb/openstatus-railway-cron:ed30933-r1` | Worker |
-| db-migrate | `ghcr.io/openstatushq/openstatus-db-migrate:ed30933` | Worker |
-| probe-us-west | `ghcr.io/openstatushq/private-location@sha256:6182df59e52289871db208970c7bb8a078250f3bdfbffd4b89c743229f3e673c` | Worker |
-| server | `ghcr.io/openstatushq/openstatus-server:ed30933` | Web service |
-| probe-asia | `ghcr.io/openstatushq/private-location@sha256:6182df59e52289871db208970c7bb8a078250f3bdfbffd4b89c743229f3e673c` | Worker |
-| private-location | `ghcr.io/openstatushq/openstatus-private-location:ed30933` | Web service |
-| probe | `ghcr.io/openstatushq/private-location@sha256:6182df59e52289871db208970c7bb8a078250f3bdfbffd4b89c743229f3e673c` | Worker |
+| tinybird-local | `ghcr.io/hmseeb/openstatus-railway-tinybird-local:e3e1472-r1` | Database |
+| workflows | `ghcr.io/openstatushq/openstatus-workflows:e3e1472` | Database |
+| status-page | `ghcr.io/openstatushq/openstatus-status-page:e3e1472` | Web service |
+| probe-eu-west | `ghcr.io/openstatushq/private-location@sha256:7c1f9934c7541ab21ffca1edb6579f1a97ea67b8ea654f474b3783438520d793` | Worker |
+| tinybird-deploy | `ghcr.io/hmseeb/openstatus-railway-tinybird-deploy:e3e1472-r1` | Worker |
+| dashboard | `ghcr.io/hmseeb/openstatus-railway-dashboard:e3e1472-r1` | Web service |
+| cron | `ghcr.io/hmseeb/openstatus-railway-cron:e3e1472-r1` | Worker |
+| db-migrate | `ghcr.io/openstatushq/openstatus-db-migrate:e3e1472` | Worker |
+| probe-us-west | `ghcr.io/openstatushq/private-location@sha256:7c1f9934c7541ab21ffca1edb6579f1a97ea67b8ea654f474b3783438520d793` | Worker |
+| server | `ghcr.io/openstatushq/openstatus-server:e3e1472` | Web service |
+| probe-asia | `ghcr.io/openstatushq/private-location@sha256:7c1f9934c7541ab21ffca1edb6579f1a97ea67b8ea654f474b3783438520d793` | Worker |
+| private-location | `ghcr.io/openstatushq/openstatus-private-location:e3e1472` | Web service |
+| probe | `ghcr.io/openstatushq/private-location@sha256:7c1f9934c7541ab21ffca1edb6579f1a97ea67b8ea654f474b3783438520d793` | Worker |
 | libsql | `ghcr.io/tursodatabase/libsql-server@sha256:6dd3eb276d9d3604e4a48ac4a999a2e267814732d57d7e94c04ba71482333a67` | Database |
 
 ## Environment variables

@@ -20,8 +20,8 @@ The Railway server does not use the relay. It already has a public address, so e
 
 | Service | Source | Type |
 |---------|--------|------|
-| relay | `ghcr.io/hmseeb/orca-railway-relay:1.4.277` | Web service |
-| orca | `ghcr.io/hmseeb/orca-railway:1.4.277` | Web service |
+| relay | `ghcr.io/hmseeb/orca-railway-relay:1.4.291` | Web service |
+| orca | `ghcr.io/hmseeb/orca-railway:1.4.291` | Web service |
 
 ## Environment variables
 

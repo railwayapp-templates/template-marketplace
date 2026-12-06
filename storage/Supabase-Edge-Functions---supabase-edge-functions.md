@@ -8,7 +8,7 @@ Self-hosted Supabase with Auth, Storage, Realtime, Studio and Functions
 
 Supabase is an open source backend platform built around Postgres. This template deploys Studio, Auth, REST, Realtime, Storage, Edge Functions, postgres-meta, Supavisor, and a persistent Supabase Postgres 17 database behind one Envoy gateway.
 
-This template follows the official `self-hosted/v0.8.0` Docker snapshot and pins its tested service versions. Railway generates every database, dashboard, and JWT secret. Six thin wrapper images package the configuration files that Docker Compose normally bind-mounts. Matching anon and service-role API keys are derived automatically from one generated JWT secret, so the deploy form has no manual key-generation step.
+This template follows the official `self-hosted/v0.8.6` Docker snapshot and pins its tested service versions. Railway generates every database, dashboard, and JWT secret. Six thin wrapper images package the configuration files that Docker Compose normally bind-mounts. Matching anon and service-role API keys are derived automatically from one generated JWT secret, so the deploy form has no manual key-generation step.
 
 Studio is available through the gateway and protected with generated HTTP Basic Auth. Postgres data and uploaded files each persist on their own Railway volume. The direct database and Supavisor transaction pool both receive TCP endpoints.
 
@@ -16,16 +16,16 @@ Studio is available through the gateway and protected with generated HTTP Basic 
 
 | Service | Source | Type |
 |---------|--------|------|
-| storage | `ghcr.io/hmseeb/supabase-railway-storage:v0.8.0-r3` | Database |
-| db | `ghcr.io/hmseeb/supabase-railway-db:v0.8.0-r3` | Database |
-| studio | `ghcr.io/hmseeb/supabase-railway-studio:v0.8.0-r3` | Database |
-| meta | `supabase/postgres-meta:v0.96.6` | Database |
-| functions | `ghcr.io/hmseeb/supabase-railway-functions:v0.8.0-r3` | Database |
-| realtime-dev | `supabase/realtime:v2.102.3` | Database |
-| pooler | `ghcr.io/hmseeb/supabase-railway-pooler:v0.8.0-r3` | Database |
-| auth | `supabase/gotrue:v2.189.0` | Database |
-| gateway | `ghcr.io/hmseeb/supabase-railway-gateway:v0.8.0-r3` | Database |
-| rest | `postgrest/postgrest:v14.12` | Database |
+| storage | `ghcr.io/hmseeb/supabase-railway-storage:v0.8.6-r1` | Database |
+| db | `ghcr.io/hmseeb/supabase-railway-db:v0.8.6-r1` | Database |
+| studio | `ghcr.io/hmseeb/supabase-railway-studio:v0.8.6-r1` | Database |
+| meta | `supabase/postgres-meta:v0.100.1` | Database |
+| functions | `ghcr.io/hmseeb/supabase-railway-functions:v0.8.6-r1` | Database |
+| realtime-dev | `supabase/realtime:v2.177.1` | Database |
+| pooler | `ghcr.io/hmseeb/supabase-railway-pooler:v0.8.6-r1` | Database |
+| auth | `supabase/gotrue:v2.199.0` | Database |
+| gateway | `ghcr.io/hmseeb/supabase-railway-gateway:v0.8.6-r1` | Database |
+| rest | `postgrest/postgrest:v14.18` | Database |
 
 ## Environment variables
 
@@ -45,6 +45,7 @@ Studio is available through the gateway and protected with generated HTTP Basic 
 | `ENABLE_IMAGE_TRANSFORMATION` | storage | false | - |
 | `S3_PROTOCOL_ACCESS_KEY_SECRET` | storage | (secret) | - |
 | `REQUEST_ALLOW_X_FORWARDED_PATH` | storage | true | - |
+| `UPLOAD_SIGNED_URL_EXPIRATION_TIME` | storage | 7200 | - |
 | `JWT_EXP` | db | 3600 | - |
 | `ANON_KEY` | db | - | Optional migration override. Leave blank to derive it from JWT_SECRET. |
 | `JWT_SECRET` | db | (secret) | Generated HS256 secret. Do not rotate without replacing every API key. |
@@ -90,14 +91,15 @@ Studio is available through the gateway and protected with generated HTTP Basic 
 | `DB_PORT` | realtime-dev | 5432 | - |
 | `DB_USER` | realtime-dev | (secret) | - |
 | `APP_NAME` | realtime-dev | realtime | - |
-| `DNS_NODES` | realtime-dev | '' | - |
 | `ERL_AFLAGS` | realtime-dev | -proto_dist inet_tcp | - |
 | `DB_PASSWORD` | realtime-dev | (secret) | - |
 | `RUN_JANITOR` | realtime-dev | true | - |
 | `RLIMIT_NOFILE` | realtime-dev | 10000 | - |
 | `API_JWT_SECRET` | realtime-dev | (secret) | - |
+| `RELEASE_COOKIE` | realtime-dev | - | Generated Erlang cookie for the single Realtime node. Do not change. |
 | `SEED_SELF_HOST` | realtime-dev | true | - |
 | `SECRET_KEY_BASE` | realtime-dev | (secret) | - |
+| `GEN_RPC_SOCKET_IP` | realtime-dev | 127.0.0.1 | - |
 | `METRICS_JWT_SECRET` | realtime-dev | (secret) | - |
 | `DB_AFTER_CONNECT_QUERY` | realtime-dev | SET search_path TO _realtime | - |
 | `DISABLE_HEALTHCHECK_LOGGING` | realtime-dev | true | - |
@@ -130,9 +132,11 @@ Studio is available through the gateway and protected with generated HTTP Basic 
 | `GOTRUE_URI_ALLOW_LIST` | auth | - | Comma-separated additional authentication redirect URLs. |
 | `GOTRUE_JWT_ADMIN_ROLES` | auth | service_role | - |
 | `GOTRUE_SMS_AUTOCONFIRM` | auth | false | - |
+| `GOTRUE_DB_MAX_POOL_SIZE` | auth | 10 | - |
 | `GOTRUE_SMTP_ADMIN_EMAIL` | auth | admin@example.com | - |
 | `GOTRUE_SMTP_SENDER_NAME` | auth | Supabase | - |
 | `GOTRUE_MAILER_AUTOCONFIRM` | auth | true | True for first-run testing. Set false after configuring SMTP. |
+| `GOTRUE_DB_MAX_IDLE_POOL_SIZE` | auth | 10 | - |
 | `GOTRUE_EXTERNAL_EMAIL_ENABLED` | auth | true | - |
 | `GOTRUE_EXTERNAL_PHONE_ENABLED` | auth | false | - |
 | `GOTRUE_JWT_DEFAULT_GROUP_NAME` | auth | authenticated | - |
@@ -155,10 +159,8 @@ Studio is available through the gateway and protected with generated HTTP Basic 
 | `PGRST_DB_ANON_ROLE` | rest | anon | - |
 | `PGRST_ADMIN_SERVER_HOST` | rest | localhost | - |
 | `PGRST_ADMIN_SERVER_PORT` | rest | 3001 | - |
-| `PGRST_DB_USE_LEGACY_GUCS` | rest | false | - |
 | `PGRST_APP_SETTINGS_JWT_EXP` | rest | 3600 | - |
 | `PGRST_DB_EXTRA_SEARCH_PATH` | rest | public | - |
-| `PGRST_APP_SETTINGS_JWT_SECRET` | rest | (secret) | - |
 
 ## Configuration
 

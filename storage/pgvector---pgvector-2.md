@@ -1,6 +1,6 @@
 # Deploy pgvector on Railway
 
-pgvector 0.8.7 [Dec '26] | Postgres 18 Vector DB (AI Embeddings, RAG)
+pgvector 0.8.7 [Dec '26]| Postgres 18 Vector DB (AI Embeddings, RAG) |pgvector-pg18
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgvector-2)
 

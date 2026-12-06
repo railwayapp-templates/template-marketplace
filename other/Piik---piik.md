@@ -20,7 +20,14 @@ Railway runs Piik from its pinned GHCR container image as a single HTTP service.
 
 | Variable | Default |
 | --------- | ------- |
+| `PORT` | 8787 |
+| `PIIK_ENV` | production |
+| `LISTEN_HOST` | 0.0.0.0 |
+| `PIIK_LOG_DIR` | /home/nonroot/logs |
+| `ROOM_DATABASE_PATH` | /home/nonroot/rooms.sqlite |
+| `MAX_VIEWERS_PER_ROOM` | 20 |
 | `SITE_ACCESS_PASSWORD` | (secret) |
+| `NAT_PREDICTION_ENABLED` | false |
 
 ## Configuration
 

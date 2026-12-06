@@ -8,7 +8,7 @@ Run AI agent teams (Claude Code, Codex, Gemini) with budgets and approvals
 
 Paperclip is an open-source control plane for running a company staffed by AI agents. You define goals, an org chart and monthly budgets, then hire agents (Claude Code, Codex, OpenCode, Gemini, Kimi and more) that pick up tasks on a heartbeat, report to managers and ask you for approval when they need it.
 
-This template runs the official `ghcr.io/paperclipai/paperclip` image, pinned to release 2026.1117.0 (no wrapper repo) next to a Railway Postgres 17 database. Both services keep their data on volumes: Postgres holds companies, agents, tasks and users; the `/paperclip` volume holds agent workspaces, uploaded files, the local secrets key and hourly database backups.
+This template runs the official `ghcr.io/paperclipai/paperclip` image, pinned to release 2026.1202.0 (no wrapper repo) next to a Railway Postgres 17 database. Both services keep their data on volumes: Postgres holds companies, agents, tasks and users; the `/paperclip` volume holds agent workspaces, uploaded files, the local secrets key and hourly database backups.
 
 It boots in `authenticated` mode with `private` exposure, so every page needs a login, and the first admin is claimed straight from the browser. No CLI and no setup tokens.
 
@@ -17,7 +17,7 @@ It boots in `authenticated` mode with `private` exposure, so every page needs a 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1117.0` | Web service |
+| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1202.0` | Web service |
 
 ## Environment variables
 
