@@ -8,6 +8,8 @@ Run an AI agent company: org chart, goals, budgets. Claude Code and Codex
 
 Paperclip is an open-source app to run a team of AI agents like a company. Give it a goal, hire agents such as Claude Code, Codex, Gemini CLI or OpenCode into an org chart, set budgets, and approve their work from one dashboard. It is a self-hosted alternative to CrewAI-style agent orchestration.
 
+![Paperclip: a team of agents for every person](https://raw.githubusercontent.com/paperclipai/paperclip/debfa75a7a851efa92a3757572c1669008e73776/doc/assets/banner.jpg)
+
 This template runs the official Paperclip image with Postgres on Railway's private network, each with its own volume.
 
 Out of the box, the first person to sign up on a new Paperclip install can claim it as admin. This template creates your admin from `ADMIN_EMAIL` and a generated password before the server starts, so a stranger can't take over your instance.

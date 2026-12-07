@@ -17,7 +17,7 @@ Homelander is one Go binary with a SQLite database: this template runs the signe
 
 The secrets are generated for you, and the site's address follows the Railway domain. After the deploy, open the bot, press **Start** and share your phone: the bot answers with a link to the admin panel. Then follow [First steps](https://igorrius.github.io/homelander-bot/guide/).
 
-Patch releases of the 0.4 line install themselves at night (02:00-06:00 UTC). To move to a new minor version, read its upgrade notes and change the image tag in the service settings: see [Upgrading](https://igorrius.github.io/homelander-bot/upgrading).
+Every 1.x release installs itself at night (02:00-06:00 UTC): patches and new minor versions alike. Only a new major version (2.0) needs a manual tag change: see [Upgrading](https://igorrius.github.io/homelander-bot/upgrading).
 
 **Cost:** the first 30 days are free on Railway's trial. After that the Hobby plan ($5 a month) covers it with room to spare. The Free plan puts idle services to sleep, which stops scheduled backups, so it is not enough for a live community. Prices are Railway's: check [railway.com/pricing](https://railway.com/pricing) for current ones.
 
@@ -25,7 +25,7 @@ Patch releases of the 0.4 line install themselves at night (02:00-06:00 UTC). To
 
 | Service | Source | Type |
 |---------|--------|------|
-| homelander | `ghcr.io/igorrius/homelander-bot:0.6` | Web service |
+| homelander | `ghcr.io/igorrius/homelander-bot:1` | Web service |
 
 ## Environment variables
 

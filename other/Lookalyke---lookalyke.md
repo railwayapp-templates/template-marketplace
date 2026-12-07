@@ -10,7 +10,7 @@ Lookalyke gives your team a shared sandbox for Stripe, Twilio, OpenAI, and dozen
 
 **For development and testing only. Use synthetic data and Lookalyke sandbox keys.**
 
-This template deploys one service from the public Lookalyke repository. It includes a Railway HTTPS domain and a persistent volume mounted at `/data` for SQLite. The repository’s Dockerfile and Railway configuration handle the build and health check.
+This template deploys one service from the public `ghcr.io/jviars/lookalyke:latest` image. It includes a Railway HTTPS domain and a persistent volume mounted at `/data` for SQLite. Railway checks `/_lookalyke/health` before routing traffic to a new deployment.
 
 1. Deploy the template and wait for the service to become healthy.
 2. Open the generated HTTPS domain promptly and complete owner setup before sharing the address with teammates. You can enable passkeys from the dashboard.
@@ -20,7 +20,7 @@ This template deploys one service from the public Lookalyke repository. It inclu
 
 | Service | Source | Type |
 |---------|--------|------|
-| lookalyke | [jviars/lookalyke](https://github.com/jviars/lookalyke) | Web service |
+| lookalyke | `ghcr.io/jviars/lookalyke:latest` | Web service |
 
 ## Environment variables
 
@@ -35,6 +35,6 @@ This template deploys one service from the public Lookalyke repository. It inclu
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other · **Languages:** TypeScript, CSS, JavaScript, Python, Shell, Dockerfile, HTML
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/lookalyke)

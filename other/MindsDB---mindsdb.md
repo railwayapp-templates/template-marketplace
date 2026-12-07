@@ -14,7 +14,7 @@ Hosting MindsDB involves running its server, configuring database connections, a
 
 | Service | Source | Type |
 |---------|--------|------|
-| MindsDB | `mindsdb/mindsdb:latest` | Web service |
+| MindsDB | `mindsdb/mindsdb:v26.1.0` | Web service |
 
 ## Configuration
 

@@ -32,8 +32,8 @@ What it adds over the plain Docker Compose setup:
 
 | Service | Source | Type |
 |---------|--------|------|
-| API | `ghcr.io/firecrawl/firecrawl:2.11.894` | Worker |
-| Redis | `redis:8.10.2-alpine` | Database |
+| API | `ghcr.io/firecrawl/firecrawl:2.11.900` | Worker |
+| Redis | `redis:8.12.1-alpine` | Database |
 | Postgres | `ghcr.io/firecrawl/nuq-postgres@sha256:9b638af78d99873bc0ba2b57c9cbcd01df6ce96efeaa72d36cfbe0f76521e8fc` | Database |
 | Firecrawl | [two-workspaces/firecrawl](https://github.com/two-workspaces/firecrawl) | Web service |
 | RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |

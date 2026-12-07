@@ -37,6 +37,7 @@ The web password is required and generated automatically; no manual signup or th
 
 ## Configuration
 
+- **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

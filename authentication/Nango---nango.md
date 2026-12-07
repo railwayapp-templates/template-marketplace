@@ -1,6 +1,6 @@
 # Deploy Nango on Railway
 
-[Updated Nov 2026] Connect your product & AI agents with 800+ APIs.
+[Updated Dec 2026] Connect your product & AI agents with 800+ APIs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nango)
 
@@ -15,8 +15,8 @@ Self-hosting Nango means running three coordinated services: the Nango server (A
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| nango-connect-ui | `nangohq/nango-server:hosted-0.71.14` | Web service |
-| nango-server | `nangohq/nango-server:hosted-0.71.14` | Web service |
+| nango-connect-ui | `nangohq/nango-server:hosted-0.72.6` | Web service |
+| nango-server | `nangohq/nango-server:hosted-0.72.6` | Web service |
 | Redis | `redis:8.2.1` | Database |
 
 ## Environment variables

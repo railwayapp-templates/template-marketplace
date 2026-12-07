@@ -1,14 +1,23 @@
-# Deploy Plane | Jira & Linear Alternative on Railway
+# Deploy Plane | Jira & Linear Alternative, Email on Any Plan on Railway
 
-Open-source Jira and Linear alternative, secure one-click setup
+Self-hosted Plane 1.5: email invites on any plan, files in a Railway bucket
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/plane-1)
 
 ## About
 
-Plane is an open-source project management tool and an alternative to Jira, Linear and Asana. Teams track work items in list, board, calendar and timeline layouts, plan sprints with cycles, group work into modules, write specs in Pages and triage requests through Intake. This template runs Plane Community Edition (AGPL-3.0), the free self-hosted edition.
+![Plane running on Railway](https://raw.githubusercontent.com/jean82290/plane-railway/main/assets/screenshot.jpg)
 
-Plane is not a single container. It runs a web app, a Space app for published views, an admin app, a real-time collaboration server, a Django API, a Celery worker and scheduler and its own proxy, on top of Postgres, Redis, RabbitMQ and S3-compatible storage. This template deploys the official Plane images, pinned to v1.4.2, as twelve Railway services on the private network, with only the proxy exposed. It also fixes what breaks Plane's Docker setup on Railway: your administrator is created on first boot so no visitor can claim /god-mode/, sign-ups are closed, every secret is generated, migrations run under a lock, storage stays private behind signed uploads, and Celery and RabbitMQ no longer start one process per host CPU.
+Plane is the open-source project management tool and a self-hosted alternative to Jira, Linear and Asana. Teams track work items in list, board, calendar and timeline layouts, plan sprints with cycles, group work into modules, write specs in Pages and triage requests through Intake. This template runs Plane Community Edition v1.5.1 (AGPL-3.0), the free self-hosted edition.
+
+Plane is not one container: it runs a web app, a Space app for published views, an admin app, a real-time collaboration server, a Django API, a Celery worker and scheduler and its own proxy, on top of Postgres, Redis, RabbitMQ and S3-compatible storage. This template deploys the official Plane images as separate Railway services on the private network, with only the proxy exposed, and fixes what a plain Docker setup gets wrong on Railway:
+
+- **Email works on every plan.** Railway blocks SMTP below Pro. Paste a Resend, Postmark, Brevo or SendGrid API key into `MAIL_API_KEY` and invitations, sign-in codes and notifications go out over HTTPS.
+- **Nobody can claim your instance.** Your administrator is created on first boot, so `/god-mode/` is never open to the first visitor. Sign-ups are closed and every secret is generated.
+- **Files in a Railway bucket.** Uploads go straight from the browser to a private bucket through signed URLs: no MinIO to run or back up, and bucket egress is free.
+- **Sized for Railway.** Celery and RabbitMQ are capped instead of starting one process per CPU of the host.
+
+![Architecture](https://raw.githubusercontent.com/jean82290/plane-railway/main/assets/architecture.png)
 
 ## What gets deployed
 
@@ -24,7 +33,6 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 | Plane Web | [jean82290/plane-railway](https://github.com/jean82290/plane-railway) | Worker |
 | Plane | [jean82290/plane-railway](https://github.com/jean82290/plane-railway) | Web service |
 | Plane Live | [jean82290/plane-railway](https://github.com/jean82290/plane-railway) | Worker |
-| Storage | [jean82290/plane-railway](https://github.com/jean82290/plane-railway) | Database |
 | Plane Beat | [jean82290/plane-railway](https://github.com/jean82290/plane-railway) | Worker |
 
 ## Environment variables
@@ -33,16 +41,19 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 | --------- | ------- | ------- | ----------- |
 | `WEB_URL` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `AMQP_URL` | Plane Worker | - | Shared with Plane API; leave as is. |
+| `MAIL_FROM` | Plane Worker | - | Shared with Plane API; set it there. |
 | `REDIS_URL` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `USE_MINIO` | Plane Worker | - | Shared with Plane API; leave as is. |
+| `AWS_REGION` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `PLANE_ROLE` | Plane Worker | worker | Plane backend process this service runs (api, worker or beat). Leave as is. |
 | `SECRET_KEY` | Plane Worker | (secret) | Shared with Plane API; leave as is. |
 | `DATABASE_URL` | Plane Worker | - | Shared with Plane API; leave as is. |
+| `MAIL_API_KEY` | Plane Worker | (secret) | Shared with Plane API; set it there. |
+| `MAIL_PROVIDER` | Plane Worker | - | Shared with Plane API; set it there. |
 | `PLANE_VERSION` | Plane Worker | - | Plane version, taken from PLANE_VERSION on Plane API. Change it there. |
 | `FILE_SIZE_LIMIT` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `AWS_ACCESS_KEY_ID` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `AWS_S3_BUCKET_NAME` | Plane Worker | - | Shared with Plane API; leave as is. |
-| `MINIO_ENDPOINT_SSL` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `AWS_S3_ENDPOINT_URL` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `CORS_ALLOWED_ORIGINS` | Plane Worker | - | Shared with Plane API; leave as is. |
 | `AWS_SECRET_ACCESS_KEY` | Plane Worker | (secret) | Shared with Plane API; leave as is. |
@@ -60,24 +71,27 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 | `PORT` | Plane API | 8000 | Port the API listens on, used by the Plane proxy and the health check. Leave as is. |
 | `WEB_URL` | Plane API | - | Public URL of your Plane instance. Set it to https://your.domain if you add a custom domain. |
 | `AMQP_URL` | Plane API | - | RabbitMQ connection string for the Celery task queue, over the private network. |
+| `MAIL_FROM` | Plane API | - | Optional, with MAIL_API_KEY. Sender address of Plane's emails, on a domain verified with your email provider, e.g. plane@yourdomain.com. |
 | `REDIS_URL` | Plane API | - | Redis connection string over the private network. |
-| `USE_MINIO` | Plane API | 1 | Uploads go to the Storage service through the Plane domain. Leave as is. |
+| `USE_MINIO` | Plane API | 0 | 0: uploads go straight to the Uploads bucket. Leave as is (1 is for older deployments with a Storage service). |
 | `ADMIN_NAME` | Plane API | Admin | First name of the instance administrator. |
+| `AWS_REGION` | Plane API | - | Region of the Uploads bucket. Leave as is. |
 | `PLANE_ROLE` | Plane API | api | Plane backend process this service runs (api, worker or beat). Leave as is. |
 | `SECRET_KEY` | Plane API | (secret) | Django secret key, generated at deploy time. Do not change it once set. |
 | `ADMIN_EMAIL` | Plane API | - | Email you will sign in with. The instance administrator is created with it on first boot. |
 | `DATABASE_URL` | Plane API | - | Postgres connection string over the private network. |
+| `MAIL_API_KEY` | Plane API | (secret) | Optional. API key from Resend, Postmark, Brevo or SendGrid: Plane then sends invitations, sign-in codes and notifications over HTTPS, which works on every Railway plan (SMTP is blocked below Pro). Also set MAIL_FROM. |
 | `ENABLE_SIGNUP` | Plane API | 0 | 1 lets anyone with the URL create an account; 0 admits invited people only. Read on first boot only; change it later in God mode. |
-| `PLANE_VERSION` | Plane API | v1.4.2 | Tag of the official Plane images (makeplane/plane-*) every Plane service is built from. Set a newer release tag and redeploy the Plane services to upgrade. |
+| `MAIL_PROVIDER` | Plane API | - | Optional: resend, postmark, brevo or sendgrid. Leave empty to detect it from MAIL_API_KEY. |
+| `PLANE_VERSION` | Plane API | v1.5.1 | Tag of the official Plane images (makeplane/plane-*) every Plane service is built from. Set a newer release tag and redeploy the Plane services to upgrade. |
 | `ADMIN_PASSWORD` | Plane API | (secret) | Password of the instance administrator, generated at deploy time and used on first boot only. Change it from your Plane profile afterwards. |
-| `FILE_SIZE_LIMIT` | Plane API | 5242880 | Maximum upload size in bytes (5 MB). The Plane proxy applies the same limit. |
+| `FILE_SIZE_LIMIT` | Plane API | 52428800 | Maximum upload size in bytes (50 MB). Files go straight to the Uploads bucket. |
 | `GUNICORN_WORKERS` | Plane API | 1 | Number of API processes. Raise it for large teams; each one adds roughly 150 MB of RAM. |
-| `AWS_ACCESS_KEY_ID` | Plane API | - | Storage access key, generated on the Storage service. |
-| `AWS_S3_BUCKET_NAME` | Plane API | uploads | Bucket for uploaded files, created automatically on first boot. |
-| `MINIO_ENDPOINT_SSL` | Plane API | 1 | Signed upload links use HTTPS, which Railway terminates. Leave as is. |
-| `AWS_S3_ENDPOINT_URL` | Plane API | - | Private address of the Storage service. |
+| `AWS_ACCESS_KEY_ID` | Plane API | - | Access key of the Uploads bucket. Leave as is. |
+| `AWS_S3_BUCKET_NAME` | Plane API | - | S3 name of the Uploads bucket, where attachments and images are stored. Leave as is. |
+| `AWS_S3_ENDPOINT_URL` | Plane API | - | S3 endpoint of the Uploads bucket. Leave as is. |
 | `CORS_ALLOWED_ORIGINS` | Plane API | - | Origins allowed to call the API. Keep it equal to WEB_URL. |
-| `AWS_SECRET_ACCESS_KEY` | Plane API | (secret) | Storage secret key, generated on the Storage service. |
+| `AWS_SECRET_ACCESS_KEY` | Plane API | (secret) | Secret key of the Uploads bucket. Leave as is. |
 | `LIVE_SERVER_SECRET_KEY` | Plane API | (secret) | Shared secret between the API and the live collaboration server, generated at deploy time. |
 | `PORT` | Plane Space | 3000 | Port the service listens on, used by the Plane proxy and the health check. Leave as is. |
 | `PLANE_VERSION` | Plane Space | - | Plane version, taken from PLANE_VERSION on Plane API. Change it there. |
@@ -97,8 +111,6 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 | `LIVE_HOST` | Plane | - | Private address of a Plane service the proxy routes to. Leave as is. |
 | `ADMIN_HOST` | Plane | - | Private address of a Plane service the proxy routes to. Leave as is. |
 | `SPACE_HOST` | Plane | - | Private address of a Plane service the proxy routes to. Leave as is. |
-| `BUCKET_NAME` | Plane | - | Uploads bucket, taken from Plane API. |
-| `STORAGE_HOST` | Plane | - | Private address of a Plane service the proxy routes to. Leave as is. |
 | `PLANE_VERSION` | Plane | - | Plane version, taken from PLANE_VERSION on Plane API. Change it there. |
 | `FILE_SIZE_LIMIT` | Plane | - | Maximum upload size, taken from Plane API. |
 | `PORT` | Plane Live | 3000 | Port the service listens on, used by the Plane proxy and the health check. Leave as is. |
@@ -106,9 +118,6 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 | `API_BASE_URL` | Plane Live | - | Private address of the Plane API. |
 | `PLANE_VERSION` | Plane Live | - | Plane version, taken from PLANE_VERSION on Plane API. Change it there. |
 | `LIVE_SERVER_SECRET_KEY` | Plane Live | (secret) | Shared with Plane API; leave as is. |
-| `PORT` | Storage | 9000 | S3 API port, used by Plane and the health check. Leave as is. |
-| `MINIO_ROOT_USER` | Storage | (secret) | Storage access key, generated at deploy time. |
-| `MINIO_ROOT_PASSWORD` | Storage | (secret) | Storage secret key, generated at deploy time. |
 | `WEB_URL` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `AMQP_URL` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `REDIS_URL` | Plane Beat | - | Shared with Plane API; leave as is. |
@@ -120,7 +129,6 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 | `FILE_SIZE_LIMIT` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `AWS_ACCESS_KEY_ID` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `AWS_S3_BUCKET_NAME` | Plane Beat | - | Shared with Plane API; leave as is. |
-| `MINIO_ENDPOINT_SSL` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `AWS_S3_ENDPOINT_URL` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `CORS_ALLOWED_ORIGINS` | Plane Beat | - | Shared with Plane API; leave as is. |
 | `AWS_SECRET_ACCESS_KEY` | Plane Beat | (secret) | Shared with Plane API; leave as is. |
@@ -137,7 +145,6 @@ Plane is not a single container. It runs a web app, a Space app for published vi
 - **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
 - **Healthcheck:** `/live/health`
-- **Healthcheck:** `/minio/health/ready`
 
 **Category:** Other · **Languages:** Python, Dockerfile, Shell
 
