@@ -16,7 +16,7 @@ The service streams a GPU-less MATE desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-mate | `ghcr.io/two-workspaces/webtop-mate:d05a7fd` | Web service |
+| linux-desktop-mate | `ghcr.io/two-workspaces/webtop-mate:9f664fe` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less MATE desktop over WebSockets with the linuxserver
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

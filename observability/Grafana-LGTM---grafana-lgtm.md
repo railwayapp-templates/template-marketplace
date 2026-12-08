@@ -43,7 +43,7 @@ Then open your Railway URL, sign in as `admin` with the `GF_SECURITY_ADMIN_PASSW
 
 | Service | Source | Type |
 |---------|--------|------|
-| Grafana LGTM | `ghcr.io/two-workspaces/grafana-lgtm:5d147c9` | Web service |
+| Grafana LGTM | `ghcr.io/two-workspaces/grafana-lgtm:f656aca` | Web service |
 
 ## Environment variables
 

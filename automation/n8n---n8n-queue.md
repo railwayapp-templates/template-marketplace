@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-n8n in production queue mode: scaled workers, webhook processor, pgvector
+n8n (n 8 n) in queue mode: scaled workers, webhook processor, pgvector
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-queue)
 

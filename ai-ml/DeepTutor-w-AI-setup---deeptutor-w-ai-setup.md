@@ -26,7 +26,7 @@ You get DeepTutor 1.7.3 with a volume for all its data. Enter a password and an 
 
 | Service | Source | Type |
 |---------|--------|------|
-| DeepTutor | `ghcr.io/hkuds/deeptutor:1.7.3` | Web service |
+| DeepTutor | `ghcr.io/hkuds/deeptutor:1.7.5` | Web service |
 
 ## Environment variables
 

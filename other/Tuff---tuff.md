@@ -15,8 +15,8 @@ This template runs Tuff as two services from the same Docker image built from gi
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| tuff | `ghcr.io/usetuff/tuff:1.4.0` | Web service |
-| worker | `ghcr.io/usetuff/tuff:1.4.0` | Worker |
+| tuff | `ghcr.io/usetuff/tuff:1.5.0` | Web service |
+| worker | `ghcr.io/usetuff/tuff:1.5.0` | Worker |
 
 ## Environment variables
 

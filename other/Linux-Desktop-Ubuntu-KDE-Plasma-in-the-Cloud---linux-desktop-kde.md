@@ -16,7 +16,7 @@ The service streams a GPU-less KDE Plasma desktop over WebSockets with the linux
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-kde | `ghcr.io/two-workspaces/webtop-kde:98cf86e` | Web service |
+| linux-desktop-kde | `ghcr.io/two-workspaces/webtop-kde:3bd62c0` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less KDE Plasma desktop over WebSockets with the linux
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

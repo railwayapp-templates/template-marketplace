@@ -19,11 +19,6 @@ compressed, 16 GB unpacked), but Railway pulls it quickly: a measured deploy fro
 this template reached a working login in about 80 seconds. The URL returns
 Railway's 404 for those first moments, which is normal.
 
-Cost is the thing to plan for. A graphical desktop is not a terminal: expect it
-to idle around 1 GB of RAM with a session attached, and more with Burp or a
-browser open. Enabling Railway's app sleep is strongly recommended so the
-desktop suspends when you close the tab.
-
 ## What gets deployed
 
 | Service | Source | Type |

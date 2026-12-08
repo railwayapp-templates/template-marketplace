@@ -16,18 +16,11 @@ browser, audio and a shared clipboard, reachable from any device at a URL, with
 no VNC client, SSH key or local VM.
 
 Deploying runs a single container built from `linuxserver/webtop:debian-xfce`,
-which serves the entire desktop over one HTTP port through its bundled nginx.
-Deploys complete in under a minute. The one thing worth planning for is cost: a
-desktop is not a terminal, and it idles near 800 MB of RAM with a session
-attached, against roughly 64 MB for a ttyd shell. Enabling Railway's app sleep is
-strongly recommended so it suspends when you close the tab and you pay for the
-hours you actually use it.
+which serves the entire desktop over one HTTP port through Selkies' own web server.
+Deploys complete in under a minute.
 
-The deploy is gated on a healthcheck at `/railway-healthz`. That path needs
-creating, because the image's nginx puts HTTP basic auth at the server level, so
-every path including `/` answers 401 and an unauthenticated Railway probe could
-never pass. The start command adds one exempt location; everything else stays
-behind auth.
+The deploy is gated on a healthcheck at `/api/health`, which Selkies answers with
+a plain `OK` and no login. Every other path, including `/`, stays behind auth.
 
 ## What gets deployed
 
@@ -49,8 +42,8 @@ behind auth.
 
 ## Configuration
 
-- **Start command:** `/bin/sh -c 'XD=/config/.config/xfce4/xfconf/xfce-perchannel-xml; if [ ! -f $XD/xfce4-desktop.xml ]; then mkdir -p $XD; printf %s "<?xml version=\"1.0\" encoding=\"UTF-8\"?><channel name=\"xfce4-desktop\" version=\"1.0\"><property name=\"backdrop\" type=\"empty\"><property name=\"screen0\" type=\"empty\"><property name=\"monitorselkies-primary\" type=\"empty\"><property name=\"workspace0\" type=\"empty\"><property name=\"color-style\" type=\"int\" value=\"2\"/><property name=\"image-style\" type=\"int\" value=\"0\"/><property name=\"rgba1\" type=\"array\"><value type=\"double\" value=\"0.070588\"/><value type=\"double\" value=\"0.070588\"/><value type=\"double\" value=\"0.086275\"/><value type=\"double\" value=\"1.000000\"/></property><property name=\"rgba2\" type=\"array\"><value type=\"double\" value=\"0.235294\"/><value type=\"double\" value=\"0.039216\"/><value type=\"double\" value=\"0.149020\"/><value type=\"double\" value=\"1.000000\"/></property></property></property></property></property></channel>" > $XD/xfce4-desktop.xml; chown -R 1000:1000 /config/.config; fi; sed -i "s|listen \\[::\\]:3000 default_server;|listen [::]:3000 default_server;\\n  location = /railway-healthz { auth_basic off; return 200; }|" /defaults/default.conf; grep -q railway-healthz /defaults/default.conf || { echo "FATAL: webtop nginx config changed upstream, healthcheck patch failed" >&2; exit 1; }; exec /init'`
-- **Healthcheck:** `/railway-healthz`
+- **Start command:** `/bin/sh -c 'XD=/config/.config/xfce4/xfconf/xfce-perchannel-xml; if [ ! -f $XD/xfce4-desktop.xml ]; then if [ ! -d $XD ]; then mkdir -p $XD; cp /defaults/xfce/* $XD/; fi; printf %s "<?xml version=\"1.0\" encoding=\"UTF-8\"?><channel name=\"xfce4-desktop\" version=\"1.0\"><property name=\"backdrop\" type=\"empty\"><property name=\"screen0\" type=\"empty\"><property name=\"monitorscreen\" type=\"empty\"><property name=\"workspace0\" type=\"empty\"><property name=\"color-style\" type=\"int\" value=\"2\"/><property name=\"image-style\" type=\"int\" value=\"0\"/><property name=\"rgba1\" type=\"array\"><value type=\"double\" value=\"0.070588\"/><value type=\"double\" value=\"0.070588\"/><value type=\"double\" value=\"0.086275\"/><value type=\"double\" value=\"1.000000\"/></property><property name=\"rgba2\" type=\"array\"><value type=\"double\" value=\"0.235294\"/><value type=\"double\" value=\"0.039216\"/><value type=\"double\" value=\"0.149020\"/><value type=\"double\" value=\"1.000000\"/></property></property></property></property></property></channel>" > $XD/xfce4-desktop.xml; chown -R ${PUID:-1000}:${PGID:-1000} /config/.config; fi; exec /init'`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

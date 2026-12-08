@@ -21,9 +21,9 @@ The stack is three services: Discourse, Postgres and Redis.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.10.2-alpine` | Database |
+| Redis | `redis:8.10.4-alpine` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Discourse | `ghcr.io/two-workspaces/discourse:6c7beb5` | Web service |
+| Discourse | `ghcr.io/two-workspaces/discourse:dff66c9` | Web service |
 
 ## Environment variables
 

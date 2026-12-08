@@ -1,6 +1,6 @@
 # Deploy Microsoft Edge on Railway
 
-Desktop Microsoft Edge streamed to any device. Password-gated, persistent.
+Edge: desktop Microsoft Edge streamed to any device. Password-gated.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/microsoft-edge)
 
@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Microsoft Edge over WebSockets with the l
 
 | Service | Source | Type |
 |---------|--------|------|
-| edge | `ghcr.io/two-workspaces/edge:97c0af8` | Web service |
+| edge | `ghcr.io/two-workspaces/edge:69ea8c4` | Web service |
 
 ## Environment variables
 

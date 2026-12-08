@@ -16,7 +16,7 @@ The service streams a GPU-less i3 tiling window manager desktop over WebSockets 
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-i3 | `ghcr.io/two-workspaces/webtop-i3:d68c71a` | Web service |
+| linux-desktop-i3 | `ghcr.io/two-workspaces/webtop-i3:d445cbe` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less i3 tiling window manager desktop over WebSockets 
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

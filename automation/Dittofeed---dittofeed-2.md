@@ -60,6 +60,6 @@ This template runs Dittofeed's **lite** bundle — API, dashboard, and worker in
 - **Volume:** `/var/lib/postgresql/data`
 - **Volume:** `/var/lib/clickhouse`
 
-**Category:** Automation · **Languages:** Dockerfile, Shell
+**Category:** Automation · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/dittofeed-2)

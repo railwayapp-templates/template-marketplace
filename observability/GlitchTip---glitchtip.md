@@ -18,7 +18,7 @@ The application is container-native and configured entirely via environment vari
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | Redis | `redis:8.2.1` | Database |
-| GlitchTip Web | `glitchtip/glitchtip:6` | Web service |
+| GlitchTip Web | `glitchtip/glitchtip:7` | Web service |
 
 ## Environment variables
 
@@ -48,8 +48,8 @@ The application is container-native and configured entirely via environment vari
 | `AWS_SECRET_ACCESS_KEY` | GlitchTip Web | (secret) | - |
 | `DATABASE_POOL_MAX_SIZE` | GlitchTip Web | 20 | Postgres connection pool size |
 | `ENABLE_USER_REGISTRATION` | GlitchTip Web | False | Set to True to allow public signups. When False, only the first user can self-register; others must be invited. |
+| `GLITCHTIP_RETENTION_DAYS` | GlitchTip Web | 90 | Events older than this (in days) are automatically deleted. |
 | `ENABLE_ORGANIZATION_CREATION` | GlitchTip Web | False | When False, only superusers can create new organizations. |
-| `GLITCHTIP_MAX_EVENT_LIFE_DAYS` | GlitchTip Web | 90 | Events older than this (in days) are automatically deleted. |
 
 ## Configuration
 

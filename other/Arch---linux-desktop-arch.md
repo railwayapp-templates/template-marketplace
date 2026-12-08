@@ -1,4 +1,4 @@
-# Deploy Linux Desktop | Arch Linux XFCE in the Cloud on Railway
+# Deploy Arch on Railway
 
 Arch Linux XFCE desktop in your browser. Password-gated, persistent.
 

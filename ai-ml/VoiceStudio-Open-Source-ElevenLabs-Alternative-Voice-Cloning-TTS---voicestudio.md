@@ -8,7 +8,7 @@ Voice cloning, text-to-speech, dubbing and transcription in your browser
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/voicestudio?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=voicestudio)
 
-[VoiceStudio](https://github.com/debpalash/VoiceStudio) is an open-source alternative to ElevenLabs. It clones a voice from a short sample, designs new voices from a description, generates speech in hundreds of languages, dubs videos, transcribes audio and builds audiobooks. This template runs the official VoiceStudio server image, so you get the full Studio web UI in your browser plus an OpenAI-compatible speech API. The models run inside the container, so your text and voice samples never go to a third-party API.
+[VoiceStudio](https://hub.docker.com/r/palashdeb/omnivoice-studio) is an open-source alternative to ElevenLabs. It clones a voice from a short sample, designs new voices from a description, generates speech in hundreds of languages, dubs videos, transcribes audio and builds audiobooks. This template runs the official VoiceStudio server image, so you get the full Studio web UI in your browser plus an OpenAI-compatible speech API. The models run inside the container, so your text and voice samples never go to a third-party API.
 
 It's one service and a Railway volume.
 
@@ -22,7 +22,7 @@ It's one service and a Railway volume.
 
 | Service | Source | Type |
 |---------|--------|------|
-| VoiceStudio | `ghcr.io/debpalash/voicestudio:0.5.8` | Web service |
+| VoiceStudio | `palashdeb/omnivoice-studio@sha256:9cfc492a350ea34ad65ac991cf3b9e0030e3318d684c26435a6a44b074871f0d` | Web service |
 
 ## Environment variables
 

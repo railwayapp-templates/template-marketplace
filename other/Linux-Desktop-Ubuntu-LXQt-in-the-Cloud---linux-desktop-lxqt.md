@@ -16,7 +16,7 @@ The service streams a GPU-less LXQt desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-lxqt | `ghcr.io/two-workspaces/webtop-lxqt:3275672` | Web service |
+| linux-desktop-lxqt | `ghcr.io/two-workspaces/webtop-lxqt:0bf7940` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less LXQt desktop over WebSockets with the linuxserver
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

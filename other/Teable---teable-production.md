@@ -22,9 +22,9 @@ The stack is three services: Teable, Postgres and Redis.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Teable | `ghcr.io/teableio/teable:release.2026-11-26T23-38-15Z.4093` | Web service |
+| Teable | `ghcr.io/teableio/teable:release.2026-12-03T16-02-08Z.4158` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.1-alpine` | Database |
 
 ## Environment variables
 
@@ -38,6 +38,7 @@ The stack is three services: Teable, Postgres and Redis.
 | `SANDBOX_JWT_SECRET` | Teable | (secret) | Signs execution tokens between the backend and its built-in code sandbox (port 7070, private network only). Without it Teable falls back to a publicly known default |
 | `BACKEND_MAIL_SECURE` | Teable | true | true for implicit TLS (port 465), false for STARTTLS (587) |
 | `BACKEND_MAIL_SENDER` | Teable | - | Sender address for Teable emails |
+| `BACKEND_TRUST_PROXY` | Teable | 2 | Proxy hops in front of Teable (Railway's edge and its internal proxy), so the share-password guess limit counts each visitor's real IP - leave as is |
 | `PRISMA_DATABASE_URL` | Teable | - | Postgres on the private network |
 | `BACKEND_CACHE_PROVIDER` | Teable | redis | Cache, queues and realtime sync run on Redis |
 | `BACKEND_MAIL_AUTH_PASS` | Teable | - | SMTP password |

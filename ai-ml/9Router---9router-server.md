@@ -1,6 +1,6 @@
 # Deploy 9Router on Railway
 
-Self-hosted AI gateway: one API for 40+ model providers, with fallback
+9 Router: self-hosted AI gateway, one API for 40+ providers, with fallback
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9router-server)
 

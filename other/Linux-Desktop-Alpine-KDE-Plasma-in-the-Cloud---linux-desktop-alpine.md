@@ -30,7 +30,7 @@ The service streams a GPU-less KDE Plasma desktop over WebSockets with the linux
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

@@ -8,13 +8,13 @@ AI agents, WhatsApp and omnichannel inbox on your own Postgres
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/evo-crm?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=evo-crm)
 
-[Evo CRM Community](https://github.com/evolution-foundation/evo-crm-community) is the open-source customer service platform from the team behind Evolution API: an omnichannel inbox (WhatsApp, Instagram, Facebook, Telegram, email, SMS, website widget, API), AI agents that answer customers, contacts, pipelines, products, automations, journeys and campaigns. This template runs the full Community stack, release 1.1.0, from the official images, with a bundled Evolution API for WhatsApp and uploads in a Railway bucket.
+[Evo CRM Community](https://github.com/evolution-foundation/evo-crm-community) is the open-source customer service platform from the team behind Evolution API: an omnichannel inbox (WhatsApp, Instagram, Facebook, Telegram, email, SMS, website widget, API), AI agents that answer customers, contacts, pipelines, products, automations, journeys and campaigns. This template runs the full Community stack, release 1.2.0, from the official images, with a bundled Evolution API for WhatsApp and uploads in a Railway bucket.
 
 This is an unofficial template. It is not made, endorsed or supported by Evolution Foundation. "Evo CRM" and "Evolution API" are their trademarks and are used here only to name the software.
 
 Evo CRM is a set of microservices behind an nginx gateway. This template runs fifteen services and a bucket:
 
-- **Frontend**: the official `evoapicloud/evo-ai-frontend-community:1.1.0` image, the web app you log in to.
+- **Frontend**: the official `evoapicloud/evo-ai-frontend-community:1.2.0` image, the web app you log in to.
 - **Gateway**: the official `evo-crm-gateway:1.1.0` image with a small patch: it resolves service names on Railway's private network, sees real client IPs for its rate limits, and adds a `/evoflow` route so the Campaigns page can reach EvoFlow from the browser.
 - **Auth** and **Auth-Worker**: users, roles, sessions, OAuth and MFA (Rails + Sidekiq).
 - **CRM** and **CRM-Worker**: conversations, contacts, channels, pipelines, automations (Rails + Sidekiq).
@@ -34,18 +34,18 @@ Migrations run on boot: Auth first, then the CRM waits for Auth's health check b
 |---------|--------|------|
 | ClickHouse | [two-workspaces/evo-crm](https://github.com/two-workspaces/evo-crm) (root: /clickhouse) | Database |
 | Gateway | [two-workspaces/evo-crm](https://github.com/two-workspaces/evo-crm) (root: /gateway) | Web service |
-| Frontend | `evoapicloud/evo-ai-frontend-community:1.1.0` | Web service |
-| Bot-Runtime | `evoapicloud/evo-bot-runtime:1.1.0` | Worker |
-| Auth-Worker | `evoapicloud/evo-auth-service-community:1.1.0` | Worker |
-| Core | `evoapicloud/evo-ai-core-service-community:1.1.0` | Worker |
+| Frontend | `evoapicloud/evo-ai-frontend-community:1.2.0` | Web service |
+| Bot-Runtime | `evoapicloud/evo-bot-runtime:1.2.0` | Worker |
+| Auth-Worker | `evoapicloud/evo-auth-service-community:1.2.0` | Worker |
+| Core | `evoapicloud/evo-ai-core-service-community:1.2.0` | Worker |
 | RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |
 | Postgres | `pgvector/pgvector:0.8.7-pg16` | Database |
-| CRM-Worker | `evoapicloud/evo-ai-crm-community:1.1.0` | Worker |
+| CRM-Worker | `evoapicloud/evo-ai-crm-community:1.2.0` | Worker |
 | EvoFlow | [two-workspaces/evo-crm](https://github.com/two-workspaces/evo-crm) (root: /evoflow) | Worker |
 | Redis | `redis:7.4.12-alpine` | Database |
-| Auth | `evoapicloud/evo-auth-service-community:1.1.0` | Worker |
-| Processor | `evoapicloud/evo-ai-processor-community:1.1.0` | Worker |
-| CRM | `evoapicloud/evo-ai-crm-community:1.1.0` | Worker |
+| Auth | `evoapicloud/evo-auth-service-community:1.2.0` | Worker |
+| Processor | `evoapicloud/evo-ai-processor-community:1.2.0` | Worker |
+| CRM | `evoapicloud/evo-ai-crm-community:1.2.0` | Worker |
 | Evolution-API | `evoapicloud/evolution-api:v2.3.8` | Database |
 
 ## Environment variables

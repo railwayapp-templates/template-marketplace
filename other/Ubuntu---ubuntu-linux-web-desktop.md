@@ -16,16 +16,11 @@ a shared clipboard, reachable from any device at a URL, with no VNC client, SSH
 key or local VM.
 
 Deploying runs a single container built from `linuxserver/webtop:ubuntu-xfce`,
-which serves the entire desktop over one HTTP port through its bundled nginx.
-Deploys complete in under a minute. The one thing worth planning for is cost: a
-desktop is not a terminal, and it idles near 800 MB of RAM with a session
-attached, against roughly 64 MB for a ttyd shell. Enabling Railway's app sleep is
-strongly recommended so it suspends when you close the tab and you pay for the
-hours you actually use it.
+which serves the entire desktop over one HTTP port through Selkies' own web server.
+Deploys complete in under a minute.
 
-The service intentionally has no healthcheck. HTTP basic auth covers every path
-including `/`, so Railway's unauthenticated probe is answered with 401 and the
-deploy would never go healthy; an always-on restart policy covers crashes instead.
+The deploy is gated on a healthcheck at `/api/health`, which Selkies answers with
+a plain `OK` and no login. Every other path, including `/`, stays behind auth.
 
 ## What gets deployed
 
@@ -47,8 +42,8 @@ deploy would never go healthy; an always-on restart policy covers crashes instea
 
 ## Configuration
 
-- **Start command:** `/bin/sh -c 'rm -f /etc/apt/apt.conf.d/20packagekit; sed -i "s|listen \[::\]:3000 default_server;|listen [::]:3000 default_server;\n  location = /railway-healthz { auth_basic off; return 200; }|" /defaults/default.conf; grep -q railway-healthz /defaults/default.conf || { echo "FATAL: webtop nginx config changed upstream, healthcheck patch failed" >&2; exit 1; }; exec /init'`
-- **Healthcheck:** `/railway-healthz`
+- **Start command:** `/bin/sh -c 'rm -f /etc/apt/apt.conf.d/20packagekit; exec /init'`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

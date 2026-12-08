@@ -1,6 +1,6 @@
 # Deploy OpenClaw on Railway
 
-Personal AI agent on your own server: Control UI, Telegram, Discord, more
+Open Claw (OpenClaw) AI agent on your server: Control UI, Telegram, Discord
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-gateway)
 

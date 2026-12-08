@@ -15,7 +15,7 @@ This template runs the official OpenPromoter container image with a Postgres 16 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
-| OpenPromoter | `ghcr.io/openpromoter/openpromoter:0.1.2` | Web service |
+| OpenPromoter | `ghcr.io/openpromoter/openpromoter:0.1.3` | Web service |
 
 ## Environment variables
 
