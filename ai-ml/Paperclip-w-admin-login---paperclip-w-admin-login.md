@@ -24,7 +24,7 @@ It runs Paperclip's official image with a private Postgres and a volume for agen
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1117.0` | Web service |
+| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1207.0` | Web service |
 
 ## Environment variables
 

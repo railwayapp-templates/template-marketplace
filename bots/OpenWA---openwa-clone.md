@@ -12,6 +12,10 @@ MIT-licensed, actively developed (rmyndharis/OpenWA, 15k+ stars, 2026-10).
 
 [![Deploy to Railway](https://railway.app/button.svg)](https://railway.com/deploy/openwa-clone)
 
+![OpenWA dashboard](https://raw.githubusercontent.com/INAPP-Mobile/openwa/master/assets/screenshot-dashboard.png)
+
+*The OpenWA dashboard — WhatsApp sessions, message analytics, and webhooks at a glance.*
+
 OpenWA ships as one hardened container (Node 22 + Puppeteer/Chromium for the
 whatsapp-web.js engine, ffmpeg, and the React dashboard bundled and served by
 the same NestJS process on a single port). The upstream `docker-entrypoint.sh`

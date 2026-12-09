@@ -6,9 +6,9 @@ Run VS Code in your browser with persistent files and generated login.
 
 ## About
 
-A personal VS Code workspace in the browser, using code-server 4.146.0 (VS Code 1.146.0) with Node.js 24 LTS, npm, Python 3.13, and a persistent home directory. This is one editor service, not the Coder control plane.
+A personal VS Code workspace in the browser, using code-server 4.149.0 (VS Code 1.149.0) with Node.js 24 LTS, npm, Python 3.13, and a persistent home directory. This is one editor service, not the Coder control plane.
 
-The Dockerfile pins the code-server image by digest, installs Node.js 24 LTS from nodejs.org with pinned release checksums and runs the editor server on it, and adds Python and build tools from Debian. Startup initializes ownership of the mounted home, then runs the editor and integrated terminal as `coder` (UID 1000). Password authentication is explicitly enabled.
+The Dockerfile pins the code-server image by digest, installs Node.js 24 LTS from nodejs.org with pinned release checksums (24.22.3, the release code-server bundles for its editor server), and adds Python and build tools from Debian. Startup initializes ownership of the mounted home, then runs the editor and integrated terminal as `coder` (UID 1000). Password authentication is explicitly enabled.
 
 ### Deploy and sign in
 
@@ -33,7 +33,7 @@ The `/home/coder` volume stores projects, editor settings, Open VSX extensions, 
 
 The upstream image includes passwordless sudo: an authenticated terminal user can become root. Running the editor as coder is not a privilege boundary. Use one workspace service for trusted users only. Integrated-terminal access includes workspace files and the application's environment; this is not isolation between untrusted developers. Back up the home volume separately and test recovery before upgrades.
 
-code-server 4.146.0 bundles VS Code 1.146.0, which includes the Workspace Trust, MCP and extension-dialog fixes from VS Code 1.145.3. Open folders you do not trust in Restricted Mode, and install extensions and MCP servers only from publishers you trust: an extension or MCP server runs with the workspace user's full access.
+code-server 4.149.0 bundles VS Code 1.149.0, which includes the Workspace Trust, MCP and extension-dialog fixes from VS Code 1.145.3. VS Code 1.149.1 fixes an agent network-filter bypass through `*.localhost` hosts (CVE-2026-139932) that no code-server release ships yet; if you deny `localhost` in the agent network filter, deny `*.localhost` too. Open folders you do not trust in Restricted Mode, and install extensions and MCP servers only from publishers you trust: an extension or MCP server runs with the workspace user's full access.
 
 ## What gets deployed
 

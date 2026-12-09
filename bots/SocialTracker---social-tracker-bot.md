@@ -6,7 +6,7 @@ Run your social media without getting stuck in it: free, self-hosted
 
 ## About
 
-SocialTracker is a free, self-hosted Telegram bot for people who want to run their social media without getting stuck in it. It takes over what isn't the content but needs regular attention: your audience on Telegram, YouTube, Instagram and LinkedIn in one report, signs of a hijack, your security emails and your address in data breaches, the links in your profiles and any link you send it to check, risky comments in your channel's discussion, and how people and AI assistants find you. It never writes or publishes anything, and it stays quiet while things are fine.
+SocialTracker is a free, self-hosted Telegram bot for people who want to run their social media without getting stuck in it. It takes over what isn't the content but needs regular attention: your audience on Telegram, YouTube, Instagram, LinkedIn and GitHub in one report, signs of a hijack, your security emails and your address in data breaches, the links in your profiles and any link you send it to check, risky comments in your channel's discussion, and how people and AI assistants find you. It never writes or publishes anything, and it stays quiet while things are fine.
 
 It is a personal tool, shared as is: free and open source (MIT), and its author uses it every day. It is not a supported service — you set it up yourself, and the repository has a step-by-step guide for that. If enough people need it, a hosted version with nothing to install may follow.
 

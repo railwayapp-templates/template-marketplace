@@ -10,7 +10,7 @@ DeepTutor is an open-source AI tutor that teaches from your own documents, quizz
 
 ![DeepTutor connected to your AI provider, knowledge bases and web search](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@fa7d4d0014a8508efb696d9feadf78fd40248101/deeptutor/banner.png)
 
-You get DeepTutor 1.7.3 with a volume for all its data. Enter a password and an AI key on the form, open the service's URL and sign in as `admin` with that password.
+You get DeepTutor 1.7.5 with a volume for all its data. Enter a password and an AI key on the form, open the service's URL and sign in as `admin` with that password.
 
 ### Get an OpenAI key
 

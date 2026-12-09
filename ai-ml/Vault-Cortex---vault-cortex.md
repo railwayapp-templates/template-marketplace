@@ -12,7 +12,7 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 - **Structured memory** — dated, append-only entries accumulate into a personal knowledge layer. Topic recall answers "what do I think about X?" with the current take and the dated history behind it.
 - **Tasks** — Kanban-aware task queries and updates: triage by status, dates, or priority, then complete, reprioritize, or move tasks between lanes in one call. Parses both Tasks-plugin emoji and Dataview inline-field formats.
 - **Link graph** — backlinks, outgoing links, and orphan detection across the vault.
-- **Files, not just notes** — images arrive as actual images, PDFs as structured text or rendered pages, canvases as readable outlines, HTML pages, scripts and data files as text, all indexed and searchable alongside your notes. Agents can also create, replace or delete a canvas, a Base or any other text file.
+- **Files, not just notes** — images arrive as actual images, PDFs as structured text or rendered pages, canvases as readable outlines, HTML pages, scripts and data files as text, all indexed and searchable alongside your notes. Agents can also create, replace or delete a canvas, a Base or any other text file, and move or rename any file with the links to it rewritten.
 - **Obsidian-native** — understands frontmatter, wikilinks, tags, headings, and daily notes. Anything that mirrors an Obsidian concept behaves the way Obsidian does.
 - **Guided workflows** — built-in prompts for vault health, memory review, and daily reconciliation, assembled from live vault data each time.
 
@@ -55,7 +55,7 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 | `TRUST_PROXY_HOPS` | 2 | Railway proxies between a visitor and the container, so the server sees the visitor's real address |
 | `CONFLICT_STRATEGY` | merge | Obsidian Sync conflict resolution: merge integrates changes automatically; conflict writes a separate conflict file |
 | `EMBEDDING_ENABLED` | true | Semantic search. Set false to skip the models and use keyword search only — fits in much less memory |
-| `FILE_TOOLS_ENABLED` | true | vault_read_file, vault_write_file, vault_delete_file and vault_list_files. Set false to hide them |
+| `FILE_TOOLS_ENABLED` | true | vault_read_file, vault_write_file, vault_delete_file, vault_move_file and vault_list_files. Set false to hide them |
 | `OBSIDIAN_AUTH_TOKEN` | (secret) | Leave empty to sign in through the `/setup` page after deploy, or paste a token from `npx vault-cortex@latest get-sync-token` |
 | `SYNC_EXCLUDED_FOLDERS` | - | Folders to leave out of sync, comma-separated — the same list as Obsidian's Sync → Excluded folders. Leave empty to exclude nothing |
 

@@ -18,7 +18,7 @@ Sign-in goes through WorkOS, and only the email addresses you list can get in. A
 
 | Service | Source | Type |
 |---------|--------|------|
-| factory | `ghcr.io/hmseeb/mastra-factory-railway:0.29.0-r1` | Web service |
+| factory | `ghcr.io/hmseeb/mastra-factory-railway:0.29.0-r2` | Web service |
 | postgres | `pgvector/pgvector:pg18` | Database |
 
 ## Environment variables

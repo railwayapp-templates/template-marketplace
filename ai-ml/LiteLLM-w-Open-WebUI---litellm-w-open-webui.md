@@ -18,7 +18,7 @@ LiteLLM puts one OpenAI-compatible API in front of 100+ LLM providers; Open WebU
 
 | Service | Source | Type |
 |---------|--------|------|
-| LiteLLM | `ghcr.io/berriai/litellm:v1.112.0` | Web service |
+| LiteLLM | `ghcr.io/berriai/litellm:v1.112.3` | Web service |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Open WebUI | `ghcr.io/open-webui/open-webui:0.12-slim` | Web service |

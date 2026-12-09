@@ -8,6 +8,10 @@ Arcane — modern web-based Docker management UI, single SQLite container
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/arcane)
 
+![Arcane screenshot](https://raw.githubusercontent.com/INAPP-Mobile/railway-arcane/main/assets/screenshot.jpg)
+
+*Screenshot from the upstream Arcane project.*
+
 ![OG Image](https://raw.githubusercontent.com/INAPP-Mobile/railway-arcane/main/og-image.svg)
 
 Arcane is a modern, web-based Docker management interface. Manage containers, images, volumes, and networks from a clean UI — deploy it on Railway in minutes.

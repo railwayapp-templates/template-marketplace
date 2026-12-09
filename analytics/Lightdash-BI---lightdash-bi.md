@@ -6,7 +6,7 @@ Self-hosted Lightdash BI with PostgreSQL and object storage.
 
 ## About
 
-Run Lightdash 3.495.3 with private PostgreSQL and Railway object storage, with the first administrator created for you.
+Run Lightdash 3.551.0 with private PostgreSQL and Railway object storage, with the first administrator created for you.
 
 [Lightdash](https://www.lightdash.com) ([source](https://github.com/lightdash/lightdash)) is an open-source business intelligence application built around dbt semantic models. This Railway template runs the application, its metadata database, and S3-compatible result storage as one private graph.
 
@@ -16,8 +16,8 @@ On first boot the template creates an administrator and an organization before t
 
 | Service | Source | Type |
 |---------|--------|------|
-| Lightdash PostgreSQL | `pgvector/pgvector:pg17@sha256:7ae6051efd0e60444282c27c7e141af07f322ce033300e727a49c3dd11075e38` | Database |
-| Lightdash | `lightdash/lightdash:3.495.3@sha256:ac631202993c67059e88a90b33952b7c37f99add1c89aa2dbb646fa168172a1d` | Web service |
+| Lightdash PostgreSQL | `pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd` | Database |
+| Lightdash | `lightdash/lightdash:3.551.0@sha256:2252598ef1abbd810c8470f309f37aaf34375b6c7d012be23a5bc83b2caed596` | Web service |
 
 ## Environment variables
 

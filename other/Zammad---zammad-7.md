@@ -24,7 +24,7 @@ The stack is four services: Zammad, Elasticsearch, Postgres and Redis.
 |---------|--------|------|
 | Elasticsearch | [two-workspaces/zammad](https://github.com/two-workspaces/zammad) (root: /elasticsearch) | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Redis | `redis:8.12.1-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | Zammad | [two-workspaces/zammad](https://github.com/two-workspaces/zammad) (root: /zammad) | Web service |
 
 ## Environment variables

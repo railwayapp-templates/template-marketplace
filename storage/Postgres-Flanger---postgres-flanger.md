@@ -34,7 +34,7 @@ Over 24 hours on a mostly idle Railway deployment (2026 Nov 01–02, Flanger 0.2
 
 | Service | Source | Type |
 |---------|--------|------|
-| postgres | `ghcr.io/housek/flanger-postgres:18` | Database |
+| postgres | `ghcr.io/housek/flanger-postgres:stable-18` | Database |
 
 ## Environment variables
 

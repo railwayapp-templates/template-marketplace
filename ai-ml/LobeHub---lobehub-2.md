@@ -10,13 +10,13 @@ LobeHub (formerly LobeChat) is an open-source AI chat app for OpenAI, Claude, Ge
 
 ![LobeHub AI chat on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@56db5a52196bf5c32e9b4cca84b5d81015729315/lobechat/banner.png)
 
-You get LobeHub 2.3.3, Postgres with vector search, a storage bucket and per-deploy secrets. Enter your email and a password on the form, sign in at your LobeHub URL, then add an AI key.
+You get LobeHub 2.3.7, Postgres with vector search, a storage bucket and per-deploy secrets. Enter your email and a password on the form, sign in at your LobeHub URL, then add an AI key.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| LobeHub | `lobehub/lobehub:2.3.3` | Web service |
+| LobeHub | `lobehub/lobehub:2.3.7` | Web service |
 | Postgres | `paradedb/paradedb:0.26.3-pg17` | Database |
 
 ## Environment variables

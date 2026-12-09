@@ -6,6 +6,12 @@ Keycloak — enterprise identity and access management with SSO and SAML
 
 ## About
 
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/keycloak-1)
+
+![Keycloak admin console](https://raw.githubusercontent.com/INAPP-Mobile/keycloak/main/assets/screenshot.png)
+
+*Screenshot from the upstream Keycloak project.*
+ 
 Keycloak is an open-source identity and access management solution for modern apps and services. It supports OAuth 2.0, OpenID Connect, SAML 2.0, social login, user federation, and a centralized admin UI for users, roles, and clients.
 
 Deploying Keycloak on Railway provisions a Keycloak 26.x instance alongside a sibling PostgreSQL database in a single project. Keycloak connects to postgres over Railway's private network (postgres.railway.internal). The template sets the official Keycloak 26.x env vars (KC_HOSTNAME, KC_BOOTSTRAP_ADMIN_PASSWORD, KC_DB_URL/USERNAME/PASSWORD, KC_PROXY=edge, KC_HTTP_ENABLED, KC_PROXY_HEADERS), generates a secure admin password on first deploy, and uses TLS termination at the Railway edge. Persistent storage uses a Railway volume mounted at the parent path /var/lib/postgresql, which keeps the ext4 lost+found/ directory outside the PGDATA subpath and avoids the common first-deploy initdb crash.

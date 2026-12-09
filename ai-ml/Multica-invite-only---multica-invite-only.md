@@ -39,9 +39,9 @@ multica setup self-host --server-url https://your-multica.up.railway.app --app-u
 
 | Service | Source | Type |
 |---------|--------|------|
-| Multica | `ghcr.io/multica-ai/multica-web:v0.13.0` | Web service |
+| Multica | `ghcr.io/multica-ai/multica-web:v0.14.1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Backend | `ghcr.io/multica-ai/multica-backend:v0.13.0` | Database |
+| Backend | `ghcr.io/multica-ai/multica-backend:v0.14.1` | Database |
 
 ## Environment variables
 

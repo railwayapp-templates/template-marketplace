@@ -38,15 +38,15 @@ No polling, no public bot IPs needed, no infrastructure wrangling. Just bots →
 | Step | Action |
 |------|--------|
 | 1 | Click **Deploy on Railway** above |
-| 2 | Set `GATEWAY_API_KEY` in Railway dashboard (**required**) |
-| 3 | Deploy — the app fails fast if required vars are missing |
+| 2 | Deploy — a public domain and a `GATEWAY_API_KEY` are generated for you automatically |
+| 3 | Copy the generated `GATEWAY_API_KEY` from your service variables |
 | 4 | Use the Admin API to register your Telegram bots |
 
 ## Environment Variables
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `GATEWAY_API_KEY` | ✅ Yes | — | Auth key for WebSocket clients &amp; Admin API. Accepts comma-separated keys. |
+| `GATEWAY_API_KEY` | ✅ Yes | auto-generated | Auth key for WebSocket clients &amp; Admin API. Accepts comma-separated keys. |
 | `BASE_URL` | ❌ No | `http://localhost:${PORT}` | Public URL used when setting bot webhooks via the Telegram API (auto-configured on Railway) |
 | `WEBHOOK_SECRET` | ❌ No | — | Optional secret for Telegram webhook verification |
 | `SUBSCRIPTION_MAX_PER_CLIENT` | ❌ No | `10` | Max bot subscriptions per WebSocket client |
@@ -197,10 +197,18 @@ MIT — by [INAPP](https://github.com/INAPP-Mobile)
 
 | Service | Source | Type |
 |---------|--------|------|
-| railway-telegram-gateway | [INAPP-Mobile/railway-telegram-gateway](https://github.com/INAPP-Mobile/railway-telegram-gateway) | Database |
+| railway-telegram-gateway | [INAPP-Mobile/railway-telegram-gateway](https://github.com/INAPP-Mobile/railway-telegram-gateway) | Web service |
+
+## Environment variables
+
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `GATEWAY_API_KEY` | (secret) | Persistent API key for Admin API + WebSocket clients |
 
 ## Configuration
 
+- **Healthcheck:** `/health`
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
 **Category:** Bots · **Languages:** TypeScript, JavaScript, Dockerfile

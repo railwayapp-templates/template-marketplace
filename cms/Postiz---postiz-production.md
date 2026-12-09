@@ -8,11 +8,11 @@ Schedule posts to 30+ social networks. Temporal, Postgres, Redis. v2.25.1
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/postiz-production?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=postiz-production)
 
-[Postiz](https://postiz.com/) is an open-source social media scheduler. You write a post once, then schedule or publish it to X, LinkedIn, Instagram, Facebook, Threads, Bluesky, Mastodon, YouTube, TikTok, Pinterest, Reddit, Discord, Telegram and more than 20 other channels. It has a calendar, an AI writer, team workspaces, comments and approvals, analytics, a public API and an MCP server for AI agents. This template runs Postiz v2.26.0 with its own Temporal server on Postgres, so it needs no Elasticsearch.
+[Postiz](https://postiz.com/) is an open-source social media scheduler. You write a post once, then schedule or publish it to X, LinkedIn, Instagram, Facebook, Threads, Bluesky, Mastodon, YouTube, TikTok, Pinterest, Reddit, Discord, Telegram and more than 20 other channels. It has a calendar, an AI writer, team workspaces, comments and approvals, analytics, a public API and an MCP server for AI agents. This template runs Postiz v2.26.2 with its own Temporal server on Postgres, so it needs no Elasticsearch.
 
 The stack has four services: Postiz, Temporal, Redis and Postgres.
 
-- **Postiz** is the official `ghcr.io/gitroomhq/postiz-app` image (pinned at v2.26.0). It runs the web app, the API and the Temporal worker that publishes your posts. Uploaded media is stored on a volume at `/uploads` and served from your own domain, so the social networks can fetch it.
+- **Postiz** is the official `ghcr.io/gitroomhq/postiz-app` image (pinned at v2.26.2). It runs the web app, the API and the Temporal worker that publishes your posts. Uploaded media is stored on a volume at `/uploads` and served from your own domain, so the social networks can fetch it.
 - **Temporal** schedules every post and retries failed publishes. It is the production `temporalio/server` image, not the deprecated `auto-setup` image. Schema migrations run on every deploy. It uses Postgres for advanced visibility, so the search attributes Postiz needs (`organizationId`, `postId`) work without Elasticsearch, which would add a JVM using 1 GB or more.
 - **Postgres** holds Postiz's data and Temporal's two databases. One Postgres serves both apps.
 - **Redis** is a cache only, with no volume.
@@ -37,7 +37,7 @@ For a custom domain, add it to the Postiz service and set `MAIN_URL`, `FRONTEND_
 | Postiz | [two-workspaces/postiz](https://github.com/two-workspaces/postiz) (root: /) | Web service |
 | Temporal | [two-workspaces/temporal](https://github.com/two-workspaces/temporal) (root: /server) | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 
 ## Environment variables
 
@@ -74,6 +74,6 @@ For a custom domain, add it to the Postiz service and set `MAIN_URL`, `FRONTEND_
 - **Volume:** `/var/lib/postgresql/data`
 - **Start command:** `/bin/sh -c "exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD"`
 
-**Category:** CMS · **Languages:** Dockerfile, Shell
+**Category:** CMS · **Languages:** Dockerfile, Shell, JavaScript
 
 [View on Railway →](https://railway.com/deploy/postiz-production)

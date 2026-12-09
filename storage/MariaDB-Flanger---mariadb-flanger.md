@@ -22,7 +22,7 @@ An earlier release kept evicting and re-reading small files on idle databases. T
 
 | Service | Source | Type |
 |---------|--------|------|
-| MariaDB | `ghcr.io/housek/flanger-mariadb:11.8` | Database |
+| MariaDB | `ghcr.io/housek/flanger-mariadb:stable-11.8` | Database |
 
 ## Environment variables
 

@@ -1,14 +1,14 @@
 # Deploy SaaS Starter with React, Hono and Better Auth on Railway
 
-Get accounts and organisations with Turborepo, Drizzle and Postgres
+WithSeismic Starter: accounts, teams, Stripe billing and an admin panel
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/saas-starter-with-react-hono-and-better-)
 
 ## About
 
-Start with a React SPA on Vite, a separate Hono API and Better Auth accounts and organisations. This open source TypeScript starter includes Drizzle on Postgres and shared Zod contracts in a Turborepo monorepo. I start my SaaS products from it. Read [the starter write-up](https://withseismic.com/library/starter?utm_source=railway) or [get the source on GitHub](https://github.com/dougwithseismic/react-saas-starter).
+This is the WithSeismic Starter, the React SaaS starter at starter.withseismic.com: your site, newsletter, store, courses and community in one React and Hono codebase, with accounts, organisations, Stripe billing, an affiliate program, an admin panel, A/B tests and MCP tools for AI agents. Start with a React SPA on Vite, a separate Hono API and Better Auth accounts and organisations. This public TypeScript starter includes Drizzle on Postgres and shared Zod contracts in a Turborepo monorepo. I start my SaaS products from it. Read [the starter write-up](https://withseismic.com/library/starter?utm_source=railway) or [get the source on GitHub](https://github.com/dougwithseismic/react-saas-starter).
 
-Deploy with no input: the template creates `Postgres`, `server` and `web` on one private network, generating the database password and `BETTER_AUTH_SECRET`. Caddy serves the SPA from `web`, the only public domain, and proxies requests to the private Hono API. Auth cookies stay first-party on one HTTPS origin, with no CORS setup. Before every deploy, `server` runs database migrations; `/health/ready` checks database connectivity. Sign-up, sign-in, sessions and organisations work immediately. Add the Loops variables for verification, password reset and invitation emails; these cannot be delivered until configured. Add PostHog variables on `server` and `web` for analytics. Redeploy `web` after changing its compiled-in analytics variables.
+Deploy with no input: the template creates `Postgres`, `server` and `web` on one private network, generating the database password and `BETTER_AUTH_SECRET`. Caddy serves the SPA from `web`, the only public domain, and proxies requests to the private Hono API. Auth cookies stay first-party on one HTTPS origin, with no CORS setup. Before every deploy, `server` runs database migrations; `/health/ready` checks database connectivity. Sign-up, sign-in, sessions and organisations work immediately. Email, analytics and billing stay off until you add their variables. Add the Resend variables for verification, password reset and invitation emails. Add the Stripe variables on `server` for billing: plans, Checkout, the customer portal and a webhook at /api/billing/webhook on your web domain. Add PostHog variables on `server` and `web` for analytics. Redeploy `web` after changing its compiled-in analytics variables.
 
 ## What gets deployed
 
@@ -45,6 +45,6 @@ Deploy with no input: the template creates `Postgres`, `server` and `web` on one
 - **Volume:** `/var/lib/postgresql/data`
 - **Healthcheck:** `/health/ready`
 
-**Category:** Starters · **Languages:** TypeScript, CSS, Dockerfile, PLpgSQL, HTML
+**Category:** Starters · **Languages:** TypeScript, CSS, HTML, JavaScript, PLpgSQL, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/saas-starter-with-react-hono-and-better-)

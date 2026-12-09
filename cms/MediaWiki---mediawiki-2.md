@@ -6,7 +6,7 @@ Self-hosted wiki — the software that runs Wikipedia
 
 ## About
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/mediawiki-1?utm_campaign=mediawiki)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/mediawiki-2)
 
 ![MediaWiki main page](https://raw.githubusercontent.com/INAPP-Mobile/mediawiki/main/assets/mediawiki-main-page.png)
 

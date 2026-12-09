@@ -1,20 +1,22 @@
 # Deploy pgvector on Railway
 
-pgvector 0.8.7 [Dec '26]| Postgres 18 Vector DB (AI Embeddings, RAG) |pgvector-pg18
+pgvector 1.0.0 [Dec '26] | PostgreSQL 19 Vector DB for AI | pgvector-pg19
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pgvector-2)
 
 ## About
 
-Deploy PostgreSQL 18 with pgvector 0.8.7 on Railway, from the pgvector project's official image. One service, the database alone, zero input at deploy. The image is the stock pgvector build (pgvector/pgvector:pg18, floating tag), so a deploy picks up the newest pgvector on the PG18 line.
+Deploy PostgreSQL 19 with pgvector 1.0.0 on Railway, from the pgvector project's official image. One service, the database alone, zero input at deploy. Embeddings, RAG retrieval, and semantic search run in plain SQL next to the relational rows they describe, so the vectors live in the database you already run.
 
-The database runs as a single Railway service with a persistent volume at /var/lib/postgresql. Connect from another service in the same project with DATABASE_URL (also exposed as PGURL), or from outside Railway with DATABASE_PUBLIC_URL through the TCP proxy on port 5432. After deploy, run CREATE EXTENSION vector in your application database, then create a vector column and query it.
+> Need TLS, the extension pre-created, or a pinned version instead of a floating tag? Use our [PostgreSQL template](https://railway.com/deploy/postgresql-19-pgvector): the same PostgreSQL 19.0 and pgvector 1.0.0, with TLS on by default (including post-quantum hybrid key exchange) and `CREATE EXTENSION vector` already run.
+
+The database runs as a single Railway service with a persistent volume at /var/lib/postgresql. The image is the stock pgvector image (`pgvector/pgvector:pg19`, floating tag), so a fresh deploy picks up the newest pgvector on the PG19 line, and redeploying an existing service moves it to the current patch release. Connect from your app with DATABASE_URL over the private network, or from outside Railway with DATABASE_PUBLIC_URL through the TCP proxy.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `pgvector/pgvector:pg18` | Database |
+| Postgres | `pgvector/pgvector:pg19` | Database |
 
 ## Environment variables
 

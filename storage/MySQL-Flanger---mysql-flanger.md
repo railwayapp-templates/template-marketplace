@@ -22,7 +22,7 @@ An earlier release kept evicting and re-reading small files on idle databases. T
 
 | Service | Source | Type |
 |---------|--------|------|
-| MySQL | `ghcr.io/housek/flanger-mysql:8.4` | Database |
+| MySQL | `ghcr.io/housek/flanger-mysql:stable-8.4` | Database |
 
 ## Environment variables
 

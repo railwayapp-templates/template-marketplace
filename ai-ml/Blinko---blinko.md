@@ -8,6 +8,10 @@ Blinko — AI-powered note-taking with RAG chat over your notes
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/new/template/blinko)
 
+![Blinko screenshot](https://raw.githubusercontent.com/INAPP-Mobile/railway-blinko/main/assets/screenshot.png)
+
+*Screenshot from the upstream Blinko project.*
+
 > **Canonical code:** `blinko` — deploy URL: https://railway.com/new/template/blinko
 
 ![OG Image](https://raw.githubusercontent.com/INAPP-Mobile/railway-blinko/main/og-image.svg)
@@ -36,7 +40,7 @@ Railway provides the compute, TLS at the edge, and a public URL. The Blinko serv
 | `POSTGRES_USER` | postgres | (secret) | Postgres superuser name. Used as the credential prefix in Blinko's DATABASE_URL. |
 | `POSTGRES_PASSWORD` | postgres | (secret) | Postgres password. Default literal 'postgres' chosen so marketplace first-time deploys authenticate against Blinko's literal DATABASE_URL out of the box. Rotate this in the dashboard AND update Blinko's DATABASE_URL to match before going to production. |
 | `PORT` | blinko | 1111 | Container port. Defaults to 1111 (blinko's internal listener). When blank, Railway auto-injects. |
-| `DATABASE_URL` | blinko | postgresql://postgres:postgres@postgres.railway.internal:5432/blinko | PostgreSQL connection string. Defaults to a literal credential matched against the sibling postgres service's POSTGRES_PASSWORD. For production, rotate POSTGRES_PASSWORD in the postgres service AND update this URL to match (path component /blinko is the database name created by POSTGRES_DB). |
+| `DATABASE_URL` | blinko | - | PostgreSQL connection string. Defaults to a literal credential matched against the sibling postgres service's POSTGRES_PASSWORD. For production, rotate POSTGRES_PASSWORD in the postgres service AND update this URL to match (path component /blinko is the database name created by POSTGRES_DB). |
 | `NEXTAUTH_URL` | blinko | - | Public URL of your Blinko instance. Required for auth callbacks. The https:// prefix is mandatory — RAILWAY_PUBLIC_DOMAIN resolves to the bare domain only. |
 | `NEXTAUTH_SECRET` | blinko | (secret) | Random secret for authentication encryption. Auto-generated on first deploy. |
 

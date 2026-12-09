@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Firefox over WebSockets with the linuxser
 
 | Service | Source | Type |
 |---------|--------|------|
-| firefox | `ghcr.io/two-workspaces/firefox:2269228` | Web service |
+| firefox | `ghcr.io/two-workspaces/firefox:3c2e8c3` | Web service |
 
 ## Environment variables
 

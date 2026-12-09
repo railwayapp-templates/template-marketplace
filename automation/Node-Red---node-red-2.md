@@ -8,7 +8,11 @@ NodeRED — flow-based low-code programming for APIs, devices, and bots
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/node-red-2)
 
-> **Canonical code:** `spyQkl` — deploy URL: https://railway.com/new/template/spyQkl
+![Node-RED screenshot](https://raw.githubusercontent.com/INAPP-Mobile/railway-node-red/main/assets/screenshot.png)
+
+*Screenshot from the upstream Node-RED project.*
+
+> **Canonical code:** `spyQkl` — deploy URL: https://railway.com/deploy/node-red-2
 
 ![OG Image](https://raw.githubusercontent.com/INAPP-Mobile/railway-node-red/main/og-image.svg)
 

@@ -22,7 +22,7 @@ Before the gateway starts, the start command merges `OPENCLAW_RAILWAY_GATEWAY` i
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenClaw | `ghcr.io/openclaw/openclaw:2026.12.2` | Web service |
+| OpenClaw | `ghcr.io/openclaw/openclaw:2026.12.4` | Web service |
 
 ## Environment variables
 

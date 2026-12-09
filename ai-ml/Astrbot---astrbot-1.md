@@ -21,7 +21,6 @@ AstrBot runs as a single container on Railway with a persistent volume for SQLit
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `TZ` | UTC | Container timezone (e.g., UTC, America/New_York, Asia/Shanghai) |
-| `ASTRBOT_DASHBOARD_INITIAL_PASSWORD` | (secret) | Initial password for the AstrBot dashboard (username: astrbot). Must be 8+ chars with uppercase, lowercase, and digit. Change after first login. |
 
 ## Configuration
 

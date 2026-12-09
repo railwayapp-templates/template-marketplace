@@ -1,14 +1,26 @@
 # Deploy Ascrivia on Railway
 
-A private writing room for live co-writing, critiques, and sprints
+A private writing and reading app: co-writing, critiques, a shared library
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ascrivia)
 
 ## About
 
-**A private writing room for the friends you already write with.** Bring a manuscript over from Scrivener or Word, share a chapter with your critique partner, or open a room and watch a co-writer’s words appear as they type. Your circle runs in your own Railway account. Only the person running it needs a Railway account. Everyone else joins by invite.
+**A private writing and reading app for the friends you already write with.** Bring a manuscript over from Scrivener or Word, share a chapter with your critique partner, or open a room and watch a co-writer’s words appear as they type. When a book is done, the circle reads it in the library, beside each other’s books and your own EPUBs, PDFs and comics, in an e-reader made for phones. Your circle runs in your own Railway account. Only the person running it needs a Railway account. Everyone else joins by invite.
 
-![Ascrivia writing room with the manuscript binder and chapter editor](https://ascrivia.com/_astro/write.M_KWiUQW.webp)
+![Ascrivia writing room with the manuscript binder and chapter editor](https://raw.githubusercontent.com/jviars/ascrivia/main/docs/screenshots/write.webp)
+
+**Write.** The writing room keeps the manuscript's binder, notes and research beside the page, with today's word goal above it.
+
+**Read.** The e-reader on a phone sets pages like a printed book, searches inside the book, and keeps your page colors, text size and typeface in Themes & Settings.
+
+| A chapter's first page | Search inside the book | Themes & Settings |
+| :---: | :---: | :---: |
+| ![The reader on a phone: a chapter's first page, set justified like a printed book, with the book's title above it and the page number below](https://raw.githubusercontent.com/jviars/ascrivia/main/docs/screenshots/reader-page.webp) | ![Search in the reader: matches for a word, each with its chapter and the words around it, over the page](https://raw.githubusercontent.com/jviars/ascrivia/main/docs/screenshots/reader-search.webp) | ![Themes and Settings over a dark page: text size, the Paper, Sepia, Night and Theme page colors, three typefaces and page turns](https://raw.githubusercontent.com/jviars/ascrivia/main/docs/screenshots/reader-settings.webp) |
+
+**Share.** Finished books go on the circle's shelf in the Library, beside your own EPUBs, PDFs and comics, with a series stacked as one card.
+
+![The Library: books to continue reading, then the circle's published books beside your own, with a series stacked as one card](https://raw.githubusercontent.com/jviars/ascrivia/main/docs/screenshots/library.webp)
 
 [Explore Ascrivia](https://ascrivia.com/) · [Setup guide](https://ascrivia.com/docs/getting-started/set-up-on-railway/)
 

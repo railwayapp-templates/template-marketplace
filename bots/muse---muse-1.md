@@ -8,6 +8,9 @@ Muse — self-hosted Discord music bot with Spotify support and caching
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/muse-1)
 
+> **First-run note:** the bot stays in a degraded state (deploy stays up, `/health` reports `bot: stopped`) until a valid `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` are set. If the bot does not come online, check `/health` and the deploy logs for a token error.
+
+
 ![Muse Discord Music Bot](https://raw.githubusercontent.com/INAPP-Mobile/muse/master/template-icon.svg)
 
 Muse is a **highly-opinionated midwestern self-hosted Discord music bot that doesn't suck**. Built for small to medium-sized Discord servers, it supports livestreams, seeking, local caching, Spotify conversion, and multi-guild support — all from a single Railway service with a persistent volume.
@@ -31,10 +34,10 @@ Railway provides compute, TLS at the edge, a public URL, and a persistent volume
 | `DATA_DIR` | /data | Directory holding the SQLite database and audio cache. Must match the mount path of the attached Railway Volume. |
 | `CACHE_LIMIT` | 2GB | Maximum disk space used by the audio cache, e.g. 2GB. Keep below your Railway Volume size. |
 | `DISCORD_TOKEN` | (secret) | Discord bot token. Create an application at https://discord.com/developers/applications, add a Bot, then copy its token. |
-| `YOUTUBE_COOKIE` | CONSENT=YES+cb; VISITOR_INFO1_LIVE=XXXXXXXXXXX; YSC=XXXXXXXXXXX | YouTube cookies string. Optional — may help with age-restricted videos. |
+| `YOUTUBE_COOKIE` | - | YouTube cookies string. Optional — may help with age-restricted videos. |
 | `YOUTUBE_API_KEY` | (secret) | YouTube Data API v3 key from https://console.cloud.google.com/apis/credentials. Required for YouTube search and playback. |
-| `DISCORD_CLIENT_ID` | 1000000000000000001 | Discord application client ID (Developer Portal -> General Information -> Application ID). Used to build the bot invite link. |
-| `SPOTIFY_CLIENT_ID` | 00000000000000000000000000000000 | Spotify API client ID. Optional — enables resolving Spotify tracks, albums and playlists. |
+| `DISCORD_CLIENT_ID` | - | Discord application client ID (Developer Portal -> General Information -> Application ID). Used to build the bot invite link. |
+| `SPOTIFY_CLIENT_ID` | - | Spotify API client ID. Optional — enables resolving Spotify tracks, albums and playlists. |
 | `ENABLE_SPONSORBLOCK` | false | Skip YouTube sponsor segments using SponsorBlock data. Set to true to enable. |
 | `DISCORD_CLIENT_SECRET` | (secret) | Discord application client secret. Optional — only used to generate an OAuth2 invite link. |
 | `SPOTIFY_CLIENT_SECRET` | (secret) | Spotify API client secret. Optional — required only if SPOTIFY_CLIENT_ID is set. |

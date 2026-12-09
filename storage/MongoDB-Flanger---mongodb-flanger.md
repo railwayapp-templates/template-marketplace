@@ -24,7 +24,7 @@ An earlier release kept evicting and re-reading small files on idle databases. T
 
 | Service | Source | Type |
 |---------|--------|------|
-| MongoDB | `ghcr.io/housek/flanger-mongo:7.0` | Database |
+| MongoDB | `ghcr.io/housek/flanger-mongo:stable-7.0` | Database |
 
 ## Environment variables
 

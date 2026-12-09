@@ -14,20 +14,22 @@ Hermes Agent is designed to run as a persistent, always-on service — making Ra
 
 | Service | Source | Type |
 |---------|--------|------|
-| hermes-agent | [derekcheungsa/hermes-agent-template](https://github.com/derekcheungsa/hermes-agent-template) | Web service |
+| hermes-agent | `ghcr.io/derekcheungsa/hermes-agent-template:latest` | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
+| `PORT` | 8080 | Web port. Leave as 8080. |
 | `ADMIN_PASSWORD` | (secret) | Admin password |
 | `ADMIN_USERNAME` | (secret) | User name |
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other · **Languages:** HTML, Python, Dockerfile, Shell
+**Category:** Other
 
 [View on Railway →](https://railway.com/deploy/hermes-agent-by-no-1)

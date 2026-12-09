@@ -8,6 +8,10 @@ Umami — privacy-focused web analytics, Google Analytics alternative
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/umami-2)
 
+![Umami screenshot](https://raw.githubusercontent.com/INAPP-Mobile/railway-umami/main/assets/screenshot.png)
+
+*Screenshot from the upstream Umami project.*
+
 Umami is a simple, fast, privacy-focused alternative to Google Analytics. One-click deploy on Railway with a PostgreSQL companion database.
 
 Umami provides a powerful analytics platform with:
@@ -38,7 +42,7 @@ Deploying on Railway means you get automatic HTTPS, persistent storage, and cont
 | `POSTGRES_PASSWORD` | postgres | (secret) | Postgres password. Default literal 'postgres' so a fresh marketplace deploy authenticates out of the box. Rotate this in the dashboard AND update the Umami DATABASE_URL to match before production. |
 | `PORT` | umami | 3000 | Port Umami listens on (default: 3000). |
 | `HASH_SALT` | umami | - | Secret salt used for hashing. Auto-generated random value. Rotate this in the dashboard before production. |
-| `DATABASE_URL` | umami | postgresql://postgres:postgres@postgres.railway.internal:5432/umami | PostgreSQL connection string. Points at the sibling 'postgres' Railway service in this template. |
+| `DATABASE_URL` | umami | - | PostgreSQL connection string. Points at the sibling 'postgres' Railway service in this template. |
 
 ## Configuration
 
