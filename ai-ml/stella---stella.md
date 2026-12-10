@@ -26,41 +26,49 @@ because it is an internal document conversion dependency.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | api | [stella/stella](https://github.com/stella/stella) | Web service |
-| Redis | `redis:8.2.1` | Database |
+| Redis | `redis:8.2.9` | Database |
 | gotenberg | `gotenberg/gotenberg:8` | Worker |
+| Postgres | [stella/stella](https://github.com/stella/stella) | Database |
 | web | [stella/stella](https://github.com/stella/stella) | Web service |
+| file-derivative-worker | [stella/stella](https://github.com/stella/stella) | Worker |
 
 ## Environment variables
 
-| Variable | Service | Default | Description |
-| --------- | ------- | ------- | ----------- |
-| `POSTGRES_DB` | Postgres | railway | - |
-| `POSTGRES_USER` | Postgres | (secret) | - |
-| `POSTGRES_PASSWORD` | Postgres | (secret) | - |
-| `BETTER_AUTH_SECRET` | api | (secret) | - |
-| `GOTENBERG_PASSWORD` | api | (secret) | - |
-| `GOTENBERG_USERNAME` | api | (secret) | - |
-| `S3_SECRET_ACCESS_KEY` | api | (secret) | - |
-| `SELFHOST_BOOTSTRAP_TOKEN` | api | (secret) | - |
-| `SELFHOST_LOCAL_PASSWORD_AUTH` | api | (secret) | - |
-| `REDISPORT` | Redis | 6379 | - |
-| `REDISUSER` | Redis | default | - |
-| `REDISPASSWORD` | Redis | (secret) | - |
-| `REDIS_PASSWORD` | Redis | (secret) | - |
-| `API_ENABLE_BASIC_AUTH` | gotenberg | true | Require basic auth on the internal Gotenberg API. |
-| `GOTENBERG_API_BASIC_AUTH_PASSWORD` | gotenberg | (secret) | - |
-| `GOTENBERG_API_BASIC_AUTH_USERNAME` | gotenberg | (secret) | Generated basic auth user for the internal Gotenberg API. |
+| Variable | Service | Default |
+| --------- | ------- | ------- |
+| `BETTER_AUTH_SECRET` | api | (secret) |
+| `GOTENBERG_PASSWORD` | api | (secret) |
+| `GOTENBERG_USERNAME` | api | (secret) |
+| `S3_SECRET_ACCESS_KEY` | api | (secret) |
+| `DB_LOAD_GATE_EBS_SIGNAL` | api | disabled |
+| `SELFHOST_BOOTSTRAP_TOKEN` | api | (secret) |
+| `SELFHOST_LOCAL_PASSWORD_AUTH` | api | (secret) |
+| `REDISPORT` | Redis | 6379 |
+| `REDISUSER` | Redis | default |
+| `REDISPASSWORD` | Redis | (secret) |
+| `REDIS_PASSWORD` | Redis | (secret) |
+| `API_ENABLE_BASIC_AUTH` | gotenberg | true |
+| `GOTENBERG_API_BASIC_AUTH_PASSWORD` | gotenberg | (secret) |
+| `GOTENBERG_API_BASIC_AUTH_USERNAME` | gotenberg | (secret) |
+| `POSTGRES_DB` | Postgres | railway |
+| `POSTGRES_USER` | Postgres | (secret) |
+| `POSTGRES_PASSWORD` | Postgres | (secret) |
+| `GOTENBERG_PASSWORD` | file-derivative-worker | (secret) |
+| `GOTENBERG_USERNAME` | file-derivative-worker | (secret) |
+| `S3_SECRET_ACCESS_KEY` | file-derivative-worker | (secret) |
+| `DB_LOAD_GATE_EBS_SIGNAL` | file-derivative-worker | disabled |
 
 ## Configuration
 
-- **Volume:** `/var/lib/postgresql/data`
-- **Healthcheck:** `/health`
+- **Healthcheck:** `/ready`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **Volume:** `/data`
+- **Volume:** `/var/lib/postgresql`
+- **Healthcheck:** `/health`
+- **Start command:** `bun /app/file-derivative-worker.js`
 
-**Category:** AI/ML · **Languages:** TypeScript, HTML, Rust, Astro, Shell, CSS, Dockerfile, PLpgSQL, YARA, JavaScript
+**Category:** AI/ML · **Languages:** TypeScript, Rust, PLpgSQL, HTML, Shell, Astro, CSS, JavaScript, Swift, Rich Text Format, Dockerfile, Typst, NSIS, YARA, Python, PowerShell, Ruby, MDX, jq, Standard ML
 
 [View on Railway →](https://railway.com/deploy/stella)

@@ -14,7 +14,6 @@ This template runs two Docker services in US West: nanollm and a private quicSQL
 
 | Service | Source | Type |
 |---------|--------|------|
-| sqld | [sunwu51/nanollm](https://github.com/sunwu51/nanollm) (branch: dev) (root: /.railway/quicsql) | Database |
 | nanollm | [sunwu51/nanollm](https://github.com/sunwu51/nanollm) (branch: dev) | Web service |
 
 ## Environment variables
@@ -23,17 +22,16 @@ This template runs two Docker services in US West: nanollm and a private quicSQL
 | --------- | ------- | ----------- |
 | `NANOLLM_STORAGE` | sqlite | - |
 | `NANOLLM_AUTH_TOKEN` | (secret) | - |
-| `NANOLLM_SQLITE_URL` | - | Private quicSQL database; keep the /app/ suffix. |
+| `NANOLLM_SQLITE_URL` | - | Optional remote libSQL/quicSQL URL, e.g. Turso libsql://<db>-<org>.turso.io. Leave empty to store records in /data/.nanollm/nanollm.sqlite3 on the service volume. |
+| `NANOLLM_SQLITE_AUTH_TOKEN` | (secret) | Optional token for NANOLLM_SQLITE_URL. Leave empty for the local file or an unauthenticated database. |
 | `NANOLLM_MAX_OLD_SPACE_SIZE` | 256 | - |
 
 ## Configuration
 
-- **Healthcheck:** `/_health`
-- **Volume:** `/var/lib/sqld`
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** TypeScript, Rust, Dockerfile, Shell, JavaScript
+**Category:** AI/ML · **Languages:** TypeScript, JavaScript, Dockerfile, Rust, Shell
 
 [View on Railway →](https://railway.com/deploy/nanollm)

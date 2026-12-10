@@ -1,6 +1,6 @@
 # Deploy Postiz on Railway
 
-Schedule posts to 30+ social networks. Temporal, Postgres, Redis. v2.25.1
+Schedule posts to 30+ social networks. Temporal, Postgres, Redis. v2.26.2
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postiz-production)
 

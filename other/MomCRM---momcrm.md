@@ -14,10 +14,10 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 
 | Service | Source | Type |
 |---------|--------|------|
-| MomCRM | `ghcr.io/momcrm/momcrm:1.0.0` | Web service |
-| Worker | `ghcr.io/momcrm/momcrm:1.0.0` | Worker |
-| MySQL | `mysql:8` | Database |
-| Scheduler | `ghcr.io/momcrm/momcrm:1.0.0` | Worker |
+| MomCRM | `ghcr.io/momcrm/momcrm:2.0.0` | Web service |
+| Worker | `ghcr.io/momcrm/momcrm:2.0.0` | Worker |
+| Scheduler | `ghcr.io/momcrm/momcrm:2.0.0` | Worker |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
 
@@ -26,19 +26,19 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `PORT` | MomCRM | 8080 | Port the web server listens on. It matches the public networking port. |
 | `APP_KEY` | MomCRM | - | Key that encrypts sessions and stored secrets. Never change it: stored secrets would become unreadable. |
 | `APP_URL` | MomCRM | - | Address people open the app at. Change it when you add your own domain. |
-| `DB_HOST` | MomCRM | - | Host of the MySQL service, on the private network. |
-| `DB_PORT` | MomCRM | - | Port of the MySQL service. |
+| `DB_HOST` | MomCRM | - | Host of the PostgreSQL service, on the private network. |
+| `DB_PORT` | MomCRM | - | Port of the PostgreSQL service. |
 | `APP_NAME` | MomCRM | MomCRM | Name shown in the browser tab and in emails. |
 | `MAIL_HOST` | MomCRM | - | SMTP server to send email through, such as smtp.postmarkapp.com. Needed when MAIL_MAILER is smtp. |
 | `MAIL_PORT` | MomCRM | 587 | Port of the SMTP server. |
 | `AWS_BUCKET` | MomCRM | - | Bucket that holds uploaded files. |
 | `ADMIN_EMAIL` | MomCRM | - | Email address of the first account, which you sign in with. |
-| `DB_DATABASE` | MomCRM | - | Database of the MySQL service. |
-| `DB_PASSWORD` | MomCRM | (secret) | Password of the MySQL service. |
-| `DB_USERNAME` | MomCRM | (secret) | User of the MySQL service. |
+| `DB_DATABASE` | MomCRM | - | Database of the PostgreSQL service. |
+| `DB_PASSWORD` | MomCRM | (secret) | Password of the PostgreSQL service. |
+| `DB_USERNAME` | MomCRM | (secret) | User of the PostgreSQL service. |
 | `MAIL_MAILER` | MomCRM | log | How email is sent. log only writes emails to the logs; smtp sends them through the SMTP server. |
 | `AWS_ENDPOINT` | MomCRM | - | S3 endpoint of the bucket. |
-| `DB_CONNECTION` | MomCRM | mysql | Database driver. It also tells the build to install PHP's MySQL extension. |
+| `DB_CONNECTION` | MomCRM | pgsql | Database driver. MomCRM runs on PostgreSQL only. |
 | `MAIL_PASSWORD` | MomCRM | (secret) | Password for the SMTP server. Needed when MAIL_MAILER is smtp. |
 | `MAIL_USERNAME` | MomCRM | (secret) | Username for the SMTP server. Needed when MAIL_MAILER is smtp. |
 | `ADMIN_PASSWORD` | MomCRM | (secret) | Password of the first account. Copy it from the service's variables to sign in, then change it in the app. |
@@ -52,18 +52,18 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `AWS_SECRET_ACCESS_KEY` | MomCRM | (secret) | Secret key of the bucket. |
 | `APP_KEY` | Worker | - | Same key as the MomCRM service. |
 | `APP_URL` | Worker | - | Address of the MomCRM service, used for links in emails. |
-| `DB_HOST` | Worker | - | Host of the MySQL service, on the private network. |
-| `DB_PORT` | Worker | - | Port of the MySQL service. |
+| `DB_HOST` | Worker | - | Host of the PostgreSQL service, on the private network. |
+| `DB_PORT` | Worker | - | Port of the PostgreSQL service. |
 | `APP_NAME` | Worker | - | Same name as the MomCRM service. |
 | `MAIL_HOST` | Worker | - | Same SMTP server as the MomCRM service. |
 | `MAIL_PORT` | Worker | - | Same SMTP port as the MomCRM service. |
 | `AWS_BUCKET` | Worker | - | Bucket that holds uploaded files. |
-| `DB_DATABASE` | Worker | - | Database of the MySQL service. |
-| `DB_PASSWORD` | Worker | (secret) | Password of the MySQL service. |
-| `DB_USERNAME` | Worker | (secret) | User of the MySQL service. |
+| `DB_DATABASE` | Worker | - | Database of the PostgreSQL service. |
+| `DB_PASSWORD` | Worker | (secret) | Password of the PostgreSQL service. |
+| `DB_USERNAME` | Worker | (secret) | User of the PostgreSQL service. |
 | `MAIL_MAILER` | Worker | - | Same way of sending email as the MomCRM service. |
 | `AWS_ENDPOINT` | Worker | - | S3 endpoint of the bucket. |
-| `DB_CONNECTION` | Worker | mysql | Database driver. It also tells the build to install PHP's MySQL extension. |
+| `DB_CONNECTION` | Worker | pgsql | Database driver. MomCRM runs on PostgreSQL only. |
 | `MAIL_PASSWORD` | Worker | (secret) | Same SMTP password as the MomCRM service. |
 | `MAIL_USERNAME` | Worker | (secret) | Same SMTP username as the MomCRM service. |
 | `FILESYSTEM_DISK` | Worker | s3 | Where uploaded files are kept: s3 is the bucket. |
@@ -71,28 +71,20 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `MAIL_FROM_ADDRESS` | Worker | - | Same sender address as the MomCRM service. |
 | `AWS_DEFAULT_REGION` | Worker | - | Region of the bucket. |
 | `AWS_SECRET_ACCESS_KEY` | Worker | (secret) | Secret key of the bucket. |
-| `MYSQLHOST` | MySQL | - | Railway Private Domain Name. |
-| `MYSQLPORT` | MySQL | 3306 | MySQL port. |
-| `MYSQLUSER` | MySQL | root | MySQL user, used for the Data panel. |
-| `MYSQL_URL` | MySQL | - | URL to connect to MySQL. |
-| `MYSQLDATABASE` | MySQL | - | Default database, used for Data panel. |
-| `MYSQLPASSWORD` | MySQL | (secret) | Root password, used for Data panel. |
-| `MYSQL_DATABASE` | MySQL | railway | Database to be created on image startup. |
-| `MYSQL_ROOT_PASSWORD` | MySQL | (secret) | Root password for MySQL DB. |
 | `APP_KEY` | Scheduler | - | Same key as the MomCRM service. |
 | `APP_URL` | Scheduler | - | Address of the MomCRM service, used for links in emails. |
-| `DB_HOST` | Scheduler | - | Host of the MySQL service, on the private network. |
-| `DB_PORT` | Scheduler | - | Port of the MySQL service. |
+| `DB_HOST` | Scheduler | - | Host of the PostgreSQL service, on the private network. |
+| `DB_PORT` | Scheduler | - | Port of the PostgreSQL service. |
 | `APP_NAME` | Scheduler | - | Same name as the MomCRM service. |
 | `MAIL_HOST` | Scheduler | - | Same SMTP server as the MomCRM service. |
 | `MAIL_PORT` | Scheduler | - | Same SMTP port as the MomCRM service. |
 | `AWS_BUCKET` | Scheduler | - | Bucket that holds uploaded files. |
-| `DB_DATABASE` | Scheduler | - | Database of the MySQL service. |
-| `DB_PASSWORD` | Scheduler | (secret) | Password of the MySQL service. |
-| `DB_USERNAME` | Scheduler | (secret) | User of the MySQL service. |
+| `DB_DATABASE` | Scheduler | - | Database of the PostgreSQL service. |
+| `DB_PASSWORD` | Scheduler | (secret) | Password of the PostgreSQL service. |
+| `DB_USERNAME` | Scheduler | (secret) | User of the PostgreSQL service. |
 | `MAIL_MAILER` | Scheduler | - | Same way of sending email as the MomCRM service. |
 | `AWS_ENDPOINT` | Scheduler | - | S3 endpoint of the bucket. |
-| `DB_CONNECTION` | Scheduler | mysql | Database driver. It also tells the build to install PHP's MySQL extension. |
+| `DB_CONNECTION` | Scheduler | pgsql | Database driver. MomCRM runs on PostgreSQL only. |
 | `MAIL_PASSWORD` | Scheduler | (secret) | Same SMTP password as the MomCRM service. |
 | `MAIL_USERNAME` | Scheduler | (secret) | Same SMTP username as the MomCRM service. |
 | `FILESYSTEM_DISK` | Scheduler | s3 | Where uploaded files are kept: s3 is the bucket. |
@@ -100,15 +92,18 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 | `MAIL_FROM_ADDRESS` | Scheduler | - | Same sender address as the MomCRM service. |
 | `AWS_DEFAULT_REGION` | Scheduler | - | Region of the bucket. |
 | `AWS_SECRET_ACCESS_KEY` | Scheduler | (secret) | Secret key of the bucket. |
+| `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
+| `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
+| `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
 
 ## Configuration
 
 - **Healthcheck:** `/up`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `start-momcrm worker`
-- **Start command:** `docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0 --innodb-buffer-pool-size=1G`
-- **Volume:** `/var/lib/mysql`
 - **Start command:** `start-momcrm scheduler`
+- **Volume:** `/var/lib/postgresql/data`
 
 **Category:** Other
 

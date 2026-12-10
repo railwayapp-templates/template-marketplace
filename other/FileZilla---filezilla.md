@@ -1,6 +1,6 @@
-# Deploy FileZilla | Desktop App in the Cloud on Railway
+# Deploy FileZilla on Railway
 
-Desktop FileZilla streamed to any device. Password-gated, persistent.
+FTP client. File transfer pause / resume. Password-gated, persistent.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/filezilla)
 

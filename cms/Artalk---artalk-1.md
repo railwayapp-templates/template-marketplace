@@ -14,7 +14,7 @@ Artalk runs as one Go-binary service from the official image, pinned by digest. 
 
 | Service | Source | Type |
 |---------|--------|------|
-| artalk | [INAPP-Mobile/artalk](https://github.com/INAPP-Mobile/artalk) | Database |
+| artalk | [INAPP-Mobile/artalk](https://github.com/INAPP-Mobile/artalk) | Web service |
 
 ## Environment variables
 
@@ -25,6 +25,7 @@ Artalk runs as one Go-binary service from the official image, pinned by digest. 
 ## Configuration
 
 - **Healthcheck:** `/api/v2/version`
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
 **Category:** CMS · **Languages:** Dockerfile, Shell

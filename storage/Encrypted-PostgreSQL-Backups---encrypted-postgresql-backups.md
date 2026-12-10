@@ -28,7 +28,7 @@ Deploying this template provisions a private Railway Bucket and a cron service t
 | `COMPRESSION` | gzip | Compression applied before encryption. Allowed values: gzip, zstd, none. |
 | `ENVIRONMENT` | production | Runtime mode. Allowed values: development, production, test.  |
 | `RUN_TIMEOUT` | 1h | Maximum duration of a backup run. Use a positive Go duration, for example 30m or 6h. |
-| `DATABASE_URL` | - | PostgreSQL connection URL used as the backup source. Example: postgres://user:password@host:5432/db?sslmode=require. |
+| `DATABASE_URL` | - | PostgreSQL connection URL used as the backup source. Example: ${{db.DATABASE_URL}}?sslmode=require. sslmode=required is needed by default (ALLOW_INSECURE_TRANSPORT is not set to true). |
 | `RETENTION_DAYS` | 30 | Maximum age in days for retained backups. Allowed values: integers from 1 to 36500. |
 | `INCLUDE_GLOBALS` | false | Include PostgreSQL globals such as roles and tablespaces. Allowed values: true, false. |
 | `STORAGE_TARGETS` | - | S3-compatible targets as compact JSON. version must be 1; role must be primary or replica (exactly one primary); provider must be s3; force_path_style must be true or false. Defaults to the included Railway Bucket. |
@@ -36,6 +36,7 @@ Deploying this template provisions a private Railway Bucket and a cron service t
 | `RETENTION_ENABLED` | true | Delete old committed backups after each successful run. Allowed values: true, false. |
 | `X25519_RECIPIENTS` | - | age public recipient for x25519. Required when ENCRYPTION=x25519; leave empty when using ml-kem-768-x25519. Never paste the private identity here. |
 | `RETENTION_MIN_COUNT` | 7 | Minimum number of recent complete backups to keep. Allowed values: integers greater than or equal to 1. |
+| `ALLOW_INSECURE_TRANSPORT` | false | Permit http storage endpoints and PostgreSQL sslmode values below require. Allowed values: true, false. |
 | `ML_KEM_768_X25519_RECIPIENTS` | - | age public recipient for ml-kem-768-x25519. Required when ENCRYPTION=ml-kem-768-x25519; leave empty when using x25519. Never paste the private identity here. |
 
 ## Configuration

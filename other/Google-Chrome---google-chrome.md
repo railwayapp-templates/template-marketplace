@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Google Chrome over WebSockets with the li
 
 | Service | Source | Type |
 |---------|--------|------|
-| chrome | `ghcr.io/two-workspaces/chrome:d62e5af` | Web service |
+| chrome | `ghcr.io/two-workspaces/chrome:c5f448f` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less desktop Google Chrome over WebSockets with the li
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

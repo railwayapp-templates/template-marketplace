@@ -11,7 +11,8 @@ Node.js Starter with Advanced Auth, Prisma, Postgres (pgvector), background jobs
 Hosting Node.js Starter with Advanced Auth, Prisma, Postgres (pgvector), background jobs and Multimodal RAG + more on Railway automatically provisions a complete 3-service infrastructure stack inside a private network: a containerized Node.js application, managed PostgreSQL 18 with the `pgvector` extension, and Redis 7 with persistent volumes. Every deployment automatically generates unique secrets (`JWT_SECRET`, `POSTGRES_PASSWORD`, `REDISPASSWORD`) with zero required configuration inputs, so you can boot immediately and iterate on product features instead of wrestling with Docker networking or database setup.
 
 Want to upgrade to the complete Pro source code or add AI coding-agent guardrails?
-- [Node.js Multimodal RAG Starter Download on Gumroad](https://aymenkani.gumroad.com/l/nodejs-enterprise-launchpad)
+- [Pro Complete GitHub Repo](https://github.com/aymenkani/nodejs-starter-template-lv1)
+- [Free Node.js Multimodal RAG Starter Download on Gumroad](https://aymenkani.gumroad.com/l/nodejs-enterprise-launchpad)
 - [The Autonomous Engineering & Security Suite (3-in-1: 28 Agent Skills + 4-Hr Code Auditing Course)](https://aymenkani.gumroad.com/l/autonomous-engineering-security-suite)
 
 ## What gets deployed

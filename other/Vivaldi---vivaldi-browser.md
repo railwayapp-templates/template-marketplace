@@ -1,6 +1,6 @@
 # Deploy Vivaldi on Railway
 
-Desktop Vivaldi streamed to any device. Password-gated, persistent.
+Private web browser w/ ad blocker. No tracking. Password-gated, persistent.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/vivaldi-browser)
 

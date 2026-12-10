@@ -1,6 +1,6 @@
 # Deploy Twenty on Railway
 
-Open-source Salesforce alternative: CRM with worker, S3 files, workflows
+TwentyCRM: open-source Salesforce alt (worker, S3). Pre-tested & updated.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/twenty-crm-production)
 

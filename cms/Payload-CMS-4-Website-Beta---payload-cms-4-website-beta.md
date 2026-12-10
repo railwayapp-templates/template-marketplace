@@ -7,7 +7,11 @@ One-click Payload 4 website: blog, comments, SEO and MCP for AI agents
 ## About
 
 Launch your own website, blog or content platform with **Payload CMS 4**, the open-source CMS built on Next.js, with PostgreSQL and file storage preconfigured on Railway. One click gives you a live website and an admin panel where your team can write and publish, plus a codebase and a CMS that both connect to AI. No setup, no vendor lock-in, and no development skills required to get started.
-**Updated to Payload v4.0.0-beta.2 ✅ 20th October 2026** (This template will supersede the popular: [Payload 3 template](https://github.com/rpuls/payload-3-boilerplate) but is currently beta)
+**Updated to Payload v4.0.0-beta.12 ✅ 27th November 2026** (This template will supersede the popular: [Payload 3 template](https://github.com/rpuls/payload-3-boilerplate) but is currently beta)
+
+### Video demo and tutorial
+[![Watch the Payload CMS demo](https://img.youtube.com/vi/zD3xPXQdVCc/maxresdefault.jpg)](https://www.youtube.com/watch?v=zD3xPXQdVCc)
+Click ☝️ to play opn YouTube
 
 This template deploys a complete **Payload CMS 4** website on Railway in one click: the Payload admin panel and a Next.js frontend in a single service, a **PostgreSQL** database and a private **Railway Bucket** for uploaded images. Database migrations run automatically on every start, and everything is wired together for you. After the deploy, open `/admin`, create your account (the first one is always the admin), and seed demo pages, posts and comments with one click. You can be writing your first page a few minutes after deploying.
 

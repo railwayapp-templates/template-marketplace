@@ -1,6 +1,6 @@
 # Deploy GIMP | Desktop App in the Cloud on Railway
 
-Desktop GIMP streamed to any device. Password-gated, persistent.
+Image Editor; free Photoshop alternative. Password-gated, persistent.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gimp)
 

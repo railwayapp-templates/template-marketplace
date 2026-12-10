@@ -16,7 +16,7 @@ Node.js 24, Python 3.14 and git come ready. Choose a password on the deploy form
 
 | Service | Source | Type |
 |---------|--------|------|
-| code-server | `codercom/code-server:4.146.0` | Web service |
+| code-server | `codercom/code-server:4.149.1` | Web service |
 
 ## Environment variables
 

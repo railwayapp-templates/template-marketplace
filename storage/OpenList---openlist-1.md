@@ -14,7 +14,7 @@ Hosting OpenList on Railway keeps your files on your own volume and your own sto
 
 | Service | Source | Type |
 |---------|--------|------|
-| openlist | [INAPP-Mobile/openlist](https://github.com/INAPP-Mobile/openlist) | Database |
+| openlist | [INAPP-Mobile/openlist](https://github.com/INAPP-Mobile/openlist) | Web service |
 
 ## Environment variables
 
@@ -25,6 +25,7 @@ Hosting OpenList on Railway keeps your files on your own volume and your own sto
 ## Configuration
 
 - **Healthcheck:** `/`
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/openlist/data`
 
 **Category:** Storage · **Languages:** Shell, Dockerfile

@@ -14,7 +14,7 @@ Hosting Sharry on Railway keeps your shared files on your own volume instead of 
 
 | Service | Source | Type |
 |---------|--------|------|
-| sharry | [INAPP-Mobile/sharry](https://github.com/INAPP-Mobile/sharry) | Database |
+| sharry | [INAPP-Mobile/sharry](https://github.com/INAPP-Mobile/sharry) | Web service |
 
 ## Environment variables
 
@@ -26,6 +26,7 @@ Hosting Sharry on Railway keeps your shared files on your own volume instead of 
 ## Configuration
 
 - **Healthcheck:** `/api/v2/open/info/version`
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
 **Category:** Storage · **Languages:** Dockerfile, Shell
