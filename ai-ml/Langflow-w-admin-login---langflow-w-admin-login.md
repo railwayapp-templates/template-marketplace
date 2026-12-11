@@ -10,14 +10,14 @@ Langflow is a visual builder for AI agents and LLM workflows. Recent Langflow re
 
 ![Langflow AI agent builder on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@3982efa6b1fa6fd3c098689ed1cad3e5beb4d772/langflow/banner.png)
 
-You get Langflow 1.13.3, private Postgres, a volume for uploads and knowledge bases, and a per-deploy encryption key. Type the admin password (and optionally an OpenAI or Anthropic key), then log in at your Langflow URL as `admin` with that password. Public sign-up is off; the admin adds users.
+You get Langflow 1.14.0, private Postgres, a volume for uploads and knowledge bases, and a per-deploy encryption key. Type the admin password (and optionally an OpenAI or Anthropic key), then log in at your Langflow URL as `admin` with that password. Public sign-up is off; the admin adds users.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Langflow | `langflowai/langflow:1.13.3` | Web service |
+| Langflow | `langflowai/langflow:1.14.0` | Web service |
 
 ## Environment variables
 

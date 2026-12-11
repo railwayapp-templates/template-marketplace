@@ -17,11 +17,11 @@ The saved template contains eight container services: `app`, `workers`, `nlp`, `
 | clickhouse | `langwatch/clickhouse-serverless:0.4.0@sha256:8b9c714f2260fa9953092ba417e71006f68a9f4a5686a2ca8fe232c88b299029` | Database |
 | Redis | `redis:8.2.1` | Database |
 | object-storage | `chrislusf/seaweedfs@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8` | Database |
-| nlp | `langwatch/langwatch_nlp:1edc0e59-amd64@sha256:8518783d034aa8d1740c603790cdac28de5b7ef06310f55cd1a4f64a182f1b65` | Worker |
-| workers | `langwatch/langwatch:1edc0e59-amd64@sha256:f245d1613e88fef0c0731af5e06a1f01d2ef7039993042151a79a07d929caef9` | Worker |
-| langevals | `langwatch/langevals:1edc0e59-amd64@sha256:eebabe481b9ce24388a5d621919e866dc0e512f9bca64519976e83ca8add803f` | Worker |
-| app | `langwatch/langwatch:1edc0e59-amd64@sha256:f245d1613e88fef0c0731af5e06a1f01d2ef7039993042151a79a07d929caef9` | Web service |
-| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
+| nlp | `langwatch/langwatch_nlp:08b9cedc-amd64@sha256:a53c9aaec276fd4b810dca73e293e9b5fe9ad6f8455e4e463aebff204437835e` | Worker |
+| workers | `langwatch/langwatch:08b9cedc-amd64@sha256:6351dc0c8eec33f5e629c4552cf543e765d0049cffa7da4c3dec92a0f563a0a7` | Worker |
+| langevals | `langwatch/langevals:08b9cedc-amd64@sha256:a7a770b1758ac30cd536d0870b1d4f6280e26054f9ea80bb4b9fc67422739e7a` | Worker |
+| app | `langwatch/langwatch:08b9cedc-amd64@sha256:6351dc0c8eec33f5e629c4552cf543e765d0049cffa7da4c3dec92a0f563a0a7` | Web service |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:dbbf96fc19952e363670e5d451ac72c59d5dc20dc004b2d9786a16693278a858` | Database |
 
 ## Environment variables
 

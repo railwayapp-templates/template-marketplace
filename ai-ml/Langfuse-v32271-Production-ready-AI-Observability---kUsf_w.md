@@ -17,7 +17,7 @@ Wait for initial database migrations and the `/api/public/health` readiness chec
 | Service | Source | Type |
 |---------|--------|------|
 | clickhouse | `clickhouse/clickhouse-server:25.11` | Database |
-| postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16.11@sha256:8232654ab4c78ad4608d3d684f4023fdd720559261a2a168eba9dd27bc35199e` | Database |
+| postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16.11@sha256:35a7c036da87dbcd4741dfaed4252020417c3f05ea4c45b2d7ee5d375630f21d` | Database |
 | redis | `bitnami/redis@sha256:4a21b8e5da36576f6248c919b54cca4ed4eb562f0c41de39eaacc4990ab968b4` | Database |
 | langfuse-web | `langfuse/langfuse:3.227.1@sha256:314f4d79d6761299e4299dc646943f01bfabbc1daff286ab818245549aa5e9d6` | Web service |
 | minio | `chrislusf/seaweedfs@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8` | Web service |

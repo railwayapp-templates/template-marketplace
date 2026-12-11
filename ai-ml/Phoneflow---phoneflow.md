@@ -8,6 +8,8 @@ The Open Source Voice Agent Platform
 
 Phoneflow is an open-source platform for building voice agents: connect nodes on a canvas, deploy agents to handle inbound and outbound phone calls, and monitor every call with its transcript, recording and cost.
 
+[<img src="https://img.youtube.com/vi/2oKsQKwafv4/sddefault.jpg" alt="Video" style="width: 100%;">](https://www.youtube.com/watch?v=2oKsQKwafv4 "Watch the video")
+
 This template deploys the full Phoneflow stack from its published Docker images: web app, API, background worker, voice agent and a one-off migration job, plus Postgres, Redis, Qdrant and SeaweedFS.
 
 Calls run through LiveKit, either LiveKit Cloud or your own instance. Phone numbers from any SIP provider (Twilio, Telnyx, …) can be added later in the app.
@@ -98,7 +100,7 @@ Calls run through LiveKit, either LiveKit Cloud or your own instance. Phone numb
 
 - **Networking:** Public domain with automatic HTTPS
 - **Healthcheck:** `/health`
-- **Start command:** `sh -c 'echo "$S3_CONFIG" > /s3.json && (until echo s3.bucket.list | weed shell; do sleep 1; done; echo s3.bucket.create -name phoneflow-private | weed shell; echo s3.bucket.create -name phoneflow-public | weed shell) >/dev/null 2>&1 & exec weed server -dir=/data -s3 -s3.port=8333 -s3.config=/s3.json'`
+- **Start command:** `sh -c 'echo "$S3_CONFIG" > /s3.json && (until echo s3.bucket.list | weed shell; do sleep 1; done; echo s3.bucket.create -name phoneflow-private | weed shell; echo s3.bucket.create -name phoneflow-public | weed shell) >/dev/null 2>&1 & exec weed server -dir=/data -s3 -s3.port=8333 -s3.config=/s3.json -volume.max=100'`
 - **Volume:** `/data`
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **Volume:** `/qdrant/storage`

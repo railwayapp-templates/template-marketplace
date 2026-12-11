@@ -10,13 +10,13 @@ LiteLLM puts one OpenAI-compatible API in front of 100+ LLM providers. This temp
 
 ![LiteLLM: one API for 100+ LLMs, with spend tracking](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@0ecd7f580babe9d4cd72f46101518539d6eb3eca/litellm/banner.png)
 
-You get LiteLLM 1.112.3 and a private Postgres, with the master key and encryption key generated per deploy. Open your LiteLLM URL at `/ui` and sign in as `admin`. Add a model with your provider key, then create a virtual key for each app.
+You get LiteLLM 1.113.1 and a private Postgres, with the master key and encryption key generated per deploy. Open your LiteLLM URL at `/ui` and sign in as `admin`. Add a model with your provider key, then create a virtual key for each app.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| LiteLLM | `ghcr.io/berriai/litellm:v1.112.3` | Web service |
+| LiteLLM | `ghcr.io/berriai/litellm:v1.113.1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

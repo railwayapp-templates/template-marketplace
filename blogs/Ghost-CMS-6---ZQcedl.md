@@ -6,6 +6,8 @@ Ready to use right after launch! No setup required.
 
 ## About
 
+Updated to Ghost 6.82.0 (December 2026).
+
 Ghost CMS 6 is a modern open source publishing platform for blogs, newsletters, memberships, and paid subscriptions. It gives you a clean writing experience, full content ownership, built-in SEO foundations, and tools to grow an audience without relying on a closed publishing platform.
 
 [Full setup guide and walkthrough](https://funkyton.com/ghost-on-railway-deploy-your-blog-with-1-click/)
@@ -15,6 +17,8 @@ This template lets you deploy the full open source version of Ghost CMS 6 on Rai
 The template is designed to be ready to use after deployment. Open your Railway URL, add `/ghost`, create the first admin user, and start publishing.
 
 It also uses unpacked source code from GitHub instead of a sealed Docker image, making it easier to inspect, fork, customize, and extend if you ever need to.
+
+Custom themes you upload in Ghost Admin are kept on the volume, so they survive updates and redeploys. If a theme ever goes missing, the site falls back to Ghost's default theme instead of going down.
 
 ## What gets deployed
 
@@ -52,6 +56,6 @@ It also uses unpacked source code from GitHub instead of a sealed Docker image, 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/content/images`
 
-**Category:** Blogs · **Languages:** JavaScript, Handlebars, CSS, HTML, TypeScript, Shell, XSLT
+**Category:** Blogs · **Languages:** JavaScript, TypeScript, Handlebars, CSS, HTML, Shell, XSLT
 
 [View on Railway →](https://railway.com/deploy/ZQcedl)

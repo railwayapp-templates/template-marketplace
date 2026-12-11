@@ -1,6 +1,6 @@
-# Deploy Mautic Production | Open-Source Marketing Automation, HubSpot Alternative on Railway
+# Deploy Mautic on Railway
 
-Marketing automation with the cron and workers that make campaigns fire
+Marketing campaigns automation with cron and workers. HubSpot alternative.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mautic-production)
 

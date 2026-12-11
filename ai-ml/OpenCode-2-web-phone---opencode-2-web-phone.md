@@ -35,7 +35,7 @@ Choose a password on the deploy form. Open the service's URL, tap **Use password
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenCode | `ghcr.io/anomalyco/opencode:2.4.1` | Web service |
+| OpenCode | `ghcr.io/anomalyco/opencode:2.5.1` | Web service |
 
 ## Environment variables
 

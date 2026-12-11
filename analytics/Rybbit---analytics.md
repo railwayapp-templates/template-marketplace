@@ -1,6 +1,6 @@
-# Deploy Analytics | Rybbit, Privacy-Friendly Google Analytics Alternative on Railway
+# Deploy Rybbit on Railway
 
-Rybbit v2.10: cookieless web analytics, funnels, replays on ClickHouse
+Private and cookieless web analytics. Funnels and replays on ClickHouse.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/analytics)
 

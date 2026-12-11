@@ -1,6 +1,6 @@
-# Deploy Microsoft Edge on Railway
+# Deploy Edge on Railway
 
-Edge: desktop Microsoft Edge streamed to any device. Password-gated.
+Edge browser by Microsoft. Password-gated; streamed to any device.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/microsoft-edge)
 

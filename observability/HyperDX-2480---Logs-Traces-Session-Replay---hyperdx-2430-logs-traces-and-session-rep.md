@@ -1,6 +1,6 @@
-# Deploy HyperDX 2.47.0 - Logs, Traces & Session Replay on Railway
+# Deploy HyperDX 2.48.0 - Logs, Traces & Session Replay on Railway
 
-HyperDX 2.47.0: logs, traces, metrics and replay with ClickHouse and OTLP.
+HyperDX 2.48.0: logs, traces, metrics and replay with ClickHouse and OTLP.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hyperdx-2430-logs-traces-and-session-rep)
 
@@ -8,7 +8,7 @@ HyperDX 2.47.0: logs, traces, metrics and replay with ClickHouse and OTLP.
 
 Deploy HyperDX, the open-source interface behind ClickStack, with a dedicated OpenTelemetry collector, ClickHouse telemetry storage, and MongoDB metadata storage. This RailGenius template uses official container images and preconfigures the database connections and the Logs, Traces, Metrics, and Sessions sources.
 
-- ClickStack app (HyperDX) and collector, both pinned to the official **2.47.0** image digests.
+- ClickStack app (HyperDX) and collector, both pinned to the official **2.48.0** image digests.
 - ClickHouse **26.10.3.7-alpine**, with a persistent volume at `/var/lib/clickhouse`.
 - MongoDB **5.0.32-focal**, matching the upstream HyperDX deployment configuration, with persistent storage at `/data/db` and authenticated access over the private network.
 - Separate public HTTPS domains for the dashboard and OTLP/HTTP collector. Databases have no public domain or TCP proxy.
@@ -20,8 +20,8 @@ Deploy HyperDX, the open-source interface behind ClickStack, with a dedicated Op
 | Service | Source | Type |
 |---------|--------|------|
 | mongo | `mongo:5.0.32-focal@sha256:3b6c281e1c0825d34b28e503b0bc97174132a283eeb79d402bd3893944cf9fd7` | Database |
-| app | `clickhouse/clickstack:2.47.0@sha256:adf415d369d060e44615d59e1c809cc292f1add4c3c44677e532606465f6bb9a` | Database |
-| otel-collector | `clickhouse/clickstack-otel-collector:2.47.0@sha256:90efc9abe92b3f1ae6ba9032bd22bfdf8a0d9ddfb46d86178aaebe22ba68cdd0` | Database |
+| app | `clickhouse/clickstack:2.48.0@sha256:77e609203fe73df868a7b3ce7f80612986fd9abf73698c6a0e03845344f21a75` | Database |
+| otel-collector | `clickhouse/clickstack-otel-collector:2.48.0@sha256:c2cc18b330f08507aab4773bba84588dac33501b90a240d366f832c6bf46aee5` | Database |
 | clickhouse | `clickhouse/clickhouse-server:26.10.3.7-alpine@sha256:1b09f476eb1109522cfc0e8e4ddf6a4305263e7cdd310f7bd1d3fd29dfcb8b33` | Database |
 
 ## Environment variables

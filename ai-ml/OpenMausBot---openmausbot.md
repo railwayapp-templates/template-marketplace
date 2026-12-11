@@ -1,4 +1,4 @@
-# Deploy OpenMausBot | Open-Source AI Bot Team on Claude Code & Codex on Railway
+# Deploy OpenMausBot on Railway
 
 AI bot team chat on your Claude Code and Codex logins, with a browser
 

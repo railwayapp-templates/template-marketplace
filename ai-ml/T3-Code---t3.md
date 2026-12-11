@@ -1,6 +1,6 @@
-# Deploy T3 Code | Always-On Cloud Agent Box for Claude Code & Codex on Railway
+# Deploy T3 Code on Railway
 
-Run Claude Code, Codex and OpenCode 24/7; drive them from T3 web or mobile
+Claude Code, Codex and OpenCode - 24/7; drive them from T3 web or mobile
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/t3)
 

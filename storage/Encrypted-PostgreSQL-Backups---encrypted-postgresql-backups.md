@@ -1,12 +1,12 @@
 # Deploy Encrypted PostgreSQL Backups on Railway
 
-Scheduled encrypted PostgreSQL backups to a Railway Bucket or S3.
+Scheduled, client-side encrypted PostgreSQL backups: S3-compatible or GCS.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/encrypted-postgresql-backups)
 
 ## About
 
-Encrypted PostgreSQL Backups is a scheduled Railway service that creates client-side encrypted logical backups of PostgreSQL and stores them in a private Railway Bucket or any S3-compatible storage. It includes verification manifests, configurable retention, and post-quantum age encryption.
+Encrypted PostgreSQL Backups is a scheduled Railway service that creates client-side encrypted logical backups of PostgreSQL and stores them in a private Railway Bucket, any S3-compatible storage, or Google Cloud Storage. It includes verification manifests, configurable retention, and hybrid post-quantum age encryption (ML-KEM-768 + X25519).
 
 Deploying this template provisions a private Railway Bucket and a cron service that runs once a day at 00:00 UTC. The service connects to the PostgreSQL database you specify, streams a logical dump through age encryption, and uploads the encrypted dump plus a manifest to the bucket. You provide the public age recipient; the private identity stays offline. The template does not include or manage a database. After each successful run it applies retention, keeping the configured number of recent backups. Verification and restore are performed with the CLI using the matching private identity.
 

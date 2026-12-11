@@ -1,4 +1,4 @@
-# Deploy Langfuse v4.93.0 (Production ready AI Observability) on Railway
+# Deploy Langfuse v4.97.0 (Production ready AI Observability) on Railway
 
 Open-source LLM platform for prompt management, tracing, evals & metrics
 
@@ -6,7 +6,7 @@ Open-source LLM platform for prompt management, tracing, evals & metrics
 
 ## About
 
-Self-host Langfuse for LLM tracing and observability, with application and worker images aligned to v4.93.0.
+Self-host Langfuse for LLM tracing and observability, with application and worker images aligned to v4.97.0.
 
 This template includes Langfuse Web, Langfuse Worker, PostgreSQL, ClickHouse, authenticated Redis and persistent SeaweedFS S3 storage. The storage service retains the legacy name `minio` to preserve template references.
 
@@ -17,11 +17,11 @@ Wait for initial database migrations and the `/api/public/health` readiness chec
 | Service | Source | Type |
 |---------|--------|------|
 | redis | `redis:8.2.1` | Database |
-| langfuse-worker | `langfuse/langfuse-worker:4.93.0@sha256:2d591b0cc903e80f2f874f416d2b4e4829759f0dbfcd5a41a8af14f03f9eb029` | Worker |
-| postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16.11@sha256:8232654ab4c78ad4608d3d684f4023fdd720559261a2a168eba9dd27bc35199e` | Database |
+| langfuse-worker | `langfuse/langfuse-worker:4.97.0@sha256:4082c3b1e6af8b90c26cadf6315bab8d175fec28eb02b2240f86627a1eab968c` | Worker |
+| postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16.11@sha256:35a7c036da87dbcd4741dfaed4252020417c3f05ea4c45b2d7ee5d375630f21d` | Database |
 | clickhouse | `clickhouse/clickhouse-server:26.4` | Database |
 | minio | `chrislusf/seaweedfs@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8` | Web service |
-| langfuse-web | `langfuse/langfuse:4.93.0@sha256:2618328d9196736b8e368e9725331e26266b0c3b9582d8955b50ee6aaa5ca5a1` | Web service |
+| langfuse-web | `langfuse/langfuse:4.97.0@sha256:ed03010e8828b168dea6d14bad61550053f6ed7f60cf5e8e6bed87346bb20e9e` | Web service |
 
 ## Environment variables
 

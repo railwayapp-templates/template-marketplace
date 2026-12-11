@@ -8,7 +8,7 @@ Multi-vendor marketplace on Medusa: admin, seller panel and storefront
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/marketplace?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=mercur)
 
-[Mercur](https://github.com/mercurjs/mercur) is an open-source multi-vendor marketplace platform built on Medusa, a self-hosted alternative to Mirakl or Sharetribe. Sellers sign up, list offers and manage their orders in their own vendor panel; you run the marketplace from the admin panel, approve sellers and set commissions; customers buy from many sellers in one cart on the storefront. This template runs Mercur 2.4.1 on Railway as the full stack Mercur's own installer sets up: the backend with both panels, a background worker, the Next.js storefront, Postgres and Redis, with a demo marketplace seeded on the first boot.
+[Mercur](https://github.com/mercurjs/mercur) is an open-source multi-vendor marketplace platform built on Medusa, a self-hosted alternative to Mirakl or Sharetribe. Sellers sign up, list offers and manage their orders in their own vendor panel; you run the marketplace from the admin panel, approve sellers and set commissions; customers buy from many sellers in one cart on the storefront. This template runs Mercur 2.5.0 on Railway as the full stack Mercur's own installer sets up: the backend with both panels, a background worker, the Next.js storefront, Postgres and Redis, with a demo marketplace seeded on the first boot.
 
 This is a community template, not made or supported by the Mercur authors.
 
@@ -34,10 +34,10 @@ Deploy, then give the first boot two or three minutes: the Mercur service migrat
 
 | Service | Source | Type |
 |---------|--------|------|
-| Mercur | `ghcr.io/two-workspaces/mercur:2e82eb6` | Web service |
-| Worker | `ghcr.io/two-workspaces/mercur:2e82eb6` | Worker |
+| Mercur | `ghcr.io/two-workspaces/mercur:8a1056c` | Web service |
+| Worker | `ghcr.io/two-workspaces/mercur:8a1056c` | Worker |
 | Postgres | `postgres:17.12-alpine` | Database |
-| Storefront | `ghcr.io/two-workspaces/mercur-storefront:2e82eb6` | Web service |
+| Storefront | `ghcr.io/two-workspaces/mercur-storefront:8a1056c` | Web service |
 | Redis | `redis:8.12.0-alpine` | Database |
 
 ## Environment variables

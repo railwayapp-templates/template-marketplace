@@ -1,4 +1,4 @@
-# Deploy Invoice Ninja 5 | Invoicing with PDFs, Queue and Nightly Backups on Railway
+# Deploy Invoice Ninja on Railway
 
 Invoices, quotes and payments with working PDFs, queue and nightly backups
 
