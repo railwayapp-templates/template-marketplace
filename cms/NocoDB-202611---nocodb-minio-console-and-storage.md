@@ -1,4 +1,4 @@
-# Deploy NocoDB 2026.10 on Railway
+# Deploy NocoDB 2026.11 on Railway
 
 Airtable alternative: NocoDB with Postgres and a Railway Bucket
 
@@ -6,7 +6,7 @@ Airtable alternative: NocoDB with Postgres and a Railway Bucket
 
 ## About
 
-NocoDB is an open-source Airtable alternative: it turns a database into a collaborative spreadsheet with grid, kanban, gallery and form views, automations and a REST API. This template runs the official NocoDB image (2026.10.2) with PostgreSQL and a Railway Bucket for file attachments.
+NocoDB is an open-source Airtable alternative: it turns a database into a collaborative spreadsheet with grid, kanban, gallery and form views, automations and a REST API. This template runs the official NocoDB image (2026.11.0) with PostgreSQL and a Railway Bucket for file attachments.
 
 The template deploys NocoDB, a private PostgreSQL database and a Railway Bucket. NocoDB is the only public service and requires a login. The super admin is created at deploy from `NC_ADMIN_EMAIL` and a generated `NC_ADMIN_PASSWORD`, and sign-up is switched to invite-only right after, so nobody else can claim the instance. Uploads go through NocoDB into the private bucket, and browsers get signed links that expire, so attachments survive redeploys without a volume. Postgres has no public domain or TCP proxy. The NocoDB version is pinned and the stack was tested end to end: logins, refused strangers, tables, attachments and redeploys.
 
@@ -14,7 +14,7 @@ The template deploys NocoDB, a private PostgreSQL database and a Railway Bucket.
 
 | Service | Source | Type |
 |---------|--------|------|
-| NocoDB | `nocodb/nocodb:2026.10.2` | Web service |
+| NocoDB | `nocodb/nocodb:2026.11.0` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

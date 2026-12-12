@@ -8,13 +8,13 @@ Deploy and Host Metabase - Open source AI Analytics with Railway
 
 Self-host Metabase Open Source for SQL questions, charts and dashboards, with a PostgreSQL application database included.
 
-The template contains `Metabase` using `metabase/metabase:v0.65.9.3` and `Postgres` using the PostgreSQL `17` image channel. Metabase’s `MB_DB_*` variables already reference the included Postgres database. This database stores Metabase accounts, questions and dashboard settings; it does not automatically contain your business data.
+The template contains `Metabase` using `metabase/metabase:v0.65.9.4` and `Postgres` using the PostgreSQL `17` image channel. Metabase’s `MB_DB_*` variables already reference the included Postgres database. This database stores Metabase accounts, questions and dashboard settings; it does not automatically contain your business data.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Metabase | `metabase/metabase:v0.65.9.3@sha256:d5538bcfce46b303b477d09cd84003ed39c9b67138b05a01c1d8a0441bcd357e` | Web service |
+| Metabase | `metabase/metabase:v0.65.9.4@sha256:01a2ae58116243d53aec7989cc51f8d650582ea4c8a9104320f9e3ad2201a031` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17@sha256:992f69e270cb4131eddb5ff712c3dc1cea2757849252e14cc509d7c1412235f2` | Database |
 
 ## Environment variables

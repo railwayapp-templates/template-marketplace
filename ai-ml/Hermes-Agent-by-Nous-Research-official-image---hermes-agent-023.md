@@ -10,13 +10,13 @@ Hermes Agent is the open-source, self-improving AI agent from Nous Research. It 
 
 Hermes runs as a long-lived gateway process that keeps its memory, skills, sessions and configuration on disk. In production it needs a persistent volume, an always-on process, and a dashboard that only you can open: since June 2026, Hermes refuses to serve the dashboard on a public address without an auth provider.
 
-This template runs the official `nousresearch/hermes-agent` image, pinned to v0.23.4, with the gateway and the web dashboard supervised together. The dashboard is behind a username and a generated password, and all state lives on a Railway volume.
+This template runs the official `nousresearch/hermes-agent` image, pinned to v0.23.6, with the gateway and the web dashboard supervised together. The dashboard is behind a username and a generated password, and all state lives on a Railway volume.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| hermes-agent | `nousresearch/hermes-agent:v0.23.4` | Web service |
+| hermes-agent | `nousresearch/hermes-agent:v0.23.6` | Web service |
 
 ## Environment variables
 

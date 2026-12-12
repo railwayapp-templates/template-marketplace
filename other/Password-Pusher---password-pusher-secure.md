@@ -6,7 +6,7 @@ Encrypted expiring secret sharing with persistent storage
 
 ## About
 
-Password Pusher is an encrypted secret-sharing application. This template deploys upstream version 2.17.2 with its web process, expiration worker, and persistent local storage.
+Password Pusher is an encrypted secret-sharing application. This template deploys upstream version 2.20.1 with its web process, expiration worker, and persistent local storage.
 
 After deployment, open the application and read its deployment logs for the one-time boot code required by `/first_run`. The boot code creates the first administrator and is then removed.
 
@@ -14,7 +14,7 @@ After deployment, open the application and read its deployment logs for the one-
 
 | Service | Source | Type |
 |---------|--------|------|
-| password-pusher | [monotykamary/railway-template-password-pusher](https://github.com/monotykamary/railway-template-password-pusher) | Web service |
+| password-pusher | [monotykamary/railway-template-password-pusher](https://github.com/monotykamary/railway-template-password-pusher) (branch: chore/railway-20261212-password-pusher-secure) | Web service |
 
 ## Environment variables
 
@@ -36,6 +36,6 @@ After deployment, open the application and read its deployment logs for the one-
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/PasswordPusher/storage`
 
-**Category:** Other · **Languages:** Shell, JavaScript, Dockerfile
+**Category:** Other · **Languages:** Python, Shell, JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/password-pusher-secure)

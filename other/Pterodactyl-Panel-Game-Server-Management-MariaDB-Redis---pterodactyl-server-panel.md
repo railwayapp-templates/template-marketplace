@@ -1,6 +1,6 @@
 # Deploy Pterodactyl Panel | Game Server Management (MariaDB + Redis) on Railway
 
-Pterodactyl game server panel with MariaDB, Redis and a ready admin
+Pterodactyl panel game server with MariaDB, Redis and a ready admin
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pterodactyl-server-panel)
 

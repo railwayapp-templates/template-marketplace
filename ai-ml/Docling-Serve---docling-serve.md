@@ -6,7 +6,7 @@ API-key-protected CPU document conversion
 
 ## About
 
-Docling Serve exposes Docling's document understanding and conversion pipelines through synchronous and asynchronous REST APIs and an optional web UI. This template deploys stable CPU-only version 1.38.2 with generated API-key protection and bounded production defaults.
+Docling Serve exposes Docling's document understanding and conversion pipelines through synchronous and asynchronous REST APIs and an optional web UI. This template deploys stable CPU-only version 1.42.0 with generated API-key protection and bounded production defaults.
 
 Authenticate conversion requests with the `X-Api-Key` header set to the generated `DOCLING_SERVE_API_KEY` value.
 
@@ -14,7 +14,7 @@ Authenticate conversion requests with the `X-Api-Key` header set to the generate
 
 | Service | Source | Type |
 |---------|--------|------|
-| docling-serve | [monotykamary/railway-template-docling-serve](https://github.com/monotykamary/railway-template-docling-serve) (branch: chore/2026-11-15-docling-serve) | Web service |
+| docling-serve | [monotykamary/railway-template-docling-serve](https://github.com/monotykamary/railway-template-docling-serve) (branch: chore/railway-20261212-docling-serve) | Web service |
 
 ## Environment variables
 

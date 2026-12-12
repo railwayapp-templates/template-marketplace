@@ -16,7 +16,7 @@ The service streams a GPU-less i3 tiling window manager desktop over WebSockets 
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop-i3 | `ghcr.io/two-workspaces/webtop-i3:d445cbe` | Web service |
+| linux-desktop-i3 | `ghcr.io/two-workspaces/webtop-i3:6116857` | Web service |
 
 ## Environment variables
 

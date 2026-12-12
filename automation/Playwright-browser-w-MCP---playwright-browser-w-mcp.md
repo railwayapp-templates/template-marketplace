@@ -12,12 +12,12 @@ Not affiliated with or endorsed by Microsoft.
 
 ![Playwright browser on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@b8344f5/playwright/banner.png)
 
-The official Playwright 1.65.1 image with Chromium, Firefox and WebKit, on port 3000: `/playwright` for Playwright clients, `/mcp` for agents. Add it to the project that needs a browser: on its canvas, Add, then Template.
+The official Playwright 1.66.0 image with Chromium, Firefox and WebKit, on port 3000: `/playwright` for Playwright clients, `/mcp` for agents. Add it to the project that needs a browser: on its canvas, Add, then Template.
 
 ### Use it from a script
 
 1. In your service's **Variables**, add `PLAYWRIGHT_WS_ENDPOINT` = `${{Playwright.PLAYWRIGHT_WS_ENDPOINT}}` (the address, token included).
-2. Install `playwright-core` at the server's version, the value of `PLAYWRIGHT_VERSION` (1.65.1). A different minor version is refused with "Playwright version mismatch".
+2. Install `playwright-core` at the server's version, the value of `PLAYWRIGHT_VERSION` (1.66.0). A different minor version is refused with "Playwright version mismatch".
 3. Connect:
 
 ```js
@@ -45,7 +45,7 @@ Use `firefox.connect` or `webkit.connect` for the other engines. Python, Java an
 
 | Service | Source | Type |
 |---------|--------|------|
-| Playwright | `mcr.microsoft.com/playwright:v1.65.1-noble` | Worker |
+| Playwright | `mcr.microsoft.com/playwright:v1.66.0-noble` | Worker |
 
 ## Environment variables
 
@@ -54,7 +54,7 @@ Use `firefox.connect` or `webkit.connect` for the other engines. Python, Java an
 | `PORT` | 3000 | The port the server listens on, on the private network: /playwright (WebSocket), /mcp and /health. |
 | `PLAYWRIGHT_TOKEN` | (secret) | Generated per deploy. Required on every connection: ?token= in the Playwright address, or the header Authorization: Bearer <token> (MCP clients). |
 | `PLAYWRIGHT_MCP_URL` | - | Playwright MCP over HTTP for AI agents in this project (Claude Code, Codex, n8n). Send the header Authorization: Bearer <PLAYWRIGHT_TOKEN>. |
-| `PLAYWRIGHT_VERSION` | 1.65.1 | The image's Playwright version. A connect() client must use the same major.minor version, so install playwright-core at this version in your scripts. If you change the image tag, change this too. |
+| `PLAYWRIGHT_VERSION` | 1.66.0 | The image's Playwright version. A connect() client must use the same major.minor version, so install playwright-core at this version in your scripts. If you change the image tag, change this too. |
 | `PLAYWRIGHT_WS_ENDPOINT` | - | Playwright's connect() address for other services in this project, token included. Reference it from their variables as Playwright.PLAYWRIGHT_WS_ENDPOINT. |
 
 ## Configuration

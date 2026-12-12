@@ -6,7 +6,7 @@ Immutable database with generated admin and backups
 
 ## About
 
-immudb is an append-only database with cryptographic verification, SQL, key-value, and document APIs. This template runs stable 1.11.2 with a generated administrator password and durable storage.
+immudb is an append-only database with cryptographic verification, SQL, key-value, and document APIs. This template runs stable 1.12.3 with a generated administrator password and durable storage.
 
 Authenticate as `immudb` with `IMMUDB_ADMIN_PASSWORD`.
 
@@ -14,7 +14,7 @@ Authenticate as `immudb` with `IMMUDB_ADMIN_PASSWORD`.
 
 | Service | Source | Type |
 |---------|--------|------|
-| immudb | [monotykamary/railway-template-immudb](https://github.com/monotykamary/railway-template-immudb) | Web service |
+| immudb | [monotykamary/railway-template-immudb](https://github.com/monotykamary/railway-template-immudb) (branch: chore/railway-20261212-immudb) | Web service |
 
 ## Environment variables
 

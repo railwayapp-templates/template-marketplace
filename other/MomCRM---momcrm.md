@@ -14,9 +14,9 @@ MomCRM is a Laravel app that needs four things to run: a web server, a queue wor
 
 | Service | Source | Type |
 |---------|--------|------|
-| MomCRM | `ghcr.io/momcrm/momcrm:3.0.0` | Web service |
-| Worker | `ghcr.io/momcrm/momcrm:3.0.0` | Worker |
-| Scheduler | `ghcr.io/momcrm/momcrm:3.0.0` | Worker |
+| MomCRM | `ghcr.io/momcrm/momcrm:3.1.0` | Web service |
+| Worker | `ghcr.io/momcrm/momcrm:3.1.0` | Worker |
+| Scheduler | `ghcr.io/momcrm/momcrm:3.1.0` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

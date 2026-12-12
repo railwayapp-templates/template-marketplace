@@ -10,13 +10,13 @@ Rakazo runs AI bots that remember, keep routines and work while you're away, eac
 
 ![Rakazo: AI bots with memory and their own computers](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@8b13d3d/rakazo/banner.png)
 
-You get Rakazo 0.24.0 with a private Postgres for bots, chats and memory. Type your email and a 16+ character password on the deploy form, open the URL, sign in and connect a model. A Railway account token on the form gives your bots computers.
+You get Rakazo 0.25.0 with a private Postgres for bots, chats and memory. Type your email and a 16+ character password on the deploy form, open the URL, sign in and connect a model. A Railway account token on the form gives your bots computers.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Rakazo | `ghcr.io/elie222/rakazo/app:v0.24.0` | Web service |
+| Rakazo | `ghcr.io/elie222/rakazo/app:v0.25.0` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

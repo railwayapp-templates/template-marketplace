@@ -6,7 +6,7 @@ Self-hosted image sharing service with a bucket!
 
 ## About
 
-This template deploys **Slink 1.14.6**, a self-hosted image-sharing application, using the official image pinned by digest. It includes one Slink service, one persistent application volume, and one Railway bucket for image objects. No separate PostgreSQL or MySQL service is deployed.
+This template deploys **Slink 1.14.7**, a self-hosted image-sharing application, using the official image pinned by digest. It includes one Slink service, one persistent application volume, and one Railway bucket for image objects. No separate PostgreSQL or MySQL service is deployed.
 
 Set `ADMIN_EMAIL` before deployment. Railway generates `ADMIN_PASSWORD`; use it with your configured email for the first login, then change it through Slink. Keep the generated bucket references intact.
 
@@ -14,7 +14,7 @@ Set `ADMIN_EMAIL` before deployment. Railway generates `ADMIN_PASSWORD`; use it 
 
 | Service | Source | Type |
 |---------|--------|------|
-| slink | `anirdev/slink:v1.14.6@sha256:7f7cab180971caeb83ce8818a676be04a7923dff6bf6e201ae0a9ce4f64be593` | Web service |
+| slink | `anirdev/slink:v1.14.7@sha256:b76220fd4ec8b9cd8d739c3271fb29da0d7c8d51b171f22bfa9394ac843b9144` | Web service |
 
 ## Environment variables
 

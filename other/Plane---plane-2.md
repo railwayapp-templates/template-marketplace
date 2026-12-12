@@ -17,7 +17,7 @@ This template runs Plane's official all-in-one image with PostgreSQL, Redis, Rab
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Plane | `makeplane/plane-aio-community:v1.5.0` | Web service |
+| Plane | `makeplane/plane-aio-community:v1.5.1` | Web service |
 | Redis | `redis:8.12` | Database |
 | RabbitMQ | `rabbitmq:3.13.7-alpine` | Database |
 

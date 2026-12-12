@@ -6,7 +6,7 @@ OpenTelemetry observability with persistent single-node storage
 
 ## About
 
-Traceway is an OpenTelemetry-native observability platform for logs, traces, metrics, session replay, exceptions, AI tracing, and on-call alerting. This template deploys the first-party `v2.0.12-sqlite` image as a durable, single-node Railway service.
+Traceway is an OpenTelemetry-native observability platform for logs, traces, metrics, session replay, exceptions, AI tracing, and on-call alerting. This template deploys the first-party `v2.1.19-sqlite` image as a durable, single-node Railway service.
 
 Open the generated public domain and register the first account. That account becomes the owner of the self-hosted organization; later users should be invited from inside Traceway.
 
@@ -14,7 +14,7 @@ Open the generated public domain and register the first account. That account be
 
 | Service | Source | Type |
 |---------|--------|------|
-| traceway | `ghcr.io/tracewayapp/traceway:v2.0.12-sqlite@sha256:b91b3e4b064d24904f5eb8230213c4c219ba997d8bedde7adbbf56a953402820` | Web service |
+| traceway | `ghcr.io/tracewayapp/traceway:v2.1.19-sqlite@sha256:bc05c1b632e3da72547300156366aac29f1b249682263ca79a2680e465fd82ec` | Web service |
 
 ## Environment variables
 

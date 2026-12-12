@@ -17,7 +17,7 @@ This template runs Open Notebook with SurrealDB and a private Kokoro text-to-spe
 | Service | Source | Type |
 |---------|--------|------|
 | SurrealDB | `surrealdb/surrealdb:v2.7.0` | Database |
-| Open Notebook | `lfnovo/open_notebook:1.15.1` | Web service |
+| Open Notebook | `lfnovo/open_notebook:1.16.0` | Web service |
 | Kokoro | `ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0` | Worker |
 
 ## Environment variables

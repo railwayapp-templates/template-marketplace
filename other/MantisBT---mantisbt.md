@@ -6,17 +6,17 @@ Issue tracker with generated admin and private MariaDB
 
 ## About
 
-MantisBT is an open-source issue tracker with projects, roles, workflows, custom fields, email notifications, and reporting. This template deploys stable 2.28.4 with generated credentials and private MariaDB.
+MantisBT is an open-source issue tracker with projects, roles, workflows, custom fields, email notifications, and reporting. This template deploys stable 2.29.0 with generated credentials and private MariaDB.
 
-This maintenance release pins Caddy 2.11.9. MantisBT 2.28.4 and MariaDB 13.0.2 remain unchanged; this is not a database-major upgrade.
+This update pins MantisBT 2.29.0 and keeps Caddy 2.11.9 and MariaDB 13.0.2 unchanged. Back up the database and application volume together before upgrading.
 
-Sign in as `administrator` with `MANTIS_ADMIN_PASSWORD`.
+On first install, sign in as `administrator` with `MANTIS_ADMIN_PASSWORD`. Upgrades preserve the current administrator password. Back up both volumes together before upgrading. The schema upgrade to revision 215 removes orphaned private filters and obsolete print preferences. Restore both backups together if you need to roll back.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| mantisbt | [monotykamary/railway-template-mantisbt](https://github.com/monotykamary/railway-template-mantisbt) | Web service |
+| mantisbt | [monotykamary/railway-template-mantisbt](https://github.com/monotykamary/railway-template-mantisbt) (branch: chore/railway-20261212-mantisbt-alpine) | Web service |
 | mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 
 ## Environment variables
@@ -45,6 +45,6 @@ Sign in as `administrator` with `MANTIS_ADMIN_PASSWORD`.
 - **Volume:** `/var/www/html/config`
 - **Volume:** `/var/lib/mysql`
 
-**Category:** Other · **Languages:** Shell, Python, Dockerfile, JavaScript
+**Category:** Other · **Languages:** Python, PHP, Shell, Dockerfile, JavaScript
 
 [View on Railway →](https://railway.com/deploy/mantisbt)

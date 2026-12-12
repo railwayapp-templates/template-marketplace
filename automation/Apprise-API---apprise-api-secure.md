@@ -6,7 +6,7 @@ Password-protected persistent notification gateway
 
 ## About
 
-Apprise API wraps the Apprise notification library in a web UI and REST API supporting many chat, email, push, incident, and webhook services. This template deploys stable version 2.1.0 with generated Basic Auth and durable configuration storage.
+Apprise API wraps the Apprise notification library in a web UI and REST API supporting many chat, email, push, incident, and webhook services. This template deploys stable version 2.4.0 with generated Basic Auth and durable configuration storage.
 
 Authenticate with `APPRISE_AUTH_USER` and the generated `APPRISE_AUTH_PASSWORD` service variable.
 
@@ -14,7 +14,7 @@ Authenticate with `APPRISE_AUTH_USER` and the generated `APPRISE_AUTH_PASSWORD` 
 
 | Service | Source | Type |
 |---------|--------|------|
-| apprise | [monotykamary/railway-template-apprise-api](https://github.com/monotykamary/railway-template-apprise-api) | Web service |
+| apprise | [monotykamary/railway-template-apprise-api](https://github.com/monotykamary/railway-template-apprise-api) (branch: chore/railway-20261212-apprise-api-secure) | Web service |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ Authenticate with `APPRISE_AUTH_USER` and the generated `APPRISE_AUTH_PASSWORD` 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Automation · **Languages:** Shell, Python, JavaScript, Dockerfile
+**Category:** Automation · **Languages:** Python, Shell, JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/apprise-api-secure)

@@ -16,10 +16,10 @@ Five services come wired together with shared secrets; Postgres and Redis stay p
 
 | Service | Source | Type |
 |---------|--------|------|
-| Worker | `n8nio/n8n:2.49.7` | Worker |
-| Webhook processor | `n8nio/n8n:2.49.7` | Web service |
+| Worker | `n8nio/n8n:2.50.9` | Worker |
+| Webhook processor | `n8nio/n8n:2.50.9` | Web service |
 | Redis | `redis:8.10.3` | Database |
-| Primary | `n8nio/n8n:2.49.7` | Web service |
+| Primary | `n8nio/n8n:2.50.9` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 

@@ -19,7 +19,7 @@ This template deploys both on Railway's private network: Evolution API with its 
 | Evolution API | `evoapicloud/evolution-api:v2.3.8` | Web service |
 | LiteLLM Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Evolution Redis | `redis:8.12` | Database |
-| LiteLLM | `litellm/litellm-database:v1.110.3` | Web service |
+| LiteLLM | `litellm/litellm-database:v1.110.4` | Web service |
 | Evolution Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

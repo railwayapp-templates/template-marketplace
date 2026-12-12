@@ -31,15 +31,15 @@ OpenReply sends messages to third parties, so use it only for explicit opt-in ca
 | `PORT` | web | 3000 | - |
 | `EMAIL_FROM` | web | - | Verified sender, for example OpenReply <login@example.com> |
 | `CRON_SECRET` | web | (secret) | - |
-| `META_APP_ID` | web | - | Unified login only. Meta app ID from App Settings, Basic, not an Instagram app ID |
+| `META_APP_ID` | web | - | Unified Login only. Copy the App ID from Meta App settings > Basic. This is not the Instagram product App ID. Leave blank for legacy Instagram Login or Zernio. |
 | `ALLOWED_EMAILS` | web | - | Optional comma-separated sign-in allowlist. Leave empty to let anyone with the URL sign up |
 | `ENCRYPTION_KEY` | web | - | Exactly 64 hexadecimal characters; shared with the worker to encrypt Instagram tokens |
 | `RESEND_API_KEY` | web | (secret) | Resend API key used for login magic links. Use a key authorized for the EMAIL_FROM domain |
 | `NEXTAUTH_SECRET` | web | (secret) | - |
-| `INSTAGRAM_APP_ID` | web | - | Instagram Login only. Instagram product app ID from Meta, not the Facebook app ID. Leave empty for Unified login |
-| `FACEBOOK_APP_SECRET` | web | (secret) | Facebook app secret from Meta App Settings, Basic. Verifies webhooks and is the Unified login client secret |
-| `INSTAGRAM_APP_SECRET` | web | (secret) | Instagram Login only. Instagram product app secret from Meta. Leave empty for Unified login |
-| `META_LOGIN_CONFIG_ID` | web | (secret) | Unified login only, for Meta apps created from October 2026. Login configuration ID; setting it switches new connections to Unified login |
+| `INSTAGRAM_APP_ID` | web | - | Legacy Instagram Login only. Use the Instagram product App ID, not the Meta App ID. Leave blank for Unified Login or Zernio. |
+| `FACEBOOK_APP_SECRET` | web | (secret) | Direct Meta only. Meta for Developers > your app > App settings > Basic > App secret > Show. Not the webhook verify token. Leave blank for Zernio. |
+| `INSTAGRAM_APP_SECRET` | web | (secret) | Legacy Instagram Login only. Use the Instagram product App Secret. Leave blank for Unified Login or Zernio. |
+| `META_LOGIN_CONFIG_ID` | web | (secret) | Unified Login only. Copy the Configuration ID from Meta's Instagram API setup with Unified login. Set with META_APP_ID and FACEBOOK_APP_SECRET. Leave blank for legacy Instagram Login or Zernio. |
 | `WEBHOOK_VERIFY_TOKEN` | web | (secret) | Paste this generated value into Meta webhook configuration after deployment |
 | `META_GRAPH_API_VERSION` | web | v25.0 | - |
 | `CRON_SECRET` | cron | (secret) | Bearer secret shared with web for /api/cron |

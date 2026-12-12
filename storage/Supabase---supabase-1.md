@@ -17,11 +17,11 @@ This template does all of that for you. Every secret is generated at deploy time
 | Service | Source | Type |
 |---------|--------|------|
 | Supabase | `caddy:2.10.2-alpine` | Web service |
-| Postgres | `supabase/postgres:17.6.1.136` | Database |
-| Auth | `supabase/gotrue:v2.197.0` | Database |
+| Postgres | `supabase/postgres:17.12.0.005` | Database |
+| Auth | `supabase/gotrue:v2.199.0` | Database |
 | REST | `postgrest/postgrest:v14.18` | Database |
-| Realtime | `supabase/realtime:v2.148.3` | Database |
-| Storage | `supabase/storage-api:v1.89.12` | Database |
+| Realtime | `supabase/realtime:v2.180.3` | Database |
+| Storage | `supabase/storage-api:v1.101.1` | Database |
 | Meta | `supabase/postgres-meta:v0.100.0` | Database |
 | Studio | `supabase/studio:2026.11.02-sha-a05e7ec` | Database |
 

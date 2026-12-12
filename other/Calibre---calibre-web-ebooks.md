@@ -1,6 +1,6 @@
-# Deploy Calibre-Web on Railway
+# Deploy Calibre on Railway
 
-Ebook library and reader with OPDS, Kobo sync, uploads and user accounts
+Web app for reading eBooks stored in a Calibre database
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/calibre-web-ebooks)
 

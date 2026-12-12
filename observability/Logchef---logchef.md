@@ -16,7 +16,7 @@ The first administrator is created idempotently from `LOGCHEF_AUTH__LOCAL__ADMIN
 
 | Service | Source | Type |
 |---------|--------|------|
-| logchef | [monotykamary/railway-template-logchef](https://github.com/monotykamary/railway-template-logchef) (branch: chore/reviewed-update-20261115-cohort-b) (root: /logchef) | Web service |
+| logchef | [monotykamary/railway-template-logchef](https://github.com/monotykamary/railway-template-logchef) (branch: chore/railway-20261212-logchef) (root: /logchef) | Web service |
 | clickhouse | [monotykamary/railway-template-logchef](https://github.com/monotykamary/railway-template-logchef) (root: /clickhouse) | Database |
 
 ## Environment variables
@@ -50,6 +50,6 @@ The first administrator is created idempotently from `LOGCHEF_AUTH__LOCAL__ADMIN
 - **Healthcheck:** `/ping`
 - **Volume:** `/var/lib/clickhouse`
 
-**Category:** Observability · **Languages:** JavaScript, Shell, Dockerfile
+**Category:** Observability · **Languages:** Python, JavaScript, Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/logchef)

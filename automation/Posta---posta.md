@@ -16,9 +16,9 @@ The Posta server service owns the public Railway HTTPS domain. The worker, Postg
 
 | Service | Source | Type |
 |---------|--------|------|
-| Posta | `jkaninda/posta:0.20.1@sha256:dad937819b5828ef5f1ee8a8dc54e6932e36111681da4d850522c7790d0b493b` | Web service |
+| Posta | `jkaninda/posta:0.22.0@sha256:79b1fa301887cdf148f805f9029114540ce06ecd7dd23550c33617de037ed681` | Web service |
 | Redis | `redis:8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901` | Database |
-| Worker | `jkaninda/posta:0.20.1@sha256:dad937819b5828ef5f1ee8a8dc54e6932e36111681da4d850522c7790d0b493b` | Worker |
+| Worker | `jkaninda/posta:0.22.0@sha256:79b1fa301887cdf148f805f9029114540ce06ecd7dd23550c33617de037ed681` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:3b8bc16ccb823c9a293b09d20d4180049502ee2b243b5989d59e258450044e22` | Database |
 
 ## Environment variables

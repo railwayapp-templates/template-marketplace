@@ -1,12 +1,14 @@
 # Deploy RAGFlow 1.1.0 with Infinity on Railway
 
-Self-host RAGFlow with Infinity. Chat with PDFs and cite sources.
+Deploy RAGFlow on Railway with Infinity for PDF Q&A and citations.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ragflow-110-with-infinity)
 
 ## About
 
-RAGFlow is an open-source retrieval-augmented generation (RAG) engine for document search and chat with source citations. Import PDFs, build a knowledge base, and ask questions in natural language. This template pairs RAGFlow 1.1.0 with Infinity 0.7.5 for full-text and vector search on x86-64 CPUs.
+To **deploy RAGFlow on Railway**, select **Deploy Now**, create a new project, and wait for the RAGFlow health check. Connect to the web UI, add a chat model and an embedding model, and upload a PDF to a dataset. Once indexing finishes, ask a question in a chat linked to that dataset and open the source citation.
+
+This template runs **RAGFlow 1.1.0** and **Infinity 0.7.5** for full-text search and vector retrieval. Railway provisions seven services and seven persistent volumes, generates credentials for each install, and connects the dependencies over its private network.
 
 Deploy the seven services into a fresh Railway project. Railway generates unique credentials and connects the services through its private network. Dedicated volumes preserve documents, indexes and database state. Once the health check passes, use Railway SSH port forwarding to open the web interface. To serve the UI over HTTPS, add a domain to the RAGFlow service on port 80. The admin API stays private and self-registration is disabled by default. Configure a chat model and an embedding model, create a knowledge base, upload a small PDF, and parse it before starting a chat.
 

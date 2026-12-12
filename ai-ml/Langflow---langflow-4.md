@@ -17,7 +17,7 @@ This template deploys Langflow with PostgreSQL over Railway's private network, a
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| langflow | `langflowai/langflow:1.13.3` | Web service |
+| langflow | `langflowai/langflow:1.13.5` | Web service |
 
 ## Environment variables
 

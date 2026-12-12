@@ -16,7 +16,7 @@ This template runs Ollama privately with a starter model downloaded at deploy, O
 
 | Service | Source | Type |
 |---------|--------|------|
-| Ollama | `ollama/ollama:0.40.18` | Database |
+| Ollama | `ollama/ollama:0.40.21` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Open WebUI | `ghcr.io/open-webui/open-webui:v0.13.0` | Web service |
 

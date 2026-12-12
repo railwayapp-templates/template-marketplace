@@ -28,7 +28,7 @@ Deploy with your email and a password, then sign in to n8n with them. Needs the 
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | SearXNG | `ghcr.io/searxng/searxng:2026.11.28-b98615a25` | Worker |
 | Sandbox | `ghcr.io/mikedepo/n8n-assistant-sandbox:0.1.0` | Worker |
-| n8n | `n8nio/n8n:2.49.7` | Web service |
+| n8n | `n8nio/n8n:2.50.9` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

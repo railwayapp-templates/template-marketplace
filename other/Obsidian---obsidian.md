@@ -1,4 +1,4 @@
-# Deploy Obsidian | Desktop App in the Cloud on Railway
+# Deploy Obsidian on Railway
 
 Desktop Obsidian streamed to any device. Password-gated, persistent.
 

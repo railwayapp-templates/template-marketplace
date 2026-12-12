@@ -10,13 +10,13 @@ code-server is VS Code on a server, used from any browser. This template comes w
 
 ![code-server: VS Code in your browser, with Node and Python](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@56db5a52196bf5c32e9b4cca84b5d81015729315/code-server/banner.png)
 
-You get code-server 4.149.1, Node.js 24 and Python 3.14 with uv, installed in your home folder. Choose a password on the deploy form, open the URL and sign in. Preview an app on port 3000 at `/proxy/3000/`.
+You get code-server 4.150.0, Node.js 24 and Python 3.14 with uv, installed in your home folder. Choose a password on the deploy form, open the URL and sign in. Preview an app on port 3000 at `/proxy/3000/`.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| code-server | `codercom/code-server:4.149.1` | Web service |
+| code-server | `codercom/code-server:4.150.0` | Web service |
 
 ## Environment variables
 

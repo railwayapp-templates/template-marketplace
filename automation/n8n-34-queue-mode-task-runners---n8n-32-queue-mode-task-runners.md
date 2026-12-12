@@ -16,10 +16,10 @@ n8n 3 is an early access release: n8n still marks every 3.x release as a pre-rel
 
 | Service | Source | Type |
 |---------|--------|------|
-| n8n | `n8nio/n8n:3.4.0` | Web service |
-| n8n-worker | `n8nio/n8n:3.4.0` | Worker |
+| n8n | `n8nio/n8n:3.4.1` | Web service |
+| n8n-worker | `n8nio/n8n:3.4.1` | Worker |
 | Redis | `redis:8.12` | Database |
-| n8n-runner | `n8nio/runners:3.4.0` | Worker |
+| n8n-runner | `n8nio/runners:3.4.1` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

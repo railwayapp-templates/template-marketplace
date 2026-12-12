@@ -22,7 +22,7 @@ Teable is an open-source, Airtable-like database built on Postgres, and its free
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | Redis | `redis:8.2` | Database |
 | Teable | `ghcr.io/teableio/teable-community:release.2026-11-26T03-09-42Z.1729` | Web service |
-| n8n | `n8nio/n8n:2.49.7` | Web service |
+| n8n | `n8nio/n8n:2.50.9` | Web service |
 
 ## Environment variables
 

@@ -16,11 +16,11 @@ It starts ready to use. On first boot it creates your admin account, an organiza
 
 | Service | Source | Type |
 |---------|--------|------|
-| langfuse-worker | `langfuse/langfuse-worker:4.85` | Worker |
+| langfuse-worker | `langfuse/langfuse-worker:4.88` | Worker |
 | Redis | `redis:8.12` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | ClickHouse | [nick0lay/railway-templates](https://github.com/nick0lay/railway-templates) (root: /solutions/clickhouse/clickhouse) | Database |
-| langfuse-web | `langfuse/langfuse:4.85` | Web service |
+| langfuse-web | `langfuse/langfuse:4.88` | Web service |
 
 ## Environment variables
 
@@ -140,6 +140,6 @@ It starts ready to use. On first boot it creates your admin account, an organiza
 - **Healthcheck:** `/api/public/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** AI/ML · **Languages:** TypeScript, Shell, Dockerfile, Python, JavaScript
+**Category:** AI/ML · **Languages:** TypeScript, Dockerfile, Shell, Python, JavaScript
 
 [View on Railway →](https://railway.com/deploy/langfuse-v4-2)

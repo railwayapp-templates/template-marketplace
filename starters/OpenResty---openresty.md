@@ -14,7 +14,7 @@ Hosting OpenResty provides an event-driven server that can execute Lua directly 
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenResty | [monotykamary/railway-template-openresty](https://github.com/monotykamary/railway-template-openresty) (branch: chore/reviewed-update-20261115-cohort-b) | Web service |
+| OpenResty | [monotykamary/railway-template-openresty](https://github.com/monotykamary/railway-template-openresty) (branch: chore/railway-20261212-openresty) | Web service |
 
 ## Environment variables
 
@@ -29,6 +29,6 @@ Hosting OpenResty provides an event-driven server that can execute Lua directly 
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Starters · **Languages:** HTML, Lua, Dockerfile, Shell
+**Category:** Starters · **Languages:** Python, HTML, Lua, Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/openresty)

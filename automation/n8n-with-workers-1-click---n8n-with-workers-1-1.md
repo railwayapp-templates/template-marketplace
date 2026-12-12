@@ -16,10 +16,10 @@ You get Primary (editor, API, webhooks), Worker, Redis and Postgres, with secret
 
 | Service | Source | Type |
 |---------|--------|------|
-| Primary | `n8nio/n8n:2.49.7` | Web service |
+| Primary | `n8nio/n8n:2.50.9` | Web service |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Worker | `n8nio/n8n:2.49.7` | Worker |
+| Worker | `n8nio/n8n:2.50.9` | Worker |
 | Redis | `redis:8.2` | Database |
 
 ## Environment variables

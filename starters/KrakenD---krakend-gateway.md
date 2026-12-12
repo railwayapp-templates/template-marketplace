@@ -6,14 +6,14 @@ KrakenD API gateway with a working private backend
 
 ## About
 
-KrakenD Community Edition is a high-performance stateless API gateway. This template deploys stable version 3.0.4 with a working private echo backend so the gateway path can be tested immediately and then replaced with your own APIs.
+KrakenD Community Edition is a high-performance stateless API gateway. This template deploys stable version 3.0.7 with a working private echo backend so the gateway path can be tested immediately and then replaced with your own APIs.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| gateway | [monotykamary/railway-template-krakend](https://github.com/monotykamary/railway-template-krakend) (root: /gateway) | Web service |
-| echo | [monotykamary/railway-template-krakend](https://github.com/monotykamary/railway-template-krakend) (root: /echo) | Worker |
+| gateway | [monotykamary/railway-template-krakend](https://github.com/monotykamary/railway-template-krakend) (branch: chore/railway-20261212-krakend-gateway) (root: /gateway) | Web service |
+| echo | [monotykamary/railway-template-krakend](https://github.com/monotykamary/railway-template-krakend) (branch: chore/railway-20261212-krakend-gateway) (root: /echo) | Worker |
 
 ## Environment variables
 
@@ -29,6 +29,6 @@ KrakenD Community Edition is a high-performance stateless API gateway. This temp
 - **Networking:** Public domain with automatic HTTPS
 - **Healthcheck:** `/healthz`
 
-**Category:** Starters · **Languages:** JavaScript, Shell, Dockerfile
+**Category:** Starters · **Languages:** Python, JavaScript, Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/krakend-gateway)

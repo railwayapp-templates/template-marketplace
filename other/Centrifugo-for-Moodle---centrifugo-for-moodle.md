@@ -1,12 +1,14 @@
 # Deploy Centrifugo for Moodle on Railway
 
-Web sockets support in Moodle (tool_realtime)
+Web sockets support in Moodle (tool_realtime 2.2.0+)
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/centrifugo-for-moodle)
 
 ## About
 
 This template deploys a pre-configured [Centrifugo](https://centrifugal.dev/) server ready to connect to your Moodle site via the [tool_realtime](https://lmscloud.io/plugins/tool_realtime) plugin. It enables real-time WebSocket communication so Moodle plugins can push live updates to users' browsers without page reloads.
+
+**Requires tool_realtime 2.2.0 or later.**  Upgrade the plugin before you connect it to this server.
 
 This template handles the entire Centrifugo setup for you. All security keys and configuration are randomly generated at deploy time.
 
@@ -28,11 +30,10 @@ Once deployed, copy the generated service URL and keys into the Centrifugo plugi
 | `CENTRIFUGO_ADMIN_ENABLED` | true |
 | `CENTRIFUGO_ADMIN_PASSWORD` | (secret) |
 | `CENTRIFUGO_HEALTH_ENABLED` | true |
-| `CENTRIFUGO_CHANNEL_NAMESPACES` | [{"name":"anypush","allow_subscribe_for_client":true,"allow_publish_for_client":true},{"name":"server","allow_subscribe_for_client":true,"allow_publish_for_client":false}] |
 | `CENTRIFUGO_CLIENT_ALLOWED_ORIGINS` | * |
 | `CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY` | (secret) |
 | `CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_PUBLISH_FOR_CLIENT` | false |
-| `CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_SUBSCRIBE_FOR_CLIENT` | true |
+| `CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_SUBSCRIBE_FOR_CLIENT` | false |
 
 ## Configuration
 

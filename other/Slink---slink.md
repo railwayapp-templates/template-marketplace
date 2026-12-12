@@ -6,13 +6,13 @@ Self-hosted image sharing service.
 
 ## About
 
-Self-hosted image sharing with a small Railway volume-initialization adapter, pinned to Slink v1.14.6. The image and adapter source are pinned; the existing single-service topology and persistent data paths are retained.
+Self-hosted image sharing with a small Railway volume-initialization adapter, pinned to Slink v1.14.7. The image and adapter source are pinned; the existing single-service topology and persistent data paths are retained.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Slink | [monotykamary/railway-template-slink](https://github.com/monotykamary/railway-template-slink) (branch: main) | Web service |
+| Slink | [monotykamary/railway-template-slink](https://github.com/monotykamary/railway-template-slink) (branch: chore/railway-20261212-slink) | Web service |
 
 ## Environment variables
 

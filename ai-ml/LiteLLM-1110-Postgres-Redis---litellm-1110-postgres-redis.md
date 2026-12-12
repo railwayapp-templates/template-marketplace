@@ -18,7 +18,7 @@ This template runs LiteLLM with PostgreSQL 18 and Redis on Railway's private net
 |---------|--------|------|
 | Redis | `redis:8.12` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| LiteLLM | `litellm/litellm-database:v1.110.3` | Web service |
+| LiteLLM | `litellm/litellm-database:v1.110.4` | Web service |
 
 ## Environment variables
 

@@ -19,9 +19,9 @@ This template deploys all three on Railway's private network, each app with its 
 | Chatwoot Postgres | `pgvector/pgvector:0.8.7-pg16` | Database |
 | Chatwoot Redis | `redis:8.2.11-alpine` | Database |
 | n8n Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| n8n-worker | `n8nio/n8n:2.50.0` | Worker |
-| n8n | `n8nio/n8n:2.50.0` | Web service |
-| n8n-runner | `n8nio/runners:2.50.0` | Worker |
+| n8n-worker | `n8nio/n8n:2.50.3` | Worker |
+| n8n | `n8nio/n8n:2.50.3` | Web service |
+| n8n-runner | `n8nio/runners:2.50.3` | Worker |
 | Evolution API | `evoapicloud/evolution-api:v2.3.8` | Web service |
 | Evolution Redis | `redis:8.12` | Database |
 | n8n Redis | `redis:8.12` | Database |

@@ -29,6 +29,7 @@ The template deploys one service and a volume. On start it clones your repositor
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 

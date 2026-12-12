@@ -17,7 +17,7 @@ This template runs Metabase's official open-source image with a private PostgreS
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Metabase | `metabase/metabase:v0.65.6.4` | Web service |
+| Metabase | `metabase/metabase:v0.65.8.1` | Web service |
 
 ## Environment variables
 

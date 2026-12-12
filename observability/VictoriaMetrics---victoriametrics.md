@@ -14,7 +14,7 @@ Hosting VictoriaMetrics provides durable storage and fast queries for infrastruc
 
 | Service | Source | Type |
 |---------|--------|------|
-| VictoriaMetrics | [monotykamary/railway-template-victoriametrics](https://github.com/monotykamary/railway-template-victoriametrics) | Web service |
+| VictoriaMetrics | [monotykamary/railway-template-victoriametrics](https://github.com/monotykamary/railway-template-victoriametrics) (branch: chore/railway-20261212-victoriametrics) | Web service |
 
 ## Environment variables
 
@@ -32,6 +32,6 @@ Hosting VictoriaMetrics provides durable storage and fast queries for infrastruc
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/victoria-metrics-data`
 
-**Category:** Observability · **Languages:** Shell, Dockerfile
+**Category:** Observability · **Languages:** Python, Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/victoriametrics)

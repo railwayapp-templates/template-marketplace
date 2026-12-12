@@ -16,8 +16,8 @@ This template creates your owner account and workspace at deploy, and runs Twent
 
 | Service | Source | Type |
 |---------|--------|------|
-| twenty-worker | `twentycrm/twenty:v2.62.2` | Worker |
-| twenty | `twentycrm/twenty:v2.62.2` | Web service |
+| twenty-worker | `twentycrm/twenty:v2.65.1` | Worker |
+| twenty | `twentycrm/twenty:v2.65.1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Redis | `redis:8.12` | Database |
 

@@ -19,7 +19,7 @@ This template creates your admin account at deploy and runs Immich with CPU mach
 | Service | Source | Type |
 |---------|--------|------|
 | immich-machine-learning | `ghcr.io/immich-app/immich-machine-learning:v3.3.6` | Database |
-| Valkey | `valkey/valkey:9.2.0` | Database |
+| Valkey | `valkey/valkey:9.2.1` | Database |
 | immich-server | `ghcr.io/immich-app/immich-server:v3.3.6` | Web service |
 | Postgres | `ghcr.io/immich-app/postgres:17-vectorchord0.4.3-pgvector0.8.1` | Database |
 

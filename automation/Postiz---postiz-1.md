@@ -18,7 +18,7 @@ This template runs the whole stack on Railway's private network: Postiz with the
 |---------|--------|------|
 | Temporal DB | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Temporal | `temporalio/auto-setup:1.29.7` | Worker |
-| Postiz | `ghcr.io/gitroomhq/postiz-app:v2.26.0` | Web service |
+| Postiz | `ghcr.io/gitroomhq/postiz-app:v2.26.1` | Web service |
 | Redis | `redis:8.12` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 

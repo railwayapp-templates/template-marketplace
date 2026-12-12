@@ -18,10 +18,10 @@ LiteLLM starts with Langfuse's OpenTelemetry integration enabled and the keys of
 |---------|--------|------|
 | litellm-postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | ClickHouse | [nick0lay/railway-templates](https://github.com/nick0lay/railway-templates) (root: /solutions/clickhouse/clickhouse) | Database |
-| langfuse-worker | `langfuse/langfuse-worker:4.85` | Worker |
-| litellm | `litellm/litellm-database:v1.110.3` | Web service |
+| langfuse-worker | `langfuse/langfuse-worker:4.88` | Worker |
+| litellm | `litellm/litellm-database:v1.110.4` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| langfuse-web | `langfuse/langfuse:4.85` | Web service |
+| langfuse-web | `langfuse/langfuse:4.88` | Web service |
 | Redis | `redis:8.12` | Database |
 
 ## Environment variables
@@ -161,6 +161,6 @@ LiteLLM starts with Langfuse's OpenTelemetry integration enabled and the keys of
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --maxmemory-policy noeviction --appendonly yes --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** TypeScript, Shell, Dockerfile, Python, JavaScript
+**Category:** AI/ML · **Languages:** TypeScript, Dockerfile, Shell, Python, JavaScript
 
 [View on Railway →](https://railway.com/deploy/langfuse-v4-litellm)

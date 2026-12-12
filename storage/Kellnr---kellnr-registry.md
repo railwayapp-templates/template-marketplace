@@ -6,7 +6,7 @@ Private Rust crate registry with access control and backups
 
 ## About
 
-Kellnr is a private Rust crate registry with a web interface, Cargo-compatible indexes, access control, crates.io proxying, and documentation generation. This template deploys version 7.3.0 with generated administrator credentials and durable local storage.
+Kellnr is a private Rust crate registry with a web interface, Cargo-compatible indexes, access control, crates.io proxying, and documentation generation. This template deploys version 7.5.0 with generated administrator credentials and durable local storage.
 
 Sign in as `admin` using `KELLNR_SETUP__ADMIN_PWD`. Cargo clients can use `KELLNR_SETUP__ADMIN_TOKEN` from the service variables.
 
@@ -14,7 +14,7 @@ Sign in as `admin` using `KELLNR_SETUP__ADMIN_PWD`. Cargo clients can use `KELLN
 
 | Service | Source | Type |
 |---------|--------|------|
-| kellnr | [monotykamary/railway-template-kellnr](https://github.com/monotykamary/railway-template-kellnr) (branch: chore/2026-11-15-reviewed-update) | Web service |
+| kellnr | [monotykamary/railway-template-kellnr](https://github.com/monotykamary/railway-template-kellnr) (branch: chore/railway-20261212-kellnr-registry) | Web service |
 
 ## Environment variables
 
@@ -38,6 +38,6 @@ Sign in as `admin` using `KELLNR_SETUP__ADMIN_PWD`. Cargo clients can use `KELLN
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Storage · **Languages:** Shell, JavaScript, Dockerfile
+**Category:** Storage · **Languages:** Python, Shell, JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/kellnr-registry)

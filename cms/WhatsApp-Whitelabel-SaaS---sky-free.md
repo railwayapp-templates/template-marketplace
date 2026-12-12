@@ -93,6 +93,6 @@ Sky Free runs as a Node.js/Express + React application backed by PostgreSQL and 
 - **Volume:** `/data`
 - **Healthcheck:** `/health/live`
 
-**Category:** Automation
+**Category:** CMS
 
 [View on Railway →](https://railway.com/deploy/sky-free)

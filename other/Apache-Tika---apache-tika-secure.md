@@ -6,7 +6,7 @@ Authenticated document text and metadata extraction API
 
 ## About
 
-Apache Tika extracts text and metadata from more than a thousand document formats. This template deploys the stable official `4.2.0-1-full` container behind an authenticated Caddy proxy.
+Apache Tika extracts text and metadata from more than a thousand document formats. This template deploys the stable official `4.3.0-1-full` container behind an authenticated Caddy proxy.
 
 Retrieve the generated `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` values from the proxy service before calling parsing endpoints.
 
@@ -14,8 +14,8 @@ Retrieve the generated `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` values from t
 
 | Service | Source | Type |
 |---------|--------|------|
-| proxy | [monotykamary/railway-template-apache-tika](https://github.com/monotykamary/railway-template-apache-tika) (root: /proxy) | Web service |
-| tika | [monotykamary/railway-template-apache-tika](https://github.com/monotykamary/railway-template-apache-tika) (root: /tika) | Worker |
+| proxy | [monotykamary/railway-template-apache-tika](https://github.com/monotykamary/railway-template-apache-tika) (branch: chore/railway-20261212-apache-tika-secure) (root: /proxy) | Web service |
+| tika | [monotykamary/railway-template-apache-tika](https://github.com/monotykamary/railway-template-apache-tika) (branch: chore/railway-20261212-apache-tika-secure) (root: /tika) | Worker |
 
 ## Environment variables
 
@@ -34,6 +34,6 @@ Retrieve the generated `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` values from t
 - **Networking:** Public domain with automatic HTTPS
 - **Healthcheck:** `/tika`
 
-**Category:** Other · **Languages:** Shell, JavaScript, Dockerfile
+**Category:** Other · **Languages:** Python, Shell, JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/apache-tika-secure)
