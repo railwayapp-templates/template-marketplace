@@ -16,7 +16,7 @@ The common way to self-host n8n is a single container writing to SQLite on ephem
 
 | Service | Source | Type |
 |---------|--------|------|
-| n8n | `ghcr.io/bon5co/n8n-postgres-railway:2.48.7` | Database |
+| n8n | `ghcr.io/bon5co/n8n-postgres-railway:2.50.9` | Database |
 | postgres | `postgres:17.10-trixie` | Database |
 
 ## Environment variables

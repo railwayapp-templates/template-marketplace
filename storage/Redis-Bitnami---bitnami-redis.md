@@ -33,6 +33,6 @@ Hosting Redis gives you access to a high-performance in-memory database capable 
 
 - **Volume:** `/bitnami`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/bitnami-redis)

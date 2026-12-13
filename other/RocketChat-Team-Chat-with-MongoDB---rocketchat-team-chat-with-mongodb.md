@@ -8,14 +8,16 @@ Rocket.Chat 9 team chat on a private, authenticated MongoDB replica set
 
 Rocket.Chat is an open-source team chat platform, a self-hosted alternative to Slack and Microsoft Teams. Teams talk in public and private channels, direct messages and threads, share files, and connect from the web, desktop and mobile apps, with every message stored in a database you control.
 
-The template runs Rocket.Chat 9.0.0 Community edition and MongoDB 8.0 from official images pinned by digest. MongoDB runs as a one-node replica set with authentication, which Rocket.Chat needs for real-time message delivery, and keeps messages, users and uploaded files on a 5 GB volume. Rocket.Chat connects with a database user limited to its own database, and is the only public service. On the first boot Rocket.Chat creates an `admin` account with a generated password, which you copy from the Rocket.Chat service's variables. Self-service sign-up starts disabled and the setup wizard is closed, so nobody else can claim the workspace; you add users from the admin panel, or turn on invite-only sign-up.
+Existing Railway projects on 9.0.0 should back up MongoDB, set `HTTP_FORWARDED_COUNT=2` on Rocket.Chat and upgrade its image to 9.0.1 for the security fix. Updating this listing leaves existing projects unchanged.
+
+The template runs Rocket.Chat 9.0.1 Community edition and MongoDB 8.0 from official images pinned by digest. MongoDB runs as a one-node replica set with authentication, which Rocket.Chat needs for real-time message delivery, and keeps messages, users and uploaded files on a 5 GB volume. Rocket.Chat connects with a database user limited to its own database, and is the only public service. On the first boot Rocket.Chat creates an `admin` account with a generated password, which you copy from the Rocket.Chat service's variables. Self-service sign-up starts disabled and the setup wizard is closed, so nobody else can claim the workspace; you add users from the admin panel, or turn on invite-only sign-up.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| MongoDB | `mongo:8.0.38-noble@sha256:76a93cc399d05709baeea4e55385749657aa0085ad5b497c851380778eccea2c` | Database |
-| Rocket.Chat | `rocketchat/rocket.chat:9.0.0@sha256:ce4f33c7efc0f0cc672ed9c3de46d32d811a4b109df2247817d9a80ba283f415` | Web service |
+| MongoDB | `mongo:8.0.40-noble@sha256:0383db8ebb6859be8b9e6bcfebb36b1e312cdcc12253fe2f66113d150d7dee00` | Database |
+| Rocket.Chat | `rocketchat/rocket.chat:9.0.1@sha256:3ab61061488fd4fe99db9c619b8bd352773151b1e0c98ca345c543743056998d` | Web service |
 
 ## Environment variables
 
@@ -37,6 +39,7 @@ The template runs Rocket.Chat 9.0.0 Community edition and MongoDB 8.0 from offic
 | `DEPLOY_METHOD` | Rocket.Chat | docker | Deployment method Rocket.Chat reports in its statistics. |
 | `DEPLOY_PLATFORM` | Rocket.Chat | railway | Deployment platform Rocket.Chat reports in its statistics. |
 | `Show_Setup_Wizard` | Rocket.Chat | completed | Marks the setup wizard complete so nobody can run it; register the workspace later under Administration > Registration. |
+| `HTTP_FORWARDED_COUNT` | Rocket.Chat | 2 | Number of proxy hops for client addresses. Keep 2 on a Railway domain so WebSocket login works. |
 | `Accounts_RegistrationForm` | Rocket.Chat | Disabled | Initial registration mode. Disabled closes self-service sign-up and invite links; the administrator adds users. Set Secret URL under Administration > Accounts for invite-only sign-up, or Public. |
 
 ## Configuration

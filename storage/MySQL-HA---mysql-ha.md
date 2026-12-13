@@ -80,6 +80,6 @@ Do not connect directly to individual MySQL nodes.
 
 - **Volume:** `/var/lib/mysql`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/mysql-ha)

@@ -6,7 +6,7 @@ Remote device management with durable state
 
 ## About
 
-MeshCentral is an open-source remote device management platform for browser-based desktop, terminal, files, inventory, events, and agent administration. This template deploys stable version 1.2.6 with a generated full administrator and durable local state.
+MeshCentral is an open-source remote device management platform for browser-based desktop, terminal, files, inventory, events, and agent administration. This template deploys stable version 1.3.2 with a generated full administrator and durable local state.
 
 Sign in with `MESHCENTRAL_ADMIN_USER` and the generated `MESHCENTRAL_ADMIN_PASSWORD` service variable.
 
@@ -14,7 +14,7 @@ Sign in with `MESHCENTRAL_ADMIN_USER` and the generated `MESHCENTRAL_ADMIN_PASSW
 
 | Service | Source | Type |
 |---------|--------|------|
-| meshcentral | [monotykamary/railway-template-meshcentral](https://github.com/monotykamary/railway-template-meshcentral) | Web service |
+| meshcentral | [monotykamary/railway-template-meshcentral](https://github.com/monotykamary/railway-template-meshcentral) (branch: chore/railway-20261212-meshcentral-admin) | Web service |
 
 ## Environment variables
 
@@ -29,7 +29,7 @@ Sign in with `MESHCENTRAL_ADMIN_USER` and the generated `MESHCENTRAL_ADMIN_PASSW
 
 ## Configuration
 
-- **Healthcheck:** `/health.ashx`
+- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 

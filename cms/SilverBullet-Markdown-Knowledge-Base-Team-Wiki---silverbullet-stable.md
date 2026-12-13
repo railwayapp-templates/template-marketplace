@@ -1,8 +1,8 @@
-# Deploy SilverBullet on Railway
+# Deploy SilverBullet — Markdown Knowledge Base & Team Wiki on Railway
 
-Deploy and host SilverBullet on Railway
+Markdown knowledge base & team wiki. Official template, stable releases.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/silverbullet-2)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/silverbullet-stable)
 
 ## About
 
@@ -10,7 +10,7 @@ Deploy and host SilverBullet on Railway
 
 **This is the official SilverBullet template, maintained by the SilverBullet authors.**
 
-This is the stable template: it runs the latest stable release of SilverBullet. If you want the newest code straight from main, use the SilverBullet (Edge) template instead.
+This is the stable template: it runs the latest stable release of SilverBullet. If you want the newest features as they land, use the SilverBullet Edge template instead.
 
 **Important: finish the setup wizard right away**
 
@@ -18,7 +18,8 @@ Until you complete it, anyone who opens your URL could create the admin account.
 
 Railway hosts SilverBullet as a single service, and your content lives on its persistent volume, so they survive restarts, redeploys, and upgrades.
 
-The template tracks the latest stable release. Patch updates apply automatically during the maintenance window: all day Saturday and Sunday, and 02:00–06:00 UTC Tuesday to Friday. No updates on Mondays. Minor and major releases are staged for you to apply with one click in the service settings. Your notes live on the persistent volume, so upgrades never touch them — and redeploying the previous deployment rolls back.
+New stable releases arrive as image updates. The template redeploys automatically when the image changes, during the nightly maintenance window. Your notes live on the persistent volume, so upgrades never touch them.
+
 Run exactly one replica. SilverBullet does not support replication.
 
 To save on quiet hours, enable serverless in the service settings — the service then sleeps when no client is connected and wakes on the next request (first load after sleep may need one retry).
@@ -44,4 +45,4 @@ To save on quiet hours, enable serverless in the service settings — the servic
 
 **Category:** CMS
 
-[View on Railway →](https://railway.com/deploy/silverbullet-2)
+[View on Railway →](https://railway.com/deploy/silverbullet-stable)

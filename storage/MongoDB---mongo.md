@@ -33,6 +33,6 @@ Hosting MongoDB gives you access to a flexible document database capable of hand
 - **Start command:** `docker-entrypoint.sh mongod --ipv6 --bind_ip ::,0.0.0.0 --setParameter diagnosticDataCollectionEnabled=false`
 - **Volume:** `/data/db`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/mongo)

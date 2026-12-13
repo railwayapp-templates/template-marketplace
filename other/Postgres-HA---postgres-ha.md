@@ -91,6 +91,6 @@ Automatically fails over to a secondary if primary is unavailable (while invalid
 - **Volume:** `/var/lib/etcd`
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Other
+**Category:** Other · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/postgres-ha)

@@ -53,6 +53,6 @@ For operations transaction pooling can not serve (migrations, LISTEN/NOTIFY, ses
 
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/postgres-with-pgbouncer)

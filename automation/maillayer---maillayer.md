@@ -18,7 +18,7 @@ Self-hosted Mailchimp alternative. Bring your own SES, SendGrid, or Mailgun and 
 
 | Service | Source | Type |
 |---------|--------|------|
-| mddanishyusuf/maillayer-pro:1 | `ghcr.io/mddanishyusuf/maillayer-pro:1` | Database |
+| mddanishyusuf/maillayer-pro:1 | `ghcr.io/mddanishyusuf/maillayer-pro:2` | Database |
 
 ## Configuration
 

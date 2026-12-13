@@ -16,7 +16,7 @@ The template generates an encryption key and initial administrator password, con
 
 | Service | Source | Type |
 |---------|--------|------|
-| TREK | [monotykamary/railway-template-trek](https://github.com/monotykamary/railway-template-trek) (branch: chore/2026-11-15-reviewed-update) | Web service |
+| TREK | [monotykamary/railway-template-trek](https://github.com/monotykamary/railway-template-trek) (branch: chore/railway-20261212-nomad) | Web service |
 
 ## Environment variables
 
@@ -26,7 +26,7 @@ The template generates an encryption key and initial administrator password, con
 | `PORT` | 3000 | TREK HTTP and WebSocket port. |
 | `APP_URL` | - | Canonical public TREK URL. |
 | `NODE_ENV` | production | Node.js runtime environment. |
-| `LOG_LEVEL` | info | Application log verbosity. |
+| `LOG_LEVEL` | warn | Application log verbosity. |
 | `ADMIN_EMAIL` | admin@example.com | Initial administrator email; used only on an empty installation. |
 | `FORCE_HTTPS` | true | Enable HTTPS redirects and secure browser policy. |
 | `TRUST_PROXY` | 1 | Trust Railway as one reverse-proxy hop. |
@@ -40,6 +40,6 @@ The template generates an encryption key and initial administrator password, con
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** Other · **Languages:** Dockerfile, Shell
+**Category:** Other · **Languages:** Python, Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/nomad)

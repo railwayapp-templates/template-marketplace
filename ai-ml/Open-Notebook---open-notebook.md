@@ -8,7 +8,7 @@ Private AI research workspace with chat and podcast generation.
 
 Open Notebook is a privacy-focused, open-source research workspace for organizing sources, chatting with AI over your content, and generating multi-speaker podcasts.
 
-This template deploys Open Notebook `1.15.0`, SurrealDB `2.6.5`, and a Caddy `2.11.4` proxy. The proxy is the only public application entry point and routes the web interface and API through one HTTPS origin. Open Notebook connects to SurrealDB over Railway private networking.
+This template deploys Open Notebook `1.16.0`, SurrealDB `2.7.0`, and a Caddy `2.11.4` proxy. The proxy is the only public application entry point and routes the web interface and API through one HTTPS origin. Open Notebook connects to SurrealDB over Railway private networking.
 
 The application volume persists local Open Notebook data at `/app/data`, while SurrealDB stores its database on a separate volume at `/data`.
 
@@ -16,8 +16,8 @@ The application volume persists local Open Notebook data at `/app/data`, while S
 
 | Service | Source | Type |
 |---------|--------|------|
-| proxy | [monotykamary/railway-open-notebook-caddy-proxy](https://github.com/monotykamary/railway-open-notebook-caddy-proxy) | Web service |
-| open-notebook | `lfnovo/open_notebook:1.15.0@sha256:54b2025a4a4853c188f74b9b8246eca8c5480e5dd1babfa92db1038ff2f30212` | Database |
+| proxy | [monotykamary/railway-template-open-notebook](https://github.com/monotykamary/railway-template-open-notebook) (branch: chore/railway-20261212-open-notebook) | Web service |
+| open-notebook | `lfnovo/open_notebook:1.16.0@sha256:c68615cc01ce2c6fc1b57ef368e114bd9dc7eff8ff555f3100e3e9986dc356a6` | Database |
 | surrealdb | `surrealdb/surrealdb:v2.7.0@sha256:e5d7387e3727bbe2f7cd6d869e48cd34777272258572ead37c9656b25f745723` | Database |
 
 ## Environment variables
@@ -35,6 +35,7 @@ The application volume persists local Open Notebook data at `/app/data`, while S
 | `SURREAL_DATABASE` | open-notebook | open_notebook | SurrealDB database name |
 | `SURREAL_PASSWORD` | open-notebook | (secret) | Database password (references surrealdb service) |
 | `SURREAL_NAMESPACE` | open-notebook | open_notebook | SurrealDB namespace |
+| `OPEN_NOTEBOOK_PASSWORD` | open-notebook | (secret) | Generated password for the Open Notebook interface and API. Keep this private. |
 | `OPEN_NOTEBOOK_ENCRYPTION_KEY` | open-notebook | - | Generated key used to encrypt provider credentials at rest. |
 | `PORT` | surrealdb | - | The internal port railway will route external traffic to |
 | `SURREAL_LOG` | surrealdb | info | The logging level for the database server |
@@ -56,6 +57,6 @@ The application volume persists local Open Notebook data at `/app/data`, while S
 - **Start command:** `/surreal start --deny-guests --no-banner`
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** Dockerfile
+**Category:** AI/ML · **Languages:** Python, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/open-notebook)

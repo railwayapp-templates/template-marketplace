@@ -34,6 +34,6 @@ Hosting MySQL gives you access to a reliable database server capable of handling
 - **Start command:** `docker-entrypoint.sh mysqld --innodb-use-native-aio=0 --disable-log-bin --performance_schema=0 --innodb-buffer-pool-size=1G`
 - **Volume:** `/var/lib/mysql`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/mysql)

@@ -1,6 +1,6 @@
 # Deploy PostgreSQL on Railway
 
-PostgreSQL database service
+PostgreSQL database with pgvector, PostGIS, pg_cron, pgmq and pgaudit included
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postgres)
 
@@ -29,6 +29,6 @@ Hosting PostgreSQL gives you access to a powerful database server capable of han
 
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/postgres)

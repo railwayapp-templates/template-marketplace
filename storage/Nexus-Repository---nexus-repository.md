@@ -6,7 +6,7 @@ Private artifact repository with generated admin and backups
 
 ## About
 
-Nexus Repository is a universal artifact manager for Maven, npm, NuGet, PyPI, Docker, raw files, and other package formats. This template deploys stable 3.97.2 with generated admin credentials and anonymous access disabled.
+Nexus Repository is a universal artifact manager for Maven, npm, NuGet, PyPI, Docker, raw files, and other package formats. This template deploys stable 3.98.1 with generated admin credentials and anonymous access disabled.
 
 Sign in as `admin` with `NEXUS_ADMIN_PASSWORD`, then read and explicitly accept the Community Edition EULA in the onboarding wizard. This template does not accept legal terms for you.
 
@@ -14,7 +14,7 @@ Sign in as `admin` with `NEXUS_ADMIN_PASSWORD`, then read and explicitly accept 
 
 | Service | Source | Type |
 |---------|--------|------|
-| nexus | [monotykamary/railway-template-nexus3](https://github.com/monotykamary/railway-template-nexus3) | Web service |
+| nexus | [monotykamary/railway-template-nexus3](https://github.com/monotykamary/railway-template-nexus3) (branch: chore/railway-20261212-nexus-paced) | Web service |
 
 ## Environment variables
 

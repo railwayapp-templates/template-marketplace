@@ -1,6 +1,6 @@
 # Deploy WordPress on Railway
 
-WordPress 7.2 [Dec '26] | PHP 8.5 + MySQL 8.4 (Blog, CMS, WooCommerce)
+WordPress 7.2 [Dec '26] | PHP 8.5 + MySQL 8.4 (Blog, CMS, WooCommerce) | Wordpress + MySQL
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-6)
 

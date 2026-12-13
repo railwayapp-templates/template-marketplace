@@ -35,6 +35,6 @@ Hosting MySQL PITR on Railway provisions a Railway Bucket alongside your existin
 
 - **Volume:** `/var/lib/mysql`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/mysql-pitr)

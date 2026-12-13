@@ -83,6 +83,6 @@ Do not connect directly to individual Redis nodes.
 
 - **Volume:** `/data`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/redis-ha)

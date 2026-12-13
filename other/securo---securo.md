@@ -6,18 +6,18 @@ Self-host your personal finances with Securo on Railway
 
 ## About
 
-Securo is an open-source, self-hosted personal finance manager focused on privacy and ownership of financial data. This template deploys the stable release `0.16.5` with durable PostgreSQL (including pgvector), Redis-backed task queues, and persistent attachment storage.
+Securo is an open-source, self-hosted personal finance manager focused on privacy and ownership of financial data. This template deploys the stable release `0.26.0` with durable PostgreSQL (including pgvector), Redis-backed task queues, and persistent attachment storage.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| celery-beat | `ghcr.io/securo-finance/securo-backend:0.16.5@sha256:0e40c6858fb39c74889da20af6c36a354732ba0b6ac1a4fb7e797bdf129b28ec` | Worker |
-| frontend | [monotykamary/railway-template-securo](https://github.com/monotykamary/railway-template-securo) | Web service |
+| celery-beat | `ghcr.io/securo-finance/securo-backend:0.26.0@sha256:7e7026fcad20e18deefb5a33f47af3e38b7bf470862284aa78f0c56dcd153a39` | Worker |
+| frontend | [monotykamary/railway-template-securo](https://github.com/monotykamary/railway-template-securo) (branch: chore/railway-20261212-securo) | Web service |
 | redis | `redis:8-alpine@sha256:978f0e01593e65eed801f2402944efcd936d43b5027e4908a7897baf88ed6241` | Database |
-| backend | `ghcr.io/securo-finance/securo-backend:0.16.5@sha256:0e40c6858fb39c74889da20af6c36a354732ba0b6ac1a4fb7e797bdf129b28ec` | Database |
+| backend | `ghcr.io/securo-finance/securo-backend:0.26.0@sha256:7e7026fcad20e18deefb5a33f47af3e38b7bf470862284aa78f0c56dcd153a39` | Database |
 | postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:3b8bc16ccb823c9a293b09d20d4180049502ee2b243b5989d59e258450044e22` | Database |
-| celery-worker | `ghcr.io/securo-finance/securo-backend:0.16.5@sha256:0e40c6858fb39c74889da20af6c36a354732ba0b6ac1a4fb7e797bdf129b28ec` | Worker |
+| celery-worker | `ghcr.io/securo-finance/securo-backend:0.26.0@sha256:7e7026fcad20e18deefb5a33f47af3e38b7bf470862284aa78f0c56dcd153a39` | Worker |
 
 ## Environment variables
 
@@ -65,7 +65,7 @@ Securo is an open-source, self-hosted personal finance manager focused on privac
 - **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `sh -c 'exec redis-server --appendonly yes --requirepass "$REDIS_PASSWORD"'`
-- **Start command:** `sh -c 'alembic upgrade head > /tmp/migrate.log 2>&1 & exec uvicorn app.main:app --host 0.0.0.0 --port 8000'`
+- **Start command:** `sh -c 'alembic upgrade head > /tmp/migrate.log 2>&1 && exec uvicorn app.main:app --host 0.0.0.0 --port 8000'`
 - **Volume:** `/app/data/attachments`
 - **Volume:** `/var/lib/postgresql/data`
 - **Start command:** `celery -A app.worker worker --loglevel=info --concurrency=2`

@@ -6,7 +6,7 @@ Low-code apps, records, workflows, and reports
 
 ## About
 
-Corteza is an open-source low-code platform for data applications, records, workflows, reports, privacy tooling, roles, and integrations. This template deploys stable version 2024.9.10 with PostgreSQL and generated super-administrator credentials.
+Corteza is an open-source low-code platform for data applications, records, workflows, reports, privacy tooling, roles, and integrations. This template deploys stable version 2026.9.1 with PostgreSQL and generated super-administrator credentials.
 
 Sign in with `CORTEZA_ADMIN_EMAIL` and the generated `CORTEZA_ADMIN_PASSWORD` service variable.
 
@@ -14,8 +14,8 @@ Sign in with `CORTEZA_ADMIN_EMAIL` and the generated `CORTEZA_ADMIN_PASSWORD` se
 
 | Service | Source | Type |
 |---------|--------|------|
-| corteza | [monotykamary/railway-template-corteza](https://github.com/monotykamary/railway-template-corteza) (root: /corteza) | Web service |
-| postgres | [monotykamary/railway-template-corteza](https://github.com/monotykamary/railway-template-corteza) (root: /postgres) | Database |
+| corteza | [monotykamary/railway-template-corteza](https://github.com/monotykamary/railway-template-corteza) (branch: chore/railway-20261212-corteza-202691) (root: /corteza) | Web service |
+| postgres | [monotykamary/railway-template-corteza](https://github.com/monotykamary/railway-template-corteza) (branch: chore/railway-20261212-corteza-202691) (root: /postgres) | Database |
 
 ## Environment variables
 

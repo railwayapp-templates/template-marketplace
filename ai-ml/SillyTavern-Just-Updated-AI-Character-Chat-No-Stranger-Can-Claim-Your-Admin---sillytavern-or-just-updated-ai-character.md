@@ -40,7 +40,7 @@ upgrade.
 
 | Service | Source | Type |
 |---------|--------|------|
-| SillyTavern | `ghcr.io/bon5co/sillytavern-railway:1.18.0` | Web service |
+| SillyTavern | `ghcr.io/bon5co/sillytavern-railway:1.19.1` | Web service |
 
 ## Environment variables
 

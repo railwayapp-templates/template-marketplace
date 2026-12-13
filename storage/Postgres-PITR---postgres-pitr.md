@@ -31,6 +31,6 @@ Hosting Postgres PITR on Railway provisions a Railway Bucket alongside your exis
 
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/postgres-pitr)

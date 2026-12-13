@@ -6,13 +6,13 @@ Secured Apache Druid single-node analytics with persistent local storage
 
 ## About
 
-Apache Druid is a high-performance analytics database for event-oriented data and low-latency OLAP queries. This template packages the Druid `38.0.0` nano quickstart with Basic Security and persistent local storage for evaluation and small workloads. The Java runtime is pinned to Temurin `21.0.13+9`.
+Apache Druid is a high-performance analytics database for event-oriented data and low-latency OLAP queries. This template packages the Druid `39.0.0` nano quickstart with Basic Security and persistent local storage for evaluation and small workloads.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| druid | [monotykamary/railway-template-apache-druid](https://github.com/monotykamary/railway-template-apache-druid) (branch: chore/20261115-dependencies) | Web service |
+| druid | [monotykamary/railway-template-apache-druid](https://github.com/monotykamary/railway-template-apache-druid) (branch: chore/railway-20261212-druid-3900) | Web service |
 
 ## Environment variables
 
@@ -28,6 +28,6 @@ Apache Druid is a high-performance analytics database for event-oriented data an
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/druid/var`
 
-**Category:** Analytics · **Languages:** Shell, Dockerfile
+**Category:** Analytics · **Languages:** Shell, Python, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/apache-druid-single-node)

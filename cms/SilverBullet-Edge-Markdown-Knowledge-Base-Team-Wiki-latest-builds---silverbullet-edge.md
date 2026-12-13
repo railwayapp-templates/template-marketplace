@@ -1,6 +1,6 @@
-# Deploy SilverBullet Edge on Railway
+# Deploy SilverBullet Edge — Markdown Knowledge Base & Team Wiki (latest builds) on Railway
 
-Deploy and host SilverBullet (Edge) on Railway
+Markdown knowledge base & team wiki. Official template, latest builds.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/silverbullet-edge)
 

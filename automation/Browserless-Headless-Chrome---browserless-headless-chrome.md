@@ -20,7 +20,7 @@ No volume is attached, by design: browser sessions are ephemeral and nothing her
 
 | Service | Source | Type |
 |---------|--------|------|
-| browserless | `ghcr.io/bon5co/browserless-railway:2.64.2` | Web service |
+| browserless | `ghcr.io/bon5co/browserless-railway:2.66.0` | Web service |
 
 ## Environment variables
 

@@ -6,13 +6,13 @@ Billing and hosting automation with generated admin, MariaDB, and Redis
 
 ## About
 
-Paymenter is open-source billing, invoicing, client-management, and service-automation software built for hosting providers. This template deploys stable release `v1.5.9` with private MariaDB and Redis services and durable application storage.
+Paymenter is open-source billing, invoicing, client-management, and service-automation software built for hosting providers. This template deploys stable release `v1.6.1` with private MariaDB and Redis services and durable application storage.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| paymenter | [monotykamary/railway-template-paymenter](https://github.com/monotykamary/railway-template-paymenter) | Web service |
+| paymenter | [monotykamary/railway-template-paymenter](https://github.com/monotykamary/railway-template-paymenter) (branch: chore/railway-20261212-paymenter-v157-railway) | Web service |
 | mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 | redis | `redis:7.4.11-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf` | Database |
 

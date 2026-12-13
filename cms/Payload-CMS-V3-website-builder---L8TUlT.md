@@ -6,6 +6,8 @@ Preconfigured as website builder CMS. Using postgreSQL
 
 ## About
 
+> **OBS: the Payload 4 template is out!** [Deploy Payload CMS 4 on Railway](https://railway.com/deploy/payload-cms-4-website-beta?referralCode=-Yg50p). It is in beta for now. This Payload 3 template will no longer be maintained once Payload 4 is released as stable.
+
 Launch your own powerful, open-source website or blog with **Payload CMS 3**, preconfigured to use PostgreSQL instead of MongoDB for smoother Railway hosting. Includes blog, pages, forms, user auth, and comment system, all based on the official Payload "website" starter.  
 **Updated to v3.89.0 ✅ 15th September 2026**
 
@@ -14,7 +16,7 @@ Deploy and go live in minutes. After setup, you’ll land on the Payload welcome
 
 ### Video demo and tutorial
 [![Watch the Payload CMS demo](https://img.youtube.com/vi/j78HfUMIkBQ/maxresdefault.jpg)](https://youtu.be/j78HfUMIkBQ)
-Click ☝️ to play opn YouTube
+Click ☝️ to play on YouTube
 
 ## What gets deployed
 
@@ -44,6 +46,6 @@ Click ☝️ to play opn YouTube
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/public/media`
 
-**Category:** CMS · **Languages:** TypeScript, JavaScript, CSS, SCSS, Dockerfile
+**Category:** CMS · **Languages:** TypeScript, JavaScript, SCSS, CSS, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/L8TUlT)

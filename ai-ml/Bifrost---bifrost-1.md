@@ -6,7 +6,7 @@ Fastest enterprise AI gateway (50x faster than LiteLLM).
 
 ## About
 
-Deploy Bifrost HTTP `v2.3.2`, an open-source, high-performance AI gateway for routing requests across OpenAI, Anthropic, AWS Bedrock, Google, Azure, and other model providers.
+Deploy Bifrost HTTP `v2.9.1`, an open-source, high-performance AI gateway for routing requests across OpenAI, Anthropic, AWS Bedrock, Google, Azure, and other model providers.
 
 This template runs the official Bifrost container as one public service on port 8080. Its configuration database, gateway settings, logs, budgets, virtual keys, routing rules, and plugin state persist on a Railway volume mounted at `/app/data`.
 
@@ -16,13 +16,14 @@ Open the generated domain to configure providers and routing in the Bifrost dash
 
 | Service | Source | Type |
 |---------|--------|------|
-| Bifrost | `maximhq/bifrost:v2.3.2@sha256:f5b18826349fe9e1c402c10d19f1cbb5567a3c800ad928580d07f72e69106ec7` | Web service |
+| Bifrost | `maximhq/bifrost:v2.9.1@sha256:f258ac001ad64e708be5b477f1648683cc1edc6dbe693aa48195a0526caa7fac` | Web service |
 
 ## Environment variables
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
 | `PORT` | 8080 | Application port of the gateway. |
+| `LOG_LEVEL` | warn | Application log verbosity. Keep warnings and errors during startup. |
 | `BIFROST_SETUP_TOKEN` | (secret) | One-time setup token. Enter it in the dashboard on first visit to create the admin account; management API calls are rejected until then. |
 
 ## Configuration

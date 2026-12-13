@@ -6,7 +6,7 @@ Free selfhosted groceries list for families and shared households.
 
 ## About
 
-Koffan is a lightweight, self-hosted shopping-list application for families and shared households. This template deploys **Koffan 2.17.0** as one service with persistent SQLite storage and a public Railway HTTPS domain.
+Koffan is a lightweight, self-hosted shopping-list application for families and shared households. This template deploys **Koffan 2.20.0** as one service with persistent SQLite storage and a public Railway HTTPS domain.
 
 The template uses shared-password authentication. Railway generates `APP_PASSWORD`; read it from your service variables and use it to sign in. Keep this password private. The application stores its database at `/data/shopping.db` on the attached volume.
 
@@ -14,7 +14,7 @@ The template uses shared-password authentication. Railway generates `APP_PASSWOR
 
 | Service | Source | Type |
 |---------|--------|------|
-| Koffan | [monotykamary/railway-template-koffan](https://github.com/monotykamary/railway-template-koffan) (branch: chore/20261115-dependencies) | Web service |
+| Koffan | [monotykamary/railway-template-koffan](https://github.com/monotykamary/railway-template-koffan) (branch: chore/railway-20261212-koffan-220) | Web service |
 
 ## Environment variables
 
@@ -30,6 +30,6 @@ The template uses shared-password authentication. Railway generates `APP_PASSWOR
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other · **Languages:** Go, JavaScript, HTML, Dockerfile, CSS
+**Category:** Other · **Languages:** Go, JavaScript, HTML, Python, Dockerfile, CSS
 
 [View on Railway →](https://railway.com/deploy/koffan)

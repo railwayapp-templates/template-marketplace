@@ -14,7 +14,7 @@ Hosting Komodo involves setting up the necessary infrastructure to support its v
 
 | Service | Source | Type |
 |---------|--------|------|
-| Komodo | `ghcr.io/moghtech/komodo-core` | Web service |
+| Komodo | `ghcr.io/moghtech/komodo-core:2` | Web service |
 | MongoDB | `mongo:7` | Database |
 
 ## Environment variables
@@ -22,8 +22,10 @@ Hosting Komodo involves setting up the necessary infrastructure to support its v
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
 | `PORT` | Komodo | 9120 | - |
-| `KOMODO_PASSKEY` | Komodo | - | Passkey for remote server verification. |
+| `KOMODO_JWT_SECRET` | Komodo | (secret) | - |
 | `KOMODO_LOCAL_AUTH` | Komodo | true | - |
+| `KOMODO_PRIVATE_KEY` | Komodo | file:/backups/keys/core.key | - |
+| `KOMODO_ENCRYPTION_KEY` | Komodo | file:/backups/keys/encryption.key | - |
 | `KOMODO_WEBHOOK_SECRET` | Komodo | (secret) | Default webhook secret to use. |
 | `KOMODO_INIT_ADMIN_PASSWORD` | Komodo | (secret) | Password for the default admin user. |
 | `KOMODO_INIT_ADMIN_USERNAME` | Komodo | (secret) | Username for the default admin user. |

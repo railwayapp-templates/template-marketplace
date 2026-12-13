@@ -54,6 +54,6 @@ Hosting Mongo HA gives you a MongoDB replica set whose elections run inside Mong
 
 - **Volume:** `/data/db`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/mongo-ha)

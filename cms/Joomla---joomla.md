@@ -6,7 +6,7 @@ Joomla CMS with generated admin and private MariaDB
 
 ## About
 
-Joomla is an open-source content management system for websites, portals, and applications. This template deploys stable 6.1.4 with unattended setup, generated credentials, and MariaDB.
+Joomla is an open-source content management system for websites, portals, and applications. This template deploys stable 6.2.2 with unattended setup, generated credentials, and MariaDB.
 
 Sign in at `/administrator/` using `JOOMLA_ADMIN_USERNAME` and `JOOMLA_ADMIN_PASSWORD`.
 
@@ -14,7 +14,7 @@ Sign in at `/administrator/` using `JOOMLA_ADMIN_USERNAME` and `JOOMLA_ADMIN_PAS
 
 | Service | Source | Type |
 |---------|--------|------|
-| joomla | [monotykamary/railway-template-joomla](https://github.com/monotykamary/railway-template-joomla) | Web service |
+| joomla | [monotykamary/railway-template-joomla](https://github.com/monotykamary/railway-template-joomla) (branch: chore/railway-20261212-joomla-upload) | Web service |
 | mariadb | `mariadb:13.0.2@sha256:0e4bb0f339feba125d1154fbacd36c16ec8518f52e44e1f82ecec7d6771caf39` | Database |
 
 ## Environment variables
