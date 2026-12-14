@@ -1,6 +1,6 @@
-# Deploy Claude Code on Railway
+# Deploy Claude on Railway
 
-Claude Code, git, gh, Node, Python. Browser terminal, home persists.
+Claude Code terminal
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/claude-code)
 

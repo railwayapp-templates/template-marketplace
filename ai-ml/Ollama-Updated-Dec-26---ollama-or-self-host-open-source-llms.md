@@ -1,6 +1,6 @@
-# Deploy Ollama [Updated Jun '26] on Railway
+# Deploy Ollama [Updated Dec '26] on Railway
 
-[Jun '26] Self-host your own LLM model server with a single click.
+[Dec '26] Self-host your own LLM model server with a single click.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ollama-or-self-host-open-source-llms)
 

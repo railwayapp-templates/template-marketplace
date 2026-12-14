@@ -1,6 +1,6 @@
 # Deploy OpenClaw on Railway
 
-[Jun '26] Self Host OpenClaw on Railway. All in one Bundle.
+[Dec '26] Self Host OpenClaw on Railway. All in one Bundle.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-moltbotclawdbot-autonomous-ai-a)
 
@@ -37,6 +37,6 @@ Deploying OpenClaw on Railway traditionally requires interactive terminal access
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Automation · **Languages:** HTML, JavaScript, Shell, Dockerfile
+**Category:** Automation · **Languages:** JavaScript, HTML, Python, Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/openclaw-moltbotclawdbot-autonomous-ai-a)

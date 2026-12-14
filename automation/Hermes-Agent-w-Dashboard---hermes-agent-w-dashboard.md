@@ -41,6 +41,6 @@ The dashboard is protected by Hermes' own auth gate. A username and a generated 
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/data`
 
-**Category:** Automation · **Languages:** Shell, Python, Dockerfile
+**Category:** Automation · **Languages:** Python, Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/hermes-agent-w-dashboard)

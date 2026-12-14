@@ -1,6 +1,6 @@
-# Deploy Linux Desktop | Debian KDE Plasma in the Cloud on Railway
+# Deploy Debian Linux Desktop | KDE Plasma in the Cloud on Railway
 
-Debian KDE Plasma desktop in your browser. Password-gated, persistent.
+Debian
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/linux-desktop-debian)
 

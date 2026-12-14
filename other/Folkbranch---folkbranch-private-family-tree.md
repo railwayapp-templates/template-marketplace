@@ -1,6 +1,6 @@
-# Deploy Folkbranch - Private Family Tree on Railway
+# Deploy Folkbranch on Railway
 
-Self-hosted family tree, genealogy software and private family archive.
+Self-hosted genealogy software for a private family tree and archive.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/folkbranch-private-family-tree)
 

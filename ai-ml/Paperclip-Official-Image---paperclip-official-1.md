@@ -17,7 +17,7 @@ It boots in `authenticated` mode with `private` exposure, so every page needs a 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1202.0` | Web service |
+| Paperclip | `ghcr.io/paperclipai/paperclip:2026.1207.0` | Web service |
 
 ## Environment variables
 

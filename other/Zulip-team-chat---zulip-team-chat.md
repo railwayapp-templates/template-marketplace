@@ -8,7 +8,7 @@ Complete Zulip team chat with durable messaging, search, and uploads.
 
 Run a private Zulip workspace with durable message history, threaded conversations, file uploads, background queues, and outbound email. Railway terminates TLS for the public Zulip service while PostgreSQL, RabbitMQ, Redis, and Memcached stay on private networking.
 
-Zulip is an open-source team chat product organized around topics, which keeps long-running technical and operational conversations easier to follow than one continuous channel. This template deploys the official Zulip 12.5 container with its supported service dependencies and persistent storage paths.
+Zulip is an open-source team chat product organized around topics, which keeps long-running technical and operational conversations easier to follow than one continuous channel. This template deploys the official Zulip 12.7 container with its supported service dependencies and persistent storage paths.
 
 The deployment is sized and documented for one application server serving a small team. It is not a high-availability topology, and the Zulip service should have access to at least 2 GB of memory.
 
@@ -20,7 +20,7 @@ The deployment is sized and documented for one application server serving a smal
 | PostgreSQL | `zulip/zulip-postgresql:14@sha256:e71ba8616fa42cdc1b248f51263d9290c29681cb8c1992eb9b498af0bb656b29` | Database |
 | Redis | `redis:8.2.11-alpine@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95` | Database |
 | Memcached | `memcached:1.6.45-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d` | Database |
-| Zulip | `ghcr.io/zulip/zulip-server:12.5-0@sha256:9d9913108822c72b8ea2687a3bdb24e2e944e1f0fc4a145f1096936949c8689e` | Web service |
+| Zulip | `ghcr.io/zulip/zulip-server:12.7-0@sha256:9ca6345dcff8c7bc082237896e233b311b3183622b4276bccef9f2e49d73b250` | Web service |
 
 ## Environment variables
 

@@ -1,4 +1,4 @@
-# Deploy Linux Desktop | Ubuntu XFCE in the Cloud on Railway
+# Deploy Ubuntu Linux on Railway
 
 Ubuntu XFCE (the Xubuntu desktop) in your browser. Password-gated.
 

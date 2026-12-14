@@ -1,6 +1,6 @@
 # Deploy Open WebUI on Railway on Railway
 
-[Jun '26] OpenWebUI | Self-hosted AI interface. Connect with any LLM model.
+[Dec '26] OpenWebUI | Self-hosted AI interface. Connect with any LLM model.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/open-webui-2)
 

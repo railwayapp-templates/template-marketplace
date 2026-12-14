@@ -1,6 +1,6 @@
-# Deploy Minecraft Server | Paper + Crafty Web Panel on Railway
+# Deploy Minecraft on Railway
 
-Paper server with Crafty web panel: join in minutes, nightly backups
+Paper Server Minecraft Java
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minecraft-java)
 

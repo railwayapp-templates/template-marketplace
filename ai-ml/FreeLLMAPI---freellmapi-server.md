@@ -1,6 +1,6 @@
 # Deploy FreeLLMAPI on Railway
 
-Route one OpenAI-style API across your free LLM keys, with fallback.
+FreeLLM API router, OpenAI-style
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/freellmapi-server)
 

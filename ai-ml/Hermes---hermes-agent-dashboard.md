@@ -1,6 +1,6 @@
 # Deploy Hermes on Railway
 
-Hermes Agent by Nous Research: web dashboard, browser chat, Telegram
+Hermes AI Agent Dashboard
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-dashboard)
 

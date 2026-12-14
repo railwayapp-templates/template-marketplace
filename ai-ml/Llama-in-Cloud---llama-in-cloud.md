@@ -1,6 +1,6 @@
 # Deploy Llama in Cloud on Railway
 
-[Jun '26] Host Meta's Llama models privately, using Ollama + OpenWebUI.
+[Dec '26] Host Meta's Llama models privately, using Ollama + OpenWebUI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/llama-in-cloud)
 

@@ -1,6 +1,6 @@
 # Deploy OpenClaw (Prev Clawdbot, Moltbot) | Self Host OpenClaw on Railway on Railway
 
-[Jun '26] 1-Click Deploy AI Agent Securely (TUI Support, Manage Devices)
+[Dec '26] 1-Click Deploy AI Agent Securely (TUI Support, Manage Devices)
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-prev-clawdbot-moltbot-self-host)
 
@@ -35,6 +35,6 @@ Deploying OpenClaw on Railway traditionally requires interactive terminal access
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Automation · **Languages:** HTML, JavaScript, Dockerfile, Shell
+**Category:** Automation · **Languages:** JavaScript, HTML, Python, Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/openclaw-prev-clawdbot-moltbot-self-host)

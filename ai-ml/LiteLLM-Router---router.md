@@ -1,6 +1,6 @@
-# Deploy LiteLLM | LLM Router and AI Gateway for 100+ APIs on Railway
+# Deploy LiteLLM Router on Railway
 
-One OpenAI-style API for every LLM, with keys, budgets and spend logs
+LLM Router and lite AI Gateway for 100+ APIs
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/router)
 

@@ -1,6 +1,6 @@
 # Deploy SillyTavern on Railway
 
-SillyTavern AI character chat, pinned release, login required from boot
+Silly Tavern AI character chat, pinned release, login required from boot
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/sillytavern-server)
 

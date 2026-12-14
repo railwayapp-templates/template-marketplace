@@ -21,10 +21,10 @@ The images are built from Nod's own Dockerfiles at a pinned release (0.10.8), so
 
 | Service | Source | Type |
 |---------|--------|------|
-| Nod | `ghcr.io/hmseeb/nod-railway-server:0.10.8` | Web service |
-| Workspace | `ghcr.io/hmseeb/nod-railway-workspace:0.10.8` | Database |
+| Nod | `ghcr.io/hmseeb/nod-railway-server:0.10.15` | Web service |
+| Workspace | `ghcr.io/hmseeb/nod-railway-workspace:0.10.15` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Browser | `ghcr.io/hmseeb/nod-railway-browser:0.10.8` | Database |
+| Browser | `ghcr.io/hmseeb/nod-railway-browser:0.10.15` | Database |
 
 ## Environment variables
 

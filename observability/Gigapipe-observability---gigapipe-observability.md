@@ -14,7 +14,7 @@ Gigapipe is an open-source polyglot observability service, formerly qryn, that a
 |---------|--------|------|
 | ClickHouse | `clickhouse/clickhouse-server:26.3.70.5-alpine@sha256:ede1f79bb2dd1cd1ecf5717ff308952210ef33c1a212064ae6048a252b071fbc` | Database |
 | Gigapipe Gateway | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |
-| Gigapipe | `ghcr.io/metrico/gigapipe:v5.6.2@sha256:56870173f42b461ac1b04c8bcf64f0f288fd6ca70d723a490a57a27070b4a063` | Worker |
+| Gigapipe | `ghcr.io/metrico/gigapipe:v5.7.0@sha256:c89ecdc3a3997fae6efde60a4bffceb94254fccc5679707367315b10587464a5` | Worker |
 
 ## Environment variables
 

@@ -1,4 +1,4 @@
-# Deploy WordPress + MariaDB + phpMyAdmin (Protected) on Railway
+# Deploy WordPress + MariaDB + phpMyAdmin [Dec '26] on Railway
 
 WordPress MariaDB and a password-protected phpMyAdmin gateway on Railway.
 

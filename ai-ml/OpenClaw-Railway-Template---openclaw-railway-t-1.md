@@ -1,6 +1,6 @@
 # Deploy OpenClaw Railway Template on Railway
 
-[Jun '26] Simple 1-click deploy OpenClaw (Clawdbot)  on VPS | TUI Support
+[Dec '26] Simple 1-click deploy OpenClaw (Clawdbot)  on VPS | TUI Support
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-railway-t-1)
 
@@ -37,6 +37,6 @@ Hosting OpenClaw involves running it as a long-lived service with access to envi
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** AI/ML · **Languages:** HTML, JavaScript, Shell, Dockerfile
+**Category:** AI/ML · **Languages:** JavaScript, HTML, Python, Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/openclaw-railway-t-1)

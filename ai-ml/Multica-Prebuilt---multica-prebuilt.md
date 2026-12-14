@@ -27,8 +27,8 @@ session signing keys are generated uniquely for each deployment.
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `pgvector/pgvector:pg17` | Database |
-| multica-web | `ghcr.io/hmseeb/multica-web:v0.14.1-r1` | Web service |
-| multica-api | `ghcr.io/hmseeb/multica-backend:v0.14.1-r1` | Web service |
+| multica-web | `ghcr.io/hmseeb/multica-web:v0.15.0-r1` | Web service |
+| multica-api | `ghcr.io/hmseeb/multica-backend:v0.15.0-r1` | Web service |
 
 ## Environment variables
 

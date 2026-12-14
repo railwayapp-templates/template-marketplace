@@ -1,6 +1,6 @@
 # Deploy WordPress on Railway
 
-WordPress with Redis object cache, nightly backups and no open installer
+Word Press Pro with Redis object cache and nightly backups
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-pro)
 

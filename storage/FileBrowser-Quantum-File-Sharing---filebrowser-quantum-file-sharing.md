@@ -6,7 +6,7 @@ FileBrowser Quantum web file manager with login, share links and a volume
 
 ## About
 
-FileBrowser Quantum is a web file manager: upload, browse, search, preview and edit files in the browser, and share files or folders through public links. This template runs the official FileBrowser Quantum v2.1.5-beta image (upstream's channel with the current security fixes), pinned by digest, with a generated admin password and a volume that keeps your files, users and share links.
+FileBrowser Quantum is a web file manager: upload, browse, search, preview and edit files in the browser, and share files or folders through public links. This template runs the official FileBrowser Quantum v2.2.1-beta image (upstream's channel with the current security fixes), pinned by digest, with a generated admin password and a volume that keeps your files, users and share links.
 
 The template deploys one FileBrowser Quantum service with a 5,000 MB volume at `/data`. Your files live in `/data/files`, the SQLite database with users and share links in `/data/database`, and thumbnails and the search index in `/data/cache`. Sign in as `admin` with the generated `FILEBROWSER_ADMIN_PASSWORD` from the service's Variables tab. FileBrowser applies that variable to the admin account on every start, so change the admin password there and redeploy. Signup is off; create more accounts in the UI. Share links use your Railway domain over HTTPS and survive restarts and redeploys.
 
@@ -14,7 +14,7 @@ The template deploys one FileBrowser Quantum service with a 5,000 MB volume at `
 
 | Service | Source | Type |
 |---------|--------|------|
-| FileBrowser Quantum | `gtstef/filebrowser:2.1.5-beta@sha256:ad68b009f69e66d65a66d5f83f67b9bb5cae588614ac415dc0b23132b939f177` | Web service |
+| FileBrowser Quantum | `gtstef/filebrowser:2.2.1-beta@sha256:166f132acb1831529390371d52146a30360cf02acea126b96f5855aa94cdae7c` | Web service |
 
 ## Environment variables
 

@@ -8,7 +8,7 @@ Open-source social media scheduler, inbox and MCP server.
 
 SocialReins is an open-source (AGPL-3.0) social media manager. Schedule posts to Facebook, Instagram, Threads, LinkedIn, Bluesky, X, TikTok, YouTube and Pinterest, keep approvals, comments and DMs in one place, and drive it all from a REST API or an MCP server for AI assistants. Free to self-host, with no per-seat bill.
 
-This template runs three services: Postgres for the data, brain (the Rust API and publishing engine) and web (the Next.js app). They start from public release images, so there is no build step. Brain keeps uploaded media on a volume and encrypts the tokens of connected accounts with a key generated for you. You are asked for one value: your email, the address that can create the first account while sign-up is closed. Until mail is set up, the sign-in link is written to brain's deploy log.
+This template runs three services: Postgres for the data, brain (the Rust API and publishing engine) and web (the Next.js app). They start from public release images, so there is no build step. Brain keeps uploaded media on a volume and encrypts the tokens of connected accounts with a key generated for you. You are asked for one value: your email. It becomes the server's first admin and can create the first account while sign-up is closed.
 
 Web is the only public address. It passes brain's API, sign-in, MCP and webhook paths on to brain over Railway's private network, so sign-in works on the default up.railway.app address with nothing to set up. A custom domain is optional: add it to web, then set BRAIN_URL on web and BRAIN_URL and WEB_URL on brain to it.
 
@@ -16,9 +16,9 @@ Web is the only public address. It passes brain's API, sign-in, MCP and webhook 
 
 | Service | Source | Type |
 |---------|--------|------|
-| brain | `ghcr.io/socialreins/brain:v0.3.0` | Database |
+| brain | `ghcr.io/socialreins/brain:v0.4.1` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| web | `ghcr.io/socialreins/web:v0.3.0` | Web service |
+| web | `ghcr.io/socialreins/web:v0.4.1` | Web service |
 
 ## Environment variables
 

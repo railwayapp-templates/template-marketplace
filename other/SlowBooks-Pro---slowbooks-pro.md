@@ -14,13 +14,16 @@ The app is a FastAPI backend with a single-page frontend, served by uvicorn, bac
 
 | Service | Source | Type |
 |---------|--------|------|
-| slowbooks | [hmseeb/SlowBooks-Pro-2026](https://github.com/hmseeb/SlowBooks-Pro-2026) (branch: railway-v2.32.0) | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
+| slowbooks | [hmseeb/SlowBooks-Pro-2026](https://github.com/hmseeb/SlowBooks-Pro-2026) (branch: railway-v2.32.4) | Web service |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
+| `POSTGRES_DB` | Postgres | bookkeeper | - |
+| `POSTGRES_USER` | Postgres | (secret) | - |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | - |
 | `PORT` | slowbooks | 3001 | Pinned to match APP_PORT. Railway injects 8080 otherwise and port autodetection drifts off the real listener. |
 | `APP_HOST` | slowbooks | 0.0.0.0 | - |
 | `APP_PORT` | slowbooks | 3001 | The port the app listens on and the public domain targets. |
@@ -37,16 +40,13 @@ The app is a FastAPI backend with a single-page frontend, served by uvicorn, bac
 | `SESSION_SECRET_KEY` | slowbooks | (secret) | Signs login cookies. Generated for you. Without it the app writes a key inside the container, which Railway discards on every redeploy and logs everyone out. |
 | `PAYROLL_ENCRYPTION_SECRET` | slowbooks | (secret) | Encrypts employee bank routing and account numbers at rest. Generated for you. Changing it makes existing payroll bank details unreadable unless the old value is put in PAYROLL_ENCRYPTION_SECRET_PREV. |
 | `SLOWBOOKS_PRIVATE_NETWORK` | slowbooks | 1 | Relaxes two production guards that assume the app and its database are not reachable from outside. On Railway they are not: the database is on the private network and Railway's edge terminates TLS. Leave at 1. |
-| `POSTGRES_DB` | Postgres | bookkeeper | - |
-| `POSTGRES_USER` | Postgres | (secret) | - |
-| `POSTGRES_PASSWORD` | Postgres | (secret) | - |
 
 ## Configuration
 
+- **Volume:** `/var/lib/postgresql/data`
 - **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/app/static/uploads`
-- **Volume:** `/var/lib/postgresql/data`
 
 **Category:** Other · **Languages:** Python, JavaScript, HTML, CSS, PowerShell, Inno Setup, Shell, Dockerfile, Mako
 
