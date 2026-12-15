@@ -19,6 +19,14 @@ compressed, 16 GB unpacked), but Railway pulls it quickly: a measured deploy fro
 this template reached a working login in about 80 seconds. The URL returns
 Railway's 404 for those first moments, which is normal.
 
+To sign in, open the proxy service's public URL. The browser asks for a
+username and a password: the username is always `kasm_user`, with an
+underscore, and the password is the `VNC_PW` you set when deploying. You can
+look it up later on the kali service's Variables tab. The Linux account inside
+the desktop is spelled `kasm-user`, with a hyphen, and the login prompt rejects
+that spelling. Signing in as `kasm_viewer` with the same password opens a
+view-only session.
+
 ## What gets deployed
 
 | Service | Source | Type |

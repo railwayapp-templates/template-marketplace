@@ -34,6 +34,7 @@ Every 1.x release installs itself at night (02:00-06:00 UTC): patches and new mi
 | `APP_SECRET` | (secret) | Generated for you. Signs login codes and sessions. Never share it. |
 | `PUBLIC_URL` | - | The site's address. Follows the service's Railway domain by itself; change it only for your own domain. |
 | `TRUST_PROXY` | true | Railway's proxy passes the real client address; login rate limits rely on it. Keep true. |
+| `DOCUMENTS_KEY` | - | Generated for you. Encrypts documents on the server's disk once encryption is turned on in Backups. Keep a copy in your safe. |
 | `DEFAULT_LOCALE` | uk | Default language of the bot and site: uk or en. Residents can switch it themselves. |
 | `TELEGRAM_UPDATES` | webhook | Telegram delivers updates to the service's public address. Keep webhook. |
 | `TELEGRAM_BOT_TOKEN` | (secret) | Bot token from @BotFather (/newbot). Turn privacy mode off first: /setprivacy -> your bot -> Disable. |

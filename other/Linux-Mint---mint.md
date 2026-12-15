@@ -16,7 +16,7 @@ The image is built the way Mint itself is built: from Linux Mint 22.3's official
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-mint | `ghcr.io/two-workspaces/linux-mint:7d82083` | Web service |
+| linux-mint | `ghcr.io/two-workspaces/linux-mint:cf38c0d` | Web service |
 
 ## Environment variables
 

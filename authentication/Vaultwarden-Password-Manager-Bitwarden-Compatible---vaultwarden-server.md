@@ -42,6 +42,6 @@ Out of the box, Vaultwarden lets anyone who finds its address create an account.
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other · **Languages:** Shell, Dockerfile
+**Category:** Authentication · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/vaultwarden-server)

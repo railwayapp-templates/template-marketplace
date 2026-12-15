@@ -23,6 +23,7 @@ The bot is a lightweight Python worker — no database or external services to m
 | `MEB_FRAC` | 0.10 |  Fraction of bankroll staked per trade (0.10 = 10%). |
 | `MEB_ASSETS` | BTC,XRP,NEAR,DOGE,BNB,SOL | Markets to trade (comma-separated). Leave as the proven set. |
 | `SIGNAL_URL` | https://app.judyscabinet.com | Judy's Cabinet signal server — leave as the default. |
+| `MEB_MIN_DIV` | 0.08 | How picky the bot is. 0.08 = balanced (default); 0.10 = conservative (fewer, stronger trades). |
 | `MEB_BANKROLL` | 100 | Your bankroll in USD; each trade risks a % of this. |
 | `SIGNAL_TOKEN` | (secret) | Your personal token from app.judyscabinet.com/edge-setup. |
 | `MEB_EXEC_LIVE` | 0 |  0 = safe dry-run (no orders); set 1 to trade real money. |

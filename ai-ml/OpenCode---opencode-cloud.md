@@ -1,6 +1,6 @@
 # Deploy OpenCode on Railway
 
-Open-source AI coding agent in your browser. Free models, saved home.
+Open Code AI open source coding agent the browser. Free models, saved home.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/opencode-cloud)
 

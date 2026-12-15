@@ -12,7 +12,9 @@ Pelican Panel - Minecraft, CS2, Valheim - Pterodactyl alt
 
 *Screenshot from the upstream Pelican project.*
 
-Pelican Panel — open-source game server management panel with a clean UI, egg-based server templates, and multi-server support. Self-host your game servers with automated deployment, monitoring, and user management.
+> **Upgrading from v1.0.0-rc.2 (or an earlier release candidate)?** This template now ships **Pelican Panel v1.0.0 stable** (PHP 8.4, Laravel 13, Filament 5). Redeploying picks up the new image and database migrations run automatically on boot — back up your panel database first. **Wings 1.0.0 is required on every node**: older Wings keep working but the panel flags them as incompatible and newer features may fail, so update Wings on each node. Also note: Discord webhooks are no longer built in (webhooks are now extensible through plugins), and the application/client APIs dropped their deprecated request-input aliases — check any scripts you run against the API.
+
+Pelican Panel **v1.0.0** (stable) — open-source game server management panel with a clean UI, egg-based server templates, and multi-server support. Self-host your game servers with automated deployment, monitoring, and user management.
 
 This template deploys three services: **pelican** (the panel), **pelican-db** (PostgreSQL 16), and **pelican-redis** (Redis 7). Database and Redis variables are pre-wired with companion references — no manual configuration needed.
 

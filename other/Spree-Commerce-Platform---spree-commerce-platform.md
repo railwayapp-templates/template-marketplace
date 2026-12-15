@@ -8,15 +8,15 @@ Spree headless commerce with a Solid Queue worker, PostgreSQL and a bucket
 
 Spree Commerce is an open-source headless ecommerce platform. It gives you REST Store and Admin APIs, a React admin dashboard, a marketplace Seller Panel, promotions, gift cards, multi-currency markets, B2B price lists and webhooks, so you can run a store, a wholesale portal or a multi-vendor marketplace on your own infrastructure.
 
-The template runs Spree 6.0.5 from the official image, pinned by digest, as two services: a public web service with the APIs, the admin dashboard at /dashboard and the job dashboard at /jobs, and a private worker that processes images, emails, webhooks, imports and exports. PostgreSQL 18 holds the store, the job queue and the cache on a private volume, and uploaded product images and exports live in a private Railway Bucket shared by both services, so files survive every redeploy. Set ADMIN_EMAIL before you deploy: the first admin account is created with that email and a generated password, which you copy from the Spree service's variables, and Spree's first-run setup is closed from the first request.
+The template runs Spree 6.1.0.1 from the official image, pinned by digest, as two services: a public web service with the APIs, the admin dashboard at /dashboard and the job dashboard at /jobs, and a private worker that processes images, emails, webhooks, imports and exports. PostgreSQL 18 holds the store, the job queue and the cache on a private volume, and uploaded product images and exports live in a private Railway Bucket shared by both services, so files survive every redeploy. Set ADMIN_EMAIL before you deploy: the first admin account is created with that email and a generated password, which you copy from the Spree service's variables, and Spree's first-run setup is closed from the first request.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Spree | `ghcr.io/spree/spree:6.0.5@sha256:ccb50f584a6623a480a7d4d078e8adc53d3e78fec883a4c12d174b1a3d763cb1` | Web service |
-| Spree Worker | `ghcr.io/spree/spree:6.0.5@sha256:ccb50f584a6623a480a7d4d078e8adc53d3e78fec883a4c12d174b1a3d763cb1` | Worker |
-| Spree PostgreSQL | `postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71` | Database |
+| Spree | `ghcr.io/spree/spree:6.1.0.1@sha256:74d17edc99c5271199662f685623a64c29a26aead0059038d04d15a791fa83d0` | Web service |
+| Spree Worker | `ghcr.io/spree/spree:6.1.0.1@sha256:74d17edc99c5271199662f685623a64c29a26aead0059038d04d15a791fa83d0` | Worker |
+| Spree PostgreSQL | `postgres:18.7-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58` | Database |
 
 ## Environment variables
 

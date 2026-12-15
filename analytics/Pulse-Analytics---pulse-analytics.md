@@ -8,18 +8,18 @@ Web analytics without cookies, from Ciphera, on your own server.
 
 Pulse Analytics is web analytics without cookies, from Ciphera. Pulse Community Edition is the version you host yourself, with all of Pulse's analytics and no limit on sites, events or people: the dashboard, real-time visitors, custom events, funnels and journeys, imports from other analytics tools, the public API and the MCP server for AI assistants.
 
-This template runs six services: Pulse, Postgres, ClickHouse, Valkey and two browser containers, which check a site's install and draw the picture of each site you add. Railway gives Pulse its public address with HTTPS, and the template makes every password and key. Pulse starts with no account. While it has none, the Pulse service writes the address that creates the first account to its deploy logs: open that address, and the first run takes you through the rest. A new release comes out on the first Monday of each month.
+This template runs six services: Pulse, Postgres, ClickHouse, Valkey and two browser containers, which check a site's install and draw the picture of each site you add. Railway gives Pulse its public address with HTTPS, and the template makes every password and key. Pulse starts with no account. When the deploy ends, open Pulse's address and create the first account, which becomes the server's admin; the first run takes you through the rest. Do it soon after the deploy, because until that account exists, the first person to open the address creates it. A new release comes out on the first Monday of each month.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| ClickHouse | `ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.0` | Database |
+| ClickHouse | `ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.1` | Database |
 | Valkey | `valkey/valkey:8-alpine@sha256:bed06242130285d540e3ab29a3a4128b72a05aeef0753d89320d5c1bd9a3998f` | Database |
 | Postgres | `postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf` | Database |
-| Runner | `ghcr.io/ciphera-net/pulse-ce-runner:1.0.0` | Worker |
-| Pulse | `ghcr.io/ciphera-net/pulse-ce:1.0.0` | Web service |
-| Pictures | `ghcr.io/ciphera-net/pulse-ce-runner:1.0.0` | Worker |
+| Runner | `ghcr.io/ciphera-net/pulse-ce-runner:1.0.1` | Worker |
+| Pulse | `ghcr.io/ciphera-net/pulse-ce:1.0.1` | Web service |
+| Pictures | `ghcr.io/ciphera-net/pulse-ce-runner:1.0.1` | Worker |
 
 ## Environment variables
 
@@ -39,7 +39,6 @@ This template runs six services: Pulse, Postgres, ClickHouse, Valkey and two bro
 | `REDIS_URL` | Pulse | - | How Pulse reaches Valkey on Railway's private network, with the password from the Valkey service. |
 | `PUBLIC_URL` | Pulse | - | The address of your Pulse dashboard, starting with https://. If you connect your own domain to this service, set this to that address. |
 | `SECRET_KEY` | Pulse | (secret) | The server derives its keys from this value. Railway made one for you. Keep a copy somewhere safe, because a different key signs everyone out and makes stored two-step codes unreadable. |
-| `SETUP_CODE` | Pulse | - | The code that creates the first account. Railway made one for you. To use your own, type 16 to 128 letters, digits, - or _. |
 | `DATABASE_URL` | Pulse | - | How Pulse reaches Postgres on Railway's private network, with the password from the Postgres service. |
 | `CLICKHOUSE_ADDR` | Pulse | - | The address of ClickHouse on Railway's private network. |
 | `PULSE_TELEMETRY` | Pulse | on | Once a day, Pulse sends Ciphera its version number and a random install ID, and the dashboard tells you when an update is out. Set it to off to turn the check-in off; the server then sends nothing and shows no update notice. |

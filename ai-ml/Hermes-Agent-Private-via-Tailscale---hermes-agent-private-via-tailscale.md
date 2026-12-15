@@ -6,14 +6,48 @@ Private Hermes Agent over Tailscale. No public URL, zero config.
 
 ## About
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) is the open-source, self-improving AI agent from Nous Research, with persistent memory, skills, a terminal, web search and scheduled (cron) jobs. This template runs your own Hermes on Railway, reachable **only from your Tailscale tailnet**, from **Hermes Desktop** or a browser. No public URL, nothing to configure.
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) is the open-source, self-improving AI agent from Nous Research, with persistent memory, skills, a terminal, web search and scheduled (cron) jobs. This template runs your own Hermes on Railway, reachable **only from your Tailscale tailnet**, from **Hermes Desktop** or a browser. No public URL.
 
-Hermes runs as a long-lived **gateway**: it owns your chats, memory, cron jobs and the **Webapp** API that Hermes Desktop connects to. The template deploys two services:
+The template deploys two services:
 
-- **hermes**: the official `nousresearch/hermes-agent` image, pinned by digest, with its data on a volume.
-- **tailscale**: a Tailscale machine that joins your account with one click on a login link, serves `https://hermes..ts.net` with a valid certificate, and forwards to Hermes over Railway's private network.
+- **hermes**: the official `nousresearch/hermes-agent` image, with its data on a volume (backed up daily).
+- **tailscale**: a Tailscale machine that serves `https://hermes.<your-tailnet>.ts.net` and forwards to Hermes over Railway's private network.
 
-Neither service has a public domain. Sign-in stays on, and the only way in is your tailnet.
+### Setup
+
+**1. Deploy.** There are no variables to fill in. The first build takes 3–5 minutes.
+
+**2. Add the machine to your Tailscale account.** Open the **tailscale** service → **Deployments → View logs**, open the `https://login.tailscale.com/a/...` link and sign in. The link is valid for 30 minutes; **Redeploy** for a new one.
+
+**3. Enable HTTPS** (once per tailnet). Open the [DNS page](https://login.tailscale.com/admin/dns) of the Tailscale admin console, check that **MagicDNS** is on, then under **HTTPS Certificates** click **Enable HTTPS**. Without this, Hermes is not reachable.
+
+**4. Get your Hermes URL**, `https://hermes.<tailnet>.ts.net`, from either place:
+
+- **Tailscale**: on the [Machines page](https://login.tailscale.com/admin/machines), open the `hermes` machine, copy its full domain name and put `https://` in front.
+- **Railway logs**: copy it from the tailscale logs, under `Hermes is ready on your tailnet`. If that message doesn't appear, **Restart** the tailscale service.
+
+**5. Connect** from a device on your tailnet:
+
+- **Hermes Desktop**: **Settings → Machines → Add connection → Remote machine**, paste your Hermes URL, then **Session token** (`HERMES_DASHBOARD_SESSION_TOKEN`) or **Sign in** (`admin` and `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD`). Both values are in the **hermes** service's Variables tab.
+- **Browser**: open your Hermes URL and sign in with the same username and password.
+
+The first request can take up to a minute while the certificate is issued. Then pick your model in Hermes.
+
+**Recommended:** on the Machines page, choose **Disable key expiry** on the `hermes` machine.
+
+### Troubleshooting
+
+- **`127.0.0.1:443: connection refused`** (tailscale logs): HTTPS is not being served. Do step 3, then **Restart** the tailscale service.
+- **`127.0.0.1:80: connection refused`**: something opened `http://`. Use `https://`.
+- **`[RATELIMIT]`**: Tailscale is only muting repeated log lines. Nothing to fix.
+- **`502 Bad Gateway`**: Hermes is still starting. Wait for the **hermes** service to turn green.
+- **Machine named `hermes-1`**: delete the old `hermes` machine in Tailscale and rename the new one.
+
+More in the [README](https://github.com/lludol/hermes-agent-tailscale-railway#readme).
+
+### Known limitation
+
+Hermes' built-in browser doesn't work on Railway for now. Web search and page reading still work. For browsing, add a [Browser Use](https://browser-use.com) or [Browserbase](https://www.browserbase.com) key in Hermes.
 
 ## What gets deployed
 

@@ -14,7 +14,7 @@ Self-hosted LLM observability: tracing, evals & prompt management
 
 Langfuse is an open-source LLM observability platform — the self-hosted alternative to LangSmith. It gives you tracing, metrics, evals, and prompt management for your LLM applications in one place.
 
-This template deploys the production Langfuse v3 stack on Railway as a 6-service application:
+This template deploys the production Langfuse v4.98.0 stack on Railway as a 6-service application:
 
 | Service | Purpose |
 |---------|---------|

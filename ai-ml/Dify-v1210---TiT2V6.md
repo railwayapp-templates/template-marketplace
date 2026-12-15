@@ -1,4 +1,4 @@
-# Deploy Dify v1.20.0 on Railway
+# Deploy Dify v1.21.0 on Railway
 
 Dify workflows, Classic Knowledge, persistent storage and one-domain login.
 
@@ -19,15 +19,15 @@ Uploads use persistent SeaweedFS S3-compatible storage. Redis requires authentic
 | Weaviate | `semitechnologies/weaviate:1.39.13` | Database |
 | Gateway | `nginx@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6094767ac30e97949` | Web service |
 | Sandbox | `langgenius/dify-sandbox:0.2.15` | Database |
-| Worker | `langgenius/dify-api:1.20.0@sha256:9acb839cd797532ee2fd7a357c9bca0c15710ace99ceca3702ea990239d5c8b7` | Worker |
-| Api | `langgenius/dify-api:1.20.0@sha256:9acb839cd797532ee2fd7a357c9bca0c15710ace99ceca3702ea990239d5c8b7` | Worker |
+| Worker | `langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a` | Worker |
+| Api | `langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a` | Worker |
 | Storage | `chrislusf/seaweedfs@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8` | Database |
-| Scheduler | `langgenius/dify-api:1.20.0@sha256:9acb839cd797532ee2fd7a357c9bca0c15710ace99ceca3702ea990239d5c8b7` | Worker |
+| Scheduler | `langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a` | Worker |
 | SSRF-Proxy | `ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029` | Worker |
-| plugin-daemon | `langgenius/dify-plugin-daemon:0.6.15-local@sha256:14aebd55ff37456dcf4ab8e5a92617eeef767e0e239a13c86083287ee1c1a338` | Database |
+| plugin-daemon | `langgenius/dify-plugin-daemon:0.6.17-local@sha256:3dab8af5bfe6182f7f79b96e7014ba34b0f7814ddc134247b85aa37a7a24d57f` | Database |
 | Postgres | `postgres:15-alpine` | Database |
 | Redis | `redis:6-alpine` | Database |
-| Web | `langgenius/dify-web:1.20.0@sha256:70bfcf68a607a38d65fdc3b84a00386bd76413ffb293e2ab1fe5e6768f6b3efc` | Worker |
+| Web | `langgenius/dify-web:1.21.0@sha256:43a5d1243e7aa8e15b0e4dab0b7d4ad8fafb12b0da604bd1e306371de52aa8d0` | Worker |
 
 ## Environment variables
 
@@ -68,9 +68,17 @@ Uploads use persistent SeaweedFS S3-compatible storage. Redis requires authentic
 | `OPENAPI_ENABLED` | Worker | false | Preserve the previous default for the personal-access-token OpenAPI. |
 | `OPS_TRACE_QUEUE` | Worker | ops_trace_v2 | - |
 | `WEAVIATE_API_KEY` | Worker | (secret) | - |
+| `ENABLE_EVALUATION` | Worker | false | - |
 | `MIGRATION_ENABLED` | Worker | false | - |
+| `OPENAPI_MCP_ENABLED` | Worker | false | - |
+| `DIFY_BUILDER_ENABLED` | Worker | false | - |
 | `CODE_EXECUTION_API_KEY` | Worker | (secret) | - |
+| `EXTERNAL_AGENTS_ENABLED` | Worker | false | - |
 | `INNER_API_KEY_FOR_PLUGIN` | Worker | (secret) | - |
+| `CONSOLE_END_USER_AUTH_ENABLED` | Worker | false | - |
+| `ENABLE_DIFY_BUILDER_RECONCILER` | Worker | false | - |
+| `KNOWLEDGE_AGENT_ACCESS_ENABLED` | Worker | false | - |
+| `WEBAPP_ACCOUNT_PASSPORT_ENABLED` | Worker | false | - |
 | `MODE` | Api | api | - |
 | `PORT` | Api | 5001 | - |
 | `REDIS_DB` | Api | 0 | - |
@@ -94,12 +102,16 @@ Uploads use persistent SeaweedFS S3-compatible storage. Redis requires authentic
 | `OPENAPI_ENABLED` | Api | false | Preserve the previous default for the personal-access-token OpenAPI. |
 | `OPS_TRACE_QUEUE` | Api | ops_trace_v2 | - |
 | `WEAVIATE_API_KEY` | Api | (secret) | - |
+| `ENABLE_EVALUATION` | Api | false | - |
 | `MIGRATION_ENABLED` | Api | true | - |
 | `MARKETPLACE_API_URL` | Api | https://marketplace.dify.ai | - |
 | `MARKETPLACE_ENABLED` | Api | true | - |
+| `OPENAPI_MCP_ENABLED` | Api | false | - |
+| `DIFY_BUILDER_ENABLED` | Api | false | - |
 | `CODE_EXECUTION_API_KEY` | Api | (secret) | - |
 | `SMTP_OPPORTUNISTIC_TLS` | Api | false | - |
 | `UPLOAD_FILE_SIZE_LIMIT` | Api | 15 | - |
+| `EXTERNAL_AGENTS_ENABLED` | Api | false | - |
 | `UPLOAD_FILE_BATCH_LIMIT` | Api | 5 | - |
 | `INNER_API_KEY_FOR_PLUGIN` | Api | (secret) | - |
 | `PLUGIN_REMOTE_INSTALL_HOST` | Api | 127.0.0.1 | - |
@@ -108,6 +120,10 @@ Uploads use persistent SeaweedFS S3-compatible storage. Redis requires authentic
 | `UPLOAD_AUDIO_FILE_SIZE_LIMIT` | Api | 50 | - |
 | `UPLOAD_IMAGE_FILE_SIZE_LIMIT` | Api | 10 | - |
 | `UPLOAD_VIDEO_FILE_SIZE_LIMIT` | Api | 100 | - |
+| `CONSOLE_END_USER_AUTH_ENABLED` | Api | false | - |
+| `ENABLE_DIFY_BUILDER_RECONCILER` | Api | false | - |
+| `KNOWLEDGE_AGENT_ACCESS_ENABLED` | Api | false | - |
+| `WEBAPP_ACCOUNT_PASSPORT_ENABLED` | Api | false | - |
 | `RESPECT_XFORWARD_HEADERS_ENABLED` | Api | true | - |
 | `MINIO_BUCKET` | Storage | difyai | - |
 | `MINIO_ROOT_USER` | Storage | (secret) | - |
@@ -124,9 +140,17 @@ Uploads use persistent SeaweedFS S3-compatible storage. Redis requires authentic
 | `OPENAPI_ENABLED` | Scheduler | false | Preserve the previous default for the personal-access-token OpenAPI. |
 | `OPS_TRACE_QUEUE` | Scheduler | ops_trace_v2 | - |
 | `WEAVIATE_API_KEY` | Scheduler | (secret) | - |
+| `ENABLE_EVALUATION` | Scheduler | false | - |
 | `MIGRATION_ENABLED` | Scheduler | false | - |
+| `OPENAPI_MCP_ENABLED` | Scheduler | false | - |
+| `DIFY_BUILDER_ENABLED` | Scheduler | false | - |
 | `CODE_EXECUTION_API_KEY` | Scheduler | (secret) | - |
+| `EXTERNAL_AGENTS_ENABLED` | Scheduler | false | - |
 | `INNER_API_KEY_FOR_PLUGIN` | Scheduler | (secret) | - |
+| `CONSOLE_END_USER_AUTH_ENABLED` | Scheduler | false | - |
+| `ENABLE_DIFY_BUILDER_RECONCILER` | Scheduler | false | - |
+| `KNOWLEDGE_AGENT_ACCESS_ENABLED` | Scheduler | false | - |
+| `WEBAPP_ACCOUNT_PASSPORT_ENABLED` | Scheduler | false | - |
 | `SQUID_CONFIG` | SSRF-Proxy | http_port [::]:3128
 acl localnet src all
 acl Safe_ports port 80 443 8080 8443
@@ -139,7 +163,7 @@ http_access deny private_dst
 http_access allow localnet
 http_access deny all
 cache deny all
-access_log stdio:/dev/stdout
+access_log stdio:/tmp/squid-access.pipe
 cache_log /dev/stderr
 pid_filename /tmp/squid.pid
 coredump_dir /tmp
@@ -198,7 +222,7 @@ pinger_enable off
 - **Volume:** `/dependencies`
 - **Start command:** `/usr/bin/weed mini -dir=/data -ip=127.0.0.1 -ip.bind=0.0.0.0 -s3.port=9000 -master.telemetry=false -s3.port.iceberg=0 -s3.port.lance=0`
 - **Volume:** `/data`
-- **Start command:** `/bin/sh -c 'printf "%s" "$SQUID_CONFIG" > /etc/squid/squid.conf; exec squid -N -f /etc/squid/squid.conf'`
+- **Start command:** `/bin/sh -c 'printf "%s" "$SQUID_CONFIG" > /etc/squid/squid.conf; mkfifo -m 0660 /tmp/squid-access.pipe && chown proxy:proxy /tmp/squid-access.pipe || exit 1; cat /tmp/squid-access.pipe & exec squid -N -f /etc/squid/squid.conf'`
 - **TCP Proxies:** 5003
 - **Volume:** `/app/storage`
 - **Start command:** `/bin/sh -c "unset PGPORT; docker-entrypoint.sh postgres --port=5432"`

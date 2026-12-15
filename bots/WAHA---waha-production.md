@@ -47,6 +47,6 @@ It's one service and a Railway volume.
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** Automation
+**Category:** Bots
 
 [View on Railway →](https://railway.com/deploy/waha-production)
