@@ -20,9 +20,15 @@ To write your own pages, eject the service to get your own copy of the repositor
 |---------|--------|------|
 | Kunsvelte-docs | [Haglund-software/Kunsvelte-docs](https://github.com/Haglund-software/Kunsvelte-docs) (root: /) | Web service |
 
+## Environment variables
+
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `VITE_PRIVACY_URL` | https://www.yoursite.com/en/privacy | Env to set option privacy link to hosted deployments. |
+| `RAILPACK_SPA_OUTPUT_DIR` | build | Sets the build output |
+
 ## Configuration
 
-- **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
 **Category:** Starters · **Languages:** MDX, Svelte, TypeScript, CSS, HTML, Dockerfile

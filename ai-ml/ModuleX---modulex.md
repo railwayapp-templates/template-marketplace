@@ -12,10 +12,11 @@ Railway builds ModuleX from source and gives it an HTTPS address. The web app, A
 
 ### Set up your workspace
 
-1. Choose a Railway workspace with capacity for a 5 GiB volume. Review the service and confirm deployment. Leave the generated variables in place.
-2. Wait for the deployment to pass its health check. In **modulex → Variables**, reveal only `MODULEX_INITIAL_SETUP_CODE`. Railway generates a unique code for this installation.
-3. Open the service's HTTPS address. Enter the code, your email and a strong password to create the first account. The code cannot reset an existing account. Keep it out of URLs, logs and support requests.
-4. Try a workflow with sample data. Enable daily volume backups and verify that you can restore your installation before adding real credentials. Only invite trusted administrators.
+1. Choose a Railway workspace with capacity for a 5 GiB volume. Review your plan and confirm deployment. Wait for the service to pass its health check.
+2. On an empty installation the public page says **Setup pending**. In the private container shell, run `/opt/modulex/py/.venv/bin/python -B /opt/modulex/deploy/admin.py`. Enter your email and a unique password of 12 to 512 characters at the hidden prompts.
+3. Prefer the dashboard? In **modulex → Variables**, set `MODULEX_ADMIN_EMAIL` and `MODULEX_ADMIN_PASSWORD` together and deploy. After signing in at the HTTPS address, remove both temporary variables and redeploy with the same volume. Only an empty installation uses these values to create an account.
+4. In **Settings → Users**, invite trusted teammates and select their workspaces. Send each link privately. It works once and expires in 24 hours. Only the installation administrator can create workspaces or grant access.
+5. Enable daily volume backups and test a restore before adding real provider credentials. For an upgrade with multiple existing owners, follow the [administrator selection guide](https://github.com/ModuleXAI/modulex/blob/main/docs/install.md#upgrading-older-accounts).
 
 ## What gets deployed
 

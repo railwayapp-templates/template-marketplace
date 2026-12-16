@@ -10,7 +10,7 @@ Chatwoot is an open-source support inbox for website chat, email and messaging a
 
 ![Chatwoot customer support on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@4c4aeb457ee3420b33039aa7b9a97d11d18403d2/chatwoot/banner.png)
 
-You get Chatwoot 4.20.1 with private Postgres (pgvector), Redis and per-deploy secrets. Sign in at your Chatwoot URL with the email and password you typed. Sign-up is invite-only.
+You get Chatwoot 4.20.3 with private Postgres (pgvector), Redis and per-deploy secrets. Sign in at your Chatwoot URL with the email and password you typed. Sign-up is invite-only.
 
 ## What gets deployed
 
@@ -18,7 +18,7 @@ You get Chatwoot 4.20.1 with private Postgres (pgvector), Redis and per-deploy s
 |---------|--------|------|
 | Redis | `redis:8.2` | Database |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
-| Chatwoot | `chatwoot/chatwoot:v4.20.1-ce` | Web service |
+| Chatwoot | `chatwoot/chatwoot:v4.20.3-ce` | Web service |
 | Postgres | `pgvector/pgvector:pg16` | Database |
 
 ## Environment variables

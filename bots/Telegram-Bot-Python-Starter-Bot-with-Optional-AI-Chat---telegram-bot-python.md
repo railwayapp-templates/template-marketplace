@@ -1,4 +1,4 @@
-# Deploy Telegram Bot on Railway
+# Deploy Telegram Bot Python | Starter Bot with Optional AI Chat on Railway
 
 Python Telegram bot starter: commands, buttons, optional AI replies
 

@@ -122,6 +122,6 @@ Appwrite 2 runs on PostgreSQL by default, keeps usage metrics in ClickHouse, and
 - **Start command:** `realtime`
 - **Volume:** `/var/lib/clickhouse`
 
-**Category:** Other · **Languages:** Dockerfile
+**Category:** Authentication · **Languages:** Dockerfile
 
 [View on Railway →](https://railway.com/deploy/appwrite-1)

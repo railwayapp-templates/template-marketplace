@@ -21,7 +21,7 @@ Chatwoot then works like WhatsApp Web for your number. To test, message it from 
 
 | Service | Source | Type |
 |---------|--------|------|
-| Chatwoot | `chatwoot/chatwoot:v4.20.1-ce` | Web service |
+| Chatwoot | `chatwoot/chatwoot:v4.20.3-ce` | Web service |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | WAHA | `devlikeapro/waha:gows-2026.11.1` | Web service |
 | Redis | `redis:8.2` | Database |

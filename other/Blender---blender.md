@@ -1,4 +1,4 @@
-# Deploy Blender | Desktop App in the Cloud on Railway
+# Deploy Blender on Railway
 
 Desktop Blender streamed to any device. Password-gated, persistent.
 

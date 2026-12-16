@@ -1,28 +1,28 @@
 # Deploy MySQL on Railway
 
-MySQL 9.7.4.1 LTS [Dec '26] | (MySQL9/9.7/LTS) Self Host
+MySQL LTS [Dec '26] | Deploy a MySQL Database service | Stable
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mysql-2)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mysql-3)
 
 ## About
 
-Deploy **MySQL 9.7.4.1 LTS** on Railway in one click: Oracle's current long-term support release, supported to April 2034, pinned exactly by digest so every deploy runs the same tested build. One service, a persistent volume, private networking, and connection variables already wired for your app.
+Deploy **MySQL LTS** on Railway in one click: Oracle's current long-term support release (9.7 LTS, supported to April 2034), tracking the official `mysql:lts` tag so a redeploy picks up LTS patch releases. One service, a persistent volume, private networking, and connection variables already wired for your app.
 
 | | |
 |---|---|
-| Version | MySQL 9.7.4.1 LTS (official image `mysql:9.7.4.1`, digest pinned) |
+| Version | MySQL LTS (official image `mysql:lts`, currently 9.7.4.1) |
 | Support window | LTS to April 2034 (MySQL 8.0 reached end of life in April 2026) |
 | Live tested | 2026-12-09: fresh deploy, authenticated round trip, wrong password rejected, data intact after restart |
 | Default database | `railway` |
 | Backups | Not included (see FAQ) |
 
-The database runs as a single Railway service with a persistent volume at `/var/lib/mysql`, reachable from your other services over private networking at `mysql.railway.internal:3306`, and from outside Railway through the TCP proxy on port 3306. The start command matches Railway's official MySQL template (native AIO off, binary log off, performance schema off, 1G buffer pool), so the behaviour is the familiar one. The difference is the version: 9.7 LTS pinned exactly, instead of the floating `mysql:8` tag.
+The database runs as a single Railway service with a persistent volume at `/var/lib/mysql`, reachable from your other services over private networking at `mysql.railway.internal:3306`, and from outside Railway through the TCP proxy on port 3306. The start command matches Railway's official MySQL template (native AIO off, binary log off, performance schema off, 1G buffer pool), so the behaviour is the familiar one. The difference is the version: the current 9.7 LTS line via `mysql:lts`, instead of the floating `mysql:8` tag.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| MySQL | `mysql:9.7.4.1@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb` | Database |
+| MySQL | `mysql:lts` | Database |
 
 ## Environment variables
 
@@ -47,4 +47,4 @@ The database runs as a single Railway service with a persistent volume at `/var/
 
 **Category:** Storage
 
-[View on Railway →](https://railway.com/deploy/mysql-2)
+[View on Railway →](https://railway.com/deploy/mysql-3)

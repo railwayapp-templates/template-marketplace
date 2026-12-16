@@ -10,16 +10,16 @@ n8n is a self-hosted workflow automation platform. This template runs your workf
 
 ![n8n with workers on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@97f1a9a9aff615a39ad26a0afa0a3c8226bd820f/n8n-workers/banner.png)
 
-You get Primary (editor, API, webhooks), Worker, Redis and Postgres, with secrets generated per deployment. It idles at about 0.8 GB of memory. Deploy with your email and a password; a one-time Setup service makes them your owner login. Then sign in at the Primary URL.
+You get Primary (editor, API, webhooks), Worker, Redis and Postgres, with secrets generated per deployment. It idles at about 1.1 GB of memory. Deploy with your email and a password; a one-time Setup service makes them your owner login. Then sign in at the Primary URL.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Primary | `n8nio/n8n:2.50.9` | Web service |
+| Primary | `n8nio/n8n:3.5.8` | Web service |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Worker | `n8nio/n8n:2.50.9` | Worker |
+| Worker | `n8nio/n8n:3.5.8` | Worker |
 | Redis | `redis:8.2` | Database |
 
 ## Environment variables
@@ -39,7 +39,6 @@ You get Primary (editor, API, webhooks), Worker, Redis and Postgres, with secret
 | `N8N_REINSTALL_MISSING_PACKAGES` | Primary | true | - |
 | `N8N_UNVERIFIED_PACKAGES_ENABLED` | Primary | true | - |
 | `N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES` | Primary | 5000 | - |
-| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | Primary | true | - |
 | `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | Primary | true | - |
 | `N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES` | Primary | 2147483648 | - |
 | `ADMIN_EMAIL` | Setup | - | Your email address. It becomes your n8n owner login. |

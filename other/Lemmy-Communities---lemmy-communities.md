@@ -8,16 +8,16 @@ Lemmy communities with UI, pict-rs media, PostgreSQL and federation
 
 Lemmy is a federated link aggregator and discussion forum, a self-hosted alternative to Reddit. People create communities, share links, images and text posts, vote and comment, and follow communities on other Lemmy, Mbin and Mastodon servers across the fediverse.
 
-The template runs Lemmy 0.19.21 as five services from official images pinned by digest: the Lemmy backend, the server-rendered Lemmy UI, the pict-rs image server with a 5 GB volume, PostgreSQL 16 with a 5 GB volume, and a small Caddy router that is the only public service. The router sends API, media, and ActivityPub traffic to the backend and pages to the UI, exactly as upstream's nginx setup does. On the first boot Lemmy creates an `admin` account with a generated password, which you copy from the backend's variables, so nobody else can claim the instance. New members apply and wait for admin approval.
+The template runs Lemmy 0.19.22 as five services from official images pinned by digest: the Lemmy backend, the server-rendered Lemmy UI, the pict-rs image server with a 5 GB volume, PostgreSQL 16 with a 5 GB volume, and a small Caddy router that is the only public service. The router sends API, media, and ActivityPub traffic to the backend and pages to the UI, exactly as upstream's nginx setup does. On the first boot Lemmy creates an `admin` account with a generated password, which you copy from the backend's variables, so nobody else can claim the instance. New members apply and wait for admin approval.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Lemmy Backend | `dessalines/lemmy:0.19.21@sha256:839d72704b10d574a21dacab046d9369e241366e4092b950d801e821f779de29` | Worker |
+| Lemmy Backend | `dessalines/lemmy:0.19.22@sha256:313babf09eff312200e5e21db77a80e090adacb9a34cbb478b53fff558f95716` | Worker |
 | Lemmy | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |
 | PostgreSQL | `postgres:16.16-alpine@sha256:1d5b02d3a9941fbd52437db4107f8c52d6297dac553ca1e5c299ebb3756b4857` | Database |
-| Lemmy UI | `dessalines/lemmy-ui:0.19.21@sha256:d78d073a888c780f83e10850867841eca03261c8c459b65465fa337b4071768d` | Worker |
+| Lemmy UI | `dessalines/lemmy-ui:0.19.22@sha256:3ea6fa8a9d7ef552fb7e315a73f45fb65b7d4ba0ece0789c0b50b4116c753a6c` | Worker |
 | pict-rs | `asonix/pictrs:0.5.25@sha256:6c64d7d282b67931716861b92bce48392791b57b571f5b7bbe132a10b4f0c39e` | Database |
 
 ## Environment variables

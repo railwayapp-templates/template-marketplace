@@ -1,8 +1,8 @@
 # Deploy ClickHouse HA on Railway
 
-Replicated ClickHouse cluster with Keeper and an HAProxy entry point
+2 ClickHouse replicas, 3 Keepers and HAProxy with automatic failover
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/clickhouse-ha-1)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/clickhouse-ha-db)
 
 ## About
 
@@ -14,24 +14,24 @@ Hosting a replicated ClickHouse means running the servers, a Keeper quorum for t
 
 | Service | Source | Type |
 |---------|--------|------|
-| ClickHouse-1 | `ghcr.io/paulocsanz/clickhouse-ha:26.8` | Database |
-| ClickHouse-2 | `ghcr.io/paulocsanz/clickhouse-ha:26.8` | Database |
-| Keeper-1 | `ghcr.io/paulocsanz/clickhouse-ha:26.8` | Database |
-| Keeper-2 | `ghcr.io/paulocsanz/clickhouse-ha:26.8` | Database |
-| Keeper-3 | `ghcr.io/paulocsanz/clickhouse-ha:26.8` | Database |
-| ClickHouse HA | `ghcr.io/paulocsanz/clickhouse-ha:26.8` | Database |
+| ClickHouse-1 | `ghcr.io/railwayapp-templates/clickhouse-ha:26.8` | Database |
+| ClickHouse-2 | `ghcr.io/railwayapp-templates/clickhouse-ha:26.8` | Database |
+| Keeper-1 | `ghcr.io/railwayapp-templates/clickhouse-ha:26.8` | Database |
+| Keeper-2 | `ghcr.io/railwayapp-templates/clickhouse-ha:26.8` | Database |
+| Keeper-3 | `ghcr.io/railwayapp-templates/clickhouse-ha:26.8` | Database |
+| ClickHouse HA | `ghcr.io/railwayapp-templates/clickhouse-ha:26.8` | Database |
 
 ## Environment variables
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
+| `DATABASE_URL` | ClickHouse-1 | - | Private URL of this replica's HTTP interface. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_DB` | ClickHouse-1 | railway | Database created on first boot. |
-| `CLICKHOUSE_URL` | ClickHouse-1 | - | Private URL of this replica's HTTP interface. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_HOST` | ClickHouse-1 | - | Private domain of this replica. |
 | `CLICKHOUSE_PORT` | ClickHouse-1 | 8123 | HTTP interface port. |
 | `CLICKHOUSE_USER` | ClickHouse-1 | (secret) | User created at boot. |
+| `DATABASE_TCP_URL` | ClickHouse-1 | - | Private URL of this replica's native protocol. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_PASSWORD` | ClickHouse-1 | (secret) | Password of the user. Applied on every boot, so changing it takes a redeploy. |
-| `CLICKHOUSE_NATIVE_URL` | ClickHouse-1 | - | Private URL of this replica's native protocol. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_NATIVE_PORT` | ClickHouse-1 | 9000 | Native protocol port. |
 | `CLICKHOUSE_KEEPER_HOSTS` | ClickHouse-1 | - | ClickHouse Keeper nodes the replicas coordinate through. |
 | `CLICKHOUSE_KEEPER_PASSWORD` | ClickHouse-1 | (secret) | Secret the replicas authenticate to Keeper with. |
@@ -40,14 +40,14 @@ Hosting a replicated ClickHouse means running the servers, a Keeper quorum for t
 | `CLICKHOUSE_REPLICATION_ENABLED` | ClickHouse-1 | true | Runs the server as a replica of the cluster. |
 | `CLICKHOUSE_TLS_EXTRA_HOSTNAMES` | ClickHouse-1 | - | More names for the server certificate: the private domain of ClickHouse HA. |
 | `CLICKHOUSE_INTERSERVER_PASSWORD` | ClickHouse-1 | (secret) | Secret the replicas authenticate to each other with. |
+| `DATABASE_URL` | ClickHouse-2 | - | Private URL of this replica's HTTP interface. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_DB` | ClickHouse-2 | - | Database created on first boot. |
-| `CLICKHOUSE_URL` | ClickHouse-2 | - | Private URL of this replica's HTTP interface. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_HOST` | ClickHouse-2 | - | Private domain of this replica. |
 | `CLICKHOUSE_PORT` | ClickHouse-2 | - | HTTP interface port. |
 | `CLICKHOUSE_USER` | ClickHouse-2 | (secret) | User created at boot. |
+| `DATABASE_TCP_URL` | ClickHouse-2 | - | Private URL of this replica's native protocol. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_CA_HOST` | ClickHouse-2 | - | Replica that signs this one's certificate, so the cluster has one certificate authority. |
 | `CLICKHOUSE_PASSWORD` | ClickHouse-2 | (secret) | Password of the user. Applied on every boot, so changing it takes a redeploy. |
-| `CLICKHOUSE_NATIVE_URL` | ClickHouse-2 | - | Private URL of this replica's native protocol. Applications use the one on ClickHouse HA. |
 | `CLICKHOUSE_NATIVE_PORT` | ClickHouse-2 | - | Native protocol port. |
 | `CLICKHOUSE_KEEPER_HOSTS` | ClickHouse-2 | - | ClickHouse Keeper nodes the replicas coordinate through. |
 | `CLICKHOUSE_KEEPER_PASSWORD` | ClickHouse-2 | (secret) | Secret the replicas authenticate to Keeper with. |
@@ -72,19 +72,20 @@ Hosting a replicated ClickHouse means running the servers, a Keeper quorum for t
 | `PUBLIC_PORT` | ClickHouse HA | 443 | Port of the public domain. |
 | `DATABASE_URL` | ClickHouse HA | - | Private URL of the HTTP interface, through HAProxy. |
 | `CLICKHOUSE_DB` | ClickHouse HA | - | Database created on first boot. |
-| `CLICKHOUSE_URL` | ClickHouse HA | - | Private URL of the HTTP interface, through HAProxy. |
+| `CLICKHOUSE_URL` | ClickHouse HA | - | Same as DATABASE_URL, under the name the standalone template used before. |
 | `CLICKHOUSE_HOST` | ClickHouse HA | - | Private domain of the cluster, served by HAProxy. |
 | `CLICKHOUSE_MODE` | ClickHouse HA | edge | Runs this service as the HAProxy entry point of the cluster. |
 | `CLICKHOUSE_PORT` | ClickHouse HA | 8123 | HTTP interface port. |
 | `CLICKHOUSE_USER` | ClickHouse HA | (secret) | User created at boot. |
 | `CLICKHOUSE_NODES` | ClickHouse HA | - | Replicas HAProxy routes to. |
+| `DATABASE_TCP_URL` | ClickHouse HA | - | Private URL of the native protocol, through HAProxy. |
 | `HAPROXY_MAX_CONN` | ClickHouse HA | 10000 | Most connections HAProxy holds at once. |
 | `PUBLIC_HOST_PORT` | ClickHouse HA | - | Public host and port, once this service has a public domain. |
 | `DATABASE_JDBC_URL` | ClickHouse HA | - | Private JDBC URL, through HAProxy. |
 | `HEALTH_CHECK_PORT` | ClickHouse HA | 8080 | Port of this service's health endpoint. |
 | `CLICKHOUSE_PASSWORD` | ClickHouse HA | (secret) | Password of the user. It is the first replica's. |
 | `PUBLIC_DATABASE_URL` | ClickHouse HA | - | Public URL of the HTTP interface, once this service has a public domain. |
-| `CLICKHOUSE_NATIVE_URL` | ClickHouse HA | - | Private URL of the native protocol, through HAProxy. |
+| `CLICKHOUSE_NATIVE_URL` | ClickHouse HA | - | Same as DATABASE_TCP_URL, under the name the standalone template used before. |
 | `HAPROXY_TIMEOUT_CHECK` | ClickHouse HA | 3s | Time a replica gets to answer a health check. |
 | `CLICKHOUSE_NATIVE_PORT` | ClickHouse HA | 9000 | Native protocol port. |
 | `HAPROXY_CHECK_INTERVAL` | ClickHouse HA | 3s | Time between two health checks of a replica. |
@@ -97,6 +98,6 @@ Hosting a replicated ClickHouse means running the servers, a Keeper quorum for t
 
 - **Volume:** `/var/lib/clickhouse`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
-[View on Railway →](https://railway.com/deploy/clickhouse-ha-1)
+[View on Railway →](https://railway.com/deploy/clickhouse-ha-db)

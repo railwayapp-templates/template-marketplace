@@ -36,8 +36,10 @@ Hosting Mongo Express gives you a persistent, private web UI for managing any Mo
 | `MONGO_URL` | mongo-express | - | mongo url |
 | `MONGOPASSWORD` | mongo-express | (secret) | mongo password |
 | `ME_CONFIG_MONGODB_URL` | mongo-express | - | MongoDB connection URL |
+| `ME_CONFIG_SITE_COOKIESECRET` | mongo-express | (secret) | use non-default cookie secret |
 | `ME_CONFIG_BASICAUTH_PASSWORD` | mongo-express | (secret) | mongo-express web password |
 | `ME_CONFIG_BASICAUTH_USERNAME` | mongo-express | (secret) | mongo-express web username |
+| `ME_CONFIG_SITE_SESSIONSECRET` | mongo-express | (secret) | use non-default session secret |
 
 ## Configuration
 

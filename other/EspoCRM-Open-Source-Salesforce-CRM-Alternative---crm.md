@@ -1,6 +1,6 @@
-# Deploy CRM | EspoCRM, Open-Source Salesforce Alternative on Railway
+# Deploy EspoCRM, Open-Source Salesforce CRM Alternative on Railway
 
-EspoCRM 10 on Postgres with live updates and an admin ready on boot
+Espo CRM 10 on Postgres with live updates and an admin ready on boot
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/crm)
 

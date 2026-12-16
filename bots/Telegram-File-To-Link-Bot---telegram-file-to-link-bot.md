@@ -15,8 +15,8 @@ Hosting Telegram File To Link Bot involves running a Python-based backend that i
 | Service | Source | Type |
 |---------|--------|------|
 | telegram-file-link-bot | [BigDaddyAman/telegram-file-to-link-bot](https://github.com/BigDaddyAman/telegram-file-to-link-bot) | Web service |
-| Postgres-l5gt | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Redis | `redis:8.2.1` | Database |
+| Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18.7` | Database |
+| Redis | `redis:8.12.2` | Database |
 
 ## Environment variables
 
@@ -36,27 +36,31 @@ Hosting Telegram File To Link Bot involves running a Python-based backend that i
 | `STORAGE_BACKEND` | telegram-file-link-bot | s3 | Storage backend for uploaded files. Use s3 on Railway (recommended) to ensure persistent storage via Storage Buckets. Using local on Railway is NOT persistent and data will be lost on redeploy. The s3 backend also supports any S3-compatible storage such as AWS S3, Cloudflare R2, MinIO, and similar services. |
 | `ALLOWED_USER_IDS` | telegram-file-link-bot | - | Comma-separated Telegram numeric user IDs allowed to upload files. Example: 123456789,987654321 Leave empty to allow everyone.  To get your user ID: open Telegram → search @userinfobot → press Start. |
 | `AWS_ENDPOINT_URL` | telegram-file-link-bot | - | S3-compatible storage endpoint URL (e.g. Railway Storage, Cloudflare R2, MinIO) |
+| `MIN_FREE_DISK_MB` | telegram-file-link-bot | 128 | Minimum disk space reserved during uploads |
 | `AWS_ACCESS_KEY_ID` | telegram-file-link-bot | - | Access key ID for authenticating with the S3-compatible storage |
 | `AWS_DEFAULT_REGION` | telegram-file-link-bot | - | Region for the S3-compatible storage service (auto on Railway) |
 | `AWS_S3_BUCKET_NAME` | telegram-file-link-bot | - | Name of the S3 bucket used to store uploaded files |
+| `MAX_PENDING_UPLOADS` | telegram-file-link-bot | 6 | Maximum number of uploads waiting for an available slot |
 | `AWS_SECRET_ACCESS_KEY` | telegram-file-link-bot | (secret) | Secret access key for authenticating with the S3-compatible storage |
 | `GLOBAL_RATE_LIMIT_WINDOW` | telegram-file-link-bot | 10 | Time window in seconds |
 | `MAX_CONCURRENT_TRANSFERS` | telegram-file-link-bot | - | Maximum number of concurrent file uploads/downloads. Default: 3. |
 | `GLOBAL_RATE_LIMIT_REQUESTS` | telegram-file-link-bot | 60 | Max requests per IP |
-| `POSTGRES_DB` | Postgres-l5gt | railway | Default database created when image is started. |
-| `DATABASE_URL` | Postgres-l5gt | - | URL to connect to Postgres database. |
-| `POSTGRES_USER` | Postgres-l5gt | (secret) | User to connect to Postgres DB |
-| `POSTGRES_PASSWORD` | Postgres-l5gt | (secret) | Password to connect to DB |
-| `DATABASE_PUBLIC_URL` | Postgres-l5gt | - | Public URL to connect to Postgres database, used by the Data panel. |
-| `REDISPORT` | Redis | 6379 | - |
-| `REDISUSER` | Redis | default | - |
+| `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
+| `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
+| `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | Password to connect to DB |
+| `DATABASE_PUBLIC_URL` | Postgres | - | Public URL to connect to Postgres database, used by the Data panel. |
+| `REDISHOST` | Redis | - | Redis server hostname. |
+| `REDISPORT` | Redis | 6379 | Redis server connection port. |
+| `REDISUSER` | Redis | default | Username for Redis authentication. |
 | `REDIS_URL` | Redis | - | Connection string for connecting to redis using the private network |
-| `REDISPASSWORD` | Redis | (secret) | - |
-| `REDIS_PASSWORD` | Redis | (secret) | - |
+| `REDISPASSWORD` | Redis | (secret) | Password for Redis client authentication. |
+| `REDIS_PASSWORD` | Redis | (secret) | Password used to secure the Redis server. |
 | `REDIS_PUBLIC_URL` | Redis | - | Connection string for connecting to redis externally |
 
 ## Configuration
 
+- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`

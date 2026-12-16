@@ -10,7 +10,7 @@ Dify is an open-source builder for AI apps, agents and workflows. This template 
 
 ![Dify AI app builder on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@56db5a52196bf5c32e9b4cca84b5d81015729315/dify/banner.png)
 
-You get Dify 1.19, Postgres with pgvector, Redis and a Railway Bucket for files. Enter your email and a password when you deploy, open the Dify service's URL, sign in and add a model provider in Settings. It needs about 2.2 GB of memory: Trial, Hobby or Pro plan.
+You get Dify 1.21, Postgres with pgvector, Redis and a Railway Bucket for files. Enter your email and a password when you deploy, open the Dify service's URL, sign in and add a model provider in Settings. It needs about 2.2 GB of memory: Trial, Hobby or Pro plan.
 
 ## What gets deployed
 
@@ -18,14 +18,14 @@ You get Dify 1.19, Postgres with pgvector, Redis and a Railway Bucket for files.
 |---------|--------|------|
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 | Dify | `nginx:1.31-alpine` | Web service |
-| Web | `langgenius/dify-web:1.20.0` | Worker |
-| Worker | `langgenius/dify-api:1.20.0` | Worker |
+| Web | `langgenius/dify-web:1.21.0` | Worker |
+| Worker | `langgenius/dify-api:1.21.0` | Worker |
 | Redis | `redis:8.2` | Database |
 | Postgres | `pgvector/pgvector:pg17` | Database |
 | Sandbox | `langgenius/dify-sandbox:0.2.15` | Worker |
-| API | `langgenius/dify-api:1.20.0` | Worker |
-| Plugin daemon | `langgenius/dify-plugin-daemon:0.6.15-local` | Database |
-| Scheduler | `langgenius/dify-api:1.20.0` | Worker |
+| API | `langgenius/dify-api:1.21.0` | Worker |
+| Plugin daemon | `langgenius/dify-plugin-daemon:0.6.17-local` | Database |
+| Scheduler | `langgenius/dify-api:1.21.0` | Worker |
 
 ## Environment variables
 

@@ -67,6 +67,7 @@ Automatically fails over to a secondary if primary is unavailable (while invalid
 | `HAPROXY_CHECK_DOWNINTER` | Postgres HA | 500ms |
 | `HAPROXY_CHECK_FASTINTER` | Postgres HA | 500ms |
 | `HAPROXY_TIMEOUT_CONNECT` | Postgres HA | 10s |
+| `HAPROXY_REPLICA_MAX_LAG_SECONDS` | Postgres HA | 10 |
 | `ETCD_NAME` | etcd-3 | etcd-3 |
 | `ETCD_ROOT_PASSWORD` | etcd-3 | (secret) |
 | `ETCD_INITIAL_CLUSTER_TOKEN` | etcd-3 | (secret) |

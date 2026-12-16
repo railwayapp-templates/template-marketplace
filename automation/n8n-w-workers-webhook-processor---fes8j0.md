@@ -10,16 +10,16 @@ n8n is a self-hosted workflow automation platform. This template gives webhooks 
 
 ![n8n in queue mode on Railway](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@97f1a9a9aff615a39ad26a0afa0a3c8226bd820f/n8n-queue-mode/banner.png)
 
-Five services come wired together with shared secrets; Postgres and Redis stay private. It idles at about 1.2 GB of memory. Deploy with your email and a password; a one-time Setup service makes them your owner login. Then sign in at the Primary URL.
+Five services come wired together with shared secrets; Postgres and Redis stay private. It idles at about 1.5 GB of memory. Deploy with your email and a password; a one-time Setup service makes them your owner login. Then sign in at the Primary URL.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Worker | `n8nio/n8n:2.50.9` | Worker |
-| Webhook processor | `n8nio/n8n:2.50.9` | Web service |
+| Worker | `n8nio/n8n:3.5.8` | Worker |
+| Webhook processor | `n8nio/n8n:3.5.8` | Web service |
 | Redis | `redis:8.10.3` | Database |
-| Primary | `n8nio/n8n:2.50.9` | Web service |
+| Primary | `n8nio/n8n:3.5.8` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Setup | `ghcr.io/railwayapp/function-bun:1.3.0` | Worker |
 
@@ -75,7 +75,6 @@ Five services come wired together with shared secrets; Postgres and Redis stay p
 | `N8N_UNVERIFIED_PACKAGES_ENABLED` | Primary | true | - |
 | `N8N_DISABLE_PRODUCTION_MAIN_PROCESS` | Primary | true | - |
 | `N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES` | Primary | 5000 | - |
-| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | Primary | true | - |
 | `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | Primary | true | - |
 | `N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES` | Primary | 2147483648 | - |
 | `POSTGRES_DB` | Postgres | n8n | - |
