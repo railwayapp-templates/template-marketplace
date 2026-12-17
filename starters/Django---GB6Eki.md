@@ -15,7 +15,7 @@ Django applications on Railway run through automatic detection and configuration
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
-| Server | [railwayapp-starters/django](https://github.com/railwayapp-starters/django) | Web service |
+| Server | [railwayapp-templates/django](https://github.com/railwayapp-templates/django) | Web service |
 
 ## Environment variables
 

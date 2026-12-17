@@ -6,7 +6,7 @@ OpenMetadata with search, PostgreSQL, and managed ingestion workflows.
 
 ## About
 
-OpenMetadata is a data catalog and governance platform for discovering data assets, capturing lineage, managing ownership and glossary terms, and running metadata ingestion. This community template deploys the OpenMetadata 2.1.1 server and UI with its PostgreSQL, Elasticsearch, and Airflow ingestion dependencies. The server is Apache-2.0, while the ingestion component uses the source-available Collate Community License 1.0 and cannot be used to offer a service that competes with Collate.
+OpenMetadata is a data catalog and governance platform for discovering data assets, capturing lineage, managing ownership and glossary terms, and running metadata ingestion. This community template deploys the OpenMetadata 2.1.2 server and UI with its PostgreSQL, Elasticsearch, and Airflow ingestion dependencies. The server is Apache-2.0, while the ingestion component uses the source-available Collate Community License 1.0 and cannot be used to offer a service that competes with Collate.
 
 This template translates OpenMetadata's supported PostgreSQL Docker topology into four Railway services connected over private networking. PostgreSQL and Elasticsearch receive persistent volumes, Airflow receives persistent DAG and generated-configuration volumes, and only the OpenMetadata UI/API is public. The stack is sized and documented for evaluation or small internal teams. OpenMetadata recommends externally managed database and search services for production, so users with availability or compliance requirements should migrate those dependencies before relying on the catalog.
 
@@ -14,10 +14,10 @@ This template translates OpenMetadata's supported PostgreSQL Docker topology int
 
 | Service | Source | Type |
 |---------|--------|------|
-| PostgreSQL | `openmetadata/postgresql@sha256:24ff63678ce8beedf75bea3e4c38c8cb11293a4b71eff353f99a470453458bc7` | Database |
+| PostgreSQL | `openmetadata/postgresql@sha256:aad95409fc7d97a8c5e53f6383900686ddf55864cb0840019d6f3ba8970199ec` | Database |
 | Elasticsearch | `elasticsearch@sha256:d6dbcf006047aafb87719e6e0b673c2067a760c902bd207059e84b27b22e2bb2` | Database |
-| OpenMetadata | `openmetadata/server@sha256:ea4869d6f36129ede1d33f2090c011bd436181718d70e8bbc061c075dd61d0bc` | Web service |
-| OpenMetadata Ingestion | `openmetadata/ingestion@sha256:2aaf4e034268d3ba35fdc6996ee96b85c1ffc02c1ce9a1e6c94077148571212e` | Database |
+| OpenMetadata | `openmetadata/server@sha256:0a9eebfc52f076373d3e4b2fb7cc9986b638f0ee3d75a2ef532ee3eee2ced515` | Web service |
+| OpenMetadata Ingestion | `openmetadata/ingestion@sha256:551c00788e3ebd912fa57f009dca057d305f3a3fbae6b0beec1f2c393db49b52` | Database |
 
 ## Environment variables
 

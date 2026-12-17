@@ -1,6 +1,6 @@
 # Deploy Evolution API with n8n | WhatsApp API Automation on Railway
 
-WhatsApp automation stack: Evolution API v2 + n8n, Postgres, Redis, S3
+WhatsApp automation stack: Evolution API v2 + n8n, Postgres, Redis
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/evolution-n8n)
 

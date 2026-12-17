@@ -1,6 +1,6 @@
 # Deploy Hermes Agent on Railway
 
-Self Host Hermes Agent. Autonomous AI agent w/ self-improving, tools & more
+Run Hermes Agent 24/7 in the cloud: Web App, MCP, Backup & Restore & more.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-ai)
 
@@ -8,20 +8,26 @@ Self Host Hermes Agent. Autonomous AI agent w/ self-improving, tools & more
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-ai?referralCode=QXdhdr)
 
+**Hermes Agent** is the open-source, self-improving AI agent by Nous Research. It remembers what it learns, writes its own skills, and works from its web app or from Telegram, Discord, Slack, WhatsApp and more. Deploy Hermes Agent on Railway in one click and run it 24/7, with your data on a persistent volume, one sign-in for everything, and an automatic backup before every update.
 
-Deploy Hermes Agent — the self-improving, open-source AI agent built by [Nous Research](https://nousresearch.com/). Hermes Agent is an autonomous agent that connects to your messaging channels (Telegram, Discord, Slack, WhatsApp, Email), learns from every interaction, creates its own skills, and gets more capable over time. It's not a chatbot wrapper — it's a persistent agent with tool use, memory, and a built-in learning loop.
+![Hermes Agent web app running on Railway: chat list and an answer with a trip plan](https://res.cloudinary.com/asset-cloudinary/image/upload/f_auto,q_auto,w_1600/v1797431102/01-hermes-webapp-chat_iakhpt.png)
 
-Self-host Hermes Agent on Railway with this one-click deploy template. It comes with a pre-configured admin dashboard for setup, gateway management, live monitoring, and user access control. No config files to edit — select your LLM provider, enable channels, and start chatting. The template uses the official [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) repo.
+| At a glance | |
+|---|---|
+| **Deploys** | Hermes Agent v1.0.3 (MIT) by Nous Research: one service with a volume at `/data` |
+| **Needs** | Railway's Hobby plan or higher (about 1 GB of RAM) |
+| **Costs** | About $6–10 a month on Railway, plus your AI provider |
+| **Maintained by** | Heimdall: a community template, not affiliated with Nous Research. Updated December 2026 |
 
-Hermes Agent is a fully autonomous AI agent by Nous Research that lives on your server and communicates through messaging channels — there is no web chat UI. It remembers conversations, builds its own skills, and improves with every interaction.
+Hermes Agent is a long-running program: it must stay online for your bots and scheduled tasks, keep its memory and skills on storage that survives restarts, and keep its web app private. This template handles that:
 
-- **Learning loop** — agent-curated memory, autonomous skill creation, self-improving skills, and FTS5 session search with LLM summarization
-- **Multi-channel** — Telegram, Discord, Slack, WhatsApp, Signal, Email, Mattermost, Matrix via unified gateway
-- **200+ LLM models** — connect via OpenRouter, DeepSeek, DashScope, GLM/Z.AI, Kimi, MiniMax, or HuggingFace
-- **Tool integrations** — search (Tavily, Parallel), scraping (Firecrawl), image gen (FAL), browser automation (Browserbase), GitHub, voice (Whisper/TTS)
-- **Parallel subagents** — spawn isolated subagents for concurrent workstreams
-- **Cron scheduler** — schedule automated tasks across platforms
-- **MIT licensed** — fully open source
+- **One sign-in** protects Hermes' web app and Railway setup. Hermes is never exposed directly.
+- **Railway setup** at `/setup`: status, Start/Stop/Restart and logs, even when Hermes is down.
+- **People**: approve or remove who can message your bots.
+- **Backups** on the volume: yours, an automatic one before each update, and a safety copy before each restore.
+- **Automatic restarts** if Hermes crashes.
+
+![Railway setup for Hermes Agent: status, AI providers, chat apps, disk space and backups](https://res.cloudinary.com/asset-cloudinary/image/upload/f_auto,q_auto,w_1600/v1797431101/05-railway-setup-home_gpt76c.png)
 
 ## What gets deployed
 

@@ -1,4 +1,4 @@
-# Deploy Screenshot to Code on Railway
+# Deploy Screenshot to Code - open-source v0 and Bolt alternative on Railway
 
 Turn screenshots and Figma designs into editable frontend code with AI.
 

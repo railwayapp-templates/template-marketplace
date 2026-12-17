@@ -23,7 +23,7 @@ View the indie stack app at [https://github.com/remix-run/indie-stack](https://g
 
 | Service | Source | Type |
 |---------|--------|------|
-| Frontend | [railwayapp-starters/indie-stack](https://github.com/railwayapp-starters/indie-stack) | Web service |
+| Frontend | [railwayapp-templates/indie-stack](https://github.com/railwayapp-templates/indie-stack) | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
 
 ## Environment variables

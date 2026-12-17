@@ -6,13 +6,13 @@ Authenticated GreptimeDB for durable metrics, logs, and traces.
 
 ## About
 
-GreptimeDB is an Apache-2.0 time-series database for metrics, logs, and traces. This template runs the official 1.1.4 standalone image with its embedded query dashboard, native authentication, and a persistent 5 GB volume.
+GreptimeDB is an Apache-2.0 time-series database for metrics, logs, and traces. This template runs the official 1.3.2 standalone image with its embedded query dashboard, native authentication, and a persistent 5 GB volume.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| GreptimeDB | `greptime/greptimedb:v1.1.4@sha256:9726587eac95d0360755254cd59a528dbf48abfdf268478aea6a644f62afe44c` | Web service |
+| GreptimeDB | `greptime/greptimedb:v1.3.2@sha256:088c75184a30e2d544352f1a6a21115b40ab8600a28476d210d1bbd68f273b62` | Web service |
 
 ## Environment variables
 

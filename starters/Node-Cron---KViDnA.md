@@ -22,7 +22,7 @@ View the official `[node-cron` repo](https://github.com/node-cron/node-cron).
 
 | Service | Source | Type |
 |---------|--------|------|
-| node-cron | [railwayapp-starters/node-cron](https://github.com/railwayapp-starters/node-cron) | Web service |
+| node-cron | [railwayapp-templates/node-cron](https://github.com/railwayapp-templates/node-cron) | Web service |
 
 ## Configuration
 

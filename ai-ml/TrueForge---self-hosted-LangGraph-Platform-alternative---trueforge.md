@@ -1,4 +1,4 @@
-# Deploy TrueForge on Railway
+# Deploy TrueForge - self-hosted LangGraph Platform alternative on Railway
 
 Self-host TrueForge with protected UI, PostgreSQL and Redis.
 

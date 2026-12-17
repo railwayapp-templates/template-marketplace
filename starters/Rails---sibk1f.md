@@ -28,7 +28,7 @@ Note: `rails console` is not supported on Railway.
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
 | Redis | `bitnami/redis` | Database |
-| rails | [railwayapp-starters/ruby-rails](https://github.com/railwayapp-starters/ruby-rails) | Web service |
+| rails | [railwayapp-templates/ruby-rails](https://github.com/railwayapp-templates/ruby-rails) | Web service |
 
 ## Environment variables
 

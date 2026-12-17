@@ -13,7 +13,7 @@ Alternative implementation of the Bitwarden server API written in Rust and compa
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
-| vaultwarden | [railwayapp-starters/vaultwarden](https://github.com/railwayapp-starters/vaultwarden) | Web service |
+| vaultwarden | [railwayapp-templates/vaultwarden](https://github.com/railwayapp-templates/vaultwarden) | Web service |
 
 ## Environment variables
 

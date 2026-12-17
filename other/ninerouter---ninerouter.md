@@ -6,9 +6,7 @@ this is nine_router for railway
 
 ## About
 
-[What is nine_router? Your description in roughly ~50 words.]
-
-[Roughly 100 word description what's involved in hosting/deploying nine_router]
+Hi
 
 ## What gets deployed
 
@@ -27,6 +25,6 @@ this is nine_router for railway
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** Other · **Languages:** JavaScript, Shell, Dockerfile
+**Category:** Other · **Languages:** JavaScript, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/ninerouter)

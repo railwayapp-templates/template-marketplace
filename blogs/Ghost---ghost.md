@@ -27,7 +27,7 @@ Ghost is a powerful app for new-media creators to publish, share, and grow a bus
 | Service | Source | Type |
 |---------|--------|------|
 | MySQL | `mysql:9` | Database |
-| ghost | [railwayapp-starters/ghost](https://github.com/railwayapp-starters/ghost) | Web service |
+| ghost | [railwayapp-templates/ghost](https://github.com/railwayapp-templates/ghost) | Web service |
 
 ## Environment variables
 

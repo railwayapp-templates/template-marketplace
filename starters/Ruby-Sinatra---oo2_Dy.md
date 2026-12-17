@@ -22,7 +22,7 @@ end
 
 | Service | Source | Type |
 |---------|--------|------|
-| sinatra | [railwayapp-starters/ruby-sinatra](https://github.com/railwayapp-starters/ruby-sinatra) | Web service |
+| sinatra | [railwayapp-templates/ruby-sinatra](https://github.com/railwayapp-templates/ruby-sinatra) | Web service |
 
 ## Configuration
 

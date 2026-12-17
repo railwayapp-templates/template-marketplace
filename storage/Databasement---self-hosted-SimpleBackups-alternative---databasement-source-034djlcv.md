@@ -1,4 +1,4 @@
-# Deploy Databasement on Railway
+# Deploy Databasement - self-hosted SimpleBackups alternative on Railway
 
 Database backup and restore dashboard, ready to self-host on Railway.
 

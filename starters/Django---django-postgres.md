@@ -26,7 +26,7 @@ Typical cost: **~$3–8/month** on Railway for the app and database. Heroku's Ba
 
 | Service | Source | Type |
 |---------|--------|------|
-| Server | [railwayapp-starters/django](https://github.com/railwayapp-starters/django) | Web service |
+| Server | [railwayapp-templates/django](https://github.com/railwayapp-templates/django) | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:latest` | Database |
 
 ## Environment variables

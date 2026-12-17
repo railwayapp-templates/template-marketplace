@@ -72,6 +72,6 @@ This template runs the full Pixelfed stack in three Railway services: the Pixelf
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/var/www/storage`
 
-**Category:** Other
+**Category:** Blogs
 
 [View on Railway →](https://railway.com/deploy/pixelfed)
