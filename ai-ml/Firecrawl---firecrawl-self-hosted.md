@@ -15,7 +15,7 @@ This template runs Firecrawl's official images at pinned versions, with an API k
 | Service | What it does |
 |---|---|
 | **Firecrawl** | The public endpoint. A small Caddy gateway that checks your API key and passes requests on. |
-| **API** | Firecrawl 2.11.894: the API plus its scrape, crawl and extract workers, in one container. |
+| **API** | Firecrawl 2.11.971: the API plus its scrape, crawl and extract workers, in one container. |
 | **Playwright** | Firecrawl's headless Chromium service for pages that need JavaScript. |
 | **Postgres** | Firecrawl's job queue (NuQ), PostgreSQL 17 with pg_cron, on a volume. |
 | **Redis** | Crawl state and rate limits, on a volume. |
@@ -32,11 +32,11 @@ What it adds over the plain Docker Compose setup:
 
 | Service | Source | Type |
 |---------|--------|------|
-| API | `ghcr.io/firecrawl/firecrawl:2.11.900` | Worker |
-| Redis | `redis:8.12.1-alpine` | Database |
+| API | `ghcr.io/firecrawl/firecrawl:2.11.971` | Worker |
+| Redis | `redis:8.12.2-alpine` | Database |
 | Postgres | `ghcr.io/firecrawl/nuq-postgres@sha256:9b638af78d99873bc0ba2b57c9cbcd01df6ce96efeaa72d36cfbe0f76521e8fc` | Database |
 | Firecrawl | [two-workspaces/firecrawl](https://github.com/two-workspaces/firecrawl) | Web service |
-| RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |
+| RabbitMQ | `rabbitmq:4.4.2-alpine` | Database |
 | Playwright | `ghcr.io/firecrawl/playwright-service@sha256:227ce3d8059173925a5a0697c63a1e947662cca934a609151651f578774edd5d` | Worker |
 
 ## Environment variables

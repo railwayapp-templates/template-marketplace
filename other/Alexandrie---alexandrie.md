@@ -1,26 +1,26 @@
 # Deploy Alexandrie on Railway
 
-Self-hosted Markdown notes and knowledge base with persistent storage.
+Self-hosted Markdown notes with persistent database and file storage.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/alexandrie)
 
 ## About
 
-Alexandrie is a self-hosted Markdown note-taking and knowledge-base application for personal notes, research collections, and shared documentation. This community template deploys Alexandrie v8.14.0 with persistent database and file storage, automatically generated credentials, and a Railway-provided HTTPS domain. No custom domain, separate registry account, or manual secret generation is required.
+Alexandrie is a self-hosted Markdown note-taking and knowledge-base application for personal notes, research, and shared documentation. This template deploys Alexandrie with durable database and file storage, generated credentials, private service networking, and a Railway HTTPS domain.
 
-Five services run in one Railway project: the frontend, backend, MySQL, RustFS, and a Caddy gateway. Only the gateway has a public domain; the other services use private networking.
+The template creates five services: Alexandrie's frontend and backend, MySQL, RustFS, and a Caddy gateway. Only Caddy is public. MySQL stores users, notes, and application state; RustFS stores uploads and backup archives. Both storage services use persistent Railway volumes.
 
-MySQL stores notes and account data, while RustFS stores uploaded files. Both have persistent volumes so their data survives service redeployments. Infrastructure passwords and signing secrets are generated separately for each installation. You create your own account after deployment, then configure administrator access or close registration if needed. Email delivery and single sign-on are optional; the default installation supports username-and-password login without them.
+Registration and native login are enabled initially so you can create the first account. The first account is not automatically an administrator. SMTP and single sign-on are optional and are not configured by default.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| MySQL | `mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b` | Database |
-| gateway | `caddy:2.11.4-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648` | Web service |
-| rustfs | `rustfs/rustfs:1.0.0-rc.5@sha256:c36b3efea3d1e503f1a2581abd0e7611e0e5820dd30e1850a52384b3fc52bda4` | Database |
-| backend | `ghcr.io/smaug6739/alexandrie-backend:v8.14.0` | Worker |
-| frontend | `ghcr.io/smaug6739/alexandrie-frontend:v8.14.0` | Worker |
+| MySQL | `mysql:8.0.46` | Database |
+| gateway | `caddy:2.11.9-alpine` | Web service |
+| rustfs | `rustfs/rustfs:1.0.7` | Database |
+| backend | `ghcr.io/smaug6739/alexandrie-backend:v8.14.4` | Worker |
+| frontend | `ghcr.io/smaug6739/alexandrie-frontend:v8.14.4` | Worker |
 
 ## Environment variables
 
@@ -72,6 +72,11 @@ MySQL stores notes and account data, while RustFS stores uploaded files. Both ha
 	# Do not use handle_path: S3 signatures require the original bucket/object path.
 	@objects path /alexandrie/* /alexandrie-backups/*
 	handle @objects {
+		header X-Content-Type-Options nosniff
+		header {
+			match header Content-Type image/svg+xml*
+			Content-Security-Policy "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'"
+		}
 		reverse_proxy {$RUSTFS_UPSTREAM} {
 			import forwarded_https
 		}

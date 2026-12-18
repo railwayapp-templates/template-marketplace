@@ -1,22 +1,22 @@
 # Deploy GoModel Lite on Railway
 
-Single-instance AI gateway with SQLite and OpenAI/Anthropic APIs.
+Single-service AI gateway with persistent SQLite storage.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gomodel-lite)
 
 ## About
 
-GoModel is a lightweight, open-source AI gateway with OpenAI-compatible and Anthropic-compatible APIs. Connect applications to multiple model providers through one endpoint, with streaming, model routing, and a built-in dashboard. Manage provider access, create application API keys, and track token usage and estimated costs in one place.
+GoModel is an open-source AI gateway with OpenAI-compatible and Anthropic-compatible APIs, streaming, routing, managed application keys, usage tracking, and a built-in dashboard. GoModel Lite packages the gateway as a single Railway service with persistent SQLite storage.
 
-**Choose this template if…** you want the simplest GoModel setup: one service, persistent data, and no separate database to manage. For shared caching and multiple GoModel instances, choose [GoModel](https://railway.com/deploy/gomodel).
+Choose GoModel Lite when you want the smallest deployment and do not need a separate database or shared Redis cache. It runs the same GoModel software as the larger [GoModel template](https://railway.com/deploy/gomodel), but is intended for one application instance.
 
-Lite uses the same GoModel software in a single-instance setup. SQLite on an attached volume stores usage history, managed keys, and configuration. HTTPS and an administrator key are configured automatically. No provider key is needed to deploy; bring your own provider access to make model requests. Redeployments briefly interrupt service; configure [volume backups](https://docs.railway.com/volumes/backups) before relying on it for production.
+Railway creates an HTTPS endpoint, generates the administrator key, and mounts a volume at `/app/data`. SQLite stores configuration, managed keys, usage, and request-log metadata. No model provider or inference credits are included; add your own provider after deployment.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| GoModel | `enterpilot/gomodel:0.1.90` | Web service |
+| GoModel | `enterpilot/gomodel:0.2.13` | Web service |
 
 ## Environment variables
 

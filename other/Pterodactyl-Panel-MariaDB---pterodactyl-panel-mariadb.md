@@ -10,7 +10,7 @@ Run the Pterodactyl Panel on Railway with private MariaDB, Redis, a Panel volume
 
 The template starts three services:
 
-- `panel`: public Pterodactyl Panel, pinned to v1.15.1
+- `panel`: public Pterodactyl Panel, pinned to v1.15.3
 - `MariaDB`: private MariaDB 11.8 with a volume at `/var/lib/mysql`
 - `Redis`: private cache, session, and queue store
 

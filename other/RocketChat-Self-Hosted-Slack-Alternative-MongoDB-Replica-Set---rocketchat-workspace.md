@@ -12,7 +12,7 @@ Rocket.Chat 8.9 team chat with a self-initiating MongoDB replica set
 
 The stack is two services: Rocket.Chat and MongoDB.
 
-- **Upstream's own image, pinned.** Rocket.Chat runs from the official `rocketchat/rocket.chat:8.9.1` image, unmodified. MongoDB 8.0 is the version Rocket.Chat 8.9 is built and tested against.
+- **Upstream's own image, pinned.** Rocket.Chat runs from the official `rocketchat/rocket.chat:8.9.2` image, unmodified. MongoDB 8.0 is the version Rocket.Chat 8.9 is built and tested against.
 - **A replica set that sets itself up.** Rocket.Chat needs MongoDB running as a replica set for its real-time change streams. Here MongoDB initiates a single-node replica set on first boot, creates the root user, and comes back as primary after every restart and redeploy. No `rs.initiate()` by hand, no keyfile to manage.
 - **Admin ready, wizard skipped.** The first boot creates the admin account from the `ADMIN_*` variables with a generated password, and marks the setup wizard as done. Nobody else can claim the workspace.
 - **Files stored in MongoDB.** Uploads go to GridFS in the same database, so one volume holds all your data.
@@ -22,7 +22,7 @@ The stack is two services: Rocket.Chat and MongoDB.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Rocket.Chat | `rocketchat/rocket.chat:8.9.1` | Web service |
+| Rocket.Chat | `rocketchat/rocket.chat:8.9.2` | Web service |
 | MongoDB | [two-workspaces/rocketchat](https://github.com/two-workspaces/rocketchat) (root: /mongodb) | Database |
 
 ## Environment variables
@@ -40,6 +40,7 @@ The stack is two services: Rocket.Chat and MongoDB.
 | `DEPLOY_METHOD` | Rocket.Chat | docker | Reported in Rocket.Chat statistics |
 | `ADMIN_USERNAME` | Rocket.Chat | (secret) | Admin username, created on first boot |
 | `DEPLOY_PLATFORM` | Rocket.Chat | railway | Reported in Rocket.Chat statistics |
+| `HTTP_FORWARDED_COUNT` | Rocket.Chat | 2 | Entries in X-Forwarded-For on Railway (visitor, Railway edge). Rocket.Chat 8.9.2+ rejects web sign-ins unless this matches exactly |
 | `OVERWRITE_SETTING_Show_Setup_Wizard` | Rocket.Chat | completed | Skips the setup wizard so the admin above can log in straight away |
 | `MONGO_REPLICA_SET` | MongoDB | rs0 | Replica set name (Rocket.Chat needs a replica set for change streams) |
 | `MONGO_INITDB_ROOT_PASSWORD` | MongoDB | (secret) | Auto-generated MongoDB root password - set on first boot, do not change it afterwards |

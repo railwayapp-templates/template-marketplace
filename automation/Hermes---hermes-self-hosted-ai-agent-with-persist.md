@@ -1,6 +1,6 @@
 # Deploy Hermes on Railway
 
-Self-host an AI agent with persistent memory. No per-call fees. [Nov'26]
+Self-host an AI agent with persistent memory. No per-call fees. [Dec'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-self-hosted-ai-agent-with-persist)
 

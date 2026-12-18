@@ -18,7 +18,7 @@ The box ships `git`, `gh`, Node 22, Python 3 + `uv`, `build-essential`, `ripgrep
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenCode | `ghcr.io/two-workspaces/opencode:fa52b7c` | Web service |
+| OpenCode | `ghcr.io/two-workspaces/opencode:a1e3568` | Web service |
 
 ## Environment variables
 

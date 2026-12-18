@@ -21,7 +21,7 @@ It's one service, a Railway volume, and a TCP proxy for players.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Minecraft | `ghcr.io/two-workspaces/minecraft-crafty:3e6a9e7` | TCP service |
+| Minecraft | `ghcr.io/two-workspaces/minecraft-crafty:cb370bd` | TCP service |
 
 ## Environment variables
 

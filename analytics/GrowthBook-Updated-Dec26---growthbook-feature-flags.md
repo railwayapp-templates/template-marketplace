@@ -1,4 +1,4 @@
-# Deploy GrowthBook [Updated Nov'26] on Railway
+# Deploy GrowthBook [Updated Dec'26] on Railway
 
 GrowthBook — Feature Flags & A/B Testing, no per-seat fees
 

@@ -30,7 +30,7 @@ What the template adds:
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | ClickHouse | [two-workspaces/rybbit](https://github.com/two-workspaces/rybbit) (root: /clickhouse) | Database |
 | Client | `ghcr.io/rybbit-io/rybbit-client:v2.10.0` | Worker |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | Backend | `ghcr.io/rybbit-io/rybbit-backend:v2.10.0` | Worker |
 
 ## Environment variables

@@ -17,7 +17,7 @@ Three resources: the `lobehub` service (official `lobehub/lobehub` image, pinned
 | Service | Source | Type |
 |---------|--------|------|
 | lobehub | [two-workspaces/lobe-chat](https://github.com/two-workspaces/lobe-chat) | Web service |
-| postgres | `paradedb/paradedb:0.27.1-pg17` | Database |
+| postgres | `paradedb/paradedb:0.27.2-pg17` | Database |
 
 ## Environment variables
 

@@ -1,4 +1,4 @@
-# Deploy Hermes Agent [Updated Nov '26] on Railway
+# Deploy Hermes Agent [Updated Dec '26] on Railway
 
 Hermes Agent by Nous Research — OpenClaw alternative, any LLM.
 

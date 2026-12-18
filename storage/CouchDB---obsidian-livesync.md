@@ -1,6 +1,6 @@
 # Deploy CouchDB on Railway
 
-Sync Obsidian notes across devices with your own CouchDB server. [Nov'26]
+Sync Obsidian notes across devices with your own CouchDB server. [Dec'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/obsidian-livesync)
 

@@ -1,6 +1,6 @@
 # Deploy NocoBase on Railway
 
-Host NocoBase [Nov'26] — build CRMs and internal tools on Postgres
+Host NocoBase [Dec'26] — build CRMs and internal tools on Postgres
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nocobase-low-code-apps)
 

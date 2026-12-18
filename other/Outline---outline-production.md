@@ -22,7 +22,7 @@ The stack is three services: Outline, Postgres and Redis.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | Outline | `outlinewiki/outline:1.13.0` | Web service |
 | Postgres | `postgres:17.12-alpine` | Database |
 

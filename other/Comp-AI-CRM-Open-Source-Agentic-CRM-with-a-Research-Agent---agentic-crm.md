@@ -24,11 +24,11 @@ Secrets (session signing, the agent bridge, the cron token and the two encryptio
 
 | Service | Source | Type |
 |---------|--------|------|
-| CRM | `ghcr.io/two-workspaces/comp-crm:6e9ed2c` | Web service |
-| Cron | `ghcr.io/two-workspaces/comp-crm:6e9ed2c` | Worker |
-| Agent | `ghcr.io/two-workspaces/comp-crm:6e9ed2c` | Database |
+| CRM | `ghcr.io/two-workspaces/comp-crm:aa7688f` | Web service |
+| Cron | `ghcr.io/two-workspaces/comp-crm:aa7688f` | Worker |
+| Agent | `ghcr.io/two-workspaces/comp-crm:aa7688f` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| API | `ghcr.io/two-workspaces/comp-crm:6e9ed2c` | Worker |
+| API | `ghcr.io/two-workspaces/comp-crm:aa7688f` | Worker |
 
 ## Environment variables
 

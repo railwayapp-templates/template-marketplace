@@ -19,7 +19,7 @@ Open-source team chat with topics, a Slack alternative, owner made on boot
 
 | Service | Source | Type |
 |---------|--------|------|
-| Memcached | `memcached:1.6.46-alpine` | Database |
+| Memcached | `memcached:1.6.47-alpine` | Database |
 | Postgres | [two-workspaces/zulip](https://github.com/two-workspaces/zulip) (root: /postgres) | Database |
 | Zulip | [two-workspaces/zulip](https://github.com/two-workspaces/zulip) (root: /zulip) | Web service |
 | RabbitMQ | `rabbitmq:4.2.9-alpine` | Database |

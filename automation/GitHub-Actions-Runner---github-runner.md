@@ -25,7 +25,7 @@ A runner registers once with a token that expires after an hour, then has to kee
 
 | Service | Source | Type |
 |---------|--------|------|
-| GitHub Actions Runner | `ghcr.io/two-workspaces/github-runner:b3cdd72` | Database |
+| GitHub Actions Runner | `ghcr.io/two-workspaces/github-runner:fc9e341` | Database |
 
 ## Environment variables
 

@@ -1,6 +1,6 @@
 # Deploy OpenWebUI on Railway
 
-Self-host Open WebUI [Nov'26]— durable Postgres, scalable sessions
+Self-host Open WebUI [Dec'26]— durable Postgres, scalable sessions
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openwebui-team-production)
 

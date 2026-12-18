@@ -28,7 +28,7 @@ Before deploying, set `ADMIN_EMAIL` to your email. Deploy, wait for the green ch
 
 | Service | Source | Type |
 |---------|--------|------|
-| MongoDB | `mongo:8.0.38` | Database |
+| MongoDB | `mongo:8.0.40` | Database |
 | Titra | [two-workspaces/titra](https://github.com/two-workspaces/titra) | Web service |
 
 ## Environment variables

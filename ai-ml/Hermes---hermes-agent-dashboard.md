@@ -10,13 +10,13 @@ Hermes AI Agent Dashboard
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is Nous Research's self-improving AI agent. It remembers you across sessions, writes its own skills, runs scheduled jobs and talks to you on Telegram, Discord, Slack and more. This template runs the official image with the password-protected web dashboard, the in-browser chat and the messaging gateway, with all agent state stored on a volume.
 
-One service, one volume at `/opt/data`. The official `nousresearch/hermes-agent` image runs under s6 with two supervised processes. The **gateway** handles messaging platforms and the cron scheduler. It starts on its own, within 30 seconds, once a messaging channel or a scheduled job exists (from a variable or from the dashboard), so a fresh deploy only runs the dashboard. The **web dashboard** gives you chat, sessions, models, API keys, skills, cron, logs and config from a browser. The dashboard is bound publicly and sits behind a username/password login. The password is generated for you on deploy. Memory, skills, sessions, config and API keys all live on the volume, so they survive redeploys and image upgrades.
+One service, one volume at `/opt/data`. The official `nousresearch/hermes-agent` image runs under s6 with two supervised processes. The **web dashboard** gives you chat, sessions, models, API keys, skills, cron, logs and config from a browser. The **gateway** runs the chats you start on the dashboard, the messaging platforms and the cron scheduler. Since Hermes 1.0 the dashboard starts it at boot. The dashboard is bound publicly and sits behind a username/password login. The password is generated for you on deploy. Memory, skills, sessions, config and API keys all live on the volume, so they survive redeploys and image upgrades.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hermes Agent | `nousresearch/hermes-agent:v0.23.5` | Web service |
+| Hermes Agent | `nousresearch/hermes-agent:v1.0.5` | Web service |
 
 ## Environment variables
 

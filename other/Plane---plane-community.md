@@ -8,11 +8,11 @@ Plane project tracker with a Railway bucket and an admin ready on boot
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/plane-community?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=plane-community)
 
-[Plane](https://plane.so/) is the open-source project tracker: work items, cycles (sprints), modules, a wiki with real-time collaborative pages, saved views, intake and analytics, in a fast keyboard-first interface. This template runs Plane Community Edition 1.5.1 on Plane's official all-in-one image with Postgres, Redis, RabbitMQ and a Railway bucket, and creates your admin account on first boot, so Plane's instance setup page is never open to whoever finds the URL first.
+[Plane](https://plane.so/) is the open-source project tracker: work items, cycles (sprints), modules, a wiki with real-time collaborative pages, saved views, intake and analytics, in a fast keyboard-first interface. This template runs Plane Community Edition 1.5.2 on Plane's official all-in-one image with Postgres, Redis, RabbitMQ and a Railway bucket, and creates your admin account on first boot, so Plane's instance setup page is never open to whoever finds the URL first.
 
 The stack is four services and a bucket: Plane, Postgres, Redis, RabbitMQ and the Uploads bucket.
 
-- **One Plane service, upstream's own image.** The web app, API, background workers, scheduler, real-time editor server and proxy run together in Plane's all-in-one image, pinned to 1.5.1. There is one deploy to watch and one set of logs.
+- **One Plane service, upstream's own image.** The web app, API, background workers, scheduler, real-time editor server and proxy run together in Plane's all-in-one image, pinned to 1.5.2. There is one deploy to watch and one set of logs.
 - **Admin ready, god mode closed.** Plane's instance settings at `/god-mode` belong to whoever opens them first. Here the first boot creates the admin from your email and a generated password, so there is nothing to claim.
 - **Uploads in a Railway bucket.** Attachments, images and covers go straight from the browser to the bundled bucket. There is no MinIO service to size, back up or keep an image for.
 - **Sized for Railway.** Upstream starts one background worker process per CPU the container can see: dozens on Railway's hosts, about 150 MB each. This template runs two, so Plane idles around 0.8 GB instead of several GB.
@@ -24,9 +24,9 @@ The stack is four services and a bucket: Plane, Postgres, Redis, RabbitMQ and th
 
 | Service | Source | Type |
 |---------|--------|------|
-| RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |
+| RabbitMQ | `rabbitmq:4.4.2-alpine` | Database |
 | Plane | [two-workspaces/plane](https://github.com/two-workspaces/plane) (root: /plane) | Web service |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 
 ## Environment variables
@@ -42,6 +42,7 @@ The stack is four services and a bucket: Plane, Postgres, Redis, RabbitMQ and th
 | `AWS_REGION` | Plane | - | Railway bucket region |
 | `SECRET_KEY` | Plane | (secret) | Signs sessions - changing it logs everyone out |
 | `DOMAIN_NAME` | Plane | - | Domain Plane is served on - set it to your custom domain after adding one |
+| `NUM_PROXIES` | Plane | 3 | Addresses Railway's edge and Plane's built-in proxy add to X-Forwarded-For. Rate limits on sign-in and password reset key on the visitor's address only when this is 3 |
 | `APP_PROTOCOL` | Plane | https | Railway serves the domain over HTTPS |
 | `DATABASE_URL` | Plane | - | Postgres on the private network |
 | `ENABLE_SIGNUP` | Plane | 0 | First boot only: 0 lets only people you invite sign up, 1 lets anyone. Later, change it in /god-mode |

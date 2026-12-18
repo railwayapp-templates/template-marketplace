@@ -30,7 +30,6 @@ This template runs the official ERPNext 16.60 image **pinned by digest** in one 
 
 ## Configuration
 
-- **Healthcheck:** `/api/method/ping`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/home/frappe/frappe-bench/sites`
 - **Start command:** `/bin/sh -c "chown -R redis:redis /data 2>/dev/null; exec docker-entrypoint.sh redis-server --requirepass \"$REDIS_PASSWORD\" --appendonly yes --dir /data"`

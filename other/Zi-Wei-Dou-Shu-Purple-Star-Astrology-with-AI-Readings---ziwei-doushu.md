@@ -22,7 +22,7 @@ One small service, with no database and no volume. Charts are computed in the vi
 
 | Service | Source | Type |
 |---------|--------|------|
-| ziwei-doushu | `ghcr.io/two-workspaces/ziwei-doushu:af234f3` | Web service |
+| ziwei-doushu | `ghcr.io/two-workspaces/ziwei-doushu:0462bb0` | Web service |
 
 ## Environment variables
 

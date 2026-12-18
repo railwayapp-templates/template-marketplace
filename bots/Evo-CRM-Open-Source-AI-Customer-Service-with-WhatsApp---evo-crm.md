@@ -38,7 +38,7 @@ Migrations run on boot: Auth first, then the CRM waits for Auth's health check b
 | Bot-Runtime | `evoapicloud/evo-bot-runtime:1.2.0` | Worker |
 | Auth-Worker | `evoapicloud/evo-auth-service-community:1.2.0` | Worker |
 | Core | `evoapicloud/evo-ai-core-service-community:1.2.0` | Worker |
-| RabbitMQ | `rabbitmq:4.4.1-alpine` | Database |
+| RabbitMQ | `rabbitmq:4.4.2-alpine` | Database |
 | Postgres | `pgvector/pgvector:0.8.7-pg16` | Database |
 | CRM-Worker | `evoapicloud/evo-ai-crm-community:1.2.0` | Worker |
 | EvoFlow | [two-workspaces/evo-crm](https://github.com/two-workspaces/evo-crm) (root: /evoflow) | Worker |

@@ -25,7 +25,7 @@ The stack has four services: Temporal, Temporal-UI, Gateway and Postgres.
 | Temporal | [two-workspaces/temporal](https://github.com/two-workspaces/temporal) (root: /server) | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | Gateway | [two-workspaces/temporal](https://github.com/two-workspaces/temporal) (root: /gateway) | Web service |
-| Temporal-UI | `temporalio/ui:2.59.0` | Worker |
+| Temporal-UI | `temporalio/ui:2.60.1` | Worker |
 
 ## Environment variables
 

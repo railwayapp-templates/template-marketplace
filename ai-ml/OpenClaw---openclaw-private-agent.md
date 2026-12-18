@@ -1,6 +1,6 @@
 # Deploy OpenClaw on Railway
 
-OpenClaw [Nov'26]: private AI agent for ~$1/month. No ChatGPT subscription
+OpenClaw [Dec'26]: private AI agent for ~$1/month. No ChatGPT subscription
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openclaw-private-agent)
 

@@ -1,6 +1,6 @@
 # Deploy Twenty CRM on Railway
 
-Twenty CRM v2.60.1: server + worker, Postgres, Redis, bucket storage
+Twenty CRM v2.73.0: server + worker, Postgres, Redis, bucket storage
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/twenty-crm-2)
 
@@ -8,15 +8,15 @@ Twenty CRM v2.60.1: server + worker, Postgres, Redis, bucket storage
 
 Twenty is the #1 open-source CRM: a modern Salesforce/HubSpot alternative with companies, people, opportunities, tasks, notes, workflows, custom objects and a REST/GraphQL API.
 
-This template runs the official Twenty image **pinned by digest** (v2.60.1) as a server plus a background worker, with Postgres 17, Redis (persistent queue) and a Railway Storage Bucket for file attachments. Upgrades are tested from the previous release before each template update. It deploys with zero inputs: all secrets are generated.
+This template runs the official Twenty image **pinned by digest** (v2.73.0) as a server plus a background worker, with Postgres 17, Redis (persistent queue) and a Railway Storage Bucket for file attachments. Upgrades are tested from the previous release before each template update. It deploys with zero inputs: all secrets are generated.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `postgres:17.11@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f` | Database |
-| Twenty | `twentycrm/twenty:v2.60.1@sha256:b190e54ca434ea1ee47fe73b8d76e77d0bf3c6f734fcec58e414108d6867939c` | Web service |
-| Twenty Worker | `twentycrm/twenty:v2.60.1@sha256:b190e54ca434ea1ee47fe73b8d76e77d0bf3c6f734fcec58e414108d6867939c` | Worker |
+| Twenty | `twentycrm/twenty:v2.73.0@sha256:89299bb3ae657a1569d8dff5845ebb2955086e9746d3352805b611ca5d6a22ed` | Web service |
+| Twenty Worker | `twentycrm/twenty:v2.73.0@sha256:89299bb3ae657a1569d8dff5845ebb2955086e9746d3352805b611ca5d6a22ed` | Worker |
 | Redis | `redis:8.6.8@sha256:8b30009c0de4fdb3fb67deb8afab050fe454e9b233c6a2c142ec34fcc51fa7f5` | Database |
 
 ## Environment variables

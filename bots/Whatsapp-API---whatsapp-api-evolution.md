@@ -1,6 +1,6 @@
 # Deploy Whatsapp API on Railway
 
-WhatsApp REST API self-hosted with Evolution — QR login, webhooks [Nov'26]
+WhatsApp REST API self-hosted with Evolution — QR login, webhooks [Dec'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/whatsapp-api-evolution)
 

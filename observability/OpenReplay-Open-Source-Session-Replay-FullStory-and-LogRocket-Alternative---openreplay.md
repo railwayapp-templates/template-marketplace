@@ -19,7 +19,7 @@ Self-hosted session replay, product analytics and DevTools for your web app
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | OpenReplay | [two-workspaces/openreplay](https://github.com/two-workspaces/openreplay) (root: /gateway) | Web service |
 | API | [two-workspaces/openreplay](https://github.com/two-workspaces/openreplay) (root: /chalice) | Worker |
 | ClickHouse | [two-workspaces/openreplay](https://github.com/two-workspaces/openreplay) (root: /clickhouse) | Database |

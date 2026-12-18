@@ -6,7 +6,7 @@ Self-hosted memory server for AI agents (unofficial Honcho stack)
 
 ## About
 
-Honcho is an open-source memory layer for AI agents: it stores conversations, extracts what it learns about each user or agent in the background, and answers questions about them. This template deploys the official plastic-labs/honcho image (v3.2.1) as an API service and a background deriver worker, plus a pgvector-enabled Postgres on a persistent volume. Unofficial template, not affiliated with Plastic Labs.
+Honcho is an open-source memory layer for AI agents: it stores conversations, extracts what it learns about each user or agent in the background, and answers questions about them. This template deploys the official plastic-labs/honcho image (v3.8.0) as an API service and a background deriver worker, plus a pgvector-enabled Postgres on a persistent volume. Unofficial template, not affiliated with Plastic Labs.
 
 Three services run in your project: honcho-api (the HTTP API on port 8000), honcho-deriver (the worker that turns messages into memory) and honcho-db (Postgres with pgvector, on a volume). Bring your own LLM key: set LLM_OPENAI_API_KEY when you deploy. No key is included, and you pay your LLM provider directly for memory extraction. API authentication is switched on (AUTH_USE_AUTH=true) with a generated AUTH_JWT_SECRET, so every request needs a bearer token that you create yourself (see below). Redis is optional and left out; caching falls back to memory.
 
@@ -14,9 +14,9 @@ Three services run in your project: honcho-api (the HTTP API on port 8000), honc
 
 | Service | Source | Type |
 |---------|--------|------|
-| honcho-api | `ghcr.io/plastic-labs/honcho:v3.2.1` | Web service |
+| honcho-api | `ghcr.io/plastic-labs/honcho:v3.8.0` | Web service |
 | honcho-db | `pgvector/pgvector:0.8.6-pg15` | Database |
-| honcho-deriver | `ghcr.io/plastic-labs/honcho:v3.2.1` | Worker |
+| honcho-deriver | `ghcr.io/plastic-labs/honcho:v3.8.0` | Worker |
 
 ## Environment variables
 

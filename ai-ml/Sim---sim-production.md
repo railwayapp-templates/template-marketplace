@@ -25,16 +25,16 @@ What's set up for you:
 
 - **Only you can sign up.** Sim's default lets anyone with the URL create an account. Here, only the email you enter at deploy time (`SIM_ADMIN_EMAIL`) can sign up or sign in. Everyone else gets "Access restricted".
 - **All secrets are generated.** That covers session signing, credential encryption, API-key encryption, the internal service secret and the cron secret. The services that need a secret reference it from Sim, so nothing has to be copied by hand.
-- **Pinned versions.** All four Sim images are pinned to `v0.9.73`, so a redeploy never upgrades one service ahead of the others.
+- **Pinned versions.** All four Sim images are pinned to `v0.9.81`, so a redeploy never upgrades one service ahead of the others.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Realtime | `ghcr.io/simstudioai/realtime:v0.9.73` | Web service |
-| Migrations | `ghcr.io/simstudioai/migrations:v0.9.73` | Worker |
-| Sim | `ghcr.io/simstudioai/simstudio:v0.9.73` | Web service |
-| Cron | `ghcr.io/simstudioai/cron:v0.9.73` | Worker |
+| Realtime | `ghcr.io/simstudioai/realtime:v0.9.81` | Web service |
+| Migrations | `ghcr.io/simstudioai/migrations:v0.9.81` | Worker |
+| Sim | `ghcr.io/simstudioai/simstudio:v0.9.81` | Web service |
+| Cron | `ghcr.io/simstudioai/cron:v0.9.81` | Worker |
 | Redis | `redis:7-alpine` | Database |
 | Postgres | `pgvector/pgvector:pg17` | Database |
 

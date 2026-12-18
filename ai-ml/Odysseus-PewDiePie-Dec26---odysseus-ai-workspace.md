@@ -1,4 +1,4 @@
-# Deploy Odysseus (PewDiePie) [Nov'26] on Railway
+# Deploy Odysseus (PewDiePie) [Dec'26] on Railway
 
 Self-hosted AI workspace with memory, RAG & web search. No ChatGPT fees.
 

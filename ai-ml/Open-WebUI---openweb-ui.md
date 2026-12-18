@@ -1,6 +1,6 @@
 # Deploy Open WebUI on Railway
 
-Self-host Open WebUI [Nov'26]— private ChatGPT UI with RAG over documents
+Self-host Open WebUI [Dec'26]— private ChatGPT UI with RAG over documents
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openweb-ui)
 

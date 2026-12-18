@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-Queue-mode n8n [Nov'26]: main, worker, Redis, Postgres. All images pinned.
+Queue-mode n8n [Dec'26]: main, worker, Redis, Postgres. All images pinned.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-queue-stack)
 

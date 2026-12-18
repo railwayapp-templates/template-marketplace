@@ -1,6 +1,6 @@
 # Deploy Paperclip on Railway
 
-Paperclip [Nov'26] — run Claude Code and Codex agent teams on Postgres
+Paperclip [Dec'26] — run Claude Code and Codex agent teams on Postgres
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paperclip-agent-orchestration)
 

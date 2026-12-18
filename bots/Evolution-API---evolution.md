@@ -25,7 +25,7 @@ The stack is three services: Evolution API, Postgres and Redis. Only Evolution A
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Evolution API | `ghcr.io/two-workspaces/evolution:98eea9e` | Web service |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 
 ## Environment variables
 

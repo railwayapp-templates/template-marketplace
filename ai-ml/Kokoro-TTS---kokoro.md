@@ -16,7 +16,7 @@ One service, no database, no volume. The image carries the Kokoro v1.0 model as 
 
 | Service | Source | Type |
 |---------|--------|------|
-| kokoro-tts | `ghcr.io/two-workspaces/kokoro-tts:100e797` | Web service |
+| kokoro-tts | `ghcr.io/two-workspaces/kokoro-tts:c1cc888` | Web service |
 
 ## Environment variables
 

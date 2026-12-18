@@ -29,7 +29,7 @@ Before deploying, set `ADMIN_EMAIL` to your email (and `ADMIN_USERNAME` if you w
 | Service | Source | Type |
 |---------|--------|------|
 | WeKan | [two-workspaces/wekan](https://github.com/two-workspaces/wekan) | Web service |
-| MongoDB | `mongo:8.0.38` | Database |
+| MongoDB | `mongo:8.0.40` | Database |
 
 ## Environment variables
 

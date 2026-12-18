@@ -16,7 +16,7 @@ Obsidian is the local-first Markdown knowledge base with graph view, plugins and
 
 | Service | Source | Type |
 |---------|--------|------|
-| obsidian | `ghcr.io/two-workspaces/obsidian:229721c` | Web service |
+| obsidian | `ghcr.io/two-workspaces/obsidian:d6f7a16` | Web service |
 
 ## Environment variables
 
@@ -29,7 +29,7 @@ Obsidian is the local-first Markdown knowledge base with graph view, plugins and
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

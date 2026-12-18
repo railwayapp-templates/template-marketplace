@@ -1,6 +1,6 @@
 # Deploy Mobius on Railway
 
-Mobius [Nov'26] — an AI agent that builds apps, with memory that persists
+Mobius [Dec'26] — an AI agent that builds apps, with memory that persists
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mobius-ai-agent)
 

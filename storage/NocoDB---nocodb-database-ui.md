@@ -1,6 +1,6 @@
 # Deploy NocoDB on Railway
 
-Host NocoDB [Nov'26]— spreadsheet UI over Postgres, MySQL, your own data
+Host NocoDB [Dec'26]— spreadsheet UI over Postgres, MySQL, your own data
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nocodb-database-ui)
 

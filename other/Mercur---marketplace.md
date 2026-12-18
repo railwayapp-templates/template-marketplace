@@ -38,7 +38,7 @@ Deploy, then give the first boot two or three minutes: the Mercur service migrat
 | Worker | `ghcr.io/two-workspaces/mercur:8a1056c` | Worker |
 | Postgres | `postgres:17.12-alpine` | Database |
 | Storefront | `ghcr.io/two-workspaces/mercur-storefront:8a1056c` | Web service |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 
 ## Environment variables
 

@@ -30,7 +30,7 @@ After deploying, open the service's domain and sign in. Add provider keys on the
 | --------- | ------- | ----------- |
 | `PORT` | 3001 | Port the API and dashboard listen on. |
 | `ADMIN_EMAIL` | admin@example.com | Email for the dashboard login. Created on first boot only. |
-| `TRUST_PROXY` | 1 | Railway's proxy counts as one hop, so rate limits see each client's real address. |
+| `TRUST_PROXY` | 2 | Railway puts two proxies in front (its edge and an internal hop), so 2 lets rate limits and the request log see each client's real address. |
 | `ADMIN_PASSWORD` | (secret) | Password for the dashboard login, at least 8 characters. Created on first boot only; change it in the dashboard later. |
 | `ENCRYPTION_KEY` | - | Encrypts your stored provider keys. Don't change it after first boot: saved keys can't be read without it. |
 | `FREEAPI_CONFIG_JSON` | - | Creates the login above before the server opens, so nobody can claim a new deploy. You can add provider keys and routing here too. |

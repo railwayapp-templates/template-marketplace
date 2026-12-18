@@ -29,7 +29,7 @@ Thunderbird is the open-source mail, calendar and contacts client from Mozilla. 
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

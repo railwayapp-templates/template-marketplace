@@ -1,6 +1,6 @@
 # Deploy Wordpress on Railway
 
-Host WordPress [Nov'26]— MySQL, persistent media, HTTPS behind the proxy
+Host WordPress [Dec'26]— MySQL, persistent media, HTTPS behind the proxy
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-dedicated-hosting)
 

@@ -30,7 +30,7 @@ The service streams a GPU-less desktop LibreWolf over WebSockets with the linuxs
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

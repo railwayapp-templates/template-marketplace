@@ -1,6 +1,6 @@
 # Deploy Open WebUI + Ollama on Railway
 
-Self-host a private, login-gated chat UI — your data stays yours [Nov'26]
+Self-host a private, login-gated chat UI — your data stays yours [Dec'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openwebui-ollama-private-ai)
 

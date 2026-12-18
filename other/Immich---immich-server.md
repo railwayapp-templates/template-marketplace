@@ -21,7 +21,7 @@ Self-hosted photo and video library: server, ML, Postgres and Valkey.
 |---------|--------|------|
 | Machine-Learning | [two-workspaces/immich](https://github.com/two-workspaces/immich) (root: /ml) | Database |
 | Postgres | `ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23` | Database |
-| Valkey | `valkey/valkey:9.0.8-alpine` | Database |
+| Valkey | `valkey/valkey:9.0.9-alpine` | Database |
 | Immich | [two-workspaces/immich](https://github.com/two-workspaces/immich) | Web service |
 
 ## Environment variables

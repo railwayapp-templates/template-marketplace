@@ -23,8 +23,8 @@ The stack is three services: Nextcloud, Postgres and Redis.
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Redis | `redis:8.10.3-alpine` | Database |
-| Nextcloud | `ghcr.io/two-workspaces/nextcloud:01351a7` | Web service |
+| Redis | `redis:8.10.5-alpine` | Database |
+| Nextcloud | `ghcr.io/two-workspaces/nextcloud:d6bae08` | Web service |
 
 ## Environment variables
 

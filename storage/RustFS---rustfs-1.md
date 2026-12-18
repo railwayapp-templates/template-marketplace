@@ -1,20 +1,24 @@
 # Deploy RustFS on Railway
 
-High-performance, S3 compatible, secure and reliable storage system
+S3-compatible object storage with persistent data and a web console.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/rustfs-1)
 
 ## About
 
-RustFS is a high-performance, distributed object storage software developed using Rust, the world's most popular memory-safe language. RustFS combines simplicity and efficiency, and is an efficient, open-source, free object storage solution that can be deployed locally as a private cloud. RustFS is 100% compatible with the S3 protocol and is open-source software released under the Apache2 license.
+RustFS is an open-source, S3-compatible object store written in Rust. This template deploys RustFS as a single service with generated access credentials, a persistent `/data` volume, a health check, and a Railway domain for the web console.
 
-RustFS provides an easy way to host an S3 compatible object storage with high efficiency.
+Use RustFS when an application needs an S3-compatible API under your control. The template keeps object data on a Railway volume and generates the access key and secret key at installation time.
+
+The default public domain targets the RustFS console on port 9001. The S3 API listens on port 9000 and is available to services over Railway's private network. Exposing the S3 API publicly requires explicitly adding or changing a Railway domain to target port 9000.
+
+This template is a single-node deployment. It does not provide distributed storage or high availability.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| rustfs | `rustfs/rustfs` | Web service |
+| rustfs | `rustfs/rustfs:1.0.7` | Web service |
 
 ## Environment variables
 

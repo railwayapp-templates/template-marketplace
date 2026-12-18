@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-n8n 3 Pro Stack. n8n with Workers, PostgreSQL and Redis.
+n8n 3 Pro Stack with Workers, PostgreSQL and Redis. n8 n
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-20-201-v2-w-workers)
 

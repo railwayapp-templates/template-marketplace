@@ -8,7 +8,7 @@ Magento 2.4.9 with MariaDB and OpenSearch, installed before it goes live
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/magento?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=magento)
 
-[Magento Open Source](https://github.com/magento/magento2) is the e-commerce platform for stores that have outgrown simpler carts: multiple storefronts, complex catalogs, and full control of the code. This template runs Magento 2.4.9 with the slow parts already done, so a deploy takes minutes rather than an afternoon.
+[Magento Open Source](https://github.com/magento/magento2) is the e-commerce platform for stores that have outgrown simpler carts: multiple storefronts, complex catalogs, and full control of the code. This template builds it from [Mage-OS](https://mage-os.org) 4.2.0 ([source](https://github.com/mage-os/mageos-magento2)), the community distribution of Magento Open Source: the same Magento 2.4.9 base with Adobe's security patches ported, installed without Adobe access keys. The slow parts are already done, so a deploy takes minutes rather than an afternoon.
 
 Three services: **Magento** (Apache and PHP 8.4), **MariaDB**, and **OpenSearch**, which Magento requires for its catalog search.
 
@@ -16,7 +16,7 @@ Three services: **Magento** (Apache and PHP 8.4), **MariaDB**, and **OpenSearch*
 - **No open installer.** The store is installed before the public port opens, with a generated admin password and a private admin path.
 - **Cron included.** Indexers, order emails and scheduled tasks need Magento's cron, which is the step many hand-built installs miss. It runs inside the Magento service.
 - **Your images survive redeploys.** Uploaded media and the encryption key are on a volume.
-- **Upgrades run themselves.** When a new image has a newer Magento, the database upgrade runs on boot.
+- **Upgrades run themselves.** When a new image has a newer version, the database upgrade runs on boot.
 
 ## What gets deployed
 
@@ -24,7 +24,7 @@ Three services: **Magento** (Apache and PHP 8.4), **MariaDB**, and **OpenSearch*
 |---------|--------|------|
 | OpenSearch | [two-workspaces/magento-store](https://github.com/two-workspaces/magento-store) (root: /opensearch) | Database |
 | MariaDB | `mariadb:11.4.13` | Database |
-| Magento | `ghcr.io/two-workspaces/magento-store:9ef8128` | Web service |
+| Magento | `ghcr.io/two-workspaces/magento-store:559324c` | Web service |
 
 ## Environment variables
 

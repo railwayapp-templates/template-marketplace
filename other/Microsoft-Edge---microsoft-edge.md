@@ -1,4 +1,4 @@
-# Deploy Edge on Railway
+# Deploy Microsoft Edge on Railway
 
 Edge browser by Microsoft. Password-gated; streamed to any device.
 
@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Microsoft Edge over WebSockets with the l
 
 | Service | Source | Type |
 |---------|--------|------|
-| edge | `ghcr.io/two-workspaces/edge:69ea8c4` | Web service |
+| edge | `ghcr.io/two-workspaces/edge:6ad60eb` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less desktop Microsoft Edge over WebSockets with the l
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

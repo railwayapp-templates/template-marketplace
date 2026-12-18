@@ -29,7 +29,7 @@ VSCodium is the telemetry-free community build of the VS Code editor, running as
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

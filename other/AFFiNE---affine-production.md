@@ -23,7 +23,7 @@ The stack is three services: AFFiNE, Postgres and Redis.
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `pgvector/pgvector:0.8.7-pg17` | Database |
-| Redis | `redis:8.12.0-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | AFFiNE | `ghcr.io/toeverything/affine:0.27.4` | Web service |
 
 ## Environment variables

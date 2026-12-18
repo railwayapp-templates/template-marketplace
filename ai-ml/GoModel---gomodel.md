@@ -1,23 +1,25 @@
 # Deploy GoModel on Railway
 
-AI gateway with PostgreSQL, Redis caching, and OpenAI/Anthropic APIs.
+AI gateway with PostgreSQL storage and Redis response caching.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gomodel)
 
 ## About
 
-GoModel is a lightweight, open-source AI gateway with OpenAI-compatible and Anthropic-compatible APIs. Connect applications to multiple model providers through one endpoint, with streaming, model routing, and a built-in dashboard. Manage provider access, create application API keys, and track token usage and estimated costs in one place.
+GoModel is an open-source AI gateway with OpenAI-compatible and Anthropic-compatible APIs, streaming, routing, managed application keys, usage tracking, and a built-in dashboard. This template combines GoModel with PostgreSQL storage and Redis response caching.
 
-**Choose this template if…** you want a separate database, shared response caching, and the option to run multiple GoModel instances. For a simpler single-service setup, choose [GoModel Lite](https://railway.com/deploy/gomodel-lite).
+Choose this template when you want durable data in a separate database and a cache shared independently of the GoModel process. For a smaller single-service installation, use [GoModel Lite](https://railway.com/deploy/gomodel-lite).
 
-The template includes GoModel's API and dashboard, PostgreSQL for persistent data, and Redis for caching, already connected over Railway's private network. HTTPS and credentials are configured automatically. No provider key is needed to deploy; bring your own provider access to make model requests. This template starts with one instance per service, not a highly available cluster. Configure database backups before production use.
+The template creates GoModel, PostgreSQL, and Redis. PostgreSQL and Redis communicate with GoModel over Railway's private network and use persistent volumes; only GoModel receives a public HTTPS domain. Credentials and the GoModel administrator key are generated for each installation.
+
+No model provider or inference credits are included. Add your own provider after deployment.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| GoModel | `enterpilot/gomodel:0.1.90` | Web service |
-| Redis | `redis:8.2` | Database |
+| GoModel | `enterpilot/gomodel:0.2.13` | Web service |
+| Redis | `redis:8.8` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

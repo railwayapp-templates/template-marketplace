@@ -1,6 +1,6 @@
 # Deploy Metabase on Railway
 
-Self-host Metabase [Nov'26] — dashboards, SQL, Postgres app DB
+Self-host Metabase [Dec'26] — dashboards, SQL, Postgres app DB
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/metabase-bi-dashboards)
 

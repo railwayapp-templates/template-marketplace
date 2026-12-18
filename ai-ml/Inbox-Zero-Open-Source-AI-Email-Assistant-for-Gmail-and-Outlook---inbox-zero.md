@@ -24,7 +24,7 @@ The stack is four services: Inbox Zero, Redis-HTTP, Redis and Postgres.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.10.2-alpine` | Database |
+| Redis | `redis:8.10.5-alpine` | Database |
 | Redis-HTTP | `hiett/serverless-redis-http:0.0.10` | Database |
 | Inbox Zero | [two-workspaces/inbox-zero](https://github.com/two-workspaces/inbox-zero) (root: /) | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |

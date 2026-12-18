@@ -2,7 +2,7 @@
 
 Ubuntu 24.04 + Node LTS + PM2. Set ACCESS_KEY.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ubuntu-ssh-rafzhos-1)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/rafzhost-node-runtime)
 
 ## About
 
@@ -31,8 +31,8 @@ Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for b
 ## Configuration
 
 - **Healthcheck:** `/health`
-- **TCP Proxies:** 2222
+- **TCP Proxies:** 3022
 
 **Category:** Starters · **Languages:** Shell, Dockerfile, JavaScript
 
-[View on Railway →](https://railway.com/deploy/ubuntu-ssh-rafzhos-1)
+[View on Railway →](https://railway.com/deploy/rafzhost-node-runtime)

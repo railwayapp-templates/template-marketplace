@@ -1,6 +1,6 @@
 # Deploy n8n on Railway
 
-N8n in queue mode [Nov'26] — workers, webhooks & Redis. Scales fast.
+N8n in queue mode [Dec'26] — workers, webhooks & Redis. Scales fast.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-queue-mode-workers)
 

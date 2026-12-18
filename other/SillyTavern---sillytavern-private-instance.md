@@ -1,6 +1,6 @@
 # Deploy SillyTavern on Railway
 
-Self-host SillyTavern [Nov'26]— character chat, your keys, basic auth
+Self-host SillyTavern [Dec'26]— character chat, your keys, basic auth
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/sillytavern-private-instance)
 

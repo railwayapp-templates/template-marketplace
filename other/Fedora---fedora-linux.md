@@ -16,7 +16,7 @@ The service streams a GPU-less Xfce desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| fedora | `ghcr.io/two-workspaces/fedora:113fff5` | Web service |
+| fedora | `ghcr.io/two-workspaces/fedora:038166b` | Web service |
 
 ## Environment variables
 
@@ -30,7 +30,7 @@ The service streams a GPU-less Xfce desktop over WebSockets with the linuxserver
 
 ## Configuration
 
-- **Healthcheck:** `/healthcheck`
+- **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/config`
 

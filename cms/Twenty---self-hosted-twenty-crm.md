@@ -1,6 +1,6 @@
 # Deploy Twenty on Railway
 
-Self-host Twenty CRM: a modern Salesforce alternative. [Nov'26]
+Self-host Twenty CRM: a modern Salesforce alternative. [Dec'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/self-hosted-twenty-crm)
 

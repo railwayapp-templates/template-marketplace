@@ -1,6 +1,6 @@
 # Deploy Hermes Agent on Railway
 
-Hermes by Nous Research [Nov'26] — an AI agent that learns & improves
+Hermes by Nous Research [Dec'26] — an AI agent that learns & improves
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-self-improving)
 
@@ -43,6 +43,6 @@ Typical cost: **~$5–10/month** on Railway for the lightweight agent (plus your
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/opt/data`
 
-**Category:** Automation · **Languages:** Python, HTML, Dockerfile, JavaScript, Shell
+**Category:** Automation · **Languages:** Python, HTML, Dockerfile, Shell, JavaScript
 
 [View on Railway →](https://railway.com/deploy/hermes-agent-self-improving)
