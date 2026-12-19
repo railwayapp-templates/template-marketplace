@@ -14,8 +14,8 @@ Version 7.2 brings the new Ipsum default theme, Notes collaboration with emoji r
 
 | Service | Source | Type |
 |---------|--------|------|
-| MySQL | `mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378` | Database |
-| WordPress | `ghcr.io/ninja-templates/wordpress-72-php85:7.2.0@sha256:f879053bc28928157fd692d3a655cb9bf906890059bd778c1870d7e56c9cee78` | Web service |
+| MySQL | `mysql:8.4@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac` | Database |
+| WordPress | `ghcr.io/ninja-templates/wordpress-72-php85:7.2.0@sha256:e04ffad78e8bf1a6e8685b7bc6965e97ccdf94b7097f417e0f75353841c0512c` | Web service |
 
 ## Environment variables
 

@@ -1,6 +1,6 @@
 # Deploy Langfuse on Railway
 
-Langfuse v4 Pro Stack LLM observability. Langfuse ClickHouse/S3. Lang Fuse.
+Langfuse v4 Pro Stack LLM observability. Langfu ClickHouse/S3. Lang Fuse.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/langfuse-v4-1)
 

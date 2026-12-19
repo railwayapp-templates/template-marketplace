@@ -35,6 +35,6 @@ This template runs the official Instatic Docker image as a single Bun service ba
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/storage`
 
-**Category:** CMS
+**Category:** CMS · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/instatic-cms-sqlite)

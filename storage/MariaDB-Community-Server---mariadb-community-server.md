@@ -44,6 +44,6 @@ MariaDB allows developers to combine transactional data, application metadata an
 - **Start command:** `docker-entrypoint.sh mariadbd --datadir=/var/lib/mysql/data --bind-address=:: --skip-name-resolve`
 - **Volume:** `/var/lib/mysql`
 
-**Category:** Storage
+**Category:** Storage · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/mariadb-community-server)

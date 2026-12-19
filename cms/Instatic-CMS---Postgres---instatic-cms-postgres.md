@@ -43,6 +43,6 @@ This template runs the official Instatic Docker image as a Bun service connected
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** CMS
+**Category:** CMS · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/instatic-cms-postgres)

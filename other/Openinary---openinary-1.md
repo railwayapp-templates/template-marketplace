@@ -38,6 +38,6 @@ Hosting Openinary involves running a Dockerized service that processes and serve
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 
-**Category:** Other
+**Category:** Other · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/openinary-1)

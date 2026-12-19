@@ -10,7 +10,7 @@ OpenCode is the open-source AI coding agent. This template runs OpenCode 2 from 
 
 ![OpenCode 2 on Railway, used from a browser, a phone and a terminal](https://cdn.jsdelivr.net/gh/mikedepo/railway-template-assets@7fbdd21c6baf0347827e259f4244c269e0d38320/opencode/banner.png)
 
-Choose a password on the deploy form. Open the service's URL, tap **Use password**, enter it and tap **Connect**. On a phone, add the page to your home screen. Git, gh and bash come installed; sessions, sign-ins and files stay on a volume.
+Choose a password on the deploy form. Open the service's URL, tap **Use password**, enter it and tap **Connect**. On a phone, add the page to your home screen. The web app needs a current browser: Chrome or Edge 137+, Firefox 153+, Safari 27+, or iOS 27+ on iPhone and iPad. Git, gh and bash come installed; sessions, sign-ins and files stay on a volume.
 
 ### Connect a model
 
@@ -35,7 +35,7 @@ Choose a password on the deploy form. Open the service's URL, tap **Use password
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenCode | `ghcr.io/anomalyco/opencode:2.5.1` | Web service |
+| OpenCode | `ghcr.io/anomalyco/opencode:2.6.3` | Web service |
 
 ## Environment variables
 

@@ -98,6 +98,6 @@ If something isn't ready yet, that address shows a **Finish setting up** page sa
 - **Healthcheck:** `/api/health`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Other
+**Category:** Other · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/crewtavo)

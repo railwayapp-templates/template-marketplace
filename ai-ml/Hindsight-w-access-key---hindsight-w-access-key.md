@@ -33,8 +33,8 @@ claude mcp add --transport http hindsight https://YOUR-API-URL/mcp/my-project/ -
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hindsight UI | `ghcr.io/vectorize-io/hindsight-control-plane:1.3.0` | Web service |
-| Hindsight API | `ghcr.io/vectorize-io/hindsight-api:1.3.0` | Web service |
+| Hindsight UI | `ghcr.io/vectorize-io/hindsight-control-plane:1.3.2` | Web service |
+| Hindsight API | `ghcr.io/vectorize-io/hindsight-api:1.3.2` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables

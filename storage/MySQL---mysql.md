@@ -26,6 +26,7 @@ Hosting MySQL gives you access to a reliable database server capable of handling
 | `MYSQL_URL` | - | URL to connect to MySQL. |
 | `MYSQLDATABASE` | - | Default database, used for Data panel. |
 | `MYSQLPASSWORD` | (secret) | Root password, used for Data panel. |
+| `GLIBC_TUNABLES` | glibc.malloc.trim_threshold=131072:glibc.malloc.mmap_threshold=4194304 | Memory allocator thresholds. With them MySQL returns memory it has freed to the system instead of keeping it for each connection. |
 | `MYSQL_DATABASE` | railway | Database to be created on image startup. |
 | `MYSQL_ROOT_PASSWORD` | (secret) | Root password for MySQL DB. |
 

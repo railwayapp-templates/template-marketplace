@@ -1,14 +1,20 @@
 # Deploy Honcho on Railway
 
-Self-hosted memory server for AI agents (unofficial Honcho stack)
+Deploy and Host Honcho agent memory (API, worker, pgvector) with Railway
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/honcho-1)
 
 ## About
 
-Honcho is an open-source memory layer for AI agents: it stores conversations, extracts what it learns about each user or agent in the background, and answers questions about them. This template deploys the official plastic-labs/honcho image (v3.8.0) as an API service and a background deriver worker, plus a pgvector-enabled Postgres on a persistent volume. Unofficial template, not affiliated with Plastic Labs.
+Honcho is an open-source memory layer for AI agents. It stores conversations, works out in the background what it has learned about each user or agent, and answers questions about them through an API. This is an unofficial template that deploys the official `plastic-labs/honcho` image (v3.8.0); it is not affiliated with Plastic Labs.
 
-Three services run in your project: honcho-api (the HTTP API on port 8000), honcho-deriver (the worker that turns messages into memory) and honcho-db (Postgres with pgvector, on a volume). Bring your own LLM key: set LLM_OPENAI_API_KEY when you deploy. No key is included, and you pay your LLM provider directly for memory extraction. API authentication is switched on (AUTH_USE_AUTH=true) with a generated AUTH_JWT_SECRET, so every request needs a bearer token that you create yourself (see below). Redis is optional and left out; caching falls back to memory.
+This template runs three services:
+
+- **honcho-api**: the HTTP API on port 8000, public, with authentication switched ON. Every request needs a bearer token, and you create the admin token yourself (see Implementation Details).
+- **honcho-deriver**: the background worker that turns stored messages into memory. It runs all the time and calls your LLM provider as messages arrive. Without it, messages are stored but nothing is learned from them.
+- **honcho-db**: Postgres 15 with pgvector on a persistent volume. Embeddings are stored here too.
+
+The only value you must supply is `LLM_OPENAI_API_KEY`. No key is included, and you pay your provider directly for memory extraction. The token-signing secret `AUTH_JWT_SECRET` is generated for you at deploy time. Redis is left out and caching falls back to memory, which is fine for light use.
 
 ## What gets deployed
 

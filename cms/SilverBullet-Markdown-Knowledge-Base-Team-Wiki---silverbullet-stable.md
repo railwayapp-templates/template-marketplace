@@ -43,6 +43,6 @@ To save on quiet hours, enable serverless in the service settings — the servic
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** CMS
+**Category:** CMS · **Verified:** Yes
 
 [View on Railway →](https://railway.com/deploy/silverbullet-stable)
