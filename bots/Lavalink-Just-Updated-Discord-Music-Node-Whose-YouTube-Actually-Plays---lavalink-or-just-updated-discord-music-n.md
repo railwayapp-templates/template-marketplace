@@ -36,7 +36,7 @@ all three before you see it:
 
 | Service | Source | Type |
 |---------|--------|------|
-| lavalink | `ghcr.io/bon5co/lavalink-railway:4.2.2` | Web service |
+| lavalink | `ghcr.io/bon5co/lavalink-railway:4.3.0` | Web service |
 
 ## Environment variables
 

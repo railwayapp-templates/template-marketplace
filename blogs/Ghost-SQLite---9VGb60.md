@@ -1,6 +1,6 @@
 # Deploy Ghost + SQLite on Railway
 
-Self-hosted Ghost with SQLite and persistent volume.
+Ghost 6 blog and newsletter platform on SQLite, with a persistent volume.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9VGb60)
 

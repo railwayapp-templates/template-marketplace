@@ -1,6 +1,6 @@
 # Deploy Paperclip - AI Agent Company on Railway
 
-Open-source control plane for AI agents. Includes managed Postgres
+Open-source control plane for AI agents with Postgres.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/paperclip-ai-agent-company)
 

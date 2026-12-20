@@ -24,7 +24,7 @@ Three services: **Magento** (Apache and PHP 8.4), **MariaDB**, and **OpenSearch*
 |---------|--------|------|
 | OpenSearch | [two-workspaces/magento-store](https://github.com/two-workspaces/magento-store) (root: /opensearch) | Database |
 | MariaDB | `mariadb:11.4.13` | Database |
-| Magento | `ghcr.io/two-workspaces/magento-store:559324c` | Web service |
+| Magento | `ghcr.io/two-workspaces/magento-store:014e4d5` | Web service |
 
 ## Environment variables
 

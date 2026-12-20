@@ -27,9 +27,9 @@ These URLs assume the services are named `Ollama` and `Qdrant`. If you rename ei
 
 | Service | Source | Type |
 |---------|--------|------|
-| Worker | `n8nio/n8n:3.4.2` | Worker |
-| Primary | `n8nio/n8n:3.4.2` | Web service |
-| Runner | `n8nio/runners:3.4.2` | Worker |
+| Worker | `n8nio/n8n:3.6.8` | Worker |
+| Primary | `n8nio/n8n:3.6.8` | Web service |
+| Runner | `n8nio/runners:3.6.8` | Worker |
 | Ollama | `ollama/ollama` | Database |
 | Qdrant | `qdrant/qdrant:v1.20.3` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |

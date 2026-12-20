@@ -8,14 +8,14 @@ Protected subscription tracking with persistent budgets and logos.
 
 Wallos is a private subscription and budget tracker for recurring expenses, categories, payment methods, currencies, household members, and renewal reminders.
 
-The template runs the immutable Wallos 5.4.2 image behind generated Basic Auth. One 5 GB volume preserves its SQLite database, setup recovery token, avatars, and uploaded subscription logos.
+The template runs the immutable Wallos 6.2.0 image behind generated Basic Auth. One 5 GB volume preserves its SQLite database, setup recovery token, avatars, and uploaded subscription logos.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Wallos Gateway | `caddy:2.11.4-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648` | Web service |
-| Wallos | `bellamy/wallos:latest@sha256:316f26e13265958e7946ef98ff600516fddc51d698ee98bd1ae1577e5e00789f` | Database |
+| Wallos Gateway | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |
+| Wallos | `bellamy/wallos:6.2.0@sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842` | Database |
 
 ## Environment variables
 

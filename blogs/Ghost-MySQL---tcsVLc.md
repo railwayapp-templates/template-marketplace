@@ -1,6 +1,6 @@
 # Deploy Ghost + MySQL on Railway
 
-Self-hosted Ghost with MySQL and persistent volume.
+Ghost 6 blog and newsletter platform with MySQL 8 and a persistent volume.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/tcsVLc)
 

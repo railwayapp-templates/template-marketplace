@@ -31,7 +31,7 @@ The app is built from the root of the [alphasecio/langchain-examples](https://gi
 | `APP_PASSWORD` | langchain | (secret) | Password to open the app. Strongly recommended if you set API keys here, otherwise anyone with the URL can use them |
 | `DATABASE_URL` | langchain | - | Postgres connection string over the private network |
 | `OPENAI_MODEL` | langchain | gpt-6.1-terra | Default OpenAI model; can be switched in the app sidebar |
-| `OPENAI_API_KEY` | langchain | (secret) | Your OpenAI API key (platform.openai.com/api-keys) |
+| `OPENAI_API_KEY` | langchain | (secret) | Your OpenAI API key (platform.openai.com/api-keys). Optional: leave empty and enter it in the app sidebar instead. |
 | `SERPER_API_KEY` | langchain | (secret) | Serper web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `TAVILY_API_KEY` | langchain | (secret) | Tavily web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `SERPAPI_API_KEY` | langchain | (secret) | SerpApi web search API key (optional; set at least one here or enter it in the app sidebar) |

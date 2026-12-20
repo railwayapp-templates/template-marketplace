@@ -15,16 +15,16 @@ Nod's own self-host setup uses Docker Compose. The server controls its workspace
 - **Browser**: Chromium under a virtual display. Sites the agent signs in to stay signed in.
 - **Postgres**: conversations, tasks, memory and the encrypted Vault
 
-The images are built from Nod's own Dockerfiles at a pinned release (0.10.8), so a redeploy never pulls a surprise upgrade. Access, Vault and relay secrets are generated for you at deploy time.
+The images are built from Nod's own Dockerfiles at a pinned release (0.11.1), so a redeploy never pulls a surprise upgrade. Access, Vault and relay secrets are generated for you at deploy time.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Nod | `ghcr.io/hmseeb/nod-railway-server:0.10.15` | Web service |
-| Workspace | `ghcr.io/hmseeb/nod-railway-workspace:0.10.15` | Database |
+| Nod | `ghcr.io/hmseeb/nod-railway-server:0.11.1` | Web service |
+| Workspace | `ghcr.io/hmseeb/nod-railway-workspace:0.11.1` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
-| Browser | `ghcr.io/hmseeb/nod-railway-browser:0.10.15` | Database |
+| Browser | `ghcr.io/hmseeb/nod-railway-browser:0.11.1` | Database |
 
 ## Environment variables
 

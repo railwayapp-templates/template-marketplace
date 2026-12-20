@@ -18,12 +18,12 @@ After deployment, open Primary’s public URL and create your owner account. To 
 
 | Service | Source | Type |
 |---------|--------|------|
-| Worker | `n8nio/n8n:3.4.2` | Worker |
+| Worker | `n8nio/n8n:3.6.8` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
-| Webhook | `n8nio/n8n:3.4.2` | Web service |
-| Primary | `n8nio/n8n:3.4.2` | Web service |
+| Webhook | `n8nio/n8n:3.6.8` | Web service |
+| Primary | `n8nio/n8n:3.6.8` | Web service |
 | Redis | `redis:8.2` | Database |
-| Runner | `n8nio/runners:3.4.2` | Worker |
+| Runner | `n8nio/runners:3.6.8` | Worker |
 
 ## Environment variables
 

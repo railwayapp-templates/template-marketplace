@@ -1,6 +1,6 @@
 # Deploy Vaultwarden on Railway
 
-Alternative, self-hosted implementation of the Bitwarden password manager.
+Bitwarden-compatible password manager server, lightweight and self-hosted.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/xNfnyW)
 
@@ -32,6 +32,6 @@ Vaultwarden implements the full Bitwarden Server API as a single Rust binary ser
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** Other
+**Category:** Authentication
 
 [View on Railway →](https://railway.com/deploy/xNfnyW)

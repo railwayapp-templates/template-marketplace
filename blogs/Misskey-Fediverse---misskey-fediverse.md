@@ -8,13 +8,13 @@ Misskey fediverse microblogging with PostgreSQL, Redis and file storage
 
 Misskey is a federated microblogging server. People post notes with images and files, react with emoji, follow each other, and follow and are followed by accounts on other Misskey servers, Mastodon and the rest of the fediverse.
 
-The template runs Misskey 2026.11.0 from the official image, pinned by digest, as four services: Misskey with a 5 GB volume for uploaded files, PostgreSQL 18 and Redis 8 with their own volumes, and a small Caddy router that is the only public service. Misskey runs its database migrations, web server and job queue in one process. Creating the first administrator requires a generated setup password, which you copy from the Misskey App variables, so nobody else can claim the instance. Public sign-up starts closed, and federation is off until you turn it on in the setup wizard.
+The template runs Misskey 2026.12.0 from the official image, pinned by digest, as four services: Misskey with a 5 GB volume for uploaded files, PostgreSQL 18 and Redis 8 with their own volumes, and a small Caddy router that is the only public service. Misskey runs its database migrations, web server and job queue in one process. Creating the first administrator requires a generated setup password, which you copy from the Misskey App variables, so nobody else can claim the instance. Public sign-up starts closed, and federation is off until you turn it on in the setup wizard.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Misskey App | `misskey/misskey:2026.11.0@sha256:308f8f1980ae2e7d43209923190dcbbdbece428a0fb1c22060d3576d7bcd2d69` | Database |
+| Misskey App | `misskey/misskey:2026.12.0@sha256:b8ab7fe234c70c4f43db6c615e296a1cea388fb050430dd7cb980f2793f87db6` | Database |
 | PostgreSQL | `postgres:18.7-alpine@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff` | Database |
 | Redis | `redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3` | Database |
 | Misskey | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |

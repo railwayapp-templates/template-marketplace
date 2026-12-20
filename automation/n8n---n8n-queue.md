@@ -8,7 +8,7 @@ n8n 3 (n 8 n) in queue mode: workers, webhooks, Python Code, pgvector
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-queue?utm_medium=integration&utm_source=button&utm_campaign=n8n-queue)
 
-[n8n](https://github.com/n8n-io/n8n) is the workflow automation platform: connect 400+ services, build AI agents, and automate anything from webhooks to scheduled jobs. This template runs **n8n 3.6.5** in **queue mode**, n8n's production architecture. It has a separate editor, worker, webhook processor and task runner, so a heavy workflow or a redeploy never takes the rest down.
+[n8n](https://github.com/n8n-io/n8n) is the workflow automation platform: connect 400+ services, build AI agents, and automate anything from webhooks to scheduled jobs. This template runs **n8n 3.6.8** in **queue mode**, n8n's production architecture. It has a separate editor, worker, webhook processor and task runner, so a heavy workflow or a redeploy never takes the rest down.
 
 - **n8n 3**, the current major: the editor, worker, webhook processor and runner always run the same version.
 - **Python and JavaScript Code nodes** run in their own task-runner service, n8n's recommended setup. The stock n8n image has no Python.

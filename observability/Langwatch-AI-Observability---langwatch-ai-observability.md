@@ -17,10 +17,10 @@ The saved template contains eight container services: `app`, `workers`, `nlp`, `
 | clickhouse | `langwatch/clickhouse-serverless:0.4.0@sha256:8b9c714f2260fa9953092ba417e71006f68a9f4a5686a2ca8fe232c88b299029` | Database |
 | Redis | `redis:8.2.1` | Database |
 | object-storage | `chrislusf/seaweedfs@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8` | Database |
-| nlp | `langwatch/langwatch_nlp:08b9cedc-amd64@sha256:a53c9aaec276fd4b810dca73e293e9b5fe9ad6f8455e4e463aebff204437835e` | Worker |
-| workers | `langwatch/langwatch:08b9cedc-amd64@sha256:6351dc0c8eec33f5e629c4552cf543e765d0049cffa7da4c3dec92a0f563a0a7` | Worker |
-| langevals | `langwatch/langevals:08b9cedc-amd64@sha256:a7a770b1758ac30cd536d0870b1d4f6280e26054f9ea80bb4b9fc67422739e7a` | Worker |
-| app | `langwatch/langwatch:08b9cedc-amd64@sha256:6351dc0c8eec33f5e629c4552cf543e765d0049cffa7da4c3dec92a0f563a0a7` | Web service |
+| nlp | `langwatch/langwatch_nlp:78598168-amd64@sha256:fd2e83a54b2831009531840aa22ae8de59c044f07bb8d226e6f9b9ddf3801b81` | Worker |
+| workers | `langwatch/langwatch:78598168-amd64@sha256:cac2bf1ea4156120e1e2446410d302cbe331f7a109d721f01b2010ee71b0a27b` | Worker |
+| langevals | `langwatch/langevals:78598168-amd64@sha256:9e18928c15d43f5eee5bdbae82471f75d7d77ed96a16f6292c7d2fa81e1dbd39` | Worker |
+| app | `langwatch/langwatch:78598168-amd64@sha256:cac2bf1ea4156120e1e2446410d302cbe331f7a109d721f01b2010ee71b0a27b` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18@sha256:dbbf96fc19952e363670e5d451ac72c59d5dc20dc004b2d9786a16693278a858` | Database |
 
 ## Environment variables

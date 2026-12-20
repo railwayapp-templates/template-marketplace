@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Microsoft Edge over WebSockets with the l
 
 | Service | Source | Type |
 |---------|--------|------|
-| edge | `ghcr.io/two-workspaces/edge:6ad60eb` | Web service |
+| edge | `ghcr.io/two-workspaces/edge:da00ef0` | Web service |
 
 ## Environment variables
 

@@ -8,7 +8,7 @@ Drag-and-drop interface for building AI-powered agents and workflows.
 
 Langflow is an open-source visual platform for building, testing, and deploying AI workflows and agents. It provides a drag-and-drop canvas for connecting LLMs, prompts, memory, tools, vector databases, and APIs into production-ready pipelines — no coding required to prototype, coding-friendly when you need it.
 
-Langflow is a Python application served via Docker. This Railway template deploys the official Docker image, alongside a Railway-provisioned PostgreSQL service for production-grade storage. Langflow is available on a Railway-provided HTTPS domain immediately after deployment. Sign in as admin, using the generated LANGFLOW_SUPERUSER_PASSWORD from the Langflow service's Variables.
+Langflow is a Python application served via Docker. This Railway template deploys the official Docker image, alongside a Railway-provisioned PostgreSQL service for production-grade storage. Langflow is available on a Railway-provided HTTPS domain immediately after deployment. Sign in as admin, using the generated LANGFLOW_SUPERUSER_PASSWORD from the Langflow service's Variables. Langflow uses about 2 GB of RAM once running, so it needs the Hobby plan or higher; the Trial (1 GB) and Free (0.5 GB) plans don't have enough memory.
 
 ## What gets deployed
 

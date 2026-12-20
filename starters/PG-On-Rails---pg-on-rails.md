@@ -33,7 +33,7 @@ Whether remote or local, you'll be able to use the Supabase Studio dashboard rig
 | PgBouncer | [BenIsenstein/pgonrails](https://github.com/BenIsenstein/pgonrails) (root: /pgbouncer) | TCP service |
 | Supabase Auth | [BenIsenstein/pgonrails](https://github.com/BenIsenstein/pgonrails) (root: /auth) | Worker |
 | imgproxy | [BenIsenstein/pgonrails](https://github.com/BenIsenstein/pgonrails) (root: /imgproxy) | Worker |
-| RustFS Bucket Init | `rustfs/rc` | Worker |
+| RustFS Bucket Init | `rustfs/rc:v0.1.38` | Worker |
 | Supabase Studio | [BenIsenstein/pgonrails](https://github.com/BenIsenstein/pgonrails) (root: /studio) | Worker |
 | Site | [BenIsenstein/pgonrails](https://github.com/BenIsenstein/pgonrails) (root: /site) | Web service |
 | Postgres Meta | [BenIsenstein/pgonrails](https://github.com/BenIsenstein/pgonrails) (root: /meta) | Worker |
@@ -134,7 +134,7 @@ Whether remote or local, you'll be able to use the Supabase Studio dashboard rig
 | `GOTRUE_URI_ALLOW_LIST` | Supabase Auth | - | Extra redirect URLs allowed after sign-in, comma-separated. |
 | `GOTRUE_DB_DATABASE_URL` | Supabase Auth | - | Postgres connection string. |
 | `GOTRUE_JWT_ADMIN_ROLES` | Supabase Auth | service_role | Admin role to include in service_role JWTs. |
-| `GOTRUE_SMS_AUTOCONFIRM` | Supabase Auth | true | Confirm phone sign-ups without an SMS OTP. |
+| `GOTRUE_SMS_AUTOCONFIRM` | Supabase Auth | false | Confirm phone sign-ups without an SMS OTP. |
 | `GOTRUE_DB_MAX_POOL_SIZE` | Supabase Auth | 10 | Maximum database connections. With GOTRUE_DB_MAX_IDLE_POOL_SIZE, keeps Auth from opening a new connection for every query. |
 | `GOTRUE_SMTP_ADMIN_EMAIL` | Supabase Auth | - | Email address to receive troubleshooting emails. |
 | `GOTRUE_SMTP_SENDER_NAME` | Supabase Auth | PG On Rails | Sender name on transactional emails. |
@@ -142,7 +142,7 @@ Whether remote or local, you'll be able to use the Supabase Studio dashboard rig
 | `GOTRUE_DB_MAX_IDLE_POOL_SIZE` | Supabase Auth | 10 | Idle database connections kept open for reuse. |
 | `GOTRUE_MAILER_EXTERNAL_HOSTS` | Supabase Auth | - | Auth should expect requests from these hosts. |
 | `GOTRUE_EXTERNAL_EMAIL_ENABLED` | Supabase Auth | true | Allow email sign-up and sign-in. |
-| `GOTRUE_EXTERNAL_PHONE_ENABLED` | Supabase Auth | true | Allow phone sign-up and sign-in (requires an SMS provider). |
+| `GOTRUE_EXTERNAL_PHONE_ENABLED` | Supabase Auth | false | Allow phone sign-up and sign-in (requires an SMS provider). |
 | `GOTRUE_JWT_DEFAULT_GROUP_NAME` | Supabase Auth | authenticated | The default role that is given to users in their access token after authentication. Used by Postgres for row-level-security (RLS). |
 | `GOTRUE_MAILER_URLPATHS_INVITE` | Supabase Auth | /auth/v1/verify | Where to redirect users from emails. Relative path within the Envoy API gateway. |
 | `GOTRUE_MAILER_TEMPLATES_INVITE` | Supabase Auth | - | Invite email template. |
@@ -350,6 +350,6 @@ Whether remote or local, you'll be able to use the Supabase Studio dashboard rig
 - **Volume:** `/var/lib/postgresql/data`
 - **Volume:** `/data`
 
-**Category:** Starters · **Languages:** Shell, TypeScript, PLpgSQL, Dockerfile, CSS, HTML
+**Category:** Starters · **Languages:** Shell, TypeScript, JavaScript, Python, PLpgSQL, Dockerfile, CSS, HTML
 
 [View on Railway →](https://railway.com/deploy/pg-on-rails)

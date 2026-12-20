@@ -1,6 +1,6 @@
 # Deploy Chatbot UI on Railway
 
-An open-source ChatGPT UI alternative.
+Multi-model ChatGPT-style chat UI, backed by your Supabase project.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/dSKMsy)
 

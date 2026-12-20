@@ -16,7 +16,7 @@ Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for b
 
 | Service | Source | Type |
 |---------|--------|------|
-| RafzHost Node Runtime | [Rafflie-CH/rafzhost-ubuntu](https://github.com/Rafflie-CH/rafzhost-ubuntu) | TCP service |
+| RafzHost Node Runtime | [Rafflie-CH/rafzhost-ubuntu](https://github.com/Rafflie-CH/rafzhost-ubuntu) | Worker |
 
 ## Environment variables
 
@@ -30,8 +30,8 @@ Clean Ubuntu 24.04 image with Node.js LTS, npm and PM2 preinstalled. Ideal for b
 
 ## Configuration
 
+- **Start command:** `/usr/local/bin/entrypoint.sh`
 - **Healthcheck:** `/health`
-- **TCP Proxies:** 3022
 
 **Category:** Starters · **Languages:** Shell, Dockerfile, JavaScript
 

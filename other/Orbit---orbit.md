@@ -8,13 +8,13 @@ Open-source Linear, Notion and Slack in one workspace, on Postgres
 
 Orbit is an open-source workspace from coolLabs, the team behind Coolify. It combines tasks like Linear, docs like Notion, and chat like Slack in one fast app with one sidebar, one search and one set of members. It is Apache 2.0 licensed and includes an MCP server, so AI clients can read your projects and tasks.
 
-Orbit is a single Rust binary that serves both the API and the web app. This template runs the official Orbit image with Railway Postgres as the database and a volume for attachments and backups. On first deploy, a pre-deploy step creates a dedicated `orbit` database with the locale Orbit requires. Railway's proxy handles HTTPS, and Orbit is configured to trust it. The setup link appears once in the deploy logs. Open it to create the root account, then your first workspace and project. Upgrades are an image tag change, and Orbit takes a verified backup before any migration that can’t be undone.
+Orbit is a single Rust binary that serves both the API and the web app. This template runs the official Orbit image with Railway Postgres as the database and a volume for attachments and backups. On first deploy, a pre-deploy step creates a dedicated `orbit` database with the locale Orbit requires. Railway's proxy handles HTTPS, and Orbit is configured to trust it. Railway checks Orbit's `/health/ready` endpoint, which reports on the database, migrations, scheduler and storage, before sending traffic to a new deploy. The setup link appears once in the deploy logs. Open it to create the root account, then your first workspace and project. Upgrades are an image tag change, and Orbit takes a verified backup before any migration that can’t be undone.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| orbit | `ghcr.io/coollabsio/orbit:0.4` | Web service |
+| orbit | `ghcr.io/coollabsio/orbit:0.6` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
@@ -36,6 +36,7 @@ Orbit is a single Rust binary that serves both the API and the web app. This tem
 
 ## Configuration
 
+- **Healthcheck:** `/health/ready`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/var/lib/orbit`
 - **Volume:** `/var/lib/postgresql/data`

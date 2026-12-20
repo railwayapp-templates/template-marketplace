@@ -1,4 +1,4 @@
-# Deploy Stock Financial Analysis on Railway
+# Deploy Stock Financial Analysis with yfinance on Railway
 
 Stock financial analysis using Yahoo Finance data via yfinance; no API key.
 

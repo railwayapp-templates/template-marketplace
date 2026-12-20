@@ -1,6 +1,6 @@
 # Deploy Nginx Proxy Manager on Railway
 
-Expose web services easily and securely.
+Web UI for Nginx reverse proxy hosts, redirects and SSL certificates.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/vXq1Wp)
 

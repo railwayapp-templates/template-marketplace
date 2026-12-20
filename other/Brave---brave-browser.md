@@ -16,7 +16,7 @@ The service streams a GPU-less desktop Brave over WebSockets with the linuxserve
 
 | Service | Source | Type |
 |---------|--------|------|
-| brave | `ghcr.io/two-workspaces/brave:5327b9b` | Web service |
+| brave | `ghcr.io/two-workspaces/brave:ff2d780` | Web service |
 
 ## Environment variables
 

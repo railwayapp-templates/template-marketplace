@@ -25,7 +25,7 @@ code-server needs a long-running server with storage that survives restarts, a p
 
 | Service | Source | Type |
 |---------|--------|------|
-| code-server | `ghcr.io/two-workspaces/code-server:8f255be` | Web service |
+| code-server | `ghcr.io/two-workspaces/code-server:8f21332` | Web service |
 
 ## Environment variables
 

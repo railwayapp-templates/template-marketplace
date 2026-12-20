@@ -1,6 +1,6 @@
 # Deploy Open WebUI on Railway
 
-User-friendly ChatGPT UI alternative designed to operate offline. 
+Self-hosted ChatGPT-style UI for Ollama and OpenAI-compatible APIs.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/2yb5lj)
 

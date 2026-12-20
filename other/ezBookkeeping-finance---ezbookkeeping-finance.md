@@ -8,14 +8,14 @@ Private personal finance with protected signup and durable records.
 
 ezBookkeeping is a lightweight personal finance application for accounts, transactions, imports, reports, budgeting insights, two-factor authentication, and optional OIDC.
 
-The template runs the immutable ezBookkeeping 1.6.1 image with SQLite and uploaded files consolidated under one 5 GB volume. A Caddy gateway protects account registration with a generated credential while leaving normal application bearer authentication untouched.
+The template runs the immutable ezBookkeeping 2.2.0 image with SQLite and uploaded files consolidated under one 5 GB volume. A Caddy gateway protects account registration with a generated credential while leaving normal application bearer authentication untouched, and keeps the unauthenticated verification-email resend route closed.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| ezBookkeeping | `mayswind/ezbookkeeping:1.6.1@sha256:6d71a0d0f62806f609634886d0cbe9133e8177e1cb76b569d8dcc0587f734f0a` | Database |
-| ezBookkeeping Gateway | `caddy:2.11.4-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648` | Web service |
+| ezBookkeeping | `mayswind/ezbookkeeping:2.2.0@sha256:3ffc7b62ac20ccafa6c09c4cd69ba197e257c0dc0adaa0655a0532264c41f982` | Database |
+| ezBookkeeping Gateway | `caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0` | Web service |
 
 ## Environment variables
 
@@ -29,7 +29,8 @@ The template runs the immutable ezBookkeeping 1.6.1 image with SQLite and upload
 | `EBK_DATABASE_DB_PATH` | ezBookkeeping | /ezbookkeeping/data/ezbookkeeping.db | SQLite database path beneath the persistent volume. |
 | `EBK_SERVER_HTTP_PORT` | ezBookkeeping | 8080 | ezBookkeeping HTTP listener. |
 | `EBK_SECURITY_SECRET_KEY` | ezBookkeeping | (secret) | Generated token and session signing secret. |
-| `EBK_AUTH_ENABLE_REGISTER` | ezBookkeeping | true | Keeps registration available only through the protected gateway route. |
+| `EBK_USER_ENABLE_REGISTER` | ezBookkeeping | true | Allows account registration; the gateway requires the setup credential for it. |
+| `EBK_USER_ENABLE_EMAIL_VERIFY` | ezBookkeeping | false | Keeps email verification off; ezBookkeeping 2.2.0 and earlier expose an unlimited password check on its resend endpoint. |
 | `EBK_STORAGE_LOCAL_FILESYSTEM_PATH` | ezBookkeeping | /ezbookkeeping/data | Uploaded-file path beneath the persistent volume. |
 | `PORT` | ezBookkeeping Gateway | 8080 | Public gateway listener. |
 | `UPSTREAM` | ezBookkeeping Gateway | - | Private ezBookkeeping endpoint. |
@@ -38,6 +39,9 @@ The template runs the immutable ezBookkeeping 1.6.1 image with SQLite and upload
     rewrite * /healthz.json
     reverse_proxy http://__UPSTREAM__
   }
+  handle /api/verify_email/resend.json {
+    respond 404
+  }
   @registration path /api/register.json
   basic_auth @registration {
     __USERNAME__ __PASSWORD_HASH__
@@ -45,7 +49,7 @@ The template runs the immutable ezBookkeeping 1.6.1 image with SQLite and upload
   handle {
     reverse_proxy http://__UPSTREAM__
   }
-} | Fixed registration-only authentication policy. |
+} | Fixed policy: setup credential on registration, unauthenticated verification-email resend blocked. |
 | `SETUP_PASSWORD` | ezBookkeeping Gateway | (secret) | Generated registration-gateway password. |
 | `SETUP_USERNAME` | ezBookkeeping Gateway | (secret) | Registration-gateway username. |
 

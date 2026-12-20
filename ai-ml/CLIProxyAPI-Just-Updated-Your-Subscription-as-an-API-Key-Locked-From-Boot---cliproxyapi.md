@@ -23,7 +23,7 @@ secrets — there is nothing to type before clicking Deploy, and nothing left bl
 
 | Service | Source | Type |
 |---------|--------|------|
-| cliproxyapi | `eceasy/cli-proxy-api@sha256:7145258f0bec00e12d6fa19488baaa15768c0e234538ce80528d0da9bc6aef2b` | Web service |
+| cliproxyapi | `eceasy/cli-proxy-api@sha256:27cdb192e540f4886da2835cdb13c308f64e2f5b01e5b168a7c0cfbd4482c8aa` | Web service |
 
 ## Environment variables
 

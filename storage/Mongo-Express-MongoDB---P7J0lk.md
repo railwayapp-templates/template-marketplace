@@ -1,6 +1,6 @@
-# Deploy Mongo Express on Railway
+# Deploy Mongo Express + MongoDB on Railway
 
-A lightweight web-based admin tool for MongoDB databases.
+Web admin UI for MongoDB, deployed with a MongoDB 7 database.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/P7J0lk)
 
@@ -49,6 +49,6 @@ Hosting Mongo Express gives you a persistent, private web UI for managing any Mo
 - **Healthcheck:** `/status`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Other
+**Category:** Storage
 
 [View on Railway →](https://railway.com/deploy/P7J0lk)
