@@ -1,6 +1,6 @@
 # Deploy PocketBase on Railway
 
-Database, auth, file storage, realtime and admin UI in one Go binary
+Realtime backend with a SQLite database, auth, file storage and admin UI.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pocketbase-backend)
 

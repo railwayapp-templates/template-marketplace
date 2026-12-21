@@ -1,4 +1,4 @@
-# Deploy Jellyfin | Media Server with Browser Uploads, Plex Alternative on Railway
+# Deploy Jellyfin on Railway
 
 Stream your movies, shows and music. Upload in the browser, no open wizard
 

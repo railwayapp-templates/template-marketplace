@@ -1,6 +1,6 @@
-# Deploy Microsoft Windows on Railway
+# Deploy Windows 11 Pro on Railway
 
-Windows 11 desktop in the browser or over RDP, kept on a volume. Needs Pro.
+Win 11 Pro desktop in the browser or over RDP, kept on a volume. Needs Pro.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/windows)
 

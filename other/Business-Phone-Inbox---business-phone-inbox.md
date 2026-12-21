@@ -29,14 +29,13 @@ This template provisions the `app` web service (Next.js with self-managed Better
 | `OBP_ENVIRONMENT` | app | production |
 | `OBP_INSTALL_TOKEN` | app | (secret) |
 | `BETTER_AUTH_SECRET` | app | (secret) |
-| `ALLOW_LIVE_SMS_CAMPAIGNS` | app | false |
-| `TWILIO_LIVE_SEND_ENABLED` | app | false |
+| `OBP_CREDENTIALS_KEY` | app | (secret) |
 | `NEXT_PUBLIC_AUTH_PROVIDER` | app | better-auth |
 | `NODE_ENV` | worker | production |
 | `OBP_DB_DRIVER` | worker | pg |
 | `OBP_ENVIRONMENT` | worker | production |
 | `BETTER_AUTH_SECRET` | worker | (secret) |
-| `TWILIO_LIVE_SEND_ENABLED` | worker | false |
+| `OBP_CREDENTIALS_KEY` | worker | (secret) |
 | `POSTGRES_DB` | postgres | railway |
 | `POSTGRES_USER` | postgres | (secret) |
 | `POSTGRES_PASSWORD` | postgres | (secret) |

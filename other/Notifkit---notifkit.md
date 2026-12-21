@@ -6,15 +6,15 @@ Open Source, Self-hosted notification infrastructure
 
 ## About
 
-notifkit is self-hosted notification infrastructure. One API call delivers to email, SMS, push and webhook, routed by each user's preferences, quiet hours and consent. This template deploys notifkit with Postgres and Redis, and sends email through any SMTP server you choose.
+[notifkit](https://notifkit.dev) is self-hosted notification infrastructure: one API call delivers to email, mobile and web push, WhatsApp and webhooks, routed by user preferences, quiet hours and consent. This template deploys notifkit with Postgres and Redis, delivering over the channels you enable: email (SMTP), mobile push (FCM), web push (VAPID), WhatsApp and generic webhooks.
 
-notifkit is a Node/TypeScript service made of an HTTP API and background workers (enricher, engine, delivery, scheduler, workflow, events, ai). Messages flow through Redis streams and are stored in Postgres. This template runs everything in a single container, which suits most workloads, and applies database migrations automatically on start. The app runs on Bun, validates its configuration at boot so a bad variable fails fast with a clear error, and shuts down gracefully so in-flight sends finish during redeploys.
+notifkit is an HTTP API plus background workers. Messages move through Redis streams and are stored in Postgres. The template runs everything in one container, migrates the database on start, validates its config at boot, and drains in-flight sends on redeploy. It also serves an admin dashboard at `/admin`.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| notifkit | [evaloote/notifkit-railwayapp-templates](https://github.com/evaloote/notifkit-railwayapp-templates) | Worker |
+| notifkit | [evaloote/notifkit-railwayapp-templates](https://github.com/evaloote/notifkit-railwayapp-templates) | Web service |
 | Redis | `redis:8.12` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
@@ -31,9 +31,11 @@ notifkit is a Node/TypeScript service made of an HTTP API and background workers
 | `SMTP_PORT` | notifkit | - | SMTP port. Use 587 (STARTTLS) for most providers, or 465 with SMTP_SECURE set to true.  Default 587. |
 | `SMTP_USER` | notifkit | (secret) | Username for your SMTP server. For many providers this is an API user or key ID, not your login email. |
 | `PUBLIC_URL` | notifkit | - | Public HTTPS address of this service, used in unsubscribe links and provider webhooks. Filled in automatically; change only if you attach a custom domain. |
+| `ADMIN_EMAIL` | notifkit | - |  Email you will use to sign in to the dashboard at /admin. The admin user is created once, on first start |
 | `SMTP_SECURE` | notifkit | false | true for implicit TLS (port 465), false for STARTTLS (port 587). Default false. |
 | `DATABASE_URL` | notifkit | - | Connection string of the Postgres service in this template. Filled in automatically; do not edit. |
 | `ADMIN_API_KEY` | notifkit | (secret) | Generated for you. Bootstrap key used once to create your first project via POST  /v1/projects. Keep it secret; copy it from here after deploy. |
+| `ADMIN_PASSWORD` | notifkit | (secret) | Generated for you. Password for the dashboard at /admin; copy it from this Variables tab after deploy. Changing it later does not update the existing admin user. |
 | `UNSUBSCRIBE_SECRET` | notifkit | (secret) | Generated for you. Signs unsubscribe links. Do not change or rotate it after deploy, or existing unsubscribe links will stop working. |
 | `REDISHOST` | Redis | - | Private network hostname of the Redis service, only resolvable from services in the same environment |
 | `REDISPORT` | Redis | 6379 | Port that Redis listens on |
@@ -49,6 +51,7 @@ notifkit is a Node/TypeScript service made of an HTTP API and background workers
 ## Configuration
 
 - **Healthcheck:** ` /ready`
+- **Networking:** Public domain with automatic HTTPS
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH" --maxmemory-policy noeviction`
 - **Volume:** `/data`
 - **Volume:** `/var/lib/postgresql/data`

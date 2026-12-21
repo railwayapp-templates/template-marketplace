@@ -1,6 +1,6 @@
 # Deploy Zammad on Railway
 
-Open-source helpdesk and ticketing with Elasticsearch, admin ready on boot
+Ticketing system and helpdesk with Elasticsearch. Admin set up on boot.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/zammad-7)
 

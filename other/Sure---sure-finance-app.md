@@ -1,4 +1,4 @@
-# Deploy Sure | Personal Finance App (Maybe Finance Successor) on Railway
+# Deploy Sure on Railway
 
 Sure personal finance (Maybe fork), pinned release, owner ready on boot
 

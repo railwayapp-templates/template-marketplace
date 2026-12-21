@@ -1,6 +1,6 @@
 # Deploy FFmpeg on Railway
 
-FFmpeg REST API and web UI: convert video, audio and images over HTTP
+FFmpeg REST API and web video converter. Convert video to MP4 or GIF.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ffmpeg)
 

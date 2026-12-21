@@ -1,6 +1,6 @@
 # Deploy Chatwoot on Railway
 
-Open-source customer support platform: alternative to Intercom and Zendesk.
+Live chat and customer support. An alternative to Intercom and Zendesk.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/chatwoot-3)
 

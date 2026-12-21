@@ -1,6 +1,6 @@
 # Deploy agentmemory on Railway
 
-Shared memory server for Claude Code, Codex, Cursor and MCP agents
+Agent memory server shared by Claude Code, Codex, Cursor and MCP clients
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agentmemory)
 

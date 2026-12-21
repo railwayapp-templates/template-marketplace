@@ -1,6 +1,6 @@
 # Deploy GitHub Actions Runner on Railway
 
-Self-hosted runner for a repo or org: self-registering, Node, Python, gcc
+Self-hosted runner for CI jobs in GitHub Actions. Registers automatically.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/github-runner)
 

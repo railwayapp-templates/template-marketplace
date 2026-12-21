@@ -1,4 +1,4 @@
-# Deploy DeepSeek Harness | Coding Agent Web UI with Password Login on Railway
+# Deploy DeepSeek on Railway
 
 DeepSeek's coding agent in your browser, behind a login, with saved work.
 

@@ -1,6 +1,6 @@
 # Deploy PostgreSQL on Railway
 
-PostgreSQL 19 LTS| Postgre w/ SSL & pgvector| Postgres19 [Nov'26]
+PostgreSQL 19 LTS| Postgre w/ SSL & pgvector pg19 | Postgres19 [Nov'26]
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postgresql-19-pgvector)
 

@@ -1,4 +1,4 @@
-# Deploy Lago Production | Open-Source Usage-Based Billing, Stripe Billing Alternative on Railway
+# Deploy Lago on Railway
 
 Usage-based billing with the worker, clock and PDF invoices that bill
 

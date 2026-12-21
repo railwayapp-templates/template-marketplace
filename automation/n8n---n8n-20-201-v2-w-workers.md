@@ -1,19 +1,28 @@
 # Deploy n8n on Railway
 
-n8n 3 Pro Stack with Workers, PostgreSQL and Redis. n8 n
+n8n 3 Pro Stack with workers, py & js runners, PostgreSQL and Redis n8 n
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-20-201-v2-w-workers)
 
 ## About
 
-n8n is a fair-code workflow automation platform with a visual editor, 400+ integrations, code nodes and AI agent building blocks. This template deploys the current stable n8n 3 release (3.5.8) in queue mode: a main editor/API service, a separate execution worker, PostgreSQL and Redis, all wired together over Railway's private network.
+Deploy n8n 3.5.8 in queue mode with a dedicated execution worker, a private task runner for JavaScript and Python Code nodes, PostgreSQL, and Redis. Use the public n8n editor to build workflows and receive webhooks while executions run on the worker.
 
-This template provisions a production-ready n8n 3 stack in queue mode. The main instance serves the editor, the REST API and incoming webhooks, and pushes every execution (including manual runs) to a Redis-backed queue. The worker pulls jobs from that queue and runs them, so heavy workflows never slow down the editor. PostgreSQL stores workflows, credentials, users, execution history and binary data, which keeps main and worker fully stateless. The worker only starts once the main instance has finished its database migrations, so the first deploy is clean. Railway handles TLS, the public domain, private networking and scaling: add more worker replicas when your workload grows, without touching your workflows.
+| Service | Role |
+| --- | --- |
+| `n8n-main` | Editor, API, and incoming webhooks on a Railway HTTPS domain |
+| `n8n-worker` | Executes scheduled, webhook-triggered, and manual runs from the queue |
+| `n8n-runner` | Executes JavaScript and Python Code nodes through the worker’s private task broker |
+| `Postgres` | Persists workflows, credentials, execution history, and binary data |
+| `Redis` | Queues workflow executions for the worker |
+
+After deployment, open the `n8n-main` domain to create the owner account. Create a workflow with a Manual Trigger and a Code node, then choose JavaScript or Python and run it from the editor. Railway wires the services together and generates the shared task runner token at deploy time.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
+| n8n-runner | `n8nio/runners:3.5.8` | Worker |
 | n8n-main | `n8nio/n8n:3.5.8` | Web service |
 | Redis | `railwayapp/redis` | Database |
 | n8n-worker | `n8nio/n8n:3.5.8` | Worker |
@@ -21,60 +30,69 @@ This template provisions a production-ready n8n 3 stack in queue mode. The main 
 
 ## Environment variables
 
-| Variable | Service | Default |
-| --------- | ------- | ------- |
-| `PORT` | n8n-main | 5678 |
-| `DB_TYPE` | n8n-main | postgresdb |
-| `N8N_METRICS` | n8n-main | true |
-| `NODE_OPTIONS` | n8n-main | --max_old_space_size=8192 |
-| `N8N_PROXY_HOPS` | n8n-main | 1 |
-| `EXECUTIONS_MODE` | n8n-main | queue |
-| `N8N_TRUST_PROXY` | n8n-main | true |
-| `N8N_RUNNERS_MODE` | n8n-main | internal |
-| `DB_POSTGRESDB_USER` | n8n-main | (secret) |
-| `N8N_LISTEN_ADDRESS` | n8n-main | :: |
-| `DB_POSTGRESDB_PASSWORD` | n8n-main | (secret) |
-| `QUEUE_BULL_REDIS_PASSWORD` | n8n-main | (secret) |
-| `QUEUE_BULL_REDIS_USERNAME` | n8n-main | (secret) |
-| `QUEUE_HEALTH_CHECK_ACTIVE` | n8n-main | true |
-| `QUEUE_BULL_REDIS_DUALSTACK` | n8n-main | true |
-| `N8N_BLOCK_ENV_ACCESS_IN_NODE` | n8n-main | true |
-| `N8N_DEFAULT_BINARY_DATA_MODE` | n8n-main | database |
-| `N8N_REINSTALL_MISSING_PACKAGES` | n8n-main | true |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | n8n-main | true |
-| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | n8n-main | true |
-| `REDISPORT` | Redis | 6379 |
-| `REDISUSER` | Redis | default |
-| `REDISPASSWORD` | Redis | (secret) |
-| `REDIS_PASSWORD` | Redis | (secret) |
-| `PORT` | n8n-worker | 5678 |
-| `DB_TYPE` | n8n-worker | postgresdb |
-| `N8N_METRICS` | n8n-worker | true |
-| `NODE_OPTIONS` | n8n-worker | --max_old_space_size=8192 |
-| `N8N_PROXY_HOPS` | n8n-worker | 1 |
-| `EXECUTIONS_MODE` | n8n-worker | queue |
-| `N8N_TRUST_PROXY` | n8n-worker | true |
-| `N8N_RUNNERS_MODE` | n8n-worker | internal |
-| `DB_POSTGRESDB_USER` | n8n-worker | (secret) |
-| `N8N_LISTEN_ADDRESS` | n8n-worker | :: |
-| `DB_POSTGRESDB_PASSWORD` | n8n-worker | (secret) |
-| `N8N_WORKER_CONCURRENCY` | n8n-worker | 10 |
-| `QUEUE_HEALTH_CHECK_PORT` | n8n-worker | 5678 |
-| `QUEUE_BULL_REDIS_PASSWORD` | n8n-worker | (secret) |
-| `QUEUE_BULL_REDIS_USERNAME` | n8n-worker | (secret) |
-| `QUEUE_HEALTH_CHECK_ACTIVE` | n8n-worker | true |
-| `QUEUE_BULL_REDIS_DUALSTACK` | n8n-worker | true |
-| `N8N_BLOCK_ENV_ACCESS_IN_NODE` | n8n-worker | true |
-| `N8N_DEFAULT_BINARY_DATA_MODE` | n8n-worker | database |
-| `N8N_REINSTALL_MISSING_PACKAGES` | n8n-worker | true |
-| `ENABLE_ALPINE_PRIVATE_NETWORKING` | n8n-worker | true |
-| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | n8n-worker | true |
-| `POSTGRES_DB` | Postgres | railway |
-| `POSTGRES_USER` | Postgres | (secret) |
-| `POSTGRES_PASSWORD` | Postgres | (secret) |
+| Variable | Service | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `PORT` | n8n-runner | 5680 | Port Railway uses to reach the runner launcher health endpoint. |
+| `N8N_RUNNERS_AUTH_TOKEN` | n8n-runner | (secret) | Shared authentication token generated by n8n-main. The runner uses it to authenticate to the worker broker. |
+| `N8N_RUNNERS_TASK_BROKER_URI` | n8n-runner | - | Private Railway URL of the n8n-worker task broker on port 5679. |
+| `N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT` | n8n-runner | 5680 | Port for the runner launcher health endpoint at /healthz. Keep it aligned with PORT. |
+| `PORT` | n8n-main | 5678 | - |
+| `DB_TYPE` | n8n-main | postgresdb | - |
+| `N8N_METRICS` | n8n-main | true | - |
+| `NODE_OPTIONS` | n8n-main | --max_old_space_size=8192 | - |
+| `N8N_PROXY_HOPS` | n8n-main | 1 | - |
+| `EXECUTIONS_MODE` | n8n-main | queue | - |
+| `N8N_TRUST_PROXY` | n8n-main | true | - |
+| `N8N_RUNNERS_MODE` | n8n-main | external | Runs Code nodes with the external task runner. Manual executions are sent to the worker. |
+| `DB_POSTGRESDB_USER` | n8n-main | (secret) | - |
+| `N8N_LISTEN_ADDRESS` | n8n-main | :: | - |
+| `DB_POSTGRESDB_PASSWORD` | n8n-main | (secret) | - |
+| `N8N_RUNNERS_AUTH_TOKEN` | n8n-main | (secret) | Generated per deployment. Shared with the worker and runner to authenticate the private broker connection. |
+| `QUEUE_BULL_REDIS_PASSWORD` | n8n-main | (secret) | - |
+| `QUEUE_BULL_REDIS_USERNAME` | n8n-main | (secret) | - |
+| `QUEUE_HEALTH_CHECK_ACTIVE` | n8n-main | true | - |
+| `QUEUE_BULL_REDIS_DUALSTACK` | n8n-main | true | - |
+| `N8N_BLOCK_ENV_ACCESS_IN_NODE` | n8n-main | true | - |
+| `N8N_DEFAULT_BINARY_DATA_MODE` | n8n-main | database | - |
+| `N8N_REINSTALL_MISSING_PACKAGES` | n8n-main | true | - |
+| `ENABLE_ALPINE_PRIVATE_NETWORKING` | n8n-main | true | - |
+| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | n8n-main | true | Sends editor-triggered executions to the worker so they can use the same Python and JavaScript runners as production executions. |
+| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | n8n-main | true | - |
+| `REDISPORT` | Redis | 6379 | - |
+| `REDISUSER` | Redis | default | - |
+| `REDISPASSWORD` | Redis | (secret) | - |
+| `REDIS_PASSWORD` | Redis | (secret) | - |
+| `PORT` | n8n-worker | 5678 | - |
+| `DB_TYPE` | n8n-worker | postgresdb | - |
+| `N8N_METRICS` | n8n-worker | true | - |
+| `NODE_OPTIONS` | n8n-worker | --max_old_space_size=8192 | - |
+| `N8N_PROXY_HOPS` | n8n-worker | 1 | - |
+| `EXECUTIONS_MODE` | n8n-worker | queue | - |
+| `N8N_TRUST_PROXY` | n8n-worker | true | - |
+| `N8N_RUNNERS_MODE` | n8n-worker | external | Runs JavaScript and Python Code nodes through the separate n8n-runner service. |
+| `DB_POSTGRESDB_USER` | n8n-worker | (secret) | - |
+| `N8N_LISTEN_ADDRESS` | n8n-worker | :: | - |
+| `DB_POSTGRESDB_PASSWORD` | n8n-worker | (secret) | - |
+| `N8N_RUNNERS_AUTH_TOKEN` | n8n-worker | (secret) | References the token generated by n8n-main so the external runner can authenticate to this worker. |
+| `N8N_WORKER_CONCURRENCY` | n8n-worker | 10 | - |
+| `QUEUE_HEALTH_CHECK_PORT` | n8n-worker | 5678 | - |
+| `QUEUE_BULL_REDIS_PASSWORD` | n8n-worker | (secret) | - |
+| `QUEUE_BULL_REDIS_USERNAME` | n8n-worker | (secret) | - |
+| `QUEUE_HEALTH_CHECK_ACTIVE` | n8n-worker | true | - |
+| `QUEUE_BULL_REDIS_DUALSTACK` | n8n-worker | true | - |
+| `N8N_BLOCK_ENV_ACCESS_IN_NODE` | n8n-worker | true | - |
+| `N8N_DEFAULT_BINARY_DATA_MODE` | n8n-worker | database | - |
+| `N8N_REINSTALL_MISSING_PACKAGES` | n8n-worker | true | - |
+| `ENABLE_ALPINE_PRIVATE_NETWORKING` | n8n-worker | true | - |
+| `N8N_RUNNERS_BROKER_LISTEN_ADDRESS` | n8n-worker | :: | Listens on IPv6 so the external runner can reach the broker over Railway private networking. The broker port is 5679. |
+| `N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS` | n8n-worker | true | - |
+| `POSTGRES_DB` | Postgres | railway | - |
+| `POSTGRES_USER` | Postgres | (secret) | - |
+| `POSTGRES_PASSWORD` | Postgres | (secret) | - |
 
 ## Configuration
 
+- **Healthcheck:** `/healthz`
 - **Start command:** `n8n start`
 - **Healthcheck:** `/healthz/readiness`
 - **Networking:** Public domain with automatic HTTPS

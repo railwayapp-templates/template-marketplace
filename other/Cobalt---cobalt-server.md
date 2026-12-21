@@ -1,6 +1,6 @@
-# Deploy Cobalt Tools | Private Media Downloader API on Railway
+# Deploy Cobalt on Railway
 
-Cobalt media downloader API on a pinned release, locked with your key
+Private media downloader API on a pinned release, locked with your key
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/cobalt-server)
 

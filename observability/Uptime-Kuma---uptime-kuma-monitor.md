@@ -1,6 +1,6 @@
 # Deploy Uptime Kuma on Railway
 
-Monitor websites, APIs and servers, get alerts, publish status pages
+Website monitoring. Alerts and status pages for websites, APIs and servers.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/uptime-kuma-monitor)
 

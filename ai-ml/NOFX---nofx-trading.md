@@ -1,4 +1,4 @@
-# Deploy NOFX | Self-Hosted AI Trading Agent for Crypto & Stocks on Railway
+# Deploy NOFX on Railway
 
 NOFX AI trading agent: LLM strategies on Binance, Hyperliquid & more
 

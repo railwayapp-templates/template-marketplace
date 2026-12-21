@@ -1,4 +1,4 @@
-# Deploy AI Memory Server | Shared Long-Term Memory for Coding Agents on Railway
+# Deploy AI Memory on Railway
 
 Long-term memory and handoffs for Claude Code, Codex, OpenCode over MCP
 

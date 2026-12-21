@@ -1,6 +1,6 @@
 # Deploy Calibre on Railway
 
-Web app for reading eBooks stored in a Calibre database
+Web eBook reader for your Calibre library. Read eBooks and comics online.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/calibre-web-ebooks)
 

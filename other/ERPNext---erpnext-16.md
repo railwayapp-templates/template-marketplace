@@ -1,6 +1,6 @@
 # Deploy ERPNext on Railway
 
-ERPNext v16: accounting, stock, HR, realtime updates and nightly backups
+ERPNext v16 accounting, stock and HR on Frappe. Nightly ERP backups.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/erpnext-16)
 

@@ -96,6 +96,6 @@ Secrets (session signing, the agent bridge, the cron token and the two encryptio
 - **Volume:** `/var/lib/postgresql/data`
 - **Healthcheck:** `/health`
 
-**Category:** Other
+**Category:** Automation
 
 [View on Railway →](https://railway.com/deploy/agentic-crm)

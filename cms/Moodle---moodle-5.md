@@ -1,6 +1,6 @@
 # Deploy Moodle on Railway
 
-Current Moodle LMS on Postgres, installed with no open setup page
+Moodle LMS on Postgres, a learning management system for online courses.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/moodle-5)
 

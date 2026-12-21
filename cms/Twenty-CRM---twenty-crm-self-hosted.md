@@ -28,7 +28,7 @@ Typical cost: **~$10–20/month** on Railway for the four services — server an
 
 | Service | Source | Type |
 |---------|--------|------|
-| Twenty | `twentycrm/twenty:latest` | Database |
+| Twenty | `twentycrm/twenty:latest` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Twenty Worker | `twentycrm/twenty:latest` | Worker |
 | Redis | `redis:8.2` | Database |
@@ -82,6 +82,7 @@ Typical cost: **~$10–20/month** on Railway for the four services — server an
 
 ## Configuration
 
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/packages/twenty/data`
 - **TCP Proxies:** 5432
 - **Volume:** `/var/lib/postgresql/data`

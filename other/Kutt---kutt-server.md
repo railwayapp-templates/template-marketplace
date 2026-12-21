@@ -1,6 +1,6 @@
 # Deploy Kutt on Railway
 
-Private URL shortener with custom links, click stats and a REST API
+URL shortener with custom links, click stats and per-link passwords.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kutt-server)
 

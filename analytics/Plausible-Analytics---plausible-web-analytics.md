@@ -1,6 +1,6 @@
 # Deploy Plausible Analytics on Railway
 
-Cookie-free web analytics on ClickHouse and Postgres, admin set on boot
+Cookie-free website analytics on ClickHouse and Postgres. Admin ready.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/plausible-web-analytics)
 

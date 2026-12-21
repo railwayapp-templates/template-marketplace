@@ -1,6 +1,6 @@
 # Deploy Kokoro TTS on Railway
 
-OpenAI-compatible text-to-speech voice API, 54 voices. Fits 0.5 GB of RAM.
+TTS voice API. OpenAI-compatible text to speech with 54 voices on 0.5 GB.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kokoro)
 

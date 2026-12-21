@@ -1,6 +1,6 @@
 # Deploy Obsidian LiveSync on Railway
 
-Self-hosted CouchDB server to sync your Obsidian vault across devices
+Obsidian sync with CouchDB and LiveSync. Keep your vault on your server.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/livesync)
 
