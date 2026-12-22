@@ -1,6 +1,6 @@
 # Deploy MongoDB on Railway
 
-MongoDB 9.0 [Sep '26] | Single-node MongoDB, ready to deploy | Mongo Stable
+MongoDB 9.0 [Sep '26] | Single-node MongoDB9, ready to deploy | Mongo Stable
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/mongodb-90-1)
 

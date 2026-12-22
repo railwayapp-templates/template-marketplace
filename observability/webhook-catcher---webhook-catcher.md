@@ -6,9 +6,11 @@
 
 ## About
 
-**webhook-catcher** is a lightweight FastAPI-based tool to receive, view, debug, and replay webhooks with a clean HTML UI. It includes features like search, filtering, dark mode, and replay support — perfect for testing integrations and inspecting webhook payloads in real-time.
+Webhook Catcher gives you a public URL where you can receive webhooks and see exactly what your service is sending.
 
-Hosting `webhook-catcher` on Railway is fast and simple. Once deployed, you'll receive a public HTTPS URL where any service can send webhooks for testing or debugging. All received payloads are stored in SQLite and displayed in a minimal dashboard. You can replay requests, forward them to another service, or export logs. No extra configuration is required — just deploy and start catching webhooks!
+I built it to make debugging webhooks easier. You can inspect incoming requests, search through previous events, and replay them without having to trigger the original event again.
+
+Everything runs in a single service with SQLite for storage.
 
 ## What gets deployed
 
@@ -20,12 +22,19 @@ Hosting `webhook-catcher` on Railway is fast and simple. Once deployed, you'll r
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `ADMIN_TOKEN` | (secret) | Admin token for sensitive operations (clear logs, replay webhooks). Leave empty to disable protection. |
-| `FORWARD_WEBHOOK_URL` | - | Optional: Forward webhooks to another service (bot, processor, etc.) |
-| `FORWARD_WEBHOOK_TOKEN` | (secret) | Optional: Authentication token for webhook forwarding security |
+| `ADMIN_TOKEN` | (secret) | Admin token required to replay webhooks and clear logs. Leave empty to disable both operations. |
+| `REPLAY_URLS` | - | Optional: Comma-separated list of allowed HTTPS replay destinations. Leave empty to disable replay. |
+| `MAX_BODY_BYTES` | 1048576 | Maximum webhook payload size in bytes. Default is 1 MiB. |
+| `FRONTEND_PASSWORD` | (secret) | Password to access the dashboard and webhook logs. Use any username when signing in. Leave empty to make the dashboard public. |
+| `LOG_RETENTION_DAYS` | 0 | Automatically delete logs older than the specified number of days. Set to 0 to keep all logs. |
+| `FORWARD_WEBHOOK_URL` | - | Optional: Automatically forward incoming webhooks to another service. |
+| `REQUESTS_PER_MINUTE` | 120 | Maximum requests per minute per client IP per worker. |
+| `FORWARD_WEBHOOK_TOKEN` | (secret) | Optional: Bearer token used to authenticate forwarded webhooks. |
+| `LOG_CLEANUP_INTERVAL_SECONDS` | 3600 | How often to check for expired logs. Default is 3600 seconds (1 hour). |
 
 ## Configuration
 
+- **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/app/data`
 

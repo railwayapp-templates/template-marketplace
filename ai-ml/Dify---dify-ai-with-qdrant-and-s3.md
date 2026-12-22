@@ -363,11 +363,11 @@ Only **Dify** receives a public HTTP domain. Databases and execution services us
 - **Healthcheck:** `/signin`
 - **Healthcheck:** `/healthz`
 - **Volume:** `/qdrant/storage`
-- **Start command:** `sh -c 'printf %s "$NGINX_TEMPLATE_B64" | base64 -d > /tmp/nginx.template; resolver=$(sed -n "s/^nameserver //p" /etc/resolv.conf | head -n 1); case "$resolver" in *:*) resolver="[$resolver]";; esac; sed "s/RESOLVER/$resolver/" /tmp/nginx.template | envsubst "\$API_HOST \$WEB_HOST \$PLUGIN_HOST" > /etc/nginx/nginx.conf; exec nginx -g "daemon off;"'`
+- **Start command:** `sh -c 'set -eu; printf '"'"'%s'"'"' "$NGINX_TEMPLATE_B64" | base64 -d > /tmp/nginx.template; resolver=$(awk '"'"'$1 == "nameserver" { print $2; exit }'"'"' /etc/resolv.conf); test -n "$resolver"; case "$resolver" in *:*) resolver="[$resolver]";; esac; sed -e "s/RESOLVER/$resolver/g" -e '"'"'s/listen 8080;/listen 8080; listen [::]:8080;/'"'"' /tmp/nginx.template | envsubst '"'"'$API_HOST $WEB_HOST $PLUGIN_HOST'"'"' > /etc/nginx/nginx.conf; exec nginx -g '"'"'daemon off;'"'"''`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `/bin/sh -c 'rm -rf "$RAILWAY_VOLUME_MOUNT_PATH/lost+found"; exec docker-entrypoint.sh redis-server --bind 0.0.0.0 :: --protected-mode yes --requirepass "$REDIS_PASSWORD" --save 60 1 --dir "$RAILWAY_VOLUME_MOUNT_PATH" --appendonly yes --maxmemory-policy noeviction'`
 - **Volume:** `/data`
-- **Start command:** `sh -c 'printf %s "$SQUID_CONFIG_B64" | base64 -d > /etc/squid/squid.conf; exec /usr/sbin/squid -f /etc/squid/squid.conf -NYC'`
+- **Start command:** `sh -c 'set -eu; printf '"'"'%s'"'"' "$SQUID_CONFIG_B64" | base64 -d > /etc/squid/squid.conf; sed -i '"'"'s|^access_log stdio:/dev/stdout$|access_log stdio:/tmp/squid-access.log|'"'"' /etc/squid/squid.conf; exec /usr/sbin/squid -f /etc/squid/squid.conf -NYC'`
 - **Volume:** `/var/lib/postgresql/data`
 
 **Category:** AI/ML

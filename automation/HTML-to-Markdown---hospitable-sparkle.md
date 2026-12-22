@@ -248,6 +248,11 @@ Edit `src/converter.ts` to add custom Turndown rules or marked options. See the 
 
 MIT
 
+
+**Deploying more than one app?** Get the free Self-Host Starter Pack — my one-click Railway templates in one place, with setup notes for each. Pay what you want ($0 is fine): https://imapassist.gumroad.com/l/asdysx
+
+Need a paid API instead? 450+ pay-per-call APIs (search, media, data, agents) at https://x402.freeq.one — or the starter pack with $15 of credits: https://imapassist.gumroad.com/l/nxpoqb
+
 ## What gets deployed
 
 | Service | Source | Type |

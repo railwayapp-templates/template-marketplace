@@ -8,7 +8,7 @@ WhatsApp team inbox: Chatwoot + Evolution API, pre-wired and pinned
 
 A shared team inbox for WhatsApp in one click. This template deploys **Chatwoot** (open-source alternative to Zendesk and Intercom) and **Evolution API** (WhatsApp gateway) together on Railway's private network, already connected, with a pgvector Postgres database, Redis and a built-in background worker.
 
-Four services: Chatwoot (web server plus its Sidekiq background worker in one service, auto-restarted), Evolution API, Postgres 17 with pgvector, and Redis (cache and job queue). Every secret is generated at deploy time. Chatwoot and Evolution share one database: Chatwoot uses the `public` schema and Evolution uses its own `evolution_api` schema, so you only have one database to back up. Versions are pinned and tested (Chatwoot v4.20.3 CE, Evolution API v2.3.8), so a new upstream release can't break your install overnight.
+Four services: Chatwoot (web server plus its Sidekiq background worker in one service, auto-restarted), Evolution API, Postgres 17 with pgvector, and Redis (cache and job queue). Every secret is generated at deploy time. Chatwoot and Evolution share one database: Chatwoot uses the `public` schema and Evolution uses its own `evolution_api` schema, so you only have one database to back up. Versions are pinned and tested (Chatwoot v4.21.0 CE, Evolution API v2.3.8), so a new upstream release can't break your install overnight.
 
 **Why this template**
 - pgvector Postgres, so Chatwoot v4 migrations don't fail on a plain Postgres
@@ -20,7 +20,7 @@ Four services: Chatwoot (web server plus its Sidekiq background worker in one se
 
 | Service | Source | Type |
 |---------|--------|------|
-| Chatwoot | `chatwoot/chatwoot:v4.20.3-ce` | Web service |
+| Chatwoot | `chatwoot/chatwoot:v4.21.0-ce` | Web service |
 | Postgres | `pgvector/pgvector:pg17` | Database |
 | Evolution API | `evoapicloud/evolution-api:v2.3.8` | Web service |
 | Redis | `redis:7-alpine` | Database |

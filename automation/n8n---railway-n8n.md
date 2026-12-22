@@ -34,6 +34,6 @@ Key considerations:
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/home/node/.n8n`
 
-**Category:** Automation · **Languages:** Dockerfile, Shell
+**Category:** Automation · **Languages:** HTML, Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/railway-n8n)

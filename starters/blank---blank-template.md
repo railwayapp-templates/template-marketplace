@@ -8,7 +8,19 @@ A blank page Claude builds into an app, one change you approve at a time
 
 blank is a page with nothing on it yet, made on [catboat](https://github.com/blueshed/catboat) (Bun and SQLite). Give Claude its way in, and ask it what it can make: a shopping list, a task board, whatever you need. Each change Claude writes waits on the page for you to try on a copy, and to approve.
 
-The template runs one Bun service from [blueshed/blank](https://github.com/blueshed/blank), with a volume at `/data` that holds its store (one SQLite file) and the files people keep. Each deploy makes its own sign-in token, agent token and link key. Production prints no link, so to sign in: open the service's **Variables**, copy `ROOT_TOKEN`, and go to `https://YOUR-DOMAIN/in/ROOT_TOKEN`, putting in your domain and that token. The page then shows the command that gives Claude its door. On the Free plan the service sleeps when idle and wakes on the next visit.
+Railway runs [blueshed/blank](https://github.com/blueshed/blank) as one Bun service. It generates your
+secrets and keeps your SQLite store and uploads on a volume at `/data`. On the Free plan the service
+sleeps when idle and wakes on the next visit.
+
+### First sign-in
+
+1. Sign in to Railway and click **Deploy**. Leave the variables as they are.
+2. Once the service is running, open **blank → Variables** and copy the value of `ROOT_TOKEN`.
+3. Open the service’s public domain. In the address bar, put `/in/` after the domain, paste the
+   token after it and press Enter. This signs you in as the first member.
+
+Keep that link private. Blank shows you a separate command to give Claude access. Use the avatar
+menu to invite other people.
 
 ## What gets deployed
 

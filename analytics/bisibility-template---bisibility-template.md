@@ -18,12 +18,12 @@ Before serving users, configure `EMAIL_FROM` and `RESEND_API_KEY`, connect a SER
 |---------|--------|------|
 | temporal-postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | temporal | `temporalio/server:1.31.2` | Worker |
-| web | `corgicorner/bisibility:0.38.0` | Web service |
+| web | `corgicorner/bisibility:0.56.3` | Web service |
 | redis | `redis:8.2.1` | Database |
 | app-postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | temporal-namespace | `temporalio/admin-tools:1.31.2` | Worker |
 | temporal-schema | `temporalio/admin-tools:1.31.2` | Worker |
-| worker | `corgicorner/bisibility-worker:0.38.0` | Worker |
+| worker | `corgicorner/bisibility-worker:0.56.3` | Worker |
 
 ## Environment variables
 
@@ -62,7 +62,7 @@ Before serving users, configure `EMAIL_FROM` and `RESEND_API_KEY`, connect a SER
 | `TEMPORAL_TASK_QUEUE` | web | - | Deployment-isolated rank-check task queue |
 | `INTERNAL_PROBE_TOKEN` | web | (secret) | Detailed health probe token |
 | `BISIBILITY_SECRETS_KEY` | web | (secret) | Generated provider-credential encryption key |
-| `RANK_CHECK_SCHEDULER_MODE` | web | legacy | Automatic scheduling owner |
+| `RANK_CHECK_SCHEDULER_MODE` | web | dispatcher | Automatic scheduling owner |
 | `SELF_HOSTED_ALLOW_INDEXING` | web | false | Keep private instances out of search |
 | `BISIBILITY_DEPLOYMENT_SUFFIX` | web | - | Shared deployment suffix |
 | `TEMPORAL_ALERT_DELIVERY_TASK_QUEUE` | web | - | Deployment-isolated alert delivery task queue |

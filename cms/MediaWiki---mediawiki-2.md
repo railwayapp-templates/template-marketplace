@@ -37,6 +37,6 @@ What gets deployed:
 - **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/data`
 
-**Category:** CMS · **Languages:** Dockerfile, Shell
+**Category:** CMS · **Languages:** Shell, Dockerfile
 
 [View on Railway →](https://railway.com/deploy/mediawiki-2)

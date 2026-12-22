@@ -6,16 +6,16 @@ WhatsApp, Telegram & Postgres MCP for Claude | Alt to Zapier, Composio
 
 ## About
 
-Automata is a self-hosted MCP server that connects Claude, ChatGPT, Codex, Cursor and other AI assistants to your WhatsApp, Telegram and PostgreSQL. Link an account by QR code or paste a database URL, then issue connector tokens limited to specific chats, tables and tools. Teams share connections inside an organization, with roles, invitations and email alerts when a connection drops.
+Automata connects Claude, ChatGPT, Codex, Cursor and other AI assistants to your WhatsApp, Telegram, email and PostgreSQL, from your own Railway project. Link an account by QR code, add a mailbox or paste a database URL, then choose which chats, folders, tables and tools each assistant can use. Teams share connections in an organization, with roles, invitations and email alerts when a connection drops.
 
 The template deploys five services that share one Postgres, each in its own schema:
 
-- **Automata MCP**: the dashboard and the `/mcp` endpoint. Runs its migrations at boot.
-- **Evolution API** ([evolution-api-reforged](https://github.com/Operational-Intelligence-Inc/evolution-api-reforged)) + **Redis**: WhatsApp.
+- **Automata MCP**: the dashboard and the `/mcp` endpoint. Migrates the database at boot.
+- **Evolution API Reforged** ([repo](https://github.com/Operational-Intelligence-Inc/evolution-api-reforged)) + **Redis**: WhatsApp.
 - **Automata MCP Telegram Bridge**: Telegram.
-- **Postgres**: app data, WhatsApp messages, Telegram sync.
+- **Postgres**: app data, WhatsApp messages, Telegram and email sync.
 
-Every secret is generated at deploy. Nothing is required to get WhatsApp and SQL working.
+Every secret is generated at deploy. WhatsApp, email and SQL work with no extra setup; Telegram needs API keys (step 6).
 
 ## What gets deployed
 
@@ -46,6 +46,7 @@ Every secret is generated at deploy. Nothing is required to get WhatsApp and SQL
 | `NUXT_WEBHOOK_SECRET` | Automata MCP | (secret) | Shared secret that Evolution and the Telegram bridge send with each webhook, generated at deploy. Keep it secret |
 | `NUXT_TELEGRAM_ADMIN_KEY` | Automata MCP | - | Telegram bridge admin key, used only to create and delete Telegram sessions |
 | `NUXT_EVOLUTION_ADMIN_KEY` | Automata MCP | - | Evolution global API key, used only to create and delete WhatsApp instances |
+| `NUXT_ENCRYPTION_MASTER_KEY` | Automata MCP | - | Encrypts synced email at rest, generated at deploy. Keep it secret and back it up outside Railway. Change it only by following docs/encryption.md. |
 | `NUXT_TELEGRAM_DATABASE_URL` | Automata MCP | - | Postgres connection URL for reading synced Telegram chats (telegram schema). Opened read-only |
 | `NUXT_EVOLUTION_DATABASE_URL` | Automata MCP | - | Postgres connection URL for reading WhatsApp messages (Evolution's tables). Opened read-only |
 | `REDISHOST` | Redis | - | Private hostname of the Redis service, only reachable from other services in this project |
@@ -75,8 +76,10 @@ Every secret is generated at deploy. Nothing is required to get WhatsApp and SQL
 | `DATABASE_SAVE_DATA_CONTACTS` | Evolution API Reforged | true | Stores contacts, used to show names instead of phone numbers |
 | `DATABASE_SAVE_DATA_HISTORIC` | Evolution API Reforged | true | Imports past conversations when a number is linked. Must be true before the QR code is scanned |
 | `DATABASE_SAVE_DATA_INSTANCE` | Evolution API Reforged | true | Stores WhatsApp instance records |
+| `DATABASE_SAVE_IS_ON_WHATSAPP` | Evolution API Reforged | true | Caches which numbers are on WhatsApp, saving a lookup on each send and linking a contact's private ID to their phone number once seen. Keep true |
 | `DATABASE_SAVE_MESSAGE_UPDATE` | Evolution API Reforged | true | Stores message status updates such as delivered and read |
 | `DATABASE_SAVE_DATA_NEW_MESSAGE` | Evolution API Reforged | true | Stores incoming and outgoing messages so Claude can read and search them |
+| `DATABASE_SAVE_IS_ON_WHATSAPP_DAYS` | Evolution API Reforged | 7 | Days a cached number is kept. Older entries are never read and are deleted hourly. Bounds how long other people's phone numbers are stored |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |

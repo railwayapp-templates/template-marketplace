@@ -8,7 +8,7 @@ Hermes Agent 24/7 + official Webapp behind a password, pinned
 
 Hermes Agent is Nous Research's open-source, self-improving AI agent (MIT). This template runs it 24/7 on Railway as a messaging bot for Telegram, Discord and Slack, and serves the official **Hermes Webapp** (Hermes Desktop in your browser) on your Railway domain, behind a password generated at deploy time.
 
-One service runs the official `nousresearch/hermes-agent` image, pinned to v1.0.4. Inside it, s6 supervises the messaging gateway, restarting it if it crashes, and the gateway serves the Webapp on port 9120. Everything Hermes knows (config, API keys, chats, memories, skills, scheduled jobs) lives on one volume at `/opt/data`, so redeploys and upgrades keep it. An optional SearXNG service on Railway's private network gives the agent free web search without an API key.
+One service runs the official `nousresearch/hermes-agent` image, pinned to v1.0.8. Inside it, s6 supervises the messaging gateway, restarting it if it crashes, and the gateway serves the Webapp on port 9120. Everything Hermes knows (config, API keys, chats, memories, skills, scheduled jobs) lives on one volume at `/opt/data`, so redeploys and upgrades keep it. An optional SearXNG service on Railway's private network gives the agent free web search without an API key.
 
 **Why this template**
 - The official image, pinned and tested. Some popular Hermes templates use a third-party wrapper, install from Hermes' `main` branch, or default to `latest`; this one uses none of them.
@@ -22,8 +22,8 @@ One service runs the official `nousresearch/hermes-agent` image, pinned to v1.0.
 
 | Service | Source | Type |
 |---------|--------|------|
-| SearXNG | `searxng/searxng:2026.12.12-24d2ed53d` | Worker |
-| Hermes | `nousresearch/hermes-agent:v1.0.4` | Web service |
+| SearXNG | `searxng/searxng:2026.12.20-7338ddb46` | Worker |
+| Hermes | `nousresearch/hermes-agent:v1.0.8` | Web service |
 
 ## Environment variables
 

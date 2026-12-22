@@ -1,6 +1,6 @@
-# Deploy Notifkit on Railway
+# Deploy Notifkit - Notification Infrastructure [Unofficial] on Railway
 
-Open Source, Self-hosted notification infrastructure
+Notification infrastructure: One API for email, push, chat, in-app inbox.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/notifkit)
 

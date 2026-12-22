@@ -8,7 +8,7 @@ URL shortener with custom links, click stats and per-link passwords.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kutt-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=kutt-server)
 
-[Kutt](https://github.com/thedevs-network/kutt) is a self-hosted URL shortener with custom addresses, expiring links, password protection and click statistics. This template runs Kutt v3.2.6 and PostgreSQL on Railway.
+[Kutt](https://github.com/thedevs-network/kutt) is a self-hosted URL shortener with custom addresses, expiring links, password protection and click statistics. This template runs Kutt v3.2.7 and PostgreSQL on Railway.
 
 Open the Railway domain and sign in with `ADMIN_EMAIL` and the generated `ADMIN_PASSWORD` on Kutt's Variables tab. Set your email before deploying. It defaults to `admin@example.com`. The template creates the owner before it accepts traffic and only when the user table is empty. Change the password in Settings after setup. Editing the variables later won't reset an existing account.
 

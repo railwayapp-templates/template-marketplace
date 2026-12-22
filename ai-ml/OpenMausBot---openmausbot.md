@@ -20,7 +20,7 @@ Everything lives on the volume at `/data`: bots, chats, memory, engine logins an
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenMausBot | `ghcr.io/two-workspaces/openmausbot:03b64fd` | Web service |
+| OpenMausBot | `ghcr.io/two-workspaces/openmausbot:de1f627` | Web service |
 
 ## Environment variables
 

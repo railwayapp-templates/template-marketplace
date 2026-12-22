@@ -14,11 +14,11 @@ Hosting AutoGPT Platform means running five coordinated pieces: a Next.js fronte
 
 | Service | Source | Type |
 |---------|--------|------|
-| frontend | `ghcr.io/hmseeb/autogpt-railway-frontend:autogpt-platform-beta-v0.12.3` | Web service |
+| frontend | `ghcr.io/hmseeb/autogpt-railway-frontend:autogpt-platform-beta-v0.12.4` | Web service |
 | rabbitmq | `rabbitmq:4.1.8` | Database |
 | postgres | `pgvector/pgvector:pg15` | Database |
 | redis | `redis:7` | Database |
-| backend | `ghcr.io/hmseeb/autogpt-railway-backend:autogpt-platform-beta-v0.12.3` | Web service |
+| backend | `ghcr.io/hmseeb/autogpt-railway-backend:autogpt-platform-beta-v0.12.4` | Web service |
 
 ## Environment variables
 

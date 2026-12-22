@@ -16,7 +16,7 @@ The service streams a GPU-less XFCE desktop over WebSockets with the linuxserver
 
 | Service | Source | Type |
 |---------|--------|------|
-| linux-desktop | `ghcr.io/two-workspaces/webtop:a319134` | Web service |
+| linux-desktop | `ghcr.io/two-workspaces/webtop:7afdcf4` | Web service |
 
 ## Environment variables
 

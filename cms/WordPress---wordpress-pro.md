@@ -22,7 +22,7 @@ The stack is four pieces: WordPress (Apache and PHP 8.3), a private MariaDB, a p
 | Service | Source | Type |
 |---------|--------|------|
 | WordPress | [two-workspaces/wordpress](https://github.com/two-workspaces/wordpress) (root: /) | Web service |
-| Redis | `redis:8.10.2-alpine` | Database |
+| Redis | `redis:8.12.2-alpine` | Database |
 | MariaDB | `mariadb:11.8.10` | Database |
 
 ## Environment variables

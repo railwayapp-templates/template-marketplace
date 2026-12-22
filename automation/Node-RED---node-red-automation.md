@@ -16,7 +16,7 @@ One service, one volume. The image is the official `nodered/node-red` image with
 
 | Service | Source | Type |
 |---------|--------|------|
-| node-red | `ghcr.io/two-workspaces/node-red:eed0331` | Web service |
+| node-red | `ghcr.io/two-workspaces/node-red:a6fd97b` | Web service |
 
 ## Environment variables
 

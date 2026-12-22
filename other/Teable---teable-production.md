@@ -22,7 +22,7 @@ The stack is three services: Teable, Postgres and Redis.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Teable | `ghcr.io/teableio/teable:release.2026-12-15T09-06-48Z.4352` | Web service |
+| Teable | `ghcr.io/teableio/teable:release.2026-12-19T13-35-10Z.4428` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | Redis | `redis:8.12.2-alpine` | Database |
 

@@ -34,7 +34,7 @@ This template deploys one service with a volume at `/data`. On first boot it onb
 
 | Service | Source | Type |
 |---------|--------|------|
-| OpenClaw | `ghcr.io/hmseeb/openclaw-browser-railway:2026.11.5-r1` | Web service |
+| OpenClaw | `ghcr.io/hmseeb/openclaw-browser-railway:2026.12.16-r1` | Web service |
 
 ## Environment variables
 

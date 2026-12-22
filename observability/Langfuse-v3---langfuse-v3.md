@@ -130,6 +130,6 @@ This template deploys the production Langfuse v4.98.0 stack on Railway as a 6-se
 - **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
 
-**Category:** Observability · **Languages:** Dockerfile, Shell
+**Category:** Observability · **Languages:** Dockerfile, JavaScript, Shell
 
 [View on Railway →](https://railway.com/deploy/langfuse-v3)
