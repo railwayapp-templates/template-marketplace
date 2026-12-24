@@ -1,6 +1,6 @@
 # Deploy Kokoro TTS API (CPU) on Railway
 
-OpenAI-compatible Kokoro text-to-speech API on CPU, model baked in
+OpenAI-compatible Kokoro text to speech on CPU. Needs the Hobby plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kokoro-tts-api-cpu)
 

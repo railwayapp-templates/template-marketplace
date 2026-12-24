@@ -14,7 +14,7 @@ This template runs one Dormouse service from its published Docker image, with a 
 
 | Service | Source | Type |
 |---------|--------|------|
-| samyakbhuta/dormouse:latest | `ghcr.io/samyakbhuta/dormouse:latest` | Web service |
+| Dormouse | `ghcr.io/samyakbhuta/dormouse:latest` | Web service |
 
 ## Environment variables
 

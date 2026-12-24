@@ -1,6 +1,6 @@
-# Deploy Twenty CRM on Railway
+# Deploy Twenty CRM [Updated Dec '26] (HubSpot & Salesforce Alternative) on Railway
 
-Twenty CRM v2.73.0: server + worker, Postgres, Redis, bucket storage
+Open-source HubSpot & Salesforce alternative CRM: worker, Postgres, files
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/twenty-crm-2)
 
@@ -39,6 +39,6 @@ This template runs the official Twenty image **pinned by digest** (v2.73.0) as a
 - **Start command:** `/bin/sh -c "chown -R redis:redis /data 2>/dev/null; exec docker-entrypoint.sh redis-server --requirepass \"$REDIS_PASSWORD\" --appendonly yes --dir /data --maxmemory-policy noeviction"`
 - **Volume:** `/data`
 
-**Category:** Other
+**Category:** Automation
 
 [View on Railway →](https://railway.com/deploy/twenty-crm-2)

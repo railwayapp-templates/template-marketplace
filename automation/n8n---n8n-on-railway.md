@@ -1,4 +1,4 @@
-# Deploy N8N on Railway
+# Deploy n8n on Railway
 
 Self-host n8n w/ workers. Automate with 400+ integrations, 7k+ templates.
 

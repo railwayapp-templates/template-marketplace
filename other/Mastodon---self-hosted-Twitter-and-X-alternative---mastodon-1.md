@@ -8,7 +8,9 @@ Your own Mastodon 5 server, media and push ready
 
 [Mastodon](https://joinmastodon.org) is the open source social network behind the fediverse. Your own server, your own rules, and you still follow and talk to people on mastodon.social, Pixelfed and thousands of other servers.
 
-This template runs the latest **Mastodon 5.0.1** on your own [Railway](https://railway.com) project, with everything a real instance needs already wired up: web app, background jobs, live streaming, database, cache, media storage and a media proxy. You get a working server with an owner account on the first deploy.
+This template runs the **latest Mastodon release** on your own [Railway](https://railway.com) project, with everything a real instance needs already wired up: web app, background jobs, live streaming, database, cache, media storage and a media proxy. You get a working server with an owner account on the first deploy.
+
+**Railway plan:** you need the Hobby plan or higher. The Free plan gives each service 0.5 GB of RAM, and the Mastodon web app needs about 0.8 GB.
 
 A self-hosted Mastodon is not one container. It is a Rails web app, a Sidekiq worker for federation and email, a Node streaming server for live timelines, PostgreSQL, Redis and somewhere to keep every image and video people upload. Most guides then leave you to fix the parts that break on a PaaS: client IP errors behind the proxy, Web Push keys that change on every redeploy, workers that crash before the database exists, and media that needs its own public host.
 
@@ -18,12 +20,12 @@ This template handles all of that. Uploads go to a Railway Storage bucket, a sma
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.6.10-alpine` | Database |
-| Sidekiq | `ghcr.io/mastodon/mastodon:v5.0.1` | Worker |
-| Media | `rclone/rclone:1.76.1` | Web service |
-| Streaming | `ghcr.io/mastodon/mastodon-streaming:v5.0.1` | Web service |
-| Postgres | `postgres:18.7-alpine` | Database |
-| Mastodon | `ghcr.io/mastodon/mastodon:v5.0.1` | Web service |
+| Redis | `redis:8-alpine` | Database |
+| Sidekiq | `ghcr.io/mastodon/mastodon:latest` | Worker |
+| Media | `rclone/rclone:latest` | Web service |
+| Streaming | `ghcr.io/mastodon/mastodon-streaming:latest` | Web service |
+| Postgres | `postgres:18-alpine` | Database |
+| Mastodon | `ghcr.io/mastodon/mastodon:latest` | Web service |
 
 ## Environment variables
 

@@ -12,7 +12,7 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 - **Structured memory** — dated, append-only entries accumulate into a personal knowledge layer. Topic recall answers "what do I think about X?" with the current take and the dated history behind it.
 - **Tasks** — Kanban-aware task queries and updates: triage by status, dates, or priority, then complete, reprioritize, or move tasks between lanes in one call. Parses both Tasks-plugin emoji and Dataview inline-field formats.
 - **Link graph** — backlinks, outgoing links, and orphan detection across the vault.
-- **Files, not just notes** — images arrive as actual images, PDFs as structured text or rendered pages, canvases as readable outlines, HTML pages, scripts and data files as text, all indexed and searchable alongside your notes. Agents can also create, replace or delete a canvas, a Base or any other text file, and move or rename any file with the links to it rewritten.
+- **Files, not just notes** — images arrive as actual images, PDFs as structured text or rendered pages, canvases as readable outlines, HTML pages, scripts and data files as text, all indexed and searchable alongside your notes. Agents can also create, replace or delete a canvas, a Base or any other text file, save small images and PDFs, and move or rename any file with the links to it rewritten.
 - **Obsidian-native** — understands frontmatter, wikilinks, tags, headings, and daily notes. Anything that mirrors an Obsidian concept behaves the way Obsidian does.
 - **Guided workflows** — built-in prompts for vault health, memory review, and daily reconciliation, assembled from live vault data each time.
 
@@ -43,11 +43,11 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 | --------- | ------- | ----------- |
 | `TZ` | - | Your timezone as an [IANA name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) (`America/Toronto`) — decides what "today" means for daily notes, task due dates, and memory timestamps. Leave empty for UTC |
 | `PORT` | 8000 | The port the image listens on. Leave as is. |
-| `SYNC_MODE` | bidirectional | Sync direction: bidirectional, pull-only (edits made on the server stay on the server and are never uploaded), or mirror-remote (Obsidian Sync overwrites edits made on the server, so the server always matches your vault). An invalid value stops the container at boot |
+| `SYNC_MODE` | bidirectional | Sync direction: bidirectional, pull-only (the server receives changes and never uploads any), or mirror-remote (the same, and Obsidian Sync also undoes any change made to the server's copy by hand). In both one-way modes, every tool that changes the vault is hidden, whatever READONLY_MODE says. An invalid value stops the container at boot |
 | `VAULT_NAME` | - | Your vault's name, the same as it is in Obsidian |
 | `DEVICE_NAME` | vault-cortex | The device name that labels this container's changes in Obsidian's sync log |
 | `STORAGE_ROOT` | /persist | Where the volume is mounted — vault, search index and its models, Sync device state, and logs live under it. Leave as is. |
-| `READONLY_MODE` | false | Set true to hide every tool that changes the vault — clients can only read and search |
+| `READONLY_MODE` | false | Set true to hide every tool that changes the vault — clients can only read and search. Always on when SYNC_MODE is pull-only or mirror-remote |
 | `MCP_AUTH_TOKEN` | (secret) | Generated for you — the token your MCP client enters on the consent page |
 | `MEMORY_ENABLED` | true | The About Me/ memory layer and its tools. Set false to hide them and skip creating the folder |
 | `VAULT_PASSWORD` | (secret) | Only if your vault uses end-to-end encryption; otherwise leave empty |
@@ -57,6 +57,7 @@ MCP server for your Obsidian vault: search, memory, tasks, files, OAuth 2.1
 | `EMBEDDING_ENABLED` | true | Semantic search. Set false to skip the models and use keyword search only — fits in much less memory |
 | `FILE_TOOLS_ENABLED` | true | vault_read_file, vault_write_file, vault_delete_file, vault_move_file and vault_list_files. Set false to hide them |
 | `OBSIDIAN_AUTH_TOKEN` | (secret) | Leave empty to sign in through the `/setup` page after deploy, or paste a token from `npx vault-cortex@latest get-sync-token` |
+| `UPLOAD_LINKS_ENABLED` | false | Set true to let an agent that can run curl save a large image, PDF or text file straight from its machine, without sending it through the conversation. The agent gets a one-time link for one file, which works without your MCP token and has to be used within 3 minutes. It needs FILE_TOOLS_ENABLED on, and read-only mode hides it |
 | `SYNC_EXCLUDED_FOLDERS` | - | Folders to leave out of sync, comma-separated — the same list as Obsidian's Sync → Excluded folders. Leave empty to exclude nothing |
 
 ## Configuration

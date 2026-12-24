@@ -33,7 +33,7 @@ Typical cost: **~$15–25/month** on Railway for the five-service stack — larg
 | temporal-admin-tools | `temporalio/admin-tools` | Worker |
 | postiz_postgres | `ghcr.io/railwayapp-templates/postgres-ssl` | Database |
 | temporal_server | `temporalio/auto-setup` | Worker |
-| postiz-app | `ghcr.io/gitroomhq/postiz-app` | Database |
+| postiz-app | `ghcr.io/gitroomhq/postiz-app` | Web service |
 | elasticsearch-railway | [praveen-ks-2001/elasticsearch-railway](https://github.com/praveen-ks-2001/elasticsearch-railway) | Database |
 
 ## Environment variables
@@ -106,6 +106,7 @@ Typical cost: **~$15–25/month** on Railway for the five-service stack — larg
 
 - **Volume:** `/data`
 - **Volume:** `/var/lib/postgresql/data`
+- **Networking:** Public domain with automatic HTTPS
 - **Volume:** `/uploads`
 - **Volume:** `/esdata`
 

@@ -1,6 +1,6 @@
 # Deploy LiteLLM Gateway + Postgres on Railway
 
-OpenAI-compatible LLM gateway with Postgres, virtual keys, spend tracking
+LLM gateway with Postgres, virtual keys, spend tracking. Needs Hobby plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/litellm-gateway-postgres)
 

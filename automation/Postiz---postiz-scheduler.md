@@ -6,23 +6,33 @@ Self-host Postiz — schedule 30+ platforms, no per-channel fees
 
 ## About
 
-Postiz is the open-source alternative to Buffer, Hypefury, and Later — schedule, publish, and analyze content across 30+ platforms from one dashboard, with AI-assisted writing and no per-channel fees. This template deploys the current version of Postiz correctly, including the Temporal workflow engine recent releases require to actually run scheduled posts — the multi-service piece that breaks most self-hosted attempts. Everything is pre-wired over private networking so posts publish on schedule from the first deploy.
+![Postiz calendar and scheduling dashboard](https://repository-images.githubusercontent.com/664013991/8b16b484-683a-4ed9-a132-6d070704cc12)
+
+Deploy Postiz with the part most self-hosted installs miss: a working **Temporal** server. Postiz
+is an open-source social media scheduler (AGPL-3.0, 44k+ GitHub stars) for planning, writing, and
+publishing posts to 30+ platforms from one calendar.
+
+Since v2.12, a plain "Postiz + Postgres + Redis" setup shows a login page but its backend never
+starts. This template adds Temporal and wires it up for you, for about $20–30/month on Railway with
+no per-channel fees.
 
 ---
 
-Postiz looks simple, but recent versions have a hard architectural requirement that catches almost everyone self-hosting — this template handles it.
+Running Postiz yourself used to mean three containers. Version 2.12 moved all scheduling to
+Temporal, a workflow engine that keeps track of each job and retries it when a step fails. The
+official Docker Compose file now adds Temporal, a second PostgreSQL, and Elasticsearch.
 
-**Current Postiz requires Temporal — it won't run scheduled posts without it.** As of v2.12, Postiz depends on Temporal, a workflow orchestration engine, to execute scheduled posts — the app can't do its core job without it. Temporal in turn needs its own separate PostgreSQL database and an Elasticsearch instance. That's why a naive "Postiz + Postgres + Redis" deploy on the latest version appears to run but silently never publishes. This template includes the full Temporal stack, wired correctly, so posts actually go out.
+This template takes a smaller route. Temporal can keep its search data in PostgreSQL, so it shares
+the Postgres service with Postiz, and **no Elasticsearch is needed**. That means four services to
+run and pay for.
 
-**The Elasticsearch dotted-variable fix is Railway-specific.** Elasticsearch expects config like `cluster.routing.allocation.disk.watermark.low`, but Railway rejects env var names with dots. This template uses a wrapped image that bakes the config into `elasticsearch.yml` at build time and fixes volume permissions on startup, so it runs where a stock image fails.
+**Social platforms need your own API keys.** Postiz does not ship with keys for X, LinkedIn,
+Facebook, TikTok, and similar networks. You create a developer app on each one, and some networks
+review apps before they can post publicly.
 
-**The URL variables must match your Railway domain for OAuth.** `MAIN_URL`, `FRONTEND_URL`, and `NEXT_PUBLIC_BACKEND_URL` must point at your Railway public domain, because social platforms use them for OAuth callbacks. This template sets them automatically, so connecting X, LinkedIn, and the rest works once you add each platform's API keys.
-
-**Lock down registration after your first login.** Postiz allows open signup by default. Create your admin account, then set `DISABLE_REGISTRATION=true` and redeploy so no one else can register.
-
-**Pin the version, and expect a first-boot pause.** The template pins a specific release rather than `latest`. On first deploy, Postiz may need a moment (or a manual restart) after Temporal's 30–60 second auto-setup — a one-time ordering quirk, not a failure.
-
-Typical cost: **~$15–25/month** on Railway for the full stack, since Temporal and Elasticsearch add services beyond the base app. Postiz is open source and free — versus Buffer's per-channel pricing that climbs fast.
+Typical cost: **about $20–30/month**. The four services used about 2 GB of RAM and 0.3 vCPU in our
+idle test, and most of that was Postiz itself. Buffer starts at $5 per channel per month on yearly
+billing, so it can be cheaper for a handful of channels.
 
 ---
 
@@ -32,6 +42,7 @@ Typical cost: **~$15–25/month** on Railway for the full stack, since Temporal 
 |---------|--------|------|
 | Redis | `redis:8.2.1` | Database |
 | Postiz | `ghcr.io/gitroomhq/postiz-app` | Web service |
+| Temporal | `temporalio/auto-setup:1.28.1` | Worker |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 
 ## Environment variables
@@ -50,10 +61,20 @@ Typical cost: **~$15–25/month** on Railway for the full stack, since Temporal 
 | `JWT_SECRET` | Postiz | (secret) | - |
 | `NOT_SECURED` | Postiz | true | - |
 | `STORAGE_PROVIDER` | Postiz | local | - |
+| `TEMPORAL_ADDRESS` | Postiz | - | Private address of the Temporal server Postiz uses to schedule posts |
 | `UPLOAD_DIRECTORY` | Postiz | /uploads | - |
 | `BACKEND_INTERNAL_URL` | Postiz | http://localhost:3000 | - |
 | `DISABLE_REGISTRATION` | Postiz | false | - |
 | `NEXT_PUBLIC_UPLOAD_DIRECTORY` | Postiz | /uploads | - |
+| `DB` | Temporal | postgres12 | Temporal database driver |
+| `DB_PORT` | Temporal | 5432 | Postgres port |
+| `BIND_ON_IP` | Temporal | 0.0.0.0 | Listen on all interfaces so Postiz can connect privately |
+| `POSTGRES_PWD` | Temporal | - | Postgres password |
+| `POSTGRES_USER` | Temporal | (secret) | Postgres user |
+| `POSTGRES_SEEDS` | Temporal | - | Postgres private host |
+| `TEMPORAL_ADDRESS` | Temporal | 127.0.0.1:7233 | Address used by the setup script inside the container |
+| `TEMPORAL_BROADCAST_ADDRESS` | Temporal | 127.0.0.1 | Address Temporal advertises to its own single-node cluster |
+| `SKIP_ADD_CUSTOM_SEARCH_ATTRIBUTES` | Temporal | true | Leaves room for the search attributes Postiz registers |
 | `POSTGRES_DB` | Postgres | railway | Default database created when image is started. |
 | `DATABASE_URL` | Postgres | - | URL to connect to Postgres database. |
 | `POSTGRES_USER` | Postgres | (secret) | User to connect to Postgres DB |

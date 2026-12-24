@@ -20,7 +20,7 @@ Budget for it: roughly 4 to 6 GB of memory at idle and 8 to 10 GB while document
 |---------|--------|------|
 | Elasticsearch | `elasticsearch:8.11.3` | Database |
 | MySQL | `mysql:8.0.40` | Database |
-| MinIO | `quay.io/minio/minio:RELEASE.2025-03-12T18-04-18Z` | Database |
+| MinIO | `unstract/minio:RELEASE.2026-09-22T19-25-18Z` | Database |
 | RAGFlow | `infiniflow/ragflow:v0.27.2` | Web service |
 | Redis | `valkey/valkey:8.1.4` | Database |
 

@@ -17,7 +17,7 @@ Hosting Opik means running the full upstream stack: an nginx frontend that serve
 | Redis | `redis:7.2.4-alpine3.19` | Database |
 | opik-python-backend | `ghcr.io/comet-ml/opik/opik-python-backend:2.2.59` | Worker |
 | opik-backend | `ghcr.io/comet-ml/opik/opik-backend:2.2.59` | Worker |
-| MinIO | `quay.io/minio/minio:RELEASE.2025-03-12T18-04-18Z` | Database |
+| MinIO | `unstract/minio:RELEASE.2026-09-22T19-25-18Z` | Database |
 | ClickHouse | `clickhouse/clickhouse-server:26.3.16.16` | Database |
 | MySQL | `mysql:8.4.2` | Database |
 | Opik | `ghcr.io/comet-ml/opik/opik-frontend:2.2.59` | Web service |
@@ -89,6 +89,7 @@ Hosting Opik means running the full upstream stack: an nginx frontend that serve
 | `MYSQL_PRIVATE_URL` | MySQL | - | Convenience connection string over the private network (IPv6, includes port). |
 | `MYSQL_ROOT_PASSWORD` | MySQL | (secret) | Generated root password. |
 | `PORT` | Opik | 5173 | nginx listen port. Railway's healthcheck and the public domain probe $PORT, so keep it equal to NGINX_PORT (upstream default 5173). |
+| `NGINX_PID` | Opik | /tmp/nginx.pid | nginx pid file. Railway mounts /run root owned and this image runs as a non root user, so the default /run/nginx.pid fails with Permission denied and the service crash loops. |
 | `NGINX_PORT` | Opik | 5173 | Port the upstream image's nginx templates expect. Keep equal to PORT. |
 | `OTEL_TRACE` | Opik | off | nginx OpenTelemetry tracing. Keep off: there is no collector in this template. |
 | `OPIK_AUTH_USER` | Opik | (secret) | HTTP basic auth username for the UI. Opik open source has no authentication of its own, so this template puts basic auth in front of the whole site. |

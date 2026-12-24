@@ -29,11 +29,11 @@ second bill.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.10.3` | Database |
+| Redis | `redis:8.12.2` | Database |
 | buzz | `ghcr.io/hmseeb/buzz-railway:0.3.0-r1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Pairing | `ghcr.io/hmseeb/buzz-railway:0.3.0-r1` | Web service |
-| MinIO | `ghcr.io/hmseeb/buzz-railway-minio:RELEASE.2026-11-12T00-00-00Z-r1` | Database |
+| MinIO | `ghcr.io/hmseeb/buzz-railway-minio:RELEASE.2026-12-16T00-00-00Z-r1` | Database |
 
 ## Environment variables
 

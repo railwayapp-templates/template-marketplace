@@ -16,7 +16,7 @@ Email is optional and goes through Postmark: leave `POSTMARK_API_KEY` empty and 
 
 | Service | Source | Type |
 |---------|--------|------|
-| Interval Uploads Storage | `minio/minio:latest` | Database |
+| Interval Uploads Storage | `pgsty/minio:latest` | Database |
 | Interval Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
 | Interval | [ThallesP/interval-on-railway](https://github.com/ThallesP/interval-on-railway) | Web service |
 

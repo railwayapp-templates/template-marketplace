@@ -14,10 +14,10 @@ Hindsight is an open-source (MIT) agent memory system by Vectorize. Agents store
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hindsight Worker | `ghcr.io/vectorize-io/hindsight-api:1.3.2` | Worker |
-| Hindsight UI | `ghcr.io/vectorize-io/hindsight-control-plane:1.3.2` | Web service |
-| Hindsight API | `ghcr.io/vectorize-io/hindsight-api:1.3.2` | Web service |
-| Postgres | `pgvector/pgvector:1.0.0-pg18` | Database |
+| Hindsight Worker | `ghcr.io/vectorize-io/hindsight-api:latest` | Worker |
+| Hindsight UI | `ghcr.io/vectorize-io/hindsight-control-plane:latest` | Web service |
+| Hindsight API | `ghcr.io/vectorize-io/hindsight-api:latest` | Web service |
+| Postgres | `pgvector/pgvector:pg18` | Database |
 
 ## Environment variables
 

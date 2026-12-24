@@ -8,31 +8,33 @@ Self-host Postiz: schedule 30+ platforms. No per-channel fees
 
 ![Postiz social media scheduling dashboard](https://repository-images.githubusercontent.com/664013991/8b16b484-683a-4ed9-a132-6d070704cc12)
 
-Postiz is the open-source social media scheduler with **29k+ GitHub stars** — built by the
-founder of Novu — that publishes to 30+ platforms from one dashboard: X, Instagram, LinkedIn,
-Facebook, TikTok, YouTube, Reddit, Threads, Bluesky, Mastodon, Pinterest, Discord, and more.
-AI-assisted content generation, a visual calendar, team collaboration, analytics, a public
-REST API, and an MCP endpoint for AI-agent workflows — all self-hosted with zero per-channel fees.
+Postiz is the open-source social media scheduler with **44k+ GitHub stars** that publishes to
+30+ platforms from one dashboard: X, Instagram, LinkedIn, Facebook, TikTok, YouTube, Reddit,
+Threads, Bluesky, Mastodon, Pinterest, Discord, and more. You get a visual calendar, AI-assisted
+content, team collaboration, analytics, a public REST API, and an MCP endpoint for AI agents,
+with zero per-channel fees.
 
-This template pins **Postiz v2.11.3** — the last release before Temporal became a required
-dependency — so you run a lean 3-service stack (app, PostgreSQL, Redis) instead of the heavier
-4-service Temporal setup. Self-host for ~$5–10/month versus Buffer at $6/channel/month or
-Hootsuite at $99+/month.
+This template runs the **current Postiz release with the Temporal server it needs** already
+wired in, next to PostgreSQL and Redis. Self-host for about $20–30/month on Railway, versus Buffer
+from $5 per channel per month or Hootsuite from $69 per month.
 
 ---
 
-Postiz (GitHub: gitroomhq/postiz-app) is an open-source, AGPL-3.0 social media scheduling and
-automation platform — a self-hosted alternative to Buffer, Hypefury, Hootsuite, and Later. The
-self-hosted version has no feature limitations versus the cloud version.
+Postiz (GitHub: gitroomhq/postiz-app) is an AGPL-3.0 social media scheduling platform and a
+self-hosted alternative to Buffer, Hypefury, and Hootsuite. Without a Stripe key configured, a
+self-hosted instance has no plan limits.
 
-Recent versions (v2.12+) require a Temporal workflow engine — a fourth service that adds
-overhead. This template pins **v2.11.3**, the last release before Temporal, keeping your stack
-lean and cheaper while preserving full scheduling functionality.
+Since v2.12, Postiz needs a **Temporal** server to run scheduled posts. Without one, the login
+page loads but the backend never starts, so nobody can sign up. The official Docker Compose file
+adds Temporal with its own PostgreSQL and Elasticsearch. This template keeps it lighter: Temporal
+shares the Postgres service and skips Elasticsearch.
 
-Railway provisions all three services with private networking, persistent volumes for uploads
-and data, and automatic HTTPS. Typical cost: **~$5–10/month** on Railway's Hobby plan. Buffer
-charges $6/channel/month — managing 8 channels is $48/month. Hootsuite starts at $99/month.
-Postiz self-hosted is free across all 30+ platforms; you pay only Railway compute.
+**Bring your own platform keys.** Networks such as X, LinkedIn, Facebook, and TikTok need API
+credentials from their developer portals, and some require app review. Plan time for this step.
+
+Typical cost: **about $20–30/month**. In our idle test the four services used about 2 GB of RAM and
+0.3 vCPU. Eight channels on Buffer Essentials cost $40/month; on Postiz, extra channels are free.
+With only a few channels, Buffer can be cheaper.
 
 ---
 
@@ -43,6 +45,7 @@ Postiz self-hosted is free across all 30+ platforms; you pay only Railway comput
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:18` | Database |
 | Postiz | `ghcr.io/gitroomhq/postiz-app` | Web service |
 | Redis | `redis:8.2.1` | Database |
+| Temporal | `temporalio/auto-setup:1.28.1` | Worker |
 
 ## Environment variables
 
@@ -59,6 +62,7 @@ Postiz self-hosted is free across all 30+ platforms; you pay only Railway comput
 | `JWT_SECRET` | Postiz | (secret) | - |
 | `NOT_SECURED` | Postiz | true | - |
 | `STORAGE_PROVIDER` | Postiz | local | - |
+| `TEMPORAL_ADDRESS` | Postiz | - | Private address of the Temporal server Postiz uses to schedule posts |
 | `UPLOAD_DIRECTORY` | Postiz | /uploads | - |
 | `BACKEND_INTERNAL_URL` | Postiz | http://localhost:3000 | - |
 | `DISABLE_REGISTRATION` | Postiz | false | - |
@@ -69,6 +73,15 @@ Postiz self-hosted is free across all 30+ platforms; you pay only Railway comput
 | `REDISPASSWORD` | Redis | (secret) | - |
 | `REDIS_PASSWORD` | Redis | (secret) | - |
 | `REDIS_PUBLIC_URL` | Redis | - | Connection string for connecting to redis externally |
+| `DB` | Temporal | postgres12 | Temporal database driver |
+| `DB_PORT` | Temporal | 5432 | Postgres port |
+| `BIND_ON_IP` | Temporal | 0.0.0.0 | Listen on all interfaces so Postiz can connect privately |
+| `POSTGRES_PWD` | Temporal | - | Postgres password |
+| `POSTGRES_USER` | Temporal | (secret) | Postgres user |
+| `POSTGRES_SEEDS` | Temporal | - | Postgres private host |
+| `TEMPORAL_ADDRESS` | Temporal | 127.0.0.1:7233 | Address used by the setup script inside the container |
+| `TEMPORAL_BROADCAST_ADDRESS` | Temporal | 127.0.0.1 | Address Temporal advertises to its own single-node cluster |
+| `SKIP_ADD_CUSTOM_SEARCH_ATTRIBUTES` | Temporal | true | Leaves room for the search attributes Postiz registers |
 
 ## Configuration
 

@@ -22,7 +22,7 @@ Recent GlitchTip releases run the task worker inside the web process, so the tem
 |---------|--------|------|
 | Postgres | `postgres:15` | Database |
 | glitchtip-web | `glitchtip/glitchtip:latest` | Web service |
-| Redis | `bitnami/redis` | Database |
+| Redis | `redis:8` | Database |
 
 ## Environment variables
 
@@ -56,6 +56,7 @@ Recent GlitchTip releases run the task worker inside the web process, so the tem
 - **Start command:** `/bin/sh -c "sleep 10 && ./manage.py migrate && ./bin/start.sh"`
 - **Healthcheck:** `/login`
 - **Networking:** Public domain with automatic HTTPS
+- **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && chown -R redis:redis $RAILWAY_VOLUME_MOUNT_PATH && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`
 - **Volume:** `/bitnami`
 
 **Category:** Observability

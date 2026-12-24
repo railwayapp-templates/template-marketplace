@@ -27,15 +27,15 @@ The app is built from the root of the [alphasecio/langchain-examples](https://gi
 | `APP_PASSWORD` | (secret) | Password to open the app. Strongly recommended, since API keys are stored on the server |
 | `OPENAI_MODEL` | gpt-6.1-terra | Default OpenAI model; can be switched in the app sidebar |
 | `VECTOR_STORE` | pinecone | Vector store for Chat with Docs (pinecone or pgvector) |
-| `OPENAI_API_KEY` | (secret) | Your OpenAI API key (platform.openai.com/api-keys) |
+| `OPENAI_API_KEY` | (secret) | Your OpenAI API key (platform.openai.com/api-keys). Optional: leave empty and enter it in the app sidebar instead. |
 | `PINECONE_INDEX` | langchain-examples | Pinecone index name; created as a serverless index if it doesn't exist |
 | `SERPER_API_KEY` | (secret) | Serper web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `TAVILY_API_KEY` | (secret) | Tavily web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `SERPAPI_API_KEY` | (secret) | SerpApi web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `PARALLEL_API_KEY` | (secret) | Parallel web search API key (optional; set at least one here or enter it in the app sidebar) |
-| `PINECONE_API_KEY` | (secret) | Your Pinecone API key (app.pinecone.io) |
+| `PINECONE_API_KEY` | (secret) | Your Pinecone API key (app.pinecone.io). Optional: leave empty and enter it in the app sidebar instead. |
 | `TINYFISH_API_KEY` | (secret) | TinyFish web search API key (optional; set at least one here or enter it in the app sidebar) |
-| `FIRECRAWL_API_KEY` | (secret) | Firecrawl web search API key (optional; set at least one here or enter it in the app sidebar). Sign up: https://www.firecrawl.dev/referral?rid=XNXRER8X |
+| `FIRECRAWL_API_KEY` | (secret) | Firecrawl web search API key (optional; set at least one here or enter it in the app sidebar). Sign up: https://firecrawl.link/alphasec |
 | `PERPLEXITY_API_KEY` | (secret) | Perplexity web search API key (optional; set at least one here or enter it in the app sidebar) |
 
 ## Configuration

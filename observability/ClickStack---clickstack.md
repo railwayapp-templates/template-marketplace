@@ -18,7 +18,7 @@ On first visit, HyperDX asks you to create the first user, which becomes the tea
 
 | Service | Source | Type |
 |---------|--------|------|
-| ClickHouse | `clickhouse/clickhouse-server:24` | Database |
+| ClickHouse | `clickhouse/clickhouse-server:25.8` | Database |
 | OTEL Collector | `hyperdx/hyperdx-otel-collector:2` | Web service |
 | HyperDX | `hyperdx/hyperdx:2` | Web service |
 | MongoDB | `mongo:7` | Database |
@@ -33,7 +33,9 @@ On first visit, HyperDX asks you to create the first user, which becomes the tea
 | `CLICKHOUSE_USER` | ClickHouse | (secret) | - |
 | `CLICKHOUSE_PASSWORD` | ClickHouse | (secret) | - |
 | `PORT` | OTEL Collector | 4318 | - |
+| `CLICKHOUSE_USER` | OTEL Collector | (secret) | - |
 | `HYPERDX_LOG_LEVEL` | OTEL Collector | info | - |
+| `CLICKHOUSE_PASSWORD` | OTEL Collector | (secret) | - |
 | `HOSTNAME` | HyperDX | 0.0.0.0 | - |
 | `OPAMP_PORT` | HyperDX | 4320 | - |
 | `DEFAULT_SOURCES` | HyperDX | [{"from":{"databaseName":"railway","tableName":"otel_logs"},"kind":"log","timestampValueExpression":"TimestampTime","name":"Logs","displayedTimestampValueExpression":"Timestamp","implicitColumnExpression":"Body","serviceNameExpression":"ServiceName","bodyExpression":"Body","eventAttributesExpression":"LogAttributes","resourceAttributesExpression":"ResourceAttributes","defaultTableSelectExpression":"Timestamp,ServiceName,SeverityText,Body","severityTextExpression":"SeverityText","traceIdExpression":"TraceId","spanIdExpression":"SpanId","connection":"Local ClickHouse","traceSourceId":"Traces","sessionSourceId":"Sessions","metricSourceId":"Metrics"},{"from":{"databaseName":"railway","tableName":"otel_traces"},"kind":"trace","timestampValueExpression":"Timestamp","name":"Traces","displayedTimestampValueExpression":"Timestamp","implicitColumnExpression":"SpanName","serviceNameExpression":"ServiceName","bodyExpression":"SpanName","eventAttributesExpression":"SpanAttributes","resourceAttributesExpression":"ResourceAttributes","defaultTableSelectExpression":"Timestamp,ServiceName,StatusCode,round(Duration\/1e6),SpanName","traceIdExpression":"TraceId","spanIdExpression":"SpanId","durationExpression":"Duration","durationPrecision":9,"parentSpanIdExpression":"ParentSpanId","spanNameExpression":"SpanName","spanKindExpression":"SpanKind","statusCodeExpression":"StatusCode","statusMessageExpression":"StatusMessage","connection":"Local ClickHouse","logSourceId":"Logs","sessionSourceId":"Sessions","metricSourceId":"Metrics"},{"from":{"databaseName":"railway","tableName":""},"kind":"metric","timestampValueExpression":"TimeUnix","name":"Metrics","resourceAttributesExpression":"ResourceAttributes","metricTables":{"gauge":"otel_metrics_gauge","histogram":"otel_metrics_histogram","sum":"otel_metrics_sum","_id":"682586a8b1f81924e628e808","id":"682586a8b1f81924e628e808"},"connection":"Local ClickHouse","logSourceId":"Logs","traceSourceId":"Traces","sessionSourceId":"Sessions"},{"from":{"databaseName":"railway","tableName":"hyperdx_sessions"},"kind":"session","timestampValueExpression":"TimestampTime","name":"Sessions","displayedTimestampValueExpression":"Timestamp","implicitColumnExpression":"Body","serviceNameExpression":"ServiceName","bodyExpression":"Body","eventAttributesExpression":"LogAttributes","resourceAttributesExpression":"ResourceAttributes","defaultTableSelectExpression":"Timestamp,ServiceName,SeverityText,Body","severityTextExpression":"SeverityText","traceIdExpression":"TraceId","spanIdExpression":"SpanId","connection":"Local ClickHouse","logSourceId":"Logs","traceSourceId":"Traces","metricSourceId":"Metrics"}] | - |

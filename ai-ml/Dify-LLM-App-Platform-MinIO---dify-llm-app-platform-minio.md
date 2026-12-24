@@ -20,7 +20,7 @@ Hosting Dify means running several cooperating services rather than a single con
 | Redis | `redis:7-alpine` | Database |
 | Postgres | `pgvector/pgvector:pg16` | Database |
 | dify-worker | `langgenius/dify-api:1.17.1` | Worker |
-| MinIO | `quay.io/minio/minio:RELEASE.2025-03-12T18-04-18Z` | Database |
+| MinIO | `unstract/minio:RELEASE.2026-09-22T19-25-18Z` | Database |
 | dify-plugin-daemon | `langgenius/dify-plugin-daemon:0.6.10-local` | Database |
 
 ## Environment variables

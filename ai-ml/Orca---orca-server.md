@@ -1,6 +1,6 @@
-# Deploy Orca Server | Parallel Coding Agents in the Cloud on Railway
+# Deploy Orca on Railway
 
-Orca's agent IDE on Railway: Claude Code, Codex, OpenCode from any device
+Orca Server - agent IDE: Claude Code, Codex, OpenCode from any device
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/orca-server)
 

@@ -1,6 +1,6 @@
-# Deploy ERPNext v16 on Railway
+# Deploy ERPNext v16 [Updated Dec '26] (Open-Source ERP & Accounting) on Railway
 
-ERPNext v16 ERP: MariaDB, Redis, nightly + encrypted S3 backups
+Open-source ERP & accounting (ERPNext v16), nightly encrypted S3 backups
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/erpnext-v16-1)
 

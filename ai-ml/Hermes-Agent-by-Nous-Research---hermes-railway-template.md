@@ -14,7 +14,7 @@ Hosting Hermes Agent on Railway gives you a persistent messaging gateway without
 
 | Service | Source | Type |
 |---------|--------|------|
-| hermes-railway-template | [lovexbytes/hermes-railway-template](https://github.com/lovexbytes/hermes-railway-template) (branch: main) | Database |
+| hermes | [lovexbytes/hermes-railway-template](https://github.com/lovexbytes/hermes-railway-template) (branch: main) | Database |
 
 ## Environment variables
 

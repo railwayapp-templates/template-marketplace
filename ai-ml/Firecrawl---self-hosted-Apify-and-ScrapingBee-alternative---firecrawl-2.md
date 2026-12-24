@@ -10,6 +10,8 @@ Turn any website into LLM-ready markdown, self-hosted
 
 This template runs the open source [Firecrawl](https://github.com/firecrawl/firecrawl) server on your own [Railway](https://railway.com) project, with an API key in front of it so only you can use it. No per-page credits, no rate plan, no sending your scraping through someone else's account.
 
+**Railway plan:** you need the Hobby plan or higher. The Firecrawl API needs about 1.2 GB of RAM. The Free plan gives each service 0.5 GB and the trial gives 1 GB, and that is not enough.
+
 Self-hosting Firecrawl normally means wiring up six things by hand: the API, a headless browser, Redis, Postgres, RabbitMQ and something to stop strangers from using your endpoint. The self-hosted API has no auth at all out of the box, so if you expose it, anyone can scrape on your bill.
 
 This template does all of that for you. Every service talks over Railway's private network, data lives on volumes, and the only public door is a small gateway that checks your API key. It also fixes a few things that break on a plain self-host, like the API getting stuck when the queue restarts.
@@ -18,12 +20,12 @@ This template does all of that for you. Every service talks over Railway's priva
 
 | Service | Source | Type |
 |---------|--------|------|
-| Redis | `redis:8.6.10-alpine` | Database |
-| API | `ghcr.io/firecrawl/firecrawl:2.11.953` | Worker |
+| Redis | `redis:8-alpine` | Database |
+| API | `ghcr.io/firecrawl/firecrawl:latest` | Worker |
 | Playwright | `ghcr.io/firecrawl/playwright-service:latest` | Worker |
 | RabbitMQ | `rabbitmq:3.13-management` | Database |
 | Postgres | `ghcr.io/firecrawl/nuq-postgres:latest` | Database |
-| Gateway | `caddy:2.11.9-alpine` | Web service |
+| Gateway | `caddy:2-alpine` | Web service |
 
 ## Environment variables
 

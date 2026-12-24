@@ -16,7 +16,7 @@ Langfuse v3 is not a single container — it is a distributed system. The Next.j
 |---------|--------|------|
 | ClickHouse | `clickhouse/clickhouse-server:25.12` | Database |
 | langfuse-worker | `langfuse/langfuse-worker:4.38.0` | Worker |
-| MinIO | `quay.io/minio/minio:RELEASE.2025-03-12T18-04-18Z` | Database |
+| MinIO | `unstract/minio:RELEASE.2026-09-22T19-25-18Z` | Database |
 | Redis | `redis:7.4.2-alpine` | Database |
 | langfuse-web | `langfuse/langfuse:4.38.0` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |

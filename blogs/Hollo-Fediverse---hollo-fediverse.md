@@ -8,13 +8,13 @@ Hollo single-user fediverse server with PostgreSQL and media on a volume
 
 Hollo is a single-user microblogging server for the fediverse. You get your own handle on your own server, follow and are followed by people on Mastodon, Misskey and other ActivityPub servers, and post from any Mastodon-compatible app. One login can run several accounts.
 
-The template runs Hollo 0.9.26 from the official image, pinned by digest, with PostgreSQL 17. Hollo's web server and federation queue run in one service, and uploaded media stays on that service's 5 GB volume, so no S3 bucket is needed. Hollo's first-run setup page would let the first visitor choose the login; the template creates the login from a generated password before the server is reachable, so the page is never open. Copy `HOLLO_LOGIN_EMAIL` and `HOLLO_LOGIN_PASSWORD` from the Hollo service's variables, sign in, and create your account.
+The template runs Hollo 0.9.27 from the official image, pinned by digest, with PostgreSQL 17. Hollo's web server and federation queue run in one service, and uploaded media stays on that service's 5 GB volume, so no S3 bucket is needed. Hollo's first-run setup page would let the first visitor choose the login; the template creates the login from a generated password before the server is reachable, so the page is never open. Copy `HOLLO_LOGIN_EMAIL` and `HOLLO_LOGIN_PASSWORD` from the Hollo service's variables, sign in, and create your account.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| Hollo | `ghcr.io/fedify-dev/hollo:0.9.26@sha256:a10dd500445f8c56c09c5d6b0021889e5edf71dc93228389147211b49b5e7bfc` | Web service |
+| Hollo | `ghcr.io/fedify-dev/hollo:0.9.27@sha256:80c06dcd820b445021117cb97c07e4eb36b7ad66b681e16e60a6a579b923e40e` | Web service |
 | PostgreSQL | `postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73` | Database |
 
 ## Environment variables

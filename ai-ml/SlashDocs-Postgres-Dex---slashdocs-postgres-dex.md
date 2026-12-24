@@ -8,7 +8,7 @@ Agent-published HTML docs with review UI, Postgres, S3 and Dex login
 
 slashdocs is an open-source server from Razorpay that gives AI agents a place to publish self-contained HTML documents that humans can review. Agents push documents through the API, CLI, or remote MCP server; people read them in a web UI, leave comments anchored to text, and track versions.
 
-slashdocs ships as one Go binary with the React UI embedded. It needs Postgres for metadata, an S3-compatible bucket for the uploaded HTML, and an OpenID Connect identity provider for human sign-in. This template runs the pinned image `razorpay/slashdocs:0.1.1` next to a Railway Postgres service, a versitygw S3 service with a volume, and a Dex identity provider with a single static admin user, so you can sign in minutes after deploying without creating a Google or Okta app first. A small Caddy service provides the second hostname that slashdocs requires for sandboxed document rendering. All five services talk over Railway's private network and every secret is generated on deploy.
+slashdocs ships as one Go binary with the React UI embedded. It needs Postgres for metadata, an S3-compatible bucket for the uploaded HTML, and an OpenID Connect identity provider for human sign-in. This template runs the pinned image `razorpay/slashdocs:0.6.1` next to a Railway Postgres service, a versitygw S3 service with a volume, and a Dex identity provider with a single static admin user, so you can sign in minutes after deploying without creating a Google or Okta app first. A small Caddy service provides the second hostname that slashdocs requires for sandboxed document rendering. All five services talk over Railway's private network and every secret is generated on deploy.
 
 ## What gets deployed
 
@@ -16,7 +16,7 @@ slashdocs ships as one Go binary with the React UI embedded. It needs Postgres f
 |---------|--------|------|
 | Render | `caddy:2.11-alpine` | Web service |
 | Dex | `dexidp/dex:v2.46.0-alpine` | Web service |
-| SlashDocs | `razorpay/slashdocs:0.1.1` | Web service |
+| SlashDocs | `razorpay/slashdocs:0.6.1` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:17` | Database |
 | Blob | `versity/versitygw:v1.8.0` | Database |
 

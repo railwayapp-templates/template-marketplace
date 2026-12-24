@@ -1,6 +1,6 @@
 # Deploy pgAdmin on Railway
 
-The most popular admin web interface for PostgreSQL databases.
+pgAdmin for a Postgres database you already have
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/h1EXJT)
 
@@ -9,6 +9,8 @@ The most popular admin web interface for PostgreSQL databases.
 pgAdmin is the most widely used open-source administration and development platform for PostgreSQL. It gives you a web interface for managing databases, running queries, inspecting schemas, monitoring server activity and taking backups, with no local PostgreSQL client to install.
 
 pgAdmin runs as a single Docker container that serves the full management interface. This template deploys the official image with the admin email and password you set at deploy time. A persistent volume at `/var/lib/pgadmin` keeps your saved server connections and settings across redeploys. pgAdmin is most useful deployed in the same project as a Railway PostgreSQL service, so it can reach the database over Railway's private network.
+
+Starting fresh? The [pgAdmin + Postgres](https://railway.com/deploy/pgadmin-postgres?referralCode=alphasec) template deploys pgAdmin with a new database, already connected.
 
 ## What gets deployed
 

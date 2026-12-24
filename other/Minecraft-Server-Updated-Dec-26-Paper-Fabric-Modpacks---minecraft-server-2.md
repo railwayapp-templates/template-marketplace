@@ -1,6 +1,6 @@
-# Deploy Minecraft Server on Railway
+# Deploy Minecraft Server [Updated Dec '26] (Paper, Fabric, Modpacks) on Railway
 
-Minecraft Java server: Paper/Fabric, pinned, sleeps when idle
+Minecraft Java server for friends: Paper, Fabric, modpacks, sleeps idle
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minecraft-server-2)
 

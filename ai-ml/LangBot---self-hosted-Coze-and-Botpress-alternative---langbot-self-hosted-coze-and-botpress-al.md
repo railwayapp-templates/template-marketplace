@@ -8,7 +8,9 @@ AI bots for Discord, Telegram, Slack and WeChat
 
 [LangBot](https://langbot.app) puts AI agents into the chat apps people already use: Discord, Telegram, Slack, LINE, WeChat, QQ, Lark, DingTalk and more. Connect any model (OpenAI, Claude, Gemini, DeepSeek, Ollama) or an agent you built in Dify, Coze or n8n, and manage every bot from one web dashboard.
 
-This template runs **LangBot 4.12.3** on your own [Railway](https://railway.com) project with the full production stack: the LangBot core, the plugin runtime, PostgreSQL with pgvector for the knowledge base, and the HTML renderer. No config is required. Deploy, open the URL and create your admin account.
+This template runs the **latest LangBot release** on your own [Railway](https://railway.com) project with the full production stack: the LangBot core, the plugin runtime, PostgreSQL with pgvector for the knowledge base, and the HTML renderer. No config is required. Deploy, open the URL and create your admin account.
+
+**Railway plan:** you need the Hobby plan or higher. The Free plan gives each service 0.5 GB of RAM, and the renderer needs about 0.6 GB.
 
 The one-container LangBot setup keeps everything in SQLite and runs plugins in the same process. That is fine on a laptop, but on a server you want a real database, plugins that can crash without taking your bots down, and rich replies that render cleanly.
 
@@ -18,10 +20,10 @@ This template splits LangBot the way the official Docker Compose file does. Plug
 
 | Service | Source | Type |
 |---------|--------|------|
-| Renderer | `rockchin/langbot-renderer:v4.12.3` | Worker |
-| Postgres | `pgvector/pgvector:1.0.0-pg18` | Database |
-| Plugins | `rockchin/langbot:v4.12.3` | Database |
-| LangBot | `rockchin/langbot:v4.12.3` | Web service |
+| Renderer | `rockchin/langbot-renderer:latest` | Worker |
+| Postgres | `pgvector/pgvector:pg18` | Database |
+| Plugins | `rockchin/langbot:latest` | Database |
+| LangBot | `rockchin/langbot:latest` | Web service |
 
 ## Environment variables
 

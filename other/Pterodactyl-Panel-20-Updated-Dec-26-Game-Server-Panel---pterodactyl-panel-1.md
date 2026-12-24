@@ -1,6 +1,6 @@
-# Deploy Pterodactyl Panel on Railway
+# Deploy Pterodactyl Panel 2.0 [Updated Dec '26] (Game Server Panel) on Railway
 
-Pterodactyl Panel 2.0 game server panel, MariaDB, Redis, auto setup
+Game server control panel (Pterodactyl 2.0): auto admin setup, MariaDB
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pterodactyl-panel-1)
 

@@ -1,6 +1,6 @@
 # Deploy FlowiseAI on Railway
 
-Flowise AI with persisted volume, PostGIS & private networking.
+Flowise AI with volume, PostGIS, private network. Not for the Free plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/A7Dwg9)
 

@@ -1,6 +1,6 @@
 # Deploy LangBot IM Bots + Plugin Runtime (Postgres) on Railway
 
-LangBot for Telegram, Discord, Slack and more, with plugins and Postgres
+LangBot for Telegram, Discord, Slack with Postgres. Not for the Free plan.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/langbot-im-bots-plugin-runtime-postgres)
 
@@ -9,6 +9,8 @@ LangBot for Telegram, Discord, Slack and more, with plugins and Postgres
 LangBot is an open source platform for running AI bots on instant messaging apps. Connect Telegram, Discord, Slack, Lark, DingTalk, WeCom, QQ, WeChat Official Accounts or LINE to models such as OpenAI, Anthropic, DeepSeek, Gemini, Ollama, Dify or n8n, and manage bots, pipelines, knowledge bases and plugins from one web UI.
 
 This template runs the official upstream layout: the LangBot core (web UI, API, webhooks and IM adapters) and a separate Plugin Runtime that executes plugins, both from the pinned `rockchin/langbot:v4.11.4` image. Data lives in a pgvector Postgres service instead of SQLite, and the runtime is reachable only over Railway's private network with a generated control token. The owner account is created automatically on first boot from the email you enter, so nobody else can claim your instance before you sign in.
+
+**Plan requirement:** LangBot does not start on the Railway Free plan, which caps each service at 0.5 GB of RAM. It started with a 1 GB limit in our tests. Use the Hobby plan or higher for regular use.
 
 ## What gets deployed
 

@@ -6,9 +6,13 @@ A privacy-first, lightweight note-taking app.
 
 ## About
 
-Hosting Memos on [Railway](https://railway.app) is simple. We run the official Docker image (`neosmemo/memos:stable`) connected to a managed Railway PostgreSQL database. The app and database communicate over Railway’s private network, ensuring secure connections with no public exposure of the database. Railway handles hosting, scaling, SSL, and provides a public URL so you can start using Memos immediately after deployment.
+Memos is a notes app that you host. You open it, type the thing before you forget it, and save. That's most of it. There are tags and search for when you need to dig that thing up again.
 
----
+You're running two things here, the app and a PostgreSQL database where your notes live. They talk over Railway's private network, so the database doesn't have to be open to the internet.
+
+After it deploys, open your link and make an account right away. The first account becomes the admin, so you want that to be you.
+
+Then just write. It works in the browser, including the one on your phone, which is handy when an idea shows up while you're in line for coffee.
 
 ## What gets deployed
 

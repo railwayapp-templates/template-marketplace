@@ -12,7 +12,7 @@ The template is a single service. Its Dockerfile starts from `itzg/minecraft-ser
 
 The dashboard signs you in with your Railway account and only admits people who can see this service in the Railway project, so there is no separate admin password to manage. From it you can run console commands, tail the log, upload plugins and edit configuration files.
 
-The one thing you must do at deploy time is set `EULA` to `TRUE`, which records your agreement to the [Minecraft End User License Agreement](https://aka.ms/MinecraftEULA). The server refuses to start with any other value.
+`EULA` comes set to `TRUE`, which records your agreement to the [Minecraft End User License Agreement](https://aka.ms/MinecraftEULA). Read it before you deploy; the server refuses to start with any other value.
 
 ## What gets deployed
 
@@ -24,10 +24,10 @@ The one thing you must do at deploy time is set `EULA` to `TRUE`, which records 
 
 | Variable | Default | Description |
 | --------- | ------- | ----------- |
-| `EULA` | - | By changing the setting above to TRUE you are indicating your agreement to our EULA (https://aka.ms/MinecraftEULA). |
+| `EULA` | TRUE | Keeping this set to TRUE means you agree to the Minecraft EULA (https://aka.ms/MinecraftEULA). The server won't start without it. |
 | `MOTD` | - | Customizes the message displayed in the server list. |
 | `TYPE` | PAPER | Software type |
-| `MAX_MEMORY` | 8G | Defines the maximum amount of memory, which can be increased depending on your plan. |
+| `MAX_MEMORY` | 2G | Maximum Java heap for the server. 2G fits most plans; raise it if your plan has more memory (keep it about 1G below the service's limit). |
 | `JVM_DD_OPTS` | disable.watchdog:true | Configures Java Virtual Machine (JVM) options, specifically disabling the watchdog. |
 | `MAX_TICK_TIME` | -1 | Sets the maximum time in milliseconds that a single tick can take before considering the server frozen. (-1 means unlimited) |
 | `USE_AIKAR_FLAGS` | true | Determines whether to use optimization flags provided by the Aikar community for better server performance. |

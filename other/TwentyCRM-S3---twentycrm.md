@@ -15,8 +15,8 @@ Hosting and deploying TwentyCRM involves setting up the TwentyCRM application on
 
 | Service | Source | Type |
 |---------|--------|------|
-| Twenty | `twentycrm/twenty:v2.66.2` | Web service |
-| Twenty Worker | `twentycrm/twenty:v2.66.2` | Worker |
+| Twenty | `twentycrm/twenty:v2.74.0` | Web service |
+| Twenty Worker | `twentycrm/twenty:v2.74.0` | Worker |
 | Redis | `redis:8.2.1` | Database |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16.14` | Database |
 
@@ -75,6 +75,7 @@ Hosting and deploying TwentyCRM involves setting up the TwentyCRM application on
 
 ## Configuration
 
+- **Healthcheck:** `/healthz`
 - **Networking:** Public domain with automatic HTTPS
 - **Start command:** `yarn worker:prod`
 - **Start command:** `/bin/sh -c "rm -rf $RAILWAY_VOLUME_MOUNT_PATH/lost+found/ && exec docker-entrypoint.sh redis-server --requirepass $REDIS_PASSWORD --save 60 1 --dir $RAILWAY_VOLUME_MOUNT_PATH"`

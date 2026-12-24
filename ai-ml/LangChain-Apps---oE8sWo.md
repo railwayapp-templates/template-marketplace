@@ -37,7 +37,7 @@ The app is built from the root of the [alphasecio/langchain-examples](https://gi
 | `SERPAPI_API_KEY` | langchain | (secret) | SerpApi web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `PARALLEL_API_KEY` | langchain | (secret) | Parallel web search API key (optional; set at least one here or enter it in the app sidebar) |
 | `TINYFISH_API_KEY` | langchain | (secret) | TinyFish web search API key (optional; set at least one here or enter it in the app sidebar) |
-| `FIRECRAWL_API_KEY` | langchain | (secret) | Firecrawl web search API key (optional; set at least one here or enter it in the app sidebar). Sign up: https://www.firecrawl.dev/referral?rid=XNXRER8X |
+| `FIRECRAWL_API_KEY` | langchain | (secret) | Firecrawl web search API key (optional; set at least one here or enter it in the app sidebar). Sign up: https://firecrawl.link/alphasec |
 | `PERPLEXITY_API_KEY` | langchain | (secret) | Perplexity web search API key (optional; set at least one here or enter it in the app sidebar) |
 
 ## Configuration

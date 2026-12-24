@@ -139,6 +139,7 @@ Whether remote or local, you'll be able to use the Supabase Studio dashboard rig
 | `GOTRUE_SMTP_ADMIN_EMAIL` | Supabase Auth | - | Email address to receive troubleshooting emails. |
 | `GOTRUE_SMTP_SENDER_NAME` | Supabase Auth | PG On Rails | Sender name on transactional emails. |
 | `GOTRUE_MAILER_AUTOCONFIRM` | Supabase Auth | true | Set to "true" to disable emails, which can be useful in development. Set to "false" to require email confirmations. NOTE - SMTP traffic on Railway is only allowed for the Pro Plan and above. |
+| `GOTRUE_DB_CONN_MAX_IDLE_TIME` | Supabase Auth | 1s | Maximum time a database connection may sit idle before being closed (Go duration). Closes connections Postgres dropped so Auth doesn't fail requests after a database restart. |
 | `GOTRUE_DB_MAX_IDLE_POOL_SIZE` | Supabase Auth | 10 | Idle database connections kept open for reuse. |
 | `GOTRUE_MAILER_EXTERNAL_HOSTS` | Supabase Auth | - | Auth should expect requests from these hosts. |
 | `GOTRUE_EXTERNAL_EMAIL_ENABLED` | Supabase Auth | true | Allow email sign-up and sign-in. |

@@ -8,9 +8,9 @@ Self-hosted observability with ClickHouse and OpenTelemetry.
 
 SigNoz is an open-source observability platform for traces, metrics, logs, dashboards, and alerts. This template deploys the SigNoz UI, OpenTelemetry Collector, ClickHouse, and Zookeeper as separate Railway services with persistent volumes and private networking.
 
-The template runs SigNoz v0.156.0 with a public UI on port 8080 and a public OTLP HTTP collector endpoint on port 4318. ClickHouse 25.12.5 and Zookeeper stay private. The SigNoz OpenTelemetry Collector v0.144.20 runs the ClickHouse schema migrations before starting and writes telemetry into ClickHouse. Every image is pinned by digest.
+The template runs SigNoz v0.157.0 with a public UI on port 8080 and a public OTLP HTTP collector endpoint on port 4318. ClickHouse 25.12.5 and Zookeeper stay private. The SigNoz OpenTelemetry Collector v0.144.20 runs the ClickHouse schema migrations before starting and writes telemetry into ClickHouse. Every image is pinned by digest.
 
-SigNoz v0.156.0 fixes three advisories that affect earlier releases: an authenticated server-side request forgery through notification channels (GHSA-6h9w-5w6x-28w4) and two authenticated ClickHouse SQL injections in legacy query endpoints (GHSA-f942-xx3j-q8vj, GHSA-gj55-r5x2-926r).
+SigNoz v0.157.0 is built with Go 1.27.5, which carries the standard-library security fixes that releases built with Go 1.25 no longer receive. Since v0.156.0, SigNoz also fixes three advisories that affect earlier releases: an authenticated server-side request forgery through notification channels (GHSA-6h9w-5w6x-28w4) and two authenticated ClickHouse SQL injections in legacy query endpoints (GHSA-f942-xx3j-q8vj, GHSA-gj55-r5x2-926r).
 
 The first person to open the SigNoz URL creates the organization and its admin account, after which self-registration closes and new users join by invitation. Open the URL and create your account as soon as the deployment finishes. The OTLP endpoint accepts telemetry from anyone who knows its URL; keep it private or put an authenticating proxy in front of it if that matters to you.
 
@@ -18,7 +18,7 @@ The first person to open the SigNoz URL creates the organization and its admin a
 
 | Service | Source | Type |
 |---------|--------|------|
-| signoz | `signoz/signoz:v0.156.0@sha256:4bcaf7af38b3c33b315bc88917988f90b2601f8e49ef1ff8e541f5f1ffc73fb9` | Web service |
+| signoz | `signoz/signoz:v0.157.0@sha256:512cdff80b135beddf601d2a2af2c2b094351a10e6493d096d401919848122ef` | Web service |
 | zookeeper-1 | `signoz/zookeeper:3.7.1@sha256:fcc4a3288154ccaa3bdb5ae6dc10180c084d29a8a6a26b62ac8e30a8940dc2e6` | Database |
 | otel-collector | `signoz/signoz-otel-collector:v0.144.20@sha256:95e40acccfdcdcd5a976846571739f56748e0c6b0b24f6942fc1ebdedf4a77eb` | Web service |
 | clickhouse | `clickhouse/clickhouse-server:25.12.5@sha256:cacf32d6884291dc2ff5e0156a97f46fc53ff7c929a7906d114e268a929dfd3a` | Database |

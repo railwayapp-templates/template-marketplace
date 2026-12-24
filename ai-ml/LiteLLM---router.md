@@ -1,4 +1,4 @@
-# Deploy LiteLLM Router on Railway
+# Deploy LiteLLM on Railway
 
 LLM Router and lite AI Gateway for 100+ APIs
 

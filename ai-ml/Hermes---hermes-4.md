@@ -1,6 +1,6 @@
 # Deploy Hermes on Railway
 
-Hermes Agent 1.0.8 [Dec '26] | Telegram, Discord, Slack + Memory
+Hermes Agent 1.0.8 [Dec '26] | AI Agent Telegram Discord Slack Memory
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-4)
 

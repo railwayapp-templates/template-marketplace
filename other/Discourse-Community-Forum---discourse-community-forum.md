@@ -8,7 +8,7 @@ Discourse forum with Sidekiq jobs, PostgreSQL, Redis and a first admin
 
 [Discourse](https://www.discourse.org) is the open-source discussion platform behind thousands of community, support and product forums. It has threaded topics and categories, real-time notifications, chat, moderation and trust levels, full-text search, single sign-on, an API and a large set of bundled plugins.
 
-The template runs Discourse 2026.11.0-latest.2 from upstream's official `discourse/discourse` image, unmodified and pinned by digest, with PostgreSQL 18 (with pgvector) and Redis 8 on Railway's private network. The Discourse service runs nginx and the app server plus one supervised Sidekiq process, as Discourse's standard install does. Sidekiq sends email, delivers notifications, processes posts and uploads and runs scheduled jobs. Uploads, backups and logs stay on a Railway volume. Set DISCOURSE_ADMIN_EMAIL before you deploy. The first administrator is created on the first boot with that email and a generated password, which you copy from the Discourse service's variables. No email is needed to sign in for the first time.
+The template runs Discourse 2027.1.0-latest from upstream's official `discourse/discourse` image, unmodified and pinned by digest, with PostgreSQL 18 (with pgvector) and Redis 8 on Railway's private network. The Discourse service runs nginx and the app server plus one supervised Sidekiq process, as Discourse's standard install does. Sidekiq sends email, delivers notifications, processes posts and uploads and runs scheduled jobs. Uploads, backups and logs stay on a Railway volume. Set DISCOURSE_ADMIN_EMAIL before you deploy. The first administrator is created on the first boot with that email and a generated password, which you copy from the Discourse service's variables. No email is needed to sign in for the first time.
 
 Discourse confirms new accounts by email, so public sign-ups need an SMTP provider. Railway allows outbound SMTP only on the Pro plan and above. Without it, an administrator can activate pending accounts by hand. Upstream still calls the standalone image experimental and supports only its own Docker host install.
 
@@ -18,7 +18,7 @@ Discourse confirms new accounts by email, so public sign-ups need an SMTP provid
 |---------|--------|------|
 | Discourse Redis | `redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3` | Database |
 | Discourse PostgreSQL | `pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa` | Database |
-| Discourse | `discourse/discourse:2026.11.0-latest.2@sha256:4aa1fffdd9a7a5ebb3950af2d356122997b302b45862f56d6524895c8c84eb4e` | Web service |
+| Discourse | `discourse/discourse:2027.1.0-latest@sha256:6bf36aed0d95c1ef1cbaa1a6445c02ae100782ea40dd9ae3be8b8b3e868e7e6b` | Web service |
 
 ## Environment variables
 

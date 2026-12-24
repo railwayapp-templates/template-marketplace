@@ -35,10 +35,14 @@ Las claves se generan al azar en cada despliegue.
 
 | Variable | Service | Default |
 | --------- | ------- | ------- |
+| `TZ` | escritorio | America/Lima |
+| `PORT` | escritorio | 3000 |
 | `PASSWORD` | escritorio | (secret) |
 | `CUSTOM_USER` | escritorio | (secret) |
+| `SQLSERVER_PORT` | escritorio | 1433 |
 | `SQLSERVER_USER` | escritorio | (secret) |
 | `SQLSERVER_PASSWORD` | escritorio | (secret) |
+| `ACCEPT_EULA` | sqlserver | Y |
 | `MSSQL_SA_PASSWORD` | sqlserver | (secret) |
 
 ## Configuration
@@ -47,6 +51,6 @@ Las claves se generan al azar en cada despliegue.
 - **Volume:** `/config`
 - **Volume:** `/var/opt/mssql`
 
-**Category:** Storage · **Languages:** Shell, TSQL, Dockerfile, Vim Snippet
+**Category:** Storage · **Languages:** Dockerfile, Vim Snippet, Shell, TSQL
 
 [View on Railway →](https://railway.com/deploy/laboratorio-sql-server)

@@ -68,6 +68,6 @@ Each component runs as its own service with health checks. Only Paperless has a 
 - **Volume:** `/usr/src/paperless/storage`
 - **Volume:** `/var/lib/postgresql/data`
 
-**Category:** Storage · **Languages:** Dockerfile
+**Category:** Storage · **Languages:** Dockerfile, Shell
 
 [View on Railway →](https://railway.com/deploy/paperless-ngx-7)
