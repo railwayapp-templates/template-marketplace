@@ -1,18 +1,18 @@
-# Deploy Hermes on Railway
+# Deploy Hermes Agent · Official Image on Railway
 
-Hermes Agent 1.0.8 [Dec '26] | AI Agent Telegram Discord Slack Memory
+Nous Hermes self-hosted AI agent · OpenAI API, Discord Slack, memory
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-4)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-5)
 
 ## About
 
-Hermes Agent v1.0.8 [Dec '26] running on Railway from the official Nous image, digest pinned, with the web dashboard, the OpenAI compatible gateway API, and persistent storage already wired up.
+**A self-hosted Hermes Agent behind an OpenAI-compatible API — from 1 field.** This listing runs Hermes Agent **v1.0.8**, the current release in the official Nous image, while older wrappers still pin earlier builds. You deploy the official image `nousresearch/hermes-agent:v1.0.8`, digest pinned, choose one dashboard password, and wire up provider keys, models, Discord, Slack or Telegram afterwards in the Hermes dashboard — exactly where a developer expects to manage them.
 
-This is a community template. It is not made by Nous Research and it is not affiliated with Nous Research.
+> **Two listings, same agent, different focus.** This is the developer/API listing: gateway first, Discord and Slack for your team. Want a personal agent on Telegram instead? See the personal/Telegram listing: [Hermes](https://railway.com/deploy/hermes-4) — same official image, angled at memory and everyday chat.
 
-Hermes Agent is a self improving AI agent from Nous Research. It keeps memory across sessions, builds reusable skills from the work it does, and runs scheduled jobs on cron. You talk to it through the web dashboard, through the gateway API, or through chat platforms like Telegram, Discord, Slack, and WhatsApp.
+This is a community template. It is not made by Nous Research and is not affiliated with Nous Research; it simply runs Nous's official image for you.
 
-Most agent setups forget everything when the container restarts. This template mounts a Railway volume at `/opt/data`, where the agent keeps its config, memory, skills, and scheduled jobs, so what it learns survives restarts and redeploys.
+Railway runs the Hermes container as a service with a persistent volume at `/opt/data` and a healthcheck at `/api/health`. You manage the agent from its dashboard — keys in **KEYS**, model choice in **MODELS** — while Railway handles keeping the service online and reachable at its public URL.
 
 ## What gets deployed
 
@@ -60,4 +60,4 @@ Most agent setups forget everything when the container restarts. This template m
 
 **Category:** AI/ML
 
-[View on Railway →](https://railway.com/deploy/hermes-4)
+[View on Railway →](https://railway.com/deploy/hermes-5)

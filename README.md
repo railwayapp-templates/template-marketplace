@@ -751,7 +751,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [browser-gateway](./other/browser-gateway---browser-gateway.md) | Other |  | - | [Deploy](https://railway.com/deploy/browser-gateway) |
 | [Browserless](./automation/Browserless---browserless-1.md) | Automation |  | - | [Deploy](https://railway.com/deploy/browserless-1) |
 | [Browserless](./automation/Browserless---browserless-railway-template.md) | Automation |  | - | [Deploy](https://railway.com/deploy/browserless-railway-template) |
-| [Browserless 2.65 (Chromium)](./automation/Browserless-265-Chromium---browserless-263-chromium.md) | Automation |  | - | [Deploy](https://railway.com/deploy/browserless-263-chromium) |
+| [Browserless 2.66 (Chromium)](./automation/Browserless-266-Chromium---browserless-263-chromium.md) | Automation |  | - | [Deploy](https://railway.com/deploy/browserless-263-chromium) |
 | [Browserless Headless Chrome](./automation/Browserless-Headless-Chrome---browserless-headless-chrome.md) | Automation |  | - | [Deploy](https://railway.com/deploy/browserless-headless-chrome) |
 | [Browserless v1](./automation/Browserless-v1---browserless.md) | Automation |  | Dockerfile, Shell | [Deploy](https://railway.com/deploy/browserless) |
 | [Browserless v2](./automation/Browserless-v2---0jqemX.md) | Automation |  | Dockerfile, Shell | [Deploy](https://railway.com/deploy/0jqemX) |
@@ -1465,6 +1465,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Dawarich](./analytics/Dawarich---dawarich.md) | Analytics |  | Ruby, JavaScript, HTML, CSS, Shell, Dockerfile, Procfile | [Deploy](https://railway.com/deploy/dawarich) |
 | [Dawarich Location Timeline](./other/Dawarich-Location-Timeline---dawarich-location-timeline.md) | Other |  | - | [Deploy](https://railway.com/deploy/dawarich-location-timeline) |
 | [Daylog](./other/Daylog---daylog.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/daylog) |
+| [Daymark](./other/Daymark---daymark.md) | Other |  | - | [Deploy](https://railway.com/deploy/daymark) |
 | [DB Pro Studio](./other/DB-Pro-Studio---db-pro-studio.md) | Other |  | - | [Deploy](https://railway.com/deploy/db-pro-studio) |
 | [DB-GPT Data Agent + Auth Gateway](./ai-ml/DB-GPT-Data-Agent-Auth-Gateway---db-gpt-data-agent-auth-gateway.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/db-gpt-data-agent-auth-gateway) |
 | [DbGate](./other/DbGate---dbgate.md) | Other |  | - | [Deploy](https://railway.com/deploy/dbgate) |
@@ -1474,6 +1475,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [DBX](./other/DBX---database-client.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/database-client) |
 | [DBX](./storage/DBX---dbx-railway-template.md) | Storage |  | - | [Deploy](https://railway.com/deploy/dbx-railway-template) |
 | [DBX](./other/DBX---dbx.md) | Other |  | - | [Deploy](https://railway.com/deploy/dbx) |
+| [Debezium](./queues/Debezium---debezium.md) | Queues |  | - | [Deploy](https://railway.com/deploy/debezium) |
 | [Debian](./other/Debian---debian-13-web-term-1.md) | Other |  | Shell, Dockerfile, Python | [Deploy](https://railway.com/deploy/debian-13-web-term-1) |
 | [Debian](./other/Debian---debian-1.md) | Other |  | Python, Dockerfile | [Deploy](https://railway.com/deploy/debian-1) |
 | [Debian](./other/Debian---debian-desktop-web-gui.md) | Other |  | - | [Deploy](https://railway.com/deploy/debian-desktop-web-gui) |
@@ -1951,7 +1953,6 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Encrypted PostgreSQL Backups](./storage/Encrypted-PostgreSQL-Backups---encrypted-postgresql-backups.md) | Storage |  | Go, Dockerfile, Makefile | [Deploy](https://railway.com/deploy/encrypted-postgresql-backups) |
 | [Encryptor MCP](./ai-ml/Encryptor-MCP---encryptor-mcp.md) | AI/ML |  | Python, Java, Shell, Dockerfile | [Deploy](https://railway.com/deploy/encryptor-mcp) |
 | [Endurain](./other/Endurain---endurain.md) | Other |  | - | [Deploy](https://railway.com/deploy/endurain) |
-| [energetic-playfulness](./other/energetic-playfulness---energetic-playfulness.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/energetic-playfulness) |
 | [Eng-Ismacil-Automation](./automation/Eng-Ismacil-Automation---eng-ismacil-automation.md) | Automation |  | - | [Deploy](https://railway.com/deploy/eng-ismacil-automation) |
 | [Engram](./ai-ml/Engram---engram-cloud.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/engram-cloud) |
 | [Engram](./ai-ml/Engram---engram.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/engram) |
@@ -2839,12 +2840,12 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [hemistaking-adapter](./other/hemistaking-adapter---hemistaking-adapter.md) | Other |  | - | [Deploy](https://railway.com/deploy/hemistaking-adapter) |
 | [Hemmelig.app](./authentication/Hemmeligapp---hemmeligapp.md) | Authentication |  | - | [Deploy](https://railway.com/deploy/hemmeligapp) |
 | [hermes](./other/hermes---hermes-2.md) | Other |  | Python, Go, HTML, Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-2) |
-| [Hermes](./ai-ml/Hermes---hermes-4.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-4) |
 | [Hermes](./automation/Hermes---hermes-agent-self-hosted.md) | Automation |  | Python, HTML, Dockerfile, JavaScript, Shell | [Deploy](https://railway.com/deploy/hermes-agent-self-hosted) |
 | [Hermes](./ai-ml/Hermes---hermes-3.md) | AI/ML |  | Python, Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-3) |
 | [Hermes](./ai-ml/Hermes---hermes-agent-dashboard.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-dashboard) |
 | [Hermes](./automation/Hermes---hermes-self-hosted-ai-agent-with-persist.md) | Automation |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-self-hosted-ai-agent-with-persist) |
 | [Hermes](./ai-ml/Hermes---hermes-agent-nous-research.md) | AI/ML |  | Python, HTML, Dockerfile, Shell, JavaScript | [Deploy](https://railway.com/deploy/hermes-agent-nous-research) |
+| [Hermes Agent](./ai-ml/Hermes-Agent---hermes-agent-gateway-webapp-secure.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-gateway-webapp-secure) |
 | [Hermes Agent](./ai-ml/Hermes-Agent---hermes-agent-13.md) | AI/ML |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-agent-13) |
 | [Hermes Agent](./ai-ml/Hermes-Agent---hermes-agent-10.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-10) |
 | [Hermes Agent](./ai-ml/Hermes-Agent---hermes-agent-9.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-9) |
@@ -2860,10 +2861,10 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Hermes Agent](./ai-ml/Hermes-Agent---hermes-agent.md) | AI/ML |  | HTML, Python, Dockerfile, Shell | [Deploy](https://railway.com/deploy/hermes-agent) |
 | [Hermes Agent - Custom Dashboard](./ai-ml/Hermes-Agent---Custom-Dashboard---hermes-agent-2.md) | AI/ML |  | HTML, Python, Dockerfile, Shell | [Deploy](https://railway.com/deploy/hermes-agent-2) |
 | [Hermes Agent - Official Dashboard](./ai-ml/Hermes-Agent---Official-Dashboard---hermes-agent-official.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-official) |
+| [Hermes Agent · Official Image](./ai-ml/Hermes-Agent-Official-Image---hermes-5.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-5) |
 | [Hermes Agent · Quick Start](./ai-ml/Hermes-Agent-Quick-Start---hermes-agent-quick-start.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-quick-start) |
 | [Hermes Agent (All-in-One Bundle)](./other/Hermes-Agent-All-in-One-Bundle---hermes-agent-all-in-one.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-agent-all-in-one) |
 | [Hermes Agent (Full) — Self-Improving AI Agent with Official Dashboard](./ai-ml/Hermes-Agent-Full-Self-Improving-AI-Agent-with-Official-Dashboard---hermes-agent-full-self-improving-ai-agen.md) | AI/ML |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-agent-full-self-improving-ai-agen) |
-| [Hermes Agent (Gateway + Webapp, secure)](./ai-ml/Hermes-Agent-Gateway-Webapp-secure---hermes-agent-gateway-webapp-secure.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/hermes-agent-gateway-webapp-secure) |
 | [Hermes Agent (Multi-Channel)](./automation/Hermes-Agent-Multi-Channel---hermes-agent-multi-channel.md) | Automation |  | Python, Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-agent-multi-channel) |
 | [Hermes Agent (Private via Tailscale)](./ai-ml/Hermes-Agent-Private-via-Tailscale---hermes-agent-private-via-tailscale.md) | AI/ML |  | Shell, TypeScript, Dockerfile | [Deploy](https://railway.com/deploy/hermes-agent-private-via-tailscale) |
 | [Hermes Agent (Slim) — Cheapest Self-Improving AI Agent](./ai-ml/Hermes-Agent-Slim-Cheapest-Self-Improving-AI-Agent---hermes-agent-slim-cheapest-self-improvin.md) | AI/ML |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/hermes-agent-slim-cheapest-self-improvin) |
@@ -3553,10 +3554,10 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Laminar AI Observability](./observability/Laminar-AI-Observability---laminar-ai-observability.md) | Observability |  | - | [Deploy](https://railway.com/deploy/laminar-ai-observability) |
 | [landing-datasyslatam](./automation/landing-datasyslatam---landing-datasyslat-1.md) | Automation |  | TypeScript, HTML, CSS, JavaScript | [Deploy](https://railway.com/deploy/landing-datasyslat-1) |
 | [LandPPT AI Presentations](./ai-ml/LandPPT-AI-Presentations---landppt-ai-presentations.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/landppt-ai-presentations) |
+| [LangBot](./bots/LangBot---langbot-with-postgresql-and-private-plug.md) | Bots |  | - | [Deploy](https://railway.com/deploy/langbot-with-postgresql-and-private-plug) |
 | [LangBot](./bots/LangBot---langbot.md) | Bots |  | - | [Deploy](https://railway.com/deploy/langbot) |
 | [LangBot - self-hosted Coze and Botpress alternative](./ai-ml/LangBot---self-hosted-Coze-and-Botpress-alternative---langbot-self-hosted-coze-and-botpress-al.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/langbot-self-hosted-coze-and-botpress-al) |
 | [LangBot IM Bots + Plugin Runtime (Postgres)](./bots/LangBot-IM-Bots-Plugin-Runtime-Postgres---langbot-im-bots-plugin-runtime-postgres.md) | Bots |  | - | [Deploy](https://railway.com/deploy/langbot-im-bots-plugin-runtime-postgres) |
-| [LangBot with PostgreSQL & Private Plugin Runtime](./bots/LangBot-with-PostgreSQL-Private-Plugin-Runtime---langbot-with-postgresql-and-private-plug.md) | Bots |  | - | [Deploy](https://railway.com/deploy/langbot-with-postgresql-and-private-plug) |
 | [LangChain Apps](./ai-ml/LangChain-Apps---oE8sWo.md) | AI/ML |  | Python | [Deploy](https://railway.com/deploy/oE8sWo) |
 | [LangChain Pinecone](./ai-ml/LangChain-Pinecone---Rg70kF.md) | AI/ML |  | Python | [Deploy](https://railway.com/deploy/Rg70kF) |
 | [Langflow](./other/Langflow---langflow-113.md) | Other |  | - | [Deploy](https://railway.com/deploy/langflow-113) |
@@ -4038,6 +4039,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [magpie](./ai-ml/magpie---deploy-magpie-ai-coding-agent-gateway.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/deploy-magpie-ai-coding-agent-gateway) |
 | [magpie](./ai-ml/magpie---magpie-1.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/magpie-1) |
 | [Magpie AI Gateway](./ai-ml/Magpie-AI-Gateway---magpie-ai-gateway.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/magpie-ai-gateway) |
+| [Mail-Archiver](./storage/Mail-Archiver---mail-archiver-server.md) | Storage |  | - | [Deploy](https://railway.com/deploy/mail-archiver-server) |
 | [Mail-Archiver](./other/Mail-Archiver---mail-archiver.md) | Other |  | - | [Deploy](https://railway.com/deploy/mail-archiver) |
 | [MailCatcher NG - (Just Updated) Email Testing SMTP Server with REST API, Login Preset, Data Survives Redeploys](./other/MailCatcher-NG-Just-Updated-Email-Testing-SMTP-Server-with-REST-API-Login-Preset-Data-Survives-Redeploys---mailcatcher-ng-or-just-updated-email-tes.md) | Other |  | - | [Deploy](https://railway.com/deploy/mailcatcher-ng-or-just-updated-email-tes) |
 | [MailChannels](./starters/MailChannels---mailchannels.md) | Starters |  | TypeScript | [Deploy](https://railway.com/deploy/mailchannels) |
@@ -4379,7 +4381,6 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [MeTube](./other/MeTube---metube-3.md) | Other |  | - | [Deploy](https://railway.com/deploy/metube-3) |
 | [MicroBin](./storage/MicroBin---qJ-PpH.md) | Storage |  | - | [Deploy](https://railway.com/deploy/qJ-PpH) |
 | [Microsoft Edge](./other/Microsoft-Edge---microsoft-edge-browser-in-the-cloud.md) | Other |  | - | [Deploy](https://railway.com/deploy/microsoft-edge-browser-in-the-cloud) |
-| [Microsoft Edge](./other/Microsoft-Edge---microsoft-edge-1.md) | Other |  | Python, Dockerfile | [Deploy](https://railway.com/deploy/microsoft-edge-1) |
 | [Microsoft Edge](./other/Microsoft-Edge---edge.md) | Other |  | - | [Deploy](https://railway.com/deploy/edge) |
 | [Microsoft Edge](./other/Microsoft-Edge---microsoft-edge-cloud-browser.md) | Other |  | Shell, Python, Dockerfile | [Deploy](https://railway.com/deploy/microsoft-edge-cloud-browser) |
 | [Microsoft Edge](./other/Microsoft-Edge---microsoft-edge.md) | Other |  | - | [Deploy](https://railway.com/deploy/microsoft-edge) |
@@ -4391,6 +4392,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Microsoft SQL Server 2022](./storage/Microsoft-SQL-Server-2022---GY653h.md) | Storage |  | Dockerfile | [Deploy](https://railway.com/deploy/GY653h) |
 | [Microsoft SQL Server 2022 CU27](./storage/Microsoft-SQL-Server-2022-CU27---microsoft-sql-server-2022-cu27.md) | Storage |  | - | [Deploy](https://railway.com/deploy/microsoft-sql-server-2022-cu27) |
 | [Microsoft SQL Server 2025](./storage/Microsoft-SQL-Server-2025---microsoft-sql-server-2025.md) | Storage |  | - | [Deploy](https://railway.com/deploy/microsoft-sql-server-2025) |
+| [Microsoft SQL Server 2025 + Web Admin (CloudBeaver)](./storage/Microsoft-SQL-Server-2025-Web-Admin-CloudBeaver---sql-server-web-admin.md) | Storage |  | - | [Deploy](https://railway.com/deploy/sql-server-web-admin) |
 | [Microsoft SQL Server 2025 with Backups](./storage/Microsoft-SQL-Server-2025-with-Backups---microsoft-sql-server-2025-with-backups.md) | Storage |  | Shell, Python, Dockerfile | [Deploy](https://railway.com/deploy/microsoft-sql-server-2025-with-backups) |
 | [Microsoft SQL Server, MSSQL - Enterprise Database on Railway](./storage/Microsoft-SQL-Server-MSSQL-Enterprise-Database-on-Railway---microsoft-sql-server.md) | Storage |  | - | [Deploy](https://railway.com/deploy/microsoft-sql-server) |
 | [midee - Virtual Piano](./other/midee---Virtual-Piano---midee.md) | Other |  | TypeScript, CSS, JavaScript, HTML | [Deploy](https://railway.com/deploy/midee) |
@@ -4457,6 +4459,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [miniserve](./storage/miniserve---miniserve.md) | Storage |  | - | [Deploy](https://railway.com/deploy/miniserve) |
 | [MiniStack](./other/MiniStack---ministack.md) | Other |  | - | [Deploy](https://railway.com/deploy/ministack) |
 | [Ministers Template](./ai-ml/Ministers-Template---ministers-template.md) | AI/ML |  | Shell | [Deploy](https://railway.com/deploy/ministers-template) |
+| [Mirabase](./ai-ml/Mirabase---mirabase.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/mirabase) |
 | [Mirabase - self-hosted Mem0 and Zep alternative](./ai-ml/Mirabase---self-hosted-Mem0-and-Zep-alternative---mirabase-self-hosted-mem0-and-zep-altern.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/mirabase-self-hosted-mem0-and-zep-altern) |
 | [mirage-rs](./other/mirage-rs---mirage-rs.md) | Other |  | - | [Deploy](https://railway.com/deploy/mirage-rs) |
 | [Mirofish](./ai-ml/Mirofish---mirofish.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/mirofish) |
@@ -4589,6 +4592,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Mumble VoIP Server](./other/Mumble-VoIP-Server---mumble-voip-server.md) | Other |  | - | [Deploy](https://railway.com/deploy/mumble-voip-server) |
 | [Muninn](./other/Muninn---muninn.md) | Other |  | - | [Deploy](https://railway.com/deploy/muninn) |
 | [muse](./bots/muse---muse-1.md) | Bots |  | Shell, JavaScript, Dockerfile | [Deploy](https://railway.com/deploy/muse-1) |
+| [MuseWhats](./ai-ml/MuseWhats---musewhats.md) | AI/ML |  | JavaScript, Dockerfile | [Deploy](https://railway.com/deploy/musewhats) |
 | [mvp-scaffold](./starters/mvp-scaffold---mvp-scaffold.md) | Starters |  | TypeScript, Dockerfile, JavaScript | [Deploy](https://railway.com/deploy/mvp-scaffold) |
 | [my awesome template](./other/my-awesome-template---QmwYS5.md) | Other |  | - | [Deploy](https://railway.com/deploy/QmwYS5) |
 | [My Invoice](./other/My-Invoice---my-invoice.md) | Other |  | PHP, Vue, TypeScript, Twig, Shell, PowerShell, JavaScript, CSS, Python, Batchfile, Dockerfile, HTML | [Deploy](https://railway.com/deploy/my-invoice) |
@@ -5068,6 +5072,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Nx Custom Cache - Open Source Nx Cloud Alternative for Monorepos](./other/Nx-Custom-Cache-Open-Source-Nx-Cloud-Alternative-for-Monorepos----bmO7p.md) | Other |  | - | [Deploy](https://railway.com/deploy/-bmO7p) |
 | [nxt](./other/nxt---gSvwgO.md) | Other |  | HTML, Go, JavaScript, CSS, Dockerfile | [Deploy](https://railway.com/deploy/gSvwgO) |
 | [NYC Bus-Lane Corridors](./analytics/NYC-Bus-Lane-Corridors---nyc-bus-lane-corri-1.md) | Analytics |  | TypeScript, CSS, HTML | [Deploy](https://railway.com/deploy/nyc-bus-lane-corri-1) |
+| [OarChat](./other/OarChat---oarchat.md) | Other |  | - | [Deploy](https://railway.com/deploy/oarchat) |
 | [oauth2-proxy](./authentication/oauth2-proxy---RfKH-J.md) | Authentication |  | - | [Deploy](https://railway.com/deploy/RfKH-J) |
 | [Obscura](./other/Obscura---obscura-aug-26-headless-browser.md) | Other |  | Rust, Python, HTML, Shell, Dockerfile | [Deploy](https://railway.com/deploy/obscura-aug-26-headless-browser) |
 | [Obscura – Rust Headless Browser](./automation/Obscura-Rust-Headless-Browser---template-obscura.md) | Automation |  | Rust, Python, HTML, JavaScript, Shell, Go, Dockerfile | [Deploy](https://railway.com/deploy/template-obscura) |
@@ -6180,6 +6185,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Portkey AI Gateway](./ai-ml/Portkey-AI-Gateway---portkey-ai-gateway.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/portkey-ai-gateway) |
 | [portr](./other/portr---portr.md) | Other |  | Go, TypeScript, MDX, CSS, Python, HTML, Shell, JavaScript, Dockerfile, Makefile | [Deploy](https://railway.com/deploy/portr) |
 | [Portunus Server](./other/Portunus-Server---portunus-server.md) | Other |  | - | [Deploy](https://railway.com/deploy/portunus-server) |
+| [Post0](./automation/Post0---post0.md) | Automation |  | - | [Deploy](https://railway.com/deploy/post0) |
 | [Posta](./automation/Posta---posta.md) | Automation |  | - | [Deploy](https://railway.com/deploy/posta) |
 | [Postbase](./other/Postbase---postbase.md) | Other | Yes | TypeScript, Shell, PLpgSQL, HCL, Bicep, Dockerfile, JavaScript, CSS | [Deploy](https://railway.com/deploy/postbase) |
 | [Postcodes.io](./other/Postcodesio---postcodesio.md) | Other |  | - | [Deploy](https://railway.com/deploy/postcodesio) |
@@ -6509,7 +6515,6 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Radicale](./other/Radicale---radicale-caldav.md) | Other |  | Shell, Python, Dockerfile | [Deploy](https://railway.com/deploy/radicale-caldav) |
 | [Radicale](./other/Radicale---radicale.md) | Other |  | JavaScript, TypeScript, CSS, Astro, MDX, Shell, PowerShell, Dockerfile, HTML, Standard ML | [Deploy](https://railway.com/deploy/radicale) |
 | [radicle-seed-template](./storage/radicle-seed-template---radicle-seed-template.md) | Storage |  | Shell | [Deploy](https://railway.com/deploy/radicle-seed-template) |
-| [RafzHost Node Runtime](./starters/RafzHost-Node-Runtime---rafzhost-node-runtime.md) | Starters |  | Shell, Dockerfile, JavaScript | [Deploy](https://railway.com/deploy/rafzhost-node-runtime) |
 | [RafzHost Node Runtime LATEST](./starters/RafzHost-Node-Runtime-LATEST---rafzhost-node-runt-1.md) | Starters |  | Shell, Dockerfile, JavaScript | [Deploy](https://railway.com/deploy/rafzhost-node-runt-1) |
 | [Ragen](./ai-ml/Ragen---ragen.md) | AI/ML |  | TypeScript, HTML, JavaScript, CSS, PLpgSQL, Dockerfile, Python, Shell, HCL, Go Template | [Deploy](https://railway.com/deploy/ragen) |
 | [ragent](./ai-ml/ragent---ragent.md) | AI/ML |  | JavaScript, HTML, CSS, Shell, Dockerfile | [Deploy](https://railway.com/deploy/ragent) |
@@ -6589,10 +6594,10 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [railway-terminus](./other/railway-terminus---railway-terminus.md) | Other |  | JavaScript, Dockerfile | [Deploy](https://railway.com/deploy/railway-terminus) |
 | [railway.uz - ticket finder](./automation/railwayuz---ticket-finder---railwayuz-checker.md) | Automation |  | PHP, Dockerfile | [Deploy](https://railway.com/deploy/railwayuz-checker) |
 | [RailwayBot](./bots/RailwayBot---alYGiV.md) | Bots |  | TypeScript | [Deploy](https://railway.com/deploy/alYGiV) |
-| [Rakazo](./ai-ml/Rakazo---rakazo-3.md) | AI/ML |  | JavaScript, Python | [Deploy](https://railway.com/deploy/rakazo-3) |
 | [Rakazo](./ai-ml/Rakazo---rakazo-single-container.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/rakazo-single-container) |
 | [Rakazo](./ai-ml/Rakazo---rakazo-2.md) | AI/ML |  | Shell, JavaScript, Dockerfile | [Deploy](https://railway.com/deploy/rakazo-2) |
 | [Rakazo](./ai-ml/Rakazo---rakazo-1.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/rakazo-1) |
+| [Rakazo](./ai-ml/Rakazo---microsoft-edge-1.md) | AI/ML |  | JavaScript, Python | [Deploy](https://railway.com/deploy/microsoft-edge-1) |
 | [Rakazo](./ai-ml/Rakazo---rakazo-self-hosted.md) | AI/ML |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/rakazo-self-hosted) |
 | [Rakazo](./ai-ml/Rakazo---rakazo.md) | AI/ML |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/rakazo) |
 | [Rakazo - Open Source Grok Bot Alternative](./ai-ml/Rakazo-Open-Source-Grok-Bot-Alternative---rakazo-ai-teammates.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/rakazo-ai-teammates) |
@@ -6616,6 +6621,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [React Router - Accounts and Per-User Data on Postgres](./starters/React-Router-Accounts-and-Per-User-Data-on-Postgres---react-router-or-ac-1.md) | Starters |  | TypeScript, CSS, Shell | [Deploy](https://railway.com/deploy/react-router-or-ac-1) |
 | [React router v7](./starters/React-router-v7---react-router-v7.md) | Starters |  | TypeScript, Dockerfile, CSS | [Deploy](https://railway.com/deploy/react-router-v7) |
 | [React Typescript  Video Player](./starters/React-Typescript-Video-Player---Sqs3VO.md) | Starters |  | TypeScript, CSS, HTML | [Deploy](https://railway.com/deploy/Sqs3VO) |
+| [Reactive Resume](./starters/Reactive-Resume---reactive-resume-2.md) | Starters |  | Dockerfile, Shell | [Deploy](https://railway.com/deploy/reactive-resume-2) |
 | [Reactive Resume](./other/Reactive-Resume---reactive-resume-server.md) | Other |  | Shell, JavaScript, Dockerfile | [Deploy](https://railway.com/deploy/reactive-resume-server) |
 | [Reactive Resume](./other/Reactive-Resume---reactive-resume.md) | Other |  | Dockerfile, Shell | [Deploy](https://railway.com/deploy/reactive-resume) |
 | [Reactive Resume](./other/Reactive-Resume---Op_-gE.md) | Other |  | Dockerfile, Shell | [Deploy](https://railway.com/deploy/Op_-gE) |
@@ -6684,6 +6690,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [registry](./storage/registry---registry.md) | Storage |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/registry) |
 | [Registry](./storage/Registry---FCYzGQ.md) | Storage |  | - | [Deploy](https://railway.com/deploy/FCYzGQ) |
 | [REI3 - Open-Source Low-Code Business App Platform](./other/REI3-Open-Source-Low-Code-Business-App-Platform---rei3.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/rei3) |
+| [Relaticle](./automation/Relaticle---relaticle-2.md) | Automation |  | - | [Deploy](https://railway.com/deploy/relaticle-2) |
 | [Relaticle (Official Image)](./other/Relaticle-Official-Image---relaticle-official-image.md) | Other |  | - | [Deploy](https://railway.com/deploy/relaticle-official-image) |
 | [relaticle - AI-powered CRM](./other/relaticle-AI-powered-CRM---relaticle.md) | Other |  | - | [Deploy](https://railway.com/deploy/relaticle) |
 | [Relaticle agent-native CRM](./ai-ml/Relaticle-agent-native-CRM---relaticle-agent-native-crm.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/relaticle-agent-native-crm) |
@@ -6730,7 +6737,6 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [RevealUI](./starters/RevealUI---revealui.md) | Starters |  | TypeScript, MDX, JavaScript, CSS, Shell, PLpgSQL, Nix, Dockerfile, HTML, PowerShell | [Deploy](https://railway.com/deploy/revealui) |
 | [Reverse Proxy](./starters/Reverse-Proxy---7uDSyj.md) | Starters |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/7uDSyj) |
 | [RF-DETR - (Just Updated) Object Detection API, YOLO Alternative, 4 Models, API Key Pre-Set](./ai-ml/RF-DETR-Just-Updated-Object-Detection-API-YOLO-Alternative-4-Models-API-Key-Pre-Set---rf-detr-or-just-updated-object-detection.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/rf-detr-or-just-updated-object-detection) |
-| [Rhea Personal VPS](./other/Rhea-Personal-VPS---rhea-personal-vps.md) | Other |  | Go, Shell, Dockerfile | [Deploy](https://railway.com/deploy/rhea-personal-vps) |
 | [Rhino Linux 2026.1](./other/Rhino-Linux-20261---rhino-linux-latest.md) | Other |  | - | [Deploy](https://railway.com/deploy/rhino-linux-latest) |
 | [Rift](./ai-ml/Rift---rift-1.md) | AI/ML |  | TypeScript, MDX, PLpgSQL, CSS, Shell, JavaScript | [Deploy](https://railway.com/deploy/rift-1) |
 | [rindexer](./other/rindexer---Rqrlcf.md) | Other |  | Dockerfile, Shell | [Deploy](https://railway.com/deploy/Rqrlcf) |
@@ -7541,6 +7547,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [TeamX - Appwrite](./starters/TeamX---Appwrite---teamx-appwrite.md) | Starters |  | JavaScript, Python, CSS | [Deploy](https://railway.com/deploy/teamx-appwrite) |
 | [Teavision](./ai-ml/Teavision---earnest-courage.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/earnest-courage) |
 | [techguru-contact-form](./other/techguru-contact-form---pDM1dq.md) | Other |  | Python, Dockerfile | [Deploy](https://railway.com/deploy/pDM1dq) |
+| [Teedy](./storage/Teedy---teedy-document-management.md) | Storage |  | - | [Deploy](https://railway.com/deploy/teedy-document-management) |
 | [Teedy - Open-Source Document Management](./cms/Teedy-Open-Source-Document-Management---teedy.md) | CMS |  | - | [Deploy](https://railway.com/deploy/teedy) |
 | [Tela - (Just Updated) Markdown Team Wiki With Built-In MCP Server And REST API, Admin Generated](./other/Tela-Just-Updated-Markdown-Team-Wiki-With-Built-In-MCP-Server-And-REST-API-Admin-Generated---tela-or-just-updated-markdown-team-wiki-.md) | Other |  | - | [Deploy](https://railway.com/deploy/tela-or-just-updated-markdown-team-wiki-) |
 | [Telbotself](./other/Telbotself---telbotself.md) | Other |  | - | [Deploy](https://railway.com/deploy/telbotself) |
@@ -7723,6 +7730,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Translate Manager](./automation/Translate-Manager---ji6AXE.md) | Automation |  | TypeScript, CSS, JavaScript | [Deploy](https://railway.com/deploy/ji6AXE) |
 | [Translation API - (Just Updated) LibreTranslate-Compatible, 400+ Languages, API Key Pre-Set](./ai-ml/Translation-API-Just-Updated-LibreTranslate-Compatible-400-Languages-API-Key-Pre-Set---translation-api-or-just-updated-libretra.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/translation-api-or-just-updated-libretra) |
 | [Transmute](./automation/Transmute---transmute.md) | Automation |  | - | [Deploy](https://railway.com/deploy/transmute) |
+| [TRAWL](./automation/TRAWL---trawl.md) | Automation |  | - | [Deploy](https://railway.com/deploy/trawl) |
 | [trek](./other/trek---trek.md) | Other |  | - | [Deploy](https://railway.com/deploy/trek) |
 | [TREK](./other/TREK---trek-travel-planner.md) | Other |  | - | [Deploy](https://railway.com/deploy/trek-travel-planner) |
 | [TREK](./other/TREK---trek-1.md) | Other |  | - | [Deploy](https://railway.com/deploy/trek-1) |
@@ -7951,8 +7959,8 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Uang](./blogs/Uang---uang.md) | Blogs |  | TypeScript, CSS, HTML, Dockerfile | [Deploy](https://railway.com/deploy/uang) |
 | [Ubuntu](./other/Ubuntu---ubuntu-2604-lts-web-terminal.md) | Other |  | Shell, Dockerfile, Python | [Deploy](https://railway.com/deploy/ubuntu-2604-lts-web-terminal) |
 | [Ubuntu](./other/Ubuntu---ubuntu-2.md) | Other |  | Python, Dockerfile | [Deploy](https://railway.com/deploy/ubuntu-2) |
-| [Ubuntu](./other/Ubuntu---linux-desktop-lxqt.md) | Other |  | - | [Deploy](https://railway.com/deploy/linux-desktop-lxqt) |
 | [Ubuntu](./other/Ubuntu---ubuntu-linux-web-desktop.md) | Other |  | - | [Deploy](https://railway.com/deploy/ubuntu-linux-web-desktop) |
+| [Ubuntu](./other/Ubuntu---linux-desktop.md) | Other |  | - | [Deploy](https://railway.com/deploy/linux-desktop) |
 | [Ubuntu](./observability/Ubuntu---ubuntu.md) | Observability |  | - | [Deploy](https://railway.com/deploy/ubuntu) |
 | [Ubuntu - Web Terminal](./other/Ubuntu---Web-Terminal---ubuntu-1.md) | Other |  | Dockerfile | [Deploy](https://railway.com/deploy/ubuntu-1) |
 | [Ubuntu + Claude Code](./ai-ml/Ubuntu-Claude-Code---deploy-claude-code-on-ubuntu.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/deploy-claude-code-on-ubuntu) |
@@ -7969,6 +7977,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Ubuntu 24.04 LTS](./other/Ubuntu-2404-LTS---ubuntu-noble-numbat.md) | Other |  | - | [Deploy](https://railway.com/deploy/ubuntu-noble-numbat) |
 | [Ubuntu 24.04 LTS](./other/Ubuntu-2404-LTS---ubuntu-2404-lts.md) | Other |  | - | [Deploy](https://railway.com/deploy/ubuntu-2404-lts) |
 | [Ubuntu 24.04 LTS Web Terminal](./other/Ubuntu-2404-LTS-Web-Terminal---ubuntu-2404-lts-web-terminal.md) | Other |  | Dockerfile | [Deploy](https://railway.com/deploy/ubuntu-2404-lts-web-terminal) |
+| [Ubuntu 24.04 SSH](./other/Ubuntu-2404-SSH---energetic-playfulness.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/energetic-playfulness) |
 | [Ubuntu 24.04 SSH Server + Web Terminal](./other/Ubuntu-2404-SSH-Server-Web-Terminal---ubuntu-2404-ssh-server-web-terminal.md) | Other |  | Shell, Dockerfile, Python | [Deploy](https://railway.com/deploy/ubuntu-2404-ssh-server-web-terminal) |
 | [Ubuntu 24.04 Terminal](./starters/Ubuntu-2404-Terminal---ubuntu-2404-terminal-jun26.md) | Starters |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/ubuntu-2404-terminal-jun26) |
 | [Ubuntu 24.04 Web Terminal](./other/Ubuntu-2404-Web-Terminal---tpl-test-ubuntu-web-terminal.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/tpl-test-ubuntu-web-terminal) |
@@ -7997,7 +8006,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Ubuntu Dev Box (Claude Code, Codex, SSH)](./other/Ubuntu-Dev-Box-Claude-Code-Codex-SSH---ubuntu-dev-box-claude-code-codex-ssh.md) | Other |  | - | [Deploy](https://railway.com/deploy/ubuntu-dev-box-claude-code-codex-ssh) |
 | [Ubuntu Dev Box (SSH + Claude Code)](./other/Ubuntu-Dev-Box-SSH-Claude-Code---kit-ubuntu-ssh-skeleton-0919.md) | Other |  | - | [Deploy](https://railway.com/deploy/kit-ubuntu-ssh-skeleton-0919) |
 | [Ubuntu Developer Desktop (XFCE + dev tools) in your browser](./other/Ubuntu-Developer-Desktop-XFCE-dev-tools-in-your-browser---ubuntu-developer-desktop-xfce-dev-tools-.md) | Other |  | - | [Deploy](https://railway.com/deploy/ubuntu-developer-desktop-xfce-dev-tools-) |
-| [Ubuntu Linux](./other/Ubuntu-Linux---linux-desktop.md) | Other |  | - | [Deploy](https://railway.com/deploy/linux-desktop) |
+| [Ubuntu Linux](./other/Ubuntu-Linux---linux-desktop-lxqt.md) | Other |  | - | [Deploy](https://railway.com/deploy/linux-desktop-lxqt) |
 | [Ubuntu Linux + Claude Code (Browser Terminal + SSH)](./ai-ml/Ubuntu-Linux-Claude-Code-Browser-Terminal-SSH---claude-code-box.md) | AI/ML |  | Shell, Dockerfile, JavaScript, TypeScript | [Deploy](https://railway.com/deploy/claude-code-box) |
 | [Ubuntu Linux - Most Popular Linux Distro](./other/Ubuntu-Linux-Most-Popular-Linux-Distro---ubuntu-linux.md) | Other |  | Dockerfile | [Deploy](https://railway.com/deploy/ubuntu-linux) |
 | [Ubuntu MATE 26.04 Desktop in Your Browser](./other/Ubuntu-MATE-2604-Desktop-in-Your-Browser---ubuntu-mate-2604-desktop-in-your-browser.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/ubuntu-mate-2604-desktop-in-your-browser) |
@@ -8173,6 +8182,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Verba (RAG Chatbot)](./ai-ml/Verba-RAG-Chatbot---QFa7Oq.md) | AI/ML |  | TypeScript, Python, HTML, GLSL, JavaScript, Dockerfile, CSS, Shell | [Deploy](https://railway.com/deploy/QFa7Oq) |
 | [Vercel AI Chatbot](./other/Vercel-AI-Chatbot---vercel-ai-chatbot.md) | Other |  | TypeScript, JavaScript, CSS | [Deploy](https://railway.com/deploy/vercel-ai-chatbot) |
 | [Vercel EVE Agent starter](./starters/Vercel-EVE-Agent-starter---vercel-eve-agent-starter.md) | Starters |  | TypeScript, JavaScript | [Deploy](https://railway.com/deploy/vercel-eve-agent-starter) |
+| [Verdaccio](./storage/Verdaccio---verdaccio-server.md) | Storage |  | - | [Deploy](https://railway.com/deploy/verdaccio-server) |
 | [Verdaccio](./storage/Verdaccio---verdaccio-2.md) | Storage |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/verdaccio-2) |
 | [Verdaccio](./other/Verdaccio---verdaccio.md) | Other |  | Shell, Dockerfile | [Deploy](https://railway.com/deploy/verdaccio) |
 | [Verdaccio - (Just Updated) Private npm Registry, Closed Signup, Generated Admin Login](./other/Verdaccio-Just-Updated-Private-npm-Registry-Closed-Signup-Generated-Admin-Login---verdaccio-or-just-updated-private-npm-re.md) | Other |  | - | [Deploy](https://railway.com/deploy/verdaccio-or-just-updated-private-npm-re) |
@@ -8189,6 +8199,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [Vespa - (Just Updated) Vector + Hybrid Search Engine, Ready to Feed](./ai-ml/Vespa-Just-Updated-Vector-Hybrid-Search-Engine-Ready-to-Feed---vespa-or-just-upda-1.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/vespa-or-just-upda-1) |
 | [vibe-trading](./ai-ml/vibe-trading---vibe-trading.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/vibe-trading) |
 | [Vibe-Trading](./ai-ml/Vibe-Trading---vibe-trading-2.md) | AI/ML |  | Shell, Dockerfile, JavaScript, TypeScript | [Deploy](https://railway.com/deploy/vibe-trading-2) |
+| [Vibe-Trading - self-hosted QuantConnect and Composer alternative](./ai-ml/Vibe-Trading---self-hosted-QuantConnect-and-Composer-alternative---vibe-trading-self-hosted-quantconnect-an.md) | AI/ML |  | Python, TypeScript, JavaScript, HTML, CSS, PowerShell, Shell, Dockerfile | [Deploy](https://railway.com/deploy/vibe-trading-self-hosted-quantconnect-an) |
 | [VibeCheck](./other/VibeCheck---vibecheck.md) | Other |  | TypeScript, Dockerfile | [Deploy](https://railway.com/deploy/vibecheck) |
 | [vibekit-deployment](./starters/vibekit-deployment---vibekit-deployment.md) | Starters |  | - | [Deploy](https://railway.com/deploy/vibekit-deployment) |
 | [VibeVoice-ASR - (Just Updated) Speech-to-Text API, Whisper Alternative, CPU, API Key Pre-Set](./ai-ml/VibeVoice-ASR-Just-Updated-Speech-to-Text-API-Whisper-Alternative-CPU-API-Key-Pre-Set---vibevoice-asr-or-just-updated-speech-to-.md) | AI/ML |  | - | [Deploy](https://railway.com/deploy/vibevoice-asr-or-just-updated-speech-to-) |
@@ -8263,6 +8274,7 @@ One-click deploy templates for Railway. [Browse all templates](https://railway.c
 | [WAHA](./automation/WAHA---waha-api.md) | Automation |  | - | [Deploy](https://railway.com/deploy/waha-api) |
 | [WAHA](./automation/WAHA---waha.md) | Automation |  | - | [Deploy](https://railway.com/deploy/waha) |
 | [WAHA [Updated Dec '26]](./automation/WAHA-Updated-Dec-26---waha-whatsapp-api.md) | Automation |  | - | [Deploy](https://railway.com/deploy/waha-whatsapp-api) |
+| [WAHA + Chatwoot](./automation/WAHA-Chatwoot---waha-chatwoot.md) | Automation |  | - | [Deploy](https://railway.com/deploy/waha-chatwoot) |
 | [WAHA + n8n](./bots/WAHA-n8n---waha-n8n-whatsapp.md) | Bots |  | - | [Deploy](https://railway.com/deploy/waha-n8n-whatsapp) |
 | [WAHA + n8n (w/ persistent nodes)](./bots/WAHA-n8n-w-persistent-nodes---waha-n8n.md) | Bots |  | - | [Deploy](https://railway.com/deploy/waha-n8n) |
 | [WAHA - (Just Updated) Self-Hosted WhatsApp API, No Chromium, Media Survives Redeploys](./automation/WAHA-Just-Updated-Self-Hosted-WhatsApp-API-No-Chromium-Media-Survives-Redeploys---waha-or-just-updated-self-hosted-whatsap.md) | Automation |  | - | [Deploy](https://railway.com/deploy/waha-or-just-updated-self-hosted-whatsap) |

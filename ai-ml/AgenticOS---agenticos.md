@@ -6,7 +6,7 @@ AI agents for teams: tools, knowledge bases, routines, Slack and Mattermost
 
 ## About
 
-AgenticOS is an open source platform for building and running AI agents as a team: agents with tools and knowledge bases, chats, routines that run on a schedule, approvals, and connections to Slack, Mattermost, Telegram and more. This template runs a pinned stable AgenticOS release (1.131.0) with an owner account ready to sign in, sign-up locked to invitations, and your uploaded files kept safe across redeploys.
+AgenticOS is an open source platform for building and running AI agents as a team: agents with tools and knowledge bases, chats, routines that run on a schedule, approvals, and connections to Slack, Mattermost, Telegram and more. This template runs a pinned stable AgenticOS release (1.132.0) with an owner account ready to sign in, sign-up locked to invitations, and your uploaded files kept safe across redeploys.
 
 The template deploys four services:
 
@@ -22,16 +22,16 @@ What it does for you:
 - **A working agent from minute one.** Paste a model API key at deploy time and the demo agent answers immediately. Skip it and add keys later under Settings.
 - **Your files survive redeploys.** Chat attachments and documents are stored on a volume.
 - **Chat buttons work.** Approve and Reject buttons in Slack or Mattermost call back to the API's public address, which is set for you.
-- **Pinned stable release.** The app images use the same explicit stable AgenticOS tag (1.131.0, never a preview build), and the API applies database migrations on every start. This release is for fresh installs only: migration 0492 irreversibly drops departed member grants, so do not upgrade an existing deployment in place if those grants matter.
+- **Pinned stable release.** The app images use the same explicit stable AgenticOS tag (1.132.0, never a preview build), and the API applies database migrations on every start. This release is for fresh installs only: migration 0492 irreversibly drops departed member grants, so do not upgrade an existing deployment in place if those grants matter.
 
 ## What gets deployed
 
 | Service | Source | Type |
 |---------|--------|------|
-| API | `ghcr.io/vstorm-co/agenticos-backend:1.131.0` | Web service |
+| API | `ghcr.io/vstorm-co/agenticos-backend:1.132.0` | Web service |
 | Postgres | `ghcr.io/railwayapp-templates/postgres-ssl:16` | Database |
 | Redis | `redis:8.12.2` | Database |
-| AgenticOS | `ghcr.io/vstorm-co/agenticos-frontend:1.131.0` | Web service |
+| AgenticOS | `ghcr.io/vstorm-co/agenticos-frontend:1.132.0` | Web service |
 
 ## Environment variables
 

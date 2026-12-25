@@ -1,6 +1,6 @@
-# Deploy LangBot with PostgreSQL & Private Plugin Runtime on Railway
+# Deploy LangBot on Railway
 
-LangBot Railway template for Telegram and Discord with auto admin setup
+LangBot Pro Stack for Telegram and Discord with auto admin setup. lang
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/langbot-with-postgresql-and-private-plug)
 

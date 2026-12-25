@@ -1,6 +1,6 @@
-# Deploy Hermes Agent (Gateway + Webapp, secure) on Railway
+# Deploy Hermes Agent on Railway
 
-Hermes Agent 24/7 + official Webapp behind a password, pinned
+Hermes Agent 1.0.8 with Webapp, Telegram, Discord, Slack, web search
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-gateway-webapp-secure)
 
@@ -41,7 +41,7 @@ One service runs the official `nousresearch/hermes-agent` image, pinned to v1.0.
 | `ANTHROPIC_API_KEY` | Hermes | (secret) | Optional Anthropic key |
 | `DISCORD_BOT_TOKEN` | Hermes | (secret) | Optional Discord bot token |
 | `WEBAPP_PUBLIC_URL` | Hermes | - | Public URL of the Webapp (change if you add a custom domain) |
-| `OPENROUTER_API_KEY` | Hermes | (secret) | Your OpenRouter API key (https://openrouter.ai/keys) |
+| `OPENROUTER_API_KEY` | Hermes | (secret) | OpenRouter key (openrouter.ai/keys). Can be added after deploy |
 | `TELEGRAM_BOT_TOKEN` | Hermes | (secret) | Optional: bot token from @BotFather |
 | `BACKUP_INTERVAL_SEC` | Hermes | 86400 | - |
 | `SLACK_ALLOWED_USERS` | Hermes | - | Optional Slack user IDs |
@@ -49,7 +49,7 @@ One service runs the official `nousresearch/hermes-agent` image, pinned to v1.0.
 | `DISCORD_ALLOWED_USERS` | Hermes | - | Optional Discord user IDs |
 | `TELEGRAM_ALLOWED_USERS` | Hermes | - | Optional: comma-separated Telegram user IDs |
 | `GATEWAY_ALLOW_ALL_USERS` | Hermes | false | Keep false: unknown users get a pairing code |
-| `HERMES_DEFAULT_PROVIDER` | Hermes | openrouter | openrouter | anthropic | openai-api | nous-api | auto |
+| `HERMES_DEFAULT_PROVIDER` | Hermes | - | Blank picks it from your key. Or: openrouter, anthropic, openai-api, nous-api |
 | `HERMES_DASHBOARD_BASIC_AUTH_SECRET` | Hermes | (secret) | Session signing key (generated) |
 | `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` | Hermes | (secret) | Webapp password (generated) |
 | `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` | Hermes | (secret) | Webapp username |

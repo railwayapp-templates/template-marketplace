@@ -2,7 +2,7 @@
 
 Rakazo with private Linux computers, memory, and scheduled routines
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/rakazo-3)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/microsoft-edge-1)
 
 ## About
 
@@ -14,9 +14,9 @@ Web serves HTTPS and forwards requests to the private API. The API migrates Post
 
 | Service | Source | Type |
 |---------|--------|------|
-| Computer | [XavTo/rakazo-railway](https://github.com/XavTo/rakazo-railway) (branch: rakazo-0.40-bubblewrap) (root: /bubblewrap/computer) | Worker |
-| API | [XavTo/rakazo-railway](https://github.com/XavTo/rakazo-railway) (branch: rakazo-0.40-bubblewrap) (root: /bubblewrap/app) | Worker |
 | Web | `ghcr.io/elie222/rakazo/app@sha256:9a12299a900ce8ea9cd6460a2a963c90be9b9fc0c77b3f7e68ff0373f2985b22` | Web service |
+| API | [XavTo/rakazo-railway](https://github.com/XavTo/rakazo-railway) (branch: rakazo-0.40-bubblewrap) (root: /bubblewrap/app) | Worker |
+| Computer | [XavTo/rakazo-railway](https://github.com/XavTo/rakazo-railway) (branch: rakazo-0.40-bubblewrap) (root: /bubblewrap/computer) | Worker |
 | Worker | [XavTo/rakazo-railway](https://github.com/XavTo/rakazo-railway) (branch: rakazo-0.40-bubblewrap) (root: /bubblewrap/app) | Worker |
 | Postgres | `postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea` | Database |
 
@@ -24,9 +24,12 @@ Web serves HTTPS and forwards requests to the private API. The API migrates Post
 
 | Variable | Service | Default | Description |
 | --------- | ------- | ------- | ----------- |
-| `PORT` | Computer | 7091 | Private supervisor port. |
-| `BUBBLEWRAP_HTTPS_HOSTS` | Computer | example.com,www.iana.org | Allow HTTPS CONNECT to these exact DNS names on port 443. Separate additional site and asset hosts with commas. |
-| `SANDBOX_SUPERVISOR_TOKEN` | Computer | (secret) | Generated internal supervisor credential. This value stays outside the computer namespace. |
+| `PORT` | Web | 5173 | Internal HTTP port used by the Railway health probe. |
+| `API_URL` | Web | - | Public HTTPS origin for browser API requests. |
+| `RAKAZO_HOST` | Web | - | Public hostname served by the web UI. |
+| `API_PROXY_TARGET` | Web | - | Private route to the API. Do not assign a public API domain. |
+| `SCREEN_PROXY_SECRET` | Web | (secret) | Shared API and web secret for screen sessions. Keep private. |
+| `RAKAZO_ALLOWED_HOSTS` | Web | healthcheck.railway.app | Accept Railway health probes alongside the public hostname. |
 | `PORT` | API | 3100 | Internal HTTP port used by the Railway health probe. |
 | `API_URL` | API | - | Public HTTPS origin for browser API requests. |
 | `API_HOST` | API | 0.0.0.0 | Listen on the container network so the private web proxy can connect. |
@@ -59,12 +62,9 @@ Web serves HTTPS and forwards requests to the private API. The API migrates Post
 | `OBJECT_STORAGE_ACCESS_KEY_ID` | API | - | Access ID supplied by the private Homes bucket. |
 | `SANDBOX_MAX_COMPUTERS_PER_USER` | API | (secret) | Limit each installation user to one computer. |
 | `OBJECT_STORAGE_SECRET_ACCESS_KEY` | API | (secret) | Private S3 signing key. Keep it out of the computer. |
-| `PORT` | Web | 5173 | Internal HTTP port used by the Railway health probe. |
-| `API_URL` | Web | - | Public HTTPS origin for browser API requests. |
-| `RAKAZO_HOST` | Web | - | Public hostname served by the web UI. |
-| `API_PROXY_TARGET` | Web | - | Private route to the API. Do not assign a public API domain. |
-| `SCREEN_PROXY_SECRET` | Web | (secret) | Shared API and web secret for screen sessions. Keep private. |
-| `RAKAZO_ALLOWED_HOSTS` | Web | healthcheck.railway.app | Accept Railway health probes alongside the public hostname. |
+| `PORT` | Computer | 7091 | Private supervisor port. |
+| `BUBBLEWRAP_HTTPS_HOSTS` | Computer | example.com,www.iana.org | Allow HTTPS CONNECT to these exact DNS names on port 443. Separate additional site and asset hosts with commas. |
+| `SANDBOX_SUPERVISOR_TOKEN` | Computer | (secret) | Generated internal supervisor credential. This value stays outside the computer namespace. |
 | `API_URL` | Worker | - | Public HTTPS origin for browser API requests. |
 | `DATA_DIR` | Worker | /data | Writable local staging directory. Durable homes use the private bucket. |
 | `READY_URL` | Worker | - | Private readiness endpoint checked before the worker starts. |
@@ -97,14 +97,14 @@ Web serves HTTPS and forwards requests to the private API. The API migrates Post
 
 ## Configuration
 
-- **Start command:** `/bin/sh -ec 'cd /app/apps/api && node dist/cli/migrate-database.js && unset DATABASE_MIGRATION_URL && node dist/cli/bootstrap-owner.js && unset OWNER_PASSWORD && exec node --enable-source-maps dist/index.js'`
-- **Healthcheck:** `/ready`
 - **Start command:** `/bin/sh -ec 'cd /app/apps/web && exec node_modules/.bin/vite preview --host 0.0.0.0 --port 5173'`
 - **Healthcheck:** `/`
 - **Networking:** Public domain with automatic HTTPS
+- **Start command:** `/bin/sh -ec 'cd /app/apps/api && node dist/cli/migrate-database.js && unset DATABASE_MIGRATION_URL && node dist/cli/bootstrap-owner.js && unset OWNER_PASSWORD && exec node --enable-source-maps dist/index.js'`
+- **Healthcheck:** `/ready`
 - **Start command:** `/bin/sh -ec 'cd /app/apps/worker && for i in $(seq 1 90); do if node -e "fetch(process.env.READY_URL).then(r=>process.exit(r.ok?0:1))"; then exec node --enable-source-maps dist/index.js; fi; sleep 3; done; exit 1'`
 - **Volume:** `/var/lib/postgresql/data`
 
 **Category:** AI/ML · **Languages:** JavaScript, Python
 
-[View on Railway →](https://railway.com/deploy/rakazo-3)
+[View on Railway →](https://railway.com/deploy/microsoft-edge-1)

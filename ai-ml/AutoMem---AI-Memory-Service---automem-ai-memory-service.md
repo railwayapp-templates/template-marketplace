@@ -55,7 +55,7 @@ Railway is a singular platform to deploy your infrastructure stack. Railway will
 | mcp-automem | `ghcr.io/verygoodplugins/mcp-automem:stable` | Web service |
 | qdrant | `qdrant/qdrant` | Database |
 | automem | `ghcr.io/verygoodplugins/automem:stable` | Web service |
-| falkordb | `falkordb/falkordb:latest` | Web service |
+| falkordb | `falkordb/falkordb:v4.20.7` | Web service |
 
 ## Environment variables
 
@@ -63,7 +63,7 @@ Railway is a singular platform to deploy your infrastructure stack. Railway will
 | --------- | ------- | ------- | ----------- |
 | `PORT` | mcp-automem | 8080 | MCP bridge port. |
 | `AUTOMEM_API_URL` | mcp-automem | - | Internal URL for the AutoMem API service. |
-| `AUTOMEM_API_TOKEN` | mcp-automem | (secret) | Reuse the main API token from memory-service. |
+| `MCP_OAUTH_SECRET` | mcp-automem | (secret) | Signs the bridge's OAuth tokens. Changing it signs every OAuth client out. |
 | `HEALTH_TIMEOUT_MS` | mcp-automem | 5000 | Timeout for health probes against the AutoMem API. |
 | `UPSTREAM_TIMEOUT_MS` | mcp-automem | 15000 | Timeout for upstream AutoMem API calls. |
 | `UPSTREAM_MAX_RETRIES` | mcp-automem | 5 | Retry count for transient upstream failures. |

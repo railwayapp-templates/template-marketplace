@@ -1,4 +1,4 @@
-# Deploy energetic-playfulness on Railway
+# Deploy Ubuntu 24.04 SSH on Railway
 
 Ubuntu 24.04 SSH server (OpenSSH) with TCP proxy. SSH in as root.
 
@@ -25,13 +25,16 @@ comes from an environment variable, so redeploys are safe.
 
 ## Environment variables
 
-| Variable | Default |
-| --------- | ------- |
-| `SSH_USER` | (secret) |
-| `SSH_PASSWORD` | (secret) |
+| Variable | Default | Description |
+| --------- | ------- | ----------- |
+| `SSH_PORT` | 2222 | sshd port (default 2222) |
+| `SSH_USER` | (secret) | SSH login user (default root) |
+| `SSH_PASSWORD` | (secret) | Auto-generated password, e.g. ${{secret(24)}}. View it in the service Variables tab after deploy. |
+| `WEB_PASSWORD` | (secret) | Password to open the info page: https://<domain>/?key=<WEB_PASSWORD> |
 
 ## Configuration
 
+- **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 2222
 
 **Category:** Other · **Languages:** Shell, Dockerfile

@@ -1,4 +1,4 @@
-# Deploy Ubuntu on Railway
+# Deploy Ubuntu Linux on Railway
 
 Ubuntu LXQt (the Lubuntu desktop) in your browser. Password-gated.
 
