@@ -45,6 +45,7 @@ Four services from one repo. The Medusa image is built from a stock `create-medu
 | `JWT_SECRET` | worker | (secret) | Shared with the server. |
 | `DATABASE_URL` | worker | - | Same database as the server. |
 | `COOKIE_SECRET` | worker | (secret) | Shared with the server. |
+| `MEDUSA_BACKEND_URL` | worker | - | The server's public URL. The worker reads exported files from it. |
 | `MEDUSA_WORKER_MODE` | worker | worker | Runs scheduled jobs, subscribers and workflow executions. |
 | `DISABLE_MEDUSA_ADMIN` | worker | true | The worker never serves the admin. |
 

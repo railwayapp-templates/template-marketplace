@@ -33,7 +33,7 @@ The password is the service's `REGISTRY_PASSWORD` variable. To deploy an image f
 
 | Service | Source | Type |
 |---------|--------|------|
-| Docker Registry | `ghcr.io/two-workspaces/docker-registry:4013ec9` | Web service |
+| Docker Registry | `ghcr.io/two-workspaces/docker-registry:2969fc6` | Web service |
 
 ## Environment variables
 

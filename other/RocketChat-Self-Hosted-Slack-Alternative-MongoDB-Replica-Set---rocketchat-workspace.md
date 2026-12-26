@@ -12,7 +12,7 @@ Rocket.Chat 8.9 team chat with a self-initiating MongoDB replica set
 
 The stack is two services: Rocket.Chat and MongoDB.
 
-- **Upstream's own image, pinned.** Rocket.Chat runs from the official `rocketchat/rocket.chat:8.9.2` image, unmodified. MongoDB 8.0 is the version Rocket.Chat 8.9 is built and tested against.
+- **Upstream's own image, pinned.** Rocket.Chat runs from the official `rocketchat/rocket.chat:8.9.3` image, unmodified. MongoDB 8.0 is the version Rocket.Chat 8.9 is built and tested against.
 - **A replica set that sets itself up.** Rocket.Chat needs MongoDB running as a replica set for its real-time change streams. Here MongoDB initiates a single-node replica set on first boot, creates the root user, and comes back as primary after every restart and redeploy. No `rs.initiate()` by hand, no keyfile to manage.
 - **Admin ready, wizard skipped.** The first boot creates the admin account from the `ADMIN_*` variables with a generated password, and marks the setup wizard as done. Nobody else can claim the workspace.
 - **Files stored in MongoDB.** Uploads go to GridFS in the same database, so one volume holds all your data.
@@ -22,7 +22,7 @@ The stack is two services: Rocket.Chat and MongoDB.
 
 | Service | Source | Type |
 |---------|--------|------|
-| Rocket.Chat | `rocketchat/rocket.chat:8.9.2` | Web service |
+| Rocket.Chat | `rocketchat/rocket.chat:8.9.3` | Web service |
 | MongoDB | [two-workspaces/rocketchat](https://github.com/two-workspaces/rocketchat) (root: /mongodb) | Database |
 
 ## Environment variables

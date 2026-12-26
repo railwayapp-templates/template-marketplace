@@ -8,7 +8,7 @@ Open-source CRM for you and your AI agents, from the Relaticle team
 
 Relaticle is an open-source CRM for people who sell without a sales team. It keeps companies, people, opportunities, tasks and notes in one place. You can connect Claude or ChatGPT through the built-in MCP server, or ask Rela, the built-in AI assistant.
 
-This template is made and maintained by the team that builds Relaticle. It installs three services: Relaticle 3.22.0, PostgreSQL 17 and Redis 7. The Relaticle service runs the web server, the background workers, the scheduler and live updates together.
+This template is made and maintained by the team that builds Relaticle. It installs three services: Relaticle 3.23.0, PostgreSQL 17 and Redis 7. The Relaticle service runs the web server, the background workers, the scheduler and live updates together.
 
 You fill in one field, your email address. Railway generates every password and key. The database is set up on the first start, which takes about a minute.
 
@@ -19,7 +19,7 @@ It needs the Hobby plan or higher, because it uses three volumes. In a short tes
 | Service | Source | Type |
 |---------|--------|------|
 | Postgres | `postgres:17-alpine` | Database |
-| Relaticle | `ghcr.io/relaticle/relaticle:3.22.0` | Web service |
+| Relaticle | `ghcr.io/relaticle/relaticle:3.23.0` | Web service |
 | Redis | `redis:7-alpine` | Database |
 
 ## Environment variables

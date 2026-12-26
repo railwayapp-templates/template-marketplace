@@ -1,6 +1,6 @@
-# Deploy Evolution API on Railway
+# Deploy WhatsApp API — Self-Host Evolution API, No Meta Approval [Updated Dec'26] on Railway
 
-Evolution API for whatsapp messaging, groups & webhooks via REST.
+WhatsApp messaging, groups & webhooks via REST. No per-message fees.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/evolution-api-whatsapp)
 

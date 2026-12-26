@@ -16,7 +16,7 @@ AzuraCast normally expects a full Docker Compose stack with ~10 named volumes. T
 
 | Service | Source | Type |
 |---------|--------|------|
-| azuracast | `ghcr.io/two-workspaces/azuracast:7bf8288` | Web service |
+| azuracast | `ghcr.io/two-workspaces/azuracast:df47313` | Web service |
 
 ## Environment variables
 

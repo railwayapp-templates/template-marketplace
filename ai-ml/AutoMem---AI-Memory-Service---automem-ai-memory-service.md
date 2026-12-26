@@ -55,7 +55,7 @@ Railway is a singular platform to deploy your infrastructure stack. Railway will
 | mcp-automem | `ghcr.io/verygoodplugins/mcp-automem:stable` | Web service |
 | qdrant | `qdrant/qdrant` | Database |
 | automem | `ghcr.io/verygoodplugins/automem:stable` | Web service |
-| falkordb | `falkordb/falkordb:v4.20.7` | Web service |
+| falkordb | `falkordb/falkordb:v4.20.7` | Database |
 
 ## Environment variables
 
@@ -95,7 +95,7 @@ Railway is a singular platform to deploy your infrastructure stack. Railway will
 | `VECTOR_SIZE_AUTODETECT` | automem | true | Safely adopt an existing Qdrant collection dimension instead of failing on mismatch. |
 | `VIEWER_ALLOWED_ORIGINS` | automem | - | Optional comma-separated CORS allowlist for the standalone graph-viewer. |
 | `PORT` | falkordb | 6379 | Service port exposed by Railway for FalkorDB. |
-| `REDIS_ARGS` | falkordb | --save 60 1 --appendonly yes --appendfsync everysec | Persistence settings: snapshot + append-only log. |
+| `REDIS_ARGS` | falkordb | - | Persistence settings (snapshot + append-only log), plus the password FalkorDB requires. |
 | `FALKOR_PORT` | falkordb | 6379 | FalkorDB Redis protocol port. |
 | `FALKOR_PASSWORD` | falkordb | (secret) | Auto-generated password for FalkorDB access. |
 | `FALKOR_USERNAME` | falkordb | (secret) | Default FalkorDB username. |

@@ -1,6 +1,6 @@
-# Deploy RafzHost Node Runtime LATEST on Railway
+# Deploy RafzHost Ubuntu Runtime on Railway
 
-Ubuntu 24.04 + Node LTS + PM2 + OpenSSH.
+Ubuntu 24.04 + Node LTS + PM2.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/rafzhost-node-runt-1)
 
@@ -16,7 +16,7 @@ Clean Ubuntu 24.04 image with OpenSSH, Node.js LTS, npm and PM2. SSH listens on 
 
 | Service | Source | Type |
 |---------|--------|------|
-| RafzHost Node Runtime LATEST | [Rafflie-CH/rafzhost-ubuntu](https://github.com/Rafflie-CH/rafzhost-ubuntu) | TCP service |
+| RafzHost Ubuntu Runtime | [Rafflie-CH/rafzhost-ubuntu](https://github.com/Rafflie-CH/rafzhost-ubuntu) | TCP service |
 
 ## Environment variables
 
@@ -31,7 +31,6 @@ Clean Ubuntu 24.04 image with OpenSSH, Node.js LTS, npm and PM2. SSH listens on 
 
 ## Configuration
 
-- **Healthcheck:** `/health`
 - **Networking:** Public domain with automatic HTTPS
 - **TCP Proxies:** 2222
 
